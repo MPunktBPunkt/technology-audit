@@ -20,14 +20,15 @@ rule: Never mix contracts in one claim. S3 ≠ Classic without register proof.
 
 ```text
 TX-004 mechanism existence:  FACT (code) — separate dactrig path
-RF success (C-TX-005):       HYPOTHESIS — author vs ESP32SDR bring-up conflict
+RF success (C-TX-005):       HYPOTHESIS — arbitrary-IQ RF still unproven on our Lab
 
 ESP32SDR desk:     DAC configured → done-bit → no RF I/Q     → KB REJECTED (that path)
-research/iq-tx:    dactrig + clear NCO bit18 → RF sidebands  → author INFERENCE
+ESP32SDR Phase-8:  TXDMA + prepare_tx → PA CW seen on .88; IQ tone peak absent → PARTIAL (PA only)
+research/iq-tx:    dactrig + clear NCO bit18 → RF sidebands  → author INFERENCE (not our MEASURED)
 esp32-iq-tx:       same family + 3× NCO clear + HW loop claim → related
 ```
 
-**Audit-Haltung:** Mechanismus ≠ automatisch RF. A-043 Negativ **behalten**. `C-TX-012` erst nach eigenem Lab.
+**Audit-Haltung:** Mechanismus ≠ automatisch RF. Phase-8 (ESP32.esp-iq `docs/PHASE8-RAW-IQ-TX-LOOPBACK.md`) bestätigt: Buffer/Play/PA ≠ Raw-IQ Spektralkontrolle. A-043 Negativ **behalten**. `C-TX-012` erst nach eigenem Lab.
 
 ## Methodentypen (Auflösung „TX“)
 

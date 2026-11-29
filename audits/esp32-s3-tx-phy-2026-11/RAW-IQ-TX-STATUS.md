@@ -2,7 +2,7 @@
 
 ```yaml
 updated: 2026-11-29
-epistemic: Desk forensics only — boxes below are CANDIDATE classifications, not Lab MEASURED
+epistemic: Desk + Phase-8 Lab on .89 ESP32SDR → .88 CAP16 (PARTIAL)
 ```
 
 ## Status (check = Desk-best candidate)
@@ -38,7 +38,7 @@ RAW-IQ TX STATUS
 | Claim | Status | Why (1 line) |
 |-------|--------|--------------|
 | C-TX-004 | **FACT** (code) | Separater Playback-Pfad in iqtest/esp32-iq-tx ≠ polar/tone |
-| C-TX-005 | **HYPOTHESIS** | Author RF after NCO clear; own Lab missing; conflicts ESP32SDR bring-up |
+| C-TX-005 | **HYPOTHESIS** (arbitrary-IQ RF) | Phase-8 Lab: ESP32SDR `TXLOAD`/`TXDMA` accepts IQ (**FACT**) and radiates PA CW (**FACT**), but **no** digital-tone BB peak on `.88` — IQ→RF shaping not shown. NCO-clear path still untested on our HW. |
 | C-TX-006 | **INFERENCE** | Code accepts arbitrary packed IQ; RF-arbitrary gated on C-TX-005 |
 | C-TX-007 | **INFERENCE** | S3 code paths exist; `.88` MEASURED pending |
 | C-TX-008 | **INFERENCE** | Rate bit + author offset-halving; not our MEASURED |
