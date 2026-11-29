@@ -129,3 +129,14 @@ claims:
       The decoded real-RF BLE-1M payload matches independently known ground truth.
     status: UNKNOWN
     notes: Blocked on C-PHY-015.
+
+  - id: C-PHY-017
+    statement: >
+      On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase,
+      CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover
+      a CRC-valid BLE 1M PDU using the Phase-5 demod core.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-6B-SWEEP
+    notes: >
+      Rejects "coarse sync alone fixes CRC" for this grid; boundary remains post-AA.

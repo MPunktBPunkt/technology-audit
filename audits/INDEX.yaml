@@ -457,8 +457,8 @@ audits:
     technologies:
       - esp32-apll-fm-tx
       - sdr-spectrum-fft
-      - rpi-gpio-fm-tx
       - bluetooth-a2dp
+      - rpi-gpio-fm-tx
       - airband-am
       - dab-plus
       - rtl-sdr
@@ -1451,8 +1451,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - esp32-apll-fm-tx
-      - sstv-martin-m1
       - rpi-gpio-fm-tx
+      - sstv-martin-m1
     evidence_count: 0
     claims_count: 0
     path: audits/tinysstv-2026-foreign
@@ -1581,8 +1581,8 @@ audits:
       - hid-cross-transport-bridge
       - bt-dual-mode-coex
       - bluetooth-a2dp
-      - bluetooth-hfp
       - bluetooth-spp
+      - bluetooth-hfp
       - bluetooth-hid
       - avrcp
     evidence_count: 0
@@ -1711,8 +1711,8 @@ audits:
       - bt-dual-mode-coex
       - bluetooth-a2dp
       - bluetooth-ftms
-      - bluetooth-hfp
       - bluetooth-spp
+      - bluetooth-hfp
       - bluetooth-hid
       - ble-hrm-gatt
       - avrcp
@@ -1732,8 +1732,8 @@ audits:
     ended: 2026-11-06
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-rhmi
       - bmw-bcl
       - usb-aoa
@@ -1905,8 +1905,8 @@ audits:
     ended: 2026-11-17
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-rhmi
       - bmw-bcl
     evidence_count: 0
@@ -1926,8 +1926,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - bluetooth-a2dp
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-rhmi
       - bmw-bcl
       - usb-aoa
@@ -1948,8 +1948,8 @@ audits:
     ended: 2026-11-17
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-rhmi
       - bmw-bcl
     evidence_count: 0
@@ -1986,8 +1986,8 @@ audits:
     ended: 2026-11-19
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-bcl
     evidence_count: 0
     claims_count: 0
@@ -2005,8 +2005,8 @@ audits:
     ended: 2026-11-19
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-nbt-evo
       - bmw-rhmi
       - bmw-bcl
@@ -2167,8 +2167,8 @@ audits:
     ended: 2026-11-23
     standard_version: 0.7.1
     technologies:
-      - bmw-etch-rpc
       - bmw-sas-auth
+      - bmw-etch-rpc
       - bmw-bcl
     evidence_count: 3
     claims_count: 5
@@ -2297,5 +2297,5 @@ audits:
     technologies:
       - esp32-undoc-iq-rx
     evidence_count: 0
-    claims_count: 16
+    claims_count: 17
     path: audits/esp32-raw-iq-ble-phy-2026-11

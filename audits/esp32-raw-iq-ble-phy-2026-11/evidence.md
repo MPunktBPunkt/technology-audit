@@ -45,6 +45,13 @@
 | EVID-PHY-REAL-R5 | ADV off → 0/30 AA | FACT | `results/R5-R7.json` |
 | EVID-PHY-REAL-R67 | Wrong I/Q / wrong rate on AA-hit → AA lost | FACT | `results/R5-R7.json` |
 
+## Phase 6B post-AA forensics (2026-11-29)
+
+| ID | Observation | Epistemic | Artefact |
+|----|-------------|-----------|----------|
+| EVID-PHY-6B-SWEEP | Broad timing/CFO/whitening sweep on 5 AA-hit captures → **0** CRC-valid PDU | FACT | `results/phase6b/PHASE6B-SUMMARY.json` |
+| EVID-PHY-6B-AA-STABLE | Best hits keep ham=0 AA with hundreds of post-AA bits (`i159`/`i241`) yet CRC fails | FACT | `results/phase6b/R1b_*.json` |
+
 ## Pending (later)
 
 | ID | Planned |

@@ -1,0 +1,167 @@
+{
+  "tag": "R1c_f2402_i114",
+  "fs": 16000000.0,
+  "freq_mhz": 2402,
+  "sha256": "d85a2aef48a11476764f8d8feff53ebcae260f2c75c315c945dbbb51e79504ca",
+  "baseline_aa_off": 870,
+  "baseline_aa_hamming": 0,
+  "aa_phase_hits": [
+    {
+      "phase": 0,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 1,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 2,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 3,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 4,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 5,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 6,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 7,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 8,
+      "aa_off": 870,
+      "n_bits": 1023
+    },
+    {
+      "phase": 12,
+      "aa_off": 869,
+      "n_bits": 1022
+    },
+    {
+      "phase": 13,
+      "aa_off": 869,
+      "n_bits": 1022
+    },
+    {
+      "phase": 14,
+      "aa_off": 869,
+      "n_bits": 1022
+    },
+    {
+      "phase": 15,
+      "aa_off": 869,
+      "n_bits": 1022
+    }
+  ],
+  "n_aa_phase_hits": 13,
+  "soft_report": {
+    "aa_soft_abs_mean": 0.07671770255012689,
+    "post_aa_soft_abs_mean": 0.0807409677738633,
+    "post_aa_sign_flips": 25,
+    "bits_after_aa": 121
+  },
+  "n_crc_ok": 0,
+  "crc_hits_sample": [],
+  "n_pdu_candidates_logged": 20,
+  "pdu_candidates_sample": [
+    {
+      "cfo_hz": -50000,
+      "conjugate": false,
+      "phase": 0,
+      "aa_off": 870,
+      "aa_hamming": 0,
+      "trunc": false,
+      "crc_ok": false,
+      "pdu_hex": "c9438af7da79a591",
+      "hdr_hex": "c943",
+      "length": 3,
+      "ch": 1,
+      "slip": 4
+    },
+    {
+      "cfo_hz": -50000,
+      "conjugate": false,
+      "phase": 0,
+      "aa_off": 870,
+      "aa_hamming": 0,
+      "trunc": false,
+      "crc_ok": false,
+      "pdu_hex": "2e0a3ced5c8bfd356c5fb5fd15df65",
+      "hdr_hex": "2e0a",
+      "length": 10,
+      "ch": 2,
+      "slip": 0
+    },
+    {
+      "cfo_hz": -50000,
+      "conjugate": false,
+      "phase": 0,
+      "aa_off": 870,
+      "aa_hamming": 0,
+      "trunc": false,
+      "crc_ok": false,
+      "pdu_hex": "e682e5ecaae75d",
+      "hdr_hex": "e682",
+      "length": 2,
+      "ch": 2,
+      "slip": 1
+    },
+    {
+      "cfo_hz": -50000,
+      "conjugate": false,
+      "phase": 0,
+      "aa_off": 870,
+      "aa_hamming": 0,
+      "trunc": false,
+      "crc_ok": false,
+      "pdu_hex": "824609ecd1d10dd399a2c8",
+      "hdr_hex": "8246",
+      "length": 6,
+      "ch": 2,
+      "slip": 2
+    },
+    {
+      "cfo_hz": -50000,
+      "conjugate": false,
+      "phase": 0,
+      "aa_off": 870,
+      "aa_hamming": 0,
+      "trunc": false,
+      "crc_ok": false,
+      "pdu_hex": "6341577cdac2",
+      "hdr_hex": "6341",
+      "length": 1,
+      "ch": 2,
+      "slip": 6
+    }
+  ],
+  "sweep": {
+    "cfo_hz_min": -50000,
+    "cfo_hz_max": 50000,
+    "cfo_step_hz": 2500,
+    "phases": 16,
+    "channels": 40,
+    "slips": 8,
+    "conjugate": true,
+    "aa_hamming_max": 1
+  }
+}

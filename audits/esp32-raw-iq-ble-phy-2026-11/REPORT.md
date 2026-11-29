@@ -2,20 +2,20 @@
 
 ## Status
 
-**active** — Phase 6 real RF **partial** (AA FACT, CRC not yet). STOP — no architecture change.
+**active** — Phase 6 + **6B** complete: AA FACT; CRC not proven; coarse sync-only REJECTED.
 
 ## Verdict so far (Leitfrage)
 
-Synthetic path FACT. Real CAP16@16 MS/s through Phase-5 pipeline reaches **ADV AA**; **CRC-valid PDU not achieved** (failure **G/F**). `C-PHY-013`/`014` FACT; `C-PHY-015` still HYPOTHESIS.
+Boundary locked: real S3 RF → ADV AA is FACT; CRC-valid packet is not. Phase 6B shows broad post-AA timing/CFO/whitening sweeps do **not** yield CRC (`C-PHY-017`). Next needs explicit brief — not more blind RF, not gr-bluetooth.
 
 ## current (manual snapshot; retrieval regenerates)
 
 | Field | Value |
 |-------|-------|
-| status | active / Phase-6 AA without CRC |
-| open_points | Real CRC-valid PDU; HCI correlation; CAP20/SNR/timing without new PHY |
-| next_evidence | Minimal SNR/timing improvements on same pipeline — not GR port |
-| rejected_highlights | Phase-6 CRC-PASS; libbtbb-as-IQ-demod; IQS-for-BLE-1M |
+| status | active / boundary post-AA |
+| open_points | Representation/SNR vs deeper sync; CRC-valid real PDU; HCI correlation |
+| next_evidence | Explicit brief only (e.g. CAP20 / matched filter) |
+| rejected_highlights | CRC via coarse sync alone; Phase-6 CRC-PASS; IQS-for-BLE-1M |
 
 ## Phase checklist
 
@@ -24,6 +24,7 @@ Synthetic path FACT. Real CAP16@16 MS/s through Phase-5 pipeline reaches **ADV
 | 0–4 | done |
 | 5 Synthetic | **PASS** — [`SYNTHETIC-BLE-RESULT.md`](SYNTHETIC-BLE-RESULT.md) |
 | 6 Real BLE | **NO CRC PASS** — [`REAL-RF-RESULT.md`](REAL-RF-RESULT.md); AA FACT |
+| 6B Post-AA | **done** — [`PHASE6B-POST-AA.md`](PHASE6B-POST-AA.md); no CRC; sync-grid REJECTED |
 | 7 Correlation | gated on CRC |
 | 8 PoC CRC×3 | not started |
 
@@ -44,4 +45,4 @@ Subject to change if landscape finds a better consumer than gr-bluetooth.
 
 ## Claims
 
-See [`claims.yaml`](claims.yaml): `C-PHY-008`…`014` **FACT** (thru AA); `C-PHY-015`/`004` HYPOTHESIS; `C-PHY-016`/`005` UNKNOWN.
+See [`claims.yaml`](claims.yaml): `C-PHY-008`…`014`/`017` **FACT**; `C-PHY-015`/`004` HYPOTHESIS; `C-PHY-016`/`005` UNKNOWN.

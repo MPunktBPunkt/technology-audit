@@ -2,7 +2,8 @@
 
 **Date:** 2026-11-29  
 **Lab:** [`lab/2026-11-29-real-rf/`](lab/2026-11-29-real-rf/)  
-**Verdict:** **NO CRC-VALID PASS** — STOP per brief (no architecture change)
+**Verdict:** **NO CRC-VALID PASS** — Phase-6 STOP (`845c9be`) stands.  
+**Follow-on:** Phase **6B** post-AA forensics → [`PHASE6B-POST-AA.md`](PHASE6B-POST-AA.md) (no CRC; sync-only REJECTED for grid).
 
 ## Leitfrage
 
@@ -72,6 +73,15 @@
 
 In-repo: key AA-hit + R5 sample raws (`capture/RETENTION.md`). Full ~600-cap dumps live under gitignored `_bulk_excluded/` on the lab host.
 
-## Next minimal test (not executed — STOP)
+## Boundary (locked)
 
-Improve real-RF symbol SNR/timing **without** new PHY architecture (e.g. CAP20, bandwidth/gain, better TX proximity), then re-run same Phase-5 demod. Do **not** port gr-bluetooth as first reaction.
+```
+Real ESP32-S3 RF → BLE Advertising Access Address = FACT
+Real ESP32-S3 RF → CRC-valid BLE 1M packet         = not proven
+First observed limit                               = after AA (G/F)
+Coarse post-AA timing/CFO alone                    = insufficient (6B FACT)
+```
+
+## Next (gated — needs new brief)
+
+Not auto-started: CAP20 / matched filter / representation hypothesis — still no greenfield PHY unless gap is FACT.

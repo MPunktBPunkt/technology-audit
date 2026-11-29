@@ -46,12 +46,9 @@ current:
       statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
       supported_by: []
     -
-      id: C-IQ-001
-      statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
-      supported_by:
-        - EVID-IQ-2026-11-29-001
-        - EVID-IQ-2026-11-29-004
-        - EVID-IQ-2026-11-29-005
+      id: C-PHY-017
+      statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
+      supported_by: []
   open_points:
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
     - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
@@ -301,6 +298,15 @@ facts:
   -
     id: C-PHY-014
     statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-017
+    statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
     status: FACT
     source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
     supported_by: []

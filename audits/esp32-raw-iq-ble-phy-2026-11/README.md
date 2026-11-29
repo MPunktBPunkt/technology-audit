@@ -70,7 +70,8 @@ reuse_outcomes:
 | 3 | Reuse assessment A–E for BLE 1M | Teil |
 | 4 | Normalizer design (no decoder yet) | **done** (+ lab impl) |
 | 5 | Synthetic BLE → candidate decoder | **PASS** |
-| 6 | Real S3 capture → CRC-valid BLE 1M (≥3) | **AA FACT; CRC not yet** — STOP |
+| 6 | Real S3 capture → CRC-valid BLE 1M (≥3) | **AA FACT; CRC not yet** — STOP `845c9be` |
+| 6B | Post-AA timing/CFO forensics (no new RF) | **done** — no CRC; sync-only REJECTED |
 | 7 | Ground-truth vs bt-analyzer / HCI | offen |
 | 8 | Snapshot vs continuous decision FACT | Teil (Desk math) |
 | 9 | `ta-assist index` | nach Scaffold |
@@ -96,6 +97,7 @@ reuse_outcomes:
 | [`NORMALIZER-DESIGN.md`](NORMALIZER-DESIGN.md) | Adapter contract |
 | [`SYNTHETIC-BLE-RESULT.md`](SYNTHETIC-BLE-RESULT.md) | Phase 5 PASS |
 | [`REAL-RF-RESULT.md`](REAL-RF-RESULT.md) | Phase 6 AA / no CRC |
+| [`PHASE6B-POST-AA.md`](PHASE6B-POST-AA.md) | Phase 6B post-AA forensics |
 | [`lab/2026-11-29-synthetic/`](lab/2026-11-29-synthetic/) | Repro runner + vectors |
 | [`lab/2026-11-29-real-rf/`](lab/2026-11-29-real-rf/) | Real CAP + decode |
 | [`REPORT.md`](REPORT.md) | Rolling report |
