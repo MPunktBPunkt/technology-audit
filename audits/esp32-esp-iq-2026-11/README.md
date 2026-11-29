@@ -94,3 +94,13 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 - time-domain, complex scatter, relative spectrum, burst waterfall
 - synthetic +10 MHz tone recovered at expected FFT peak
 - Claims **C-IQMOD-015…018** → FACT
+
+## Phase 4 Ergebnis (PASS, with UNKNOWNs)
+
+- Host IQ quality characterization (`tools/iq_quality.py`); **no firmware CAP16 change**
+- Synthetic frequency/amplitude matrix **11/11 PASS**
+- Real A/B/C + Phase-2 stability set: DC / I/Q imbalance / ±f / burst waterfall
+- Controlled RF reference tone + SA compare → **UNKNOWN** (not run)
+- Remote TCP capture + ESP analysis-display feedback → design only
+- Claims **C-IQMOD-019…022, 025** FACT; **023–024** UNKNOWN; **026** INFERENCE; **027** HYPOTHESIS
+- Product: `docs/PHASE4-IQ-QUALITY.md`, `docs/evidence/phase4/`

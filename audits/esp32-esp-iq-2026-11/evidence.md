@@ -60,6 +60,21 @@ Product artefacts: `docs/PHASE2-CAP16-CAPTURE.md`, `docs/evidence/phase2/`.
 
 Product artefacts: `docs/PHASE3-IQ-VISUALIZATION.md`, `docs/evidence/phase3/`.
 
+## Phase 4 MEASURED / documented (IQ quality characterization)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-P4-SYNTH | Synthetic DC/±1/±10 MHz/dual/amp/phase/noise matrix PASS | FACT | `iq_quality.py`; bin≈19.5 kHz |
+| EVID-IQMOD-P4-REAL | A/B/C quality stats (DC, RMS, peaks, ±f energy) | FACT | A pure-DC; B/C ~+6 MHz class |
+| EVID-IQMOD-P4-IMB | I/Q AC-RMS ratio ≈1.00–1.09 when AC present | FACT | cause UNKNOWN |
+| EVID-IQMOD-P4-STAB | Capture-to-capture content not stationary | FACT | Phase-2 raw set re-analyzed |
+| EVID-IQMOD-P4-WF | Burst waterfalls for synthetic + real multi-capture | FACT | still discrete bursts |
+| EVID-IQMOD-P4-RFREF | Controlled RF generator / SA comparison | UNKNOWN | not run this session |
+| EVID-IQMOD-P4-REMOTE | TCP sequenced remote-capture design assessed | INFERENCE | no firmware change |
+| EVID-IQMOD-P4-DISP | ESP analysis-image feedback design assessed | HYPOTHESIS | not implemented |
+
+Product artefacts: `docs/PHASE4-IQ-QUALITY.md`, `docs/evidence/phase4/`.
+
 ## Rejected reopen attempts
 
-Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS.
+Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone.

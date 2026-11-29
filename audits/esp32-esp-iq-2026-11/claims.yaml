@@ -126,3 +126,72 @@ claims:
       by the Phase 3 host analysis pipeline.
     status: FACT
     notes: Synthetic IQCAP validation PASS at Fs=80 MHz, N=4096.
+
+  - id: C-IQMOD-019
+    statement: >
+      A deterministic synthetic IQ matrix (DC, ±1/±10 MHz, dual tone, amplitudes,
+      phase, noise, tone+noise) recovers expected FFT peaks / amplitude ratios
+      through the host IQCAP→iqviz/iq_quality path.
+    status: FACT
+    notes: >
+      Phase 4 — tools/iq_quality.py synthetic-matrix; 11/11 PASS;
+      EVID-IQMOD-P4-SYNTH.
+
+  - id: C-IQMOD-020
+    statement: >
+      Real CAP16/IQCAP reference captures A/B/C yield reproducible I/Q statistics
+      (mean, RMS, DC, AC RMS, spectrum peaks) on the host analyzer.
+    status: FACT
+    notes: >
+      Phase 4 — EVID-IQMOD-P4-REAL; A is pure-DC; B/C show ~+6 MHz dominant peak class.
+
+  - id: C-IQMOD-021
+    statement: >
+      When AC energy is present, I/Q AC-RMS amplitude ratio on reference captures
+      is near unity (approximately 1.00–1.09).
+    status: FACT
+    notes: Measured on B, C, and Phase-2 iqcap08_*; cause not attributed.
+
+  - id: C-IQMOD-022
+    statement: >
+      Capture-to-capture IQ content at fixed CAP16 settings is not stationary
+      (DC-only vs energy-bearing bursts; distinct payload SHA-256).
+    status: FACT
+    notes: Phase 4 stability set from Phase-2 raws; EVID-IQMOD-P4-STAB.
+
+  - id: C-IQMOD-023
+    statement: >
+      Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm)
+      are not established by Phase 4 measurements.
+    status: UNKNOWN
+    notes: >
+      set_chanfreq path is FACT as code; RF generator/SA comparison not run this phase.
+      No dBm calibration while AGC/gain path remains uncharacterized.
+
+  - id: C-IQMOD-024
+    statement: >
+      Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative
+      frequency was not executed in Phase 4.
+    status: UNKNOWN
+    notes: Documented gap; do not invent PASS.
+
+  - id: C-IQMOD-025
+    statement: >
+      Multi-capture burst waterfall remains a discrete-burst visualization tool,
+      not a continuous spectrum analyzer.
+    status: FACT
+    notes: Phase 3/4 PNGs; architecture rule unchanged.
+
+  - id: C-IQMOD-026
+    statement: >
+      Future remote IQ transport should use sequenced TCP bursts with CRC/metadata,
+      not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host.
+    status: INFERENCE
+    notes: Phase 4H design assessment; ~32 KiB max CAP16 payload.
+
+  - id: C-IQMOD-027
+    statement: >
+      Returning compact host-rendered analysis imagery (PNG/bins) to an ESP display
+      is architecturally feasible later; not implemented in Phase 4.
+    status: HYPOTHESIS
+    notes: Phase 4I design-only; no new display stack invented.

@@ -50,6 +50,8 @@ current:
       statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
       supported_by: []
   open_points:
+    - "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
+    - "[C-IQMOD-024] Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4."
     - "Wann Template vs. `esp-module-host` (toolnode)?"
     - "Stufe C/D: welche Diag-APIs gehören in Produkt-Nodes?"
     - "M12 (Base **1.11.0** / D-021): `Lifecycle`/`SystemState` + `Fsm<>` — Sheet/Application/Evidence nachziehen (`sysState` additiv; Domain-FSMs bleiben lokal; `allowOta`-Hook)?"
@@ -58,7 +60,7 @@ current:
     - BOOT 3 s WLAN-Reset manuell an Base
     - "MeterMaster optional Hub-`interval`/`otaUrl`; Ergo `HwInfo`→`HardwareInfo`"
     - "Adapter-Kampagne `iobroker-esp-hub` separat nachziehen (0.5.x / Rename)"
-  next_evidence: "Wann Template vs. `esp-module-host` (toolnode)?"
+  next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
       id: null
@@ -315,6 +317,51 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
+  -
+    id: C-IQMOD-019
+    statement: "A deterministic synthetic IQ matrix (DC, ±1/±10 MHz, dual tone, amplitudes, phase, noise, tone+noise) recovers expected FFT peaks / amplitude ratios through the host IQCAP→iqviz/iq_quality path."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-020
+    statement: "Real CAP16/IQCAP reference captures A/B/C yield reproducible I/Q statistics (mean, RMS, DC, AC RMS, spectrum peaks) on the host analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-021
+    statement: "When AC energy is present, I/Q AC-RMS amplitude ratio on reference captures is near unity (approximately 1.00–1.09)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-022
+    statement: Capture-to-capture IQ content at fixed CAP16 settings is not stationary (DC-only vs energy-bearing bursts; distinct payload SHA-256).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-025
+    statement: "Multi-capture burst waterfall remains a discrete-burst visualization tool, not a continuous spectrum analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 inferences:
   -
     id: C-IQMOD-005
@@ -334,8 +381,44 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
-hypotheses: []
-unknowns: []
+  -
+    id: C-IQMOD-026
+    statement: "Future remote IQ transport should use sequenced TCP bursts with CRC/metadata, not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host."
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+hypotheses:
+  -
+    id: C-IQMOD-027
+    statement: Returning compact host-rendered analysis imagery (PNG/bins) to an ESP display is architecturally feasible later; not implemented in Phase 4.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+unknowns:
+  -
+    id: C-IQMOD-023
+    statement: Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-024
+    statement: Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 rejected:
   -
     statement: Heartbeat-Kern für Features umbauen
