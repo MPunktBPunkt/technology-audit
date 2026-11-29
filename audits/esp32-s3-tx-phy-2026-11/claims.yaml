@@ -181,8 +181,35 @@ claims:
     related_evidence:
       - EVID-TX-2026-11-29-NCO-IQ-PASS
       - EVID-TX-2026-11-29-NCOBIT
+      - EVID-TX-2026-11-29-BRINGUP
     notes: >
       WHY: Phase-9 A/B identical IQ/HOLD; NCO-OFF → carrier-like lock=0; NCO-ON →
-      A/B/C peaks at commanded offsets.
-      EVIDENCE: phase9 nco_off/ vs nco_on/; PHASE9 doc.
+      A/B/C peaks at commanded offsets. Phase-11 Tests E/G reproduce.
+      EVIDENCE: phase9; phase11 nco_ab/; PHASE11 doc.
       LIMIT: Does not prove bit18 is the only necessary condition.
+
+  - id: C-TX-015
+    statement: >
+      On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif
+      PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF
+      app; FreeRTOS is used for HOLD timing/UART, not for sample streaming.
+    status: FACT
+    related_evidence:
+      - EVID-TX-2026-11-29-BOUNDARY
+      - EVID-TX-2026-11-29-SEQ
+    notes: >
+      WHY: esp32s3.c uses esp_phy_*/ROM + REG_* for RF; lab HOLD uses vTaskDelay.
+      EVIDENCE: PHASE11 forensics/idf_boundary.md; esp32s3.c.
+      LIMIT: Does not prove every PHY/ROM call is individually indispensable.
+
+  - id: C-TX-016
+    statement: >
+      The verified IQ→RF burst path remains reproducible after MCU hard reset
+      (RTS) and after STOP→TX / multi-burst / NCO toggle / IQ change on the same boot.
+    status: FACT
+    related_evidence:
+      - EVID-TX-2026-11-29-BRINGUP
+    notes: >
+      WHY: Phase-11 Tests A,C,D,E,F,G PASS on .89→.88.
+      EVIDENCE: docs/evidence/phase11/phase11_bringup_summary.json.
+      LIMIT: PSU power-cycle not automated — remains UNKNOWN (Test B).
