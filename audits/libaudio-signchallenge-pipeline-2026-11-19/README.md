@@ -2,6 +2,7 @@
 
 ```yaml
 id: libaudio-signchallenge-pipeline-2026-11-19
+audit_id: A-2026-119
 continuation_of:
   - audits/signchallenge-native-localization-2026-11-19/
 subject: libaudio.so (MyBMW ROW 6.11.3 / 56034, arm64-v8a)

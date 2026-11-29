@@ -1,29 +1,62 @@
 # GENERATED retrieval bundle for esp32-undoc-iq-rx
-# generated: 2026-11-27
+# generated: 2026-11-29
 
 topic: esp32-undoc-iq-rx
-generated: 2026-11-27
+generated: 2026-11-29
 current:
   family: esp32-undoc-iq-rx
   status: partial
-  evidence_maturity: R0
-  strongest_evidence: []
+  evidence_maturity: R1
+  strongest_evidence:
+    - EVID-IQ-2026-11-29-001
+    - EVID-IQ-2026-11-29-004
+    - EVID-IQ-2026-11-29-005
+    - EVID-IQ-2026-11-29-006
+    - EVID-IQ-2026-11-29-CONT
+    - EVID-IQ-2026-11-29-REJ-80HOST
+    - EVID-IQ-2026-11-29-IQS
+    - EVID-IQ-2026-11-29-TXA
   confirmed:
     -
-      id: null
-      statement: I/Q oder Diagnose-Samples
+      id: C-IQ-001
+      statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
+      supported_by:
+        - EVID-IQ-2026-11-29-001
+        - EVID-IQ-2026-11-29-004
+        - EVID-IQ-2026-11-29-005
+    -
+      id: C-IQ-002
+      statement: "On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380 32-bit words; control register 0x60033d5c; lane select 0x60033d90; SRAM owner 0x600c101c."
+      supported_by:
+        - EVID-IQ-2026-11-29-004
+    -
+      id: C-IQ-003
+      statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
+      supported_by:
+        - EVID-IQ-2026-11-29-006
+    -
+      id: C-IQ-004
+      statement: "\"Continuous capture\" keeps the dump engine writing a ring while spectra are computed; only a fraction of samples enter FFT windows. It is not a lossless full-rate I/Q stream to the host over USB Serial/JTAG."
+      supported_by:
+        - EVID-IQ-2026-11-29-CONT
+        - EVID-IQ-2026-11-29-REJ-80HOST
+    -
+      id: C-IQ-005
+      statement: "S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q."
+      supported_by:
+        - EVID-IQ-2026-11-29-IQS
+    -
+      id: C-IQ-006
+      statement: Public ESPARGOS esp-sdr implements RX only; any TX capability claims are withheld from public firmware (category A = RX-only).
+      supported_by:
+        - EVID-IQ-2026-11-29-TXA
+    -
+      id: C-IQ-008
+      statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
       supported_by: []
     -
-      id: null
-      statement: chip-/projektabhängig
-      supported_by: []
-    -
-      id: null
-      statement: Bandbreite begrenzt Duty-Cycle
-      supported_by: []
-    -
-      id: null
-      statement: Backend-Portabilität (G7)
+      id: C-IQ-011
+      statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
       supported_by: []
   open_points:
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
@@ -31,6 +64,11 @@ current:
     - Welche Dump-Register bleiben über IDF-Versionen stabil?
     - S31 DC-Peak / Signalqualität nach Upstream-Hinweis?
     - Phase-Kohärenz Multi-Chip (ESPARGOS-Array) für Hub-Szenarien?
+    - "~~**Lab:** CAP/SPEC auf ESP32-S3 `.88`?~~ → **CAP16 + on-chip SPEC PASS** (`C-IQ-008`, `C-IQ-011`); LXC braucht `dev6: ttyACM1`"
+    - "Unabhängige Bestätigung `librftest.a` / `adctrig` vs. dump-engine Registerwrites?"
+    - S3 Board-Inventar + Flash PoC
+    - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
+    - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
   next_evidence: "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
   rejected_highlights:
     -
@@ -52,6 +90,14 @@ current:
     -
       id: null
       statement: Tutorial/AI-Code ersetzt Messung
+      status: REJECTED
+    -
+      id: C-IQ-009
+      statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+      status: REJECTED
+    -
+      id: C-IQ-010
+      statement: "The ESPARGOS \"debug path\" is CPU JTAG/GDB debugging."
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -81,14 +127,21 @@ current:
       directory: esp32sdr-2026-foreign
       status: active
       environment: lab
+    -
+      audit_id: A-2026-121
+      directory: esp32-raw-iq-modem-capture-2026-11
+      status: active
+      environment: mixed
   methods:
+    - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-10-12
+  last_relevant_change: 2026-11-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
   - audits/c5vrx-2026-foreign/README.md
   - audits/esp-sdr-bridge-2026-foreign/README.md
+  - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/esp32sdr-2026-foreign/README.md
   - audits/espargos-espsdr-2026-foreign/README.md
@@ -96,7 +149,7 @@ primary:
   - esp32-undoc-iq-rx
 maturity:
   technology: R2
-  field_evidence: R0
+  field_evidence: R1
   reusability: W2
   evidence_scope: []
 applications:
@@ -141,9 +194,32 @@ audits:
     environment: lab
     path: audits/esp32sdr-2026-foreign
     started: 2026-10-12
+  -
+    audit_id: A-2026-121
+    directory: esp32-raw-iq-modem-capture-2026-11
+    status: active
+    environment: mixed
+    path: audits/esp32-raw-iq-modem-capture-2026-11
+    started: 2026-11-29
 methods:
+  - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
-evidence_ids: []
+evidence_ids:
+  - EVID-IQ-2026-11-29
+  - EVID-IQ-2026-11-29-001
+  - EVID-IQ-2026-11-29-003
+  - EVID-IQ-2026-11-29-004
+  - EVID-IQ-2026-11-29-005
+  - EVID-IQ-2026-11-29-006
+  - EVID-IQ-2026-11-29-CONT
+  - EVID-IQ-2026-11-29-FFT
+  - EVID-IQ-2026-11-29-IQS
+  - EVID-IQ-2026-11-29-REJ-80HOST
+  - EVID-IQ-2026-11-29-REJ-JTAG
+  - EVID-IQ-2026-11-29-REJ-TUNE
+  - EVID-IQ-2026-11-29-TXA
+  - EVID-IQ-LAB-S3
+  - EVID-IQ-LAB-S3-SPEC
 facts:
   -
     statement: I/Q oder Diagnose-Samples
@@ -161,8 +237,122 @@ facts:
     statement: Backend-Portabilität (G7)
     status: FACT
     source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-IQ-001
+    statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-001
+      - EVID-IQ-2026-11-29-004
+      - EVID-IQ-2026-11-29-005
+    transfer_limits:
+      - not_yet_lab_measured_on_our_s3
+      - undoc_may_break_across_idf
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-002
+    statement: "On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380 32-bit words; control register 0x60033d5c; lane select 0x60033d90; SRAM owner 0x600c101c."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-004
+    transfer_limits:
+      - addresses_chip_specific
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-003
+    statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-006
+    transfer_limits:
+      - lab_bitexact_validation_pending
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-004
+    statement: "\"Continuous capture\" keeps the dump engine writing a ring while spectra are computed; only a fraction of samples enter FFT windows. It is not a lossless full-rate I/Q stream to the host over USB Serial/JTAG."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-CONT
+      - EVID-IQ-2026-11-29-REJ-80HOST
+    transfer_limits:
+      - s31_parlio_stream_is_separate_path
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-005
+    statement: "S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-IQS
+    transfer_limits:
+      - requires_native_usb
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-006
+    statement: Public ESPARGOS esp-sdr implements RX only; any TX capability claims are withheld from public firmware (category A = RX-only).
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-TXA
+    transfer_limits:
+      - category_B_C_D_separate
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-IQ-008
+    statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: "esp-sdr@3ab3b65"
+      transport: UART_2Mbaud
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-011
+    statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: "esp-sdr@3ab3b65"
+      transport: native_USB
+    audit_id: A-2026-121
+    environment: lab
 inferences: []
-hypotheses: []
+hypotheses:
+  -
+    id: C-IQ-007
+    statement: Espressif originally provided the dump path for factory RF testing via librftest.a adctrig.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-003
+    transfer_limits:
+      - needs_independent_idf_blob_audit
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
 unknowns:
   -
     statement: "Sensitivität, Spurs, DC-Peak"
@@ -193,6 +383,28 @@ rejected:
     statement: Tutorial/AI-Code ersetzt Messung
     status: REJECTED
     source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-IQ-009
+    statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-TUNE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-IQ-010
+    statement: "The ESPARGOS \"debug path\" is CPU JTAG/GDB debugging."
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-JTAG
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

@@ -1,0 +1,29 @@
+[
+  {
+    "run": 1,
+    "nfft": 2048,
+    "dc_db": 72.8557840919022,
+    "peak_bin": 147,
+    "peak_db": 69.72466403729008,
+    "median_db_pos": 26.10550407513935,
+    "note": "host FFT of CAP16; not firmware SPEC"
+  },
+  {
+    "run": 2,
+    "nfft": 2048,
+    "dc_db": 71.16620590122452,
+    "peak_bin": 211,
+    "peak_db": 70.19779549402966,
+    "median_db_pos": 26.246662407989604,
+    "note": "host FFT of CAP16; not firmware SPEC"
+  },
+  {
+    "run": 3,
+    "nfft": 2048,
+    "dc_db": 73.0176466885244,
+    "peak_bin": 154,
+    "peak_db": 74.4580413163647,
+    "median_db_pos": 25.794202077497292,
+    "note": "host FFT of CAP16; not firmware SPEC"
+  }
+]

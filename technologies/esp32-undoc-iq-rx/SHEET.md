@@ -10,8 +10,8 @@ status: active
 seen_in: [espargos-espsdr, c5vrx, esp32-sdr-trx, esp32sdr, esp-sdr-bridge]
 maturity:
   technology: R2
-  implementation: R0
-  field_evidence: R0
+  implementation: R2
+  field_evidence: R1
   reusability: W2
 pilot: audits/espargos-espsdr-2026-foreign
 ```
@@ -100,3 +100,10 @@ Epistemic: Zellen sind **FACT als Upstream-Doku/Code** — nicht als eigene Lab-
 - Welche Dump-Register bleiben über IDF-Versionen stabil?
 - S31 DC-Peak / Signalqualität nach Upstream-Hinweis?
 - Phase-Kohärenz Multi-Chip (ESPARGOS-Array) für Hub-Szenarien?
+- ~~**Lab:** CAP/SPEC auf ESP32-S3 `.88`?~~ → **CAP16 + on-chip SPEC PASS** (`C-IQ-008`, `C-IQ-011`); LXC braucht `dev6: ttyACM1`
+- Unabhängige Bestätigung `librftest.a` / `adctrig` vs. dump-engine Registerwrites?
+
+## Verifikation (nicht foreign-desk)
+
+Independent campaign (code + planned lab): [`audits/esp32-raw-iq-modem-capture-2026-11/`](../../audits/esp32-raw-iq-modem-capture-2026-11/).  
+On-device FFT (SPEC) ≠ Host-Muster [`sdr-spectrum-fft`](../sdr-spectrum-fft/SHEET.md).

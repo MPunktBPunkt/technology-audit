@@ -2,6 +2,7 @@
 
 ```yaml
 id: nbt-evo-bt-control-plane-closure-2026-11-21
+audit_id: A-2026-120
 type: closure-reproducibility-audit
 scope: Bluetooth Control Plane only (SPP/BCL/Etch/SAS/RHMI/AM/CDS/AV)
 not: USB-MSC · FAT/SCSI · PiDrive MSC · AOA-as-plane · generic A2DP/AVRCP deep-dive

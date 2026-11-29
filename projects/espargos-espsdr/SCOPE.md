@@ -5,8 +5,8 @@ project_id: espargos-espsdr
 title: ESPARGOS ESP-SDR — Multi-Chip Undocumented I/Q RX (Fremd)
 updated: 2026-10-11
 profile_hint: lab-tool
-reviewed_commit: "esp-sdr@e74f2a4 SoapyESPSDR@6f2cc72 CardputerADV-SDR@aa4737d"
-reviewed_commit_note: Desk; Site Snapshot 2026-10-11
+reviewed_commit: "esp-sdr@3ab3b65 (verify audit 2026-11-29); prior desk e74f2a4 / Soapy@6f2cc72 / Cardputer@aa4737d"
+reviewed_commit_note: Independent verify campaign uses 3ab3b65; foreign desk snapshot 2026-10-11 remains historical
 repos:
   - https://github.com/ESPARGOS/esp-sdr
   - https://github.com/ESPARGOS/SoapyESPSDR

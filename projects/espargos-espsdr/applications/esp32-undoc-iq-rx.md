@@ -51,6 +51,19 @@ Undocumented modem sample dump
 | S31 up to 20/40 MSa/s experimental | `EVID-ESPSDR-2026-10-11-004` | `FACT` (doku); quality `UNKNOWN` |
 | Cardputer = Port nicht neues PHY | `EVID-ESPSDR-2026-10-11-005` | `FACT` |
 
+### Independent verification (2026-11-29+)
+
+Kampagne [`esp32-raw-iq-modem-capture-2026-11`](../../../audits/esp32-raw-iq-modem-capture-2026-11/) — Code-Forensik + Lab `.88`.
+
+| Claim | Evidence-ID | Status |
+|-------|-------------|--------|
+| S3 dump regs/buffer/16380 programmed in firmware | `EVID-IQ-2026-11-29-004` | `FACT` (code) |
+| Continuous ≠ lossless 80 MS/s host IQ | `EVID-IQ-2026-11-29-CONT` / `…-REJ-80HOST` | `FACT` / `REJECTED` |
+| `.88` CAP16 3/3 CRC @ esp-sdr@3ab3b65 | `C-IQ-008` / `EVID-IQ-LAB-S3-CAP` | `FACT` / `MEASURED` |
+| On-chip SPEC native USB `.88` | `C-IQ-011` / `EVID-IQ-LAB-S3-SPEC-USB` | `FACT` / `MEASURED` ([fix+SPEC](../../../audits/esp32-raw-iq-modem-capture-2026-11/lab/2026-11-29-s3-88/host-usb/ACM1-FIX-AND-SPEC.md)) |
+
+Lab scorecard: [`LAB-RUN-RESULT.md`](../../../audits/esp32-raw-iq-modem-capture-2026-11/lab/2026-11-29-s3-88/LAB-RUN-RESULT.md).
+
 ## Verwandte Applications
 
 - [`c5vrx`](../../c5vrx/applications/esp32-undoc-iq-rx.md) — C5 continuous FPV
