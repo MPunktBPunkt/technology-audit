@@ -18,36 +18,36 @@ current:
     - EVID-IQ-2026-11-29-TXA
   confirmed:
     -
+      id: C-IQMOD-001
+      statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+      supported_by: []
+    -
+      id: C-IQMOD-007
+      statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+      supported_by: []
+    -
+      id: C-IQMOD-008
+      statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+      supported_by: []
+    -
+      id: C-IQMOD-009
+      statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+      supported_by: []
+    -
+      id: C-IQMOD-010
+      statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+      supported_by: []
+    -
+      id: C-IQMOD-011
+      statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+      supported_by: []
+    -
       id: C-CAP-002
       statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
       supported_by: []
     -
       id: C-PHY-008
       statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
-      supported_by: []
-    -
-      id: C-PHY-009
-      statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
-      supported_by: []
-    -
-      id: C-PHY-010
-      statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
-      supported_by: []
-    -
-      id: C-PHY-011
-      statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
-      supported_by: []
-    -
-      id: C-PHY-012
-      statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
-      supported_by: []
-    -
-      id: C-PHY-013
-      statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
-      supported_by: []
-    -
-      id: C-PHY-014
-      statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
       supported_by: []
   open_points:
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
@@ -288,6 +288,60 @@ facts:
     status: FACT
     source: technologies/esp32-undoc-iq-rx/SHEET.md
   -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-007
+    statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-008
+    statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-009
+    statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-010
+    statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-011
+    statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-002
     statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
     status: FACT
@@ -492,6 +546,15 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-125
   -
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-001
     statement: Existing esp-sdr S3 burst firmware is sufficient as the capture backend for a minimal host IQ tool (no new dump-engine firmware required for v1).
     status: INFERENCE
@@ -601,15 +664,6 @@ inferences:
     audit_id: A-2026-123
 hypotheses:
   -
-    id: C-IQMOD-001
-    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
-  -
     id: C-IQMOD-002
     statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
     status: HYPOTHESIS
@@ -630,15 +684,6 @@ hypotheses:
   -
     id: C-IQMOD-004
     statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
-  -
-    id: C-IQMOD-006
-    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
     status: HYPOTHESIS
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []

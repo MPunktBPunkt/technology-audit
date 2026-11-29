@@ -9,8 +9,10 @@ claims:
     statement: >
       ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE
       (and/or always-on sketch registration on the product firmware).
-    status: HYPOTHESIS
-    notes: Phase 0 scaffold defines the macro; build+runtime not yet MEASURED.
+    status: FACT
+    notes: >
+      MEASURED Phase 1 on .88 — ON registers IqModule; OFF leaves modules/tabs empty.
+      Evidence: EVID-IQMOD-BOOT-ON, EVID-IQMOD-BOOT-OFF, EVID-IQMOD-BIN-STRINGS.
 
   - id: C-IQMOD-002
     statement: >
@@ -40,5 +42,40 @@ claims:
   - id: C-IQMOD-006
     statement: >
       Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
-    status: HYPOTHESIS
-    notes: S3 register path is S3-specific (A-121 FACT); classic remains UNKNOWN until tested.
+    status: INFERENCE
+    notes: >
+      Phase 1 informational gate uses ARDUINO_ESP32S3_DEV; S3 reports targetSupported=true.
+      Classic build not required for Phase 1 DoD; capture remains S3-specific (A-121).
+
+  - id: C-IQMOD-007
+    statement: >
+      ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision
+      82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    notes: hub_base_sync.py check → CLEAN; EVID-IQMOD-VENDOR.
+
+  - id: C-IQMOD-008
+    statement: >
+      ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    notes: IQ code under src/iq/; core remains BASE_SYNC; EVID-IQMOD-VENDOR.
+
+  - id: C-IQMOD-009
+    statement: >
+      ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    notes: iq.0.1.0.iq0.esp32s3.bin; TEST-P1-01; EVID-IQMOD-BUILD-OFF.
+
+  - id: C-IQMOD-010
+    statement: >
+      ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    notes: iq.0.1.0.iq1.esp32s3.bin; TEST-P1-02; EVID-IQMOD-BUILD-ON.
+
+  - id: C-IQMOD-011
+    statement: >
+      IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    notes: >
+      Serial [MOD] begin iq / [IQ] module enabled; HTTP /api/iq/status begun=true.
+      EVID-IQMOD-BOOT-ON, EVID-IQMOD-HTTP-ON.

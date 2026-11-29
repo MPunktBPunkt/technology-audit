@@ -60,3 +60,21 @@ technology-audit → ESP32.esp-hub → #define IQ → ESP32.esp-iq → CAP16 →
 ## Phase 0 Ergebnis
 
 Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP32-IQ-MODULE-ARCHITECTURE.md`.
+
+## Phase 1 Ergebnis (PASS)
+
+- Vendor esp-hub-base **1.12.0** @ `8201975…` (check CLEAN, no forks)
+- `ESPHUB_ENABLE_IQ_MODULE` ON/OFF S3 builds + `.88` boot/HTTP
+- Claims **C-IQMOD-001**, **007–011** → FACT
+- Details: product `docs/PHASE1-BUILD-VALIDATION.md` / `docs/PHASE1-BUILD-INTEGRATION.md`
+
+## Exit-Kriterien
+
+| # | Kriterium | Status |
+|---|-----------|--------|
+| 1 | esp-hub-base 1.12.0 vendored; sync check CLEAN; no core forks | erfüllt (Phase 1) |
+| 2 | S3 Build OFF (`ESPHUB_ENABLE_IQ_MODULE=0`) PASS | erfüllt |
+| 3 | S3 Build ON PASS + IqModule init observable on `.88` | erfüllt |
+| 4 | Hub WiFi/Web/Heartbeat regression still ready | erfüllt |
+| 5 | No CAP16 dump / fake capture claimed as PASS | erfüllt (deferred Phase 2) |
+| 6 | Claims/Evidence updated; index regenerated | erfüllt |

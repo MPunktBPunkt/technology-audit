@@ -5,7 +5,7 @@ topic: esp-hub-base-template
 generated: 2026-11-29
 current:
   family: esp-hub-base-template
-  status: UNKNOWN
+  status: partial
   evidence_maturity: R0
   strongest_evidence:
     - EVID-BASE-2026-10-28-001
@@ -16,7 +16,31 @@ current:
     - EVID-HUB-2026-10-28-002
     - EVID-HUB-2026-10-28-003
     - EVID-WEB-2026-10-28
-  confirmed: []
+  confirmed:
+    -
+      id: C-IQMOD-001
+      statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+      supported_by: []
+    -
+      id: C-IQMOD-007
+      statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+      supported_by: []
+    -
+      id: C-IQMOD-008
+      statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+      supported_by: []
+    -
+      id: C-IQMOD-009
+      statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+      supported_by: []
+    -
+      id: C-IQMOD-010
+      statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+      supported_by: []
+    -
+      id: C-IQMOD-011
+      statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+      supported_by: []
   open_points:
     - "Wann Template vs. `esp-module-host` (toolnode)?"
     - "Stufe C/D: welche Diag-APIs gehören in Produkt-Nodes?"
@@ -138,7 +162,61 @@ evidence_ids:
   - EVID-HUB-2026-10-28-003
   - EVID-WEB-2026-10-28
   - EVID-WEB-2026-10-28-001
-facts: []
+facts:
+  -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-007
+    statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-008
+    statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-009
+    statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-010
+    statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-011
+    statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 inferences:
   -
     id: C-IQMOD-005
@@ -149,16 +227,16 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
-hypotheses:
   -
-    id: C-IQMOD-001
-    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
-    status: HYPOTHESIS
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: INFERENCE
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
+hypotheses:
   -
     id: C-IQMOD-002
     statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
@@ -180,15 +258,6 @@ hypotheses:
   -
     id: C-IQMOD-004
     statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
-  -
-    id: C-IQMOD-006
-    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
     status: HYPOTHESIS
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []

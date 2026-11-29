@@ -59,8 +59,8 @@ audits:
     technologies:
       - esp-embedded-web-sse
       - esp-hub-telemetry
-      - ble-hr-relay
       - ble-hrm-gatt
+      - ble-hr-relay
     evidence_count: 0
     claims_count: 0
     path: audits/esp32-heartrate-2026-pilot
@@ -116,8 +116,8 @@ audits:
       - esp-hub-telemetry
       - hammer-varon-xtr
       - bluetooth-ftms
-      - ble-hr-relay
       - ble-hrm-gatt
+      - ble-hr-relay
     evidence_count: 0
     claims_count: 0
     path: audits/esp32-ergo-2026-pilot
@@ -574,8 +574,8 @@ audits:
     technologies:
       - esp-embedded-web-sse
       - mqtt-node-telemetry
-      - esp-lab-bus-tools
       - esp-hub-telemetry
+      - esp-lab-bus-tools
       - esp-now-messaging
       - ssd1306-oled-ui
       - bluetooth-a2dp
@@ -758,8 +758,8 @@ audits:
     ended: null
     standard_version: 0.6.6
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 0
     claims_count: 0
@@ -777,8 +777,8 @@ audits:
     ended: null
     standard_version: 0.6.6
     technologies:
-      - esp32-polar-phy-tx
       - esp32-wifi-tone-tx
+      - esp32-polar-phy-tx
       - esp32-undoc-iq-rx
     evidence_count: 0
     claims_count: 0
@@ -1084,8 +1084,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - esp32-s3-usb-wifi-coex
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 0
     claims_count: 0
@@ -1103,8 +1103,8 @@ audits:
     ended: 2026-10-15
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 3
     claims_count: 0
@@ -1122,8 +1122,8 @@ audits:
     ended: null
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 1
     claims_count: 0
@@ -1178,8 +1178,8 @@ audits:
     ended: 2026-10-18
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 2
     claims_count: 0
@@ -1535,8 +1535,8 @@ audits:
       - ble-http-gatt-probe
       - ble-gatt-dual-role
       - bluetooth-ftms
-      - ble-hr-relay
       - ble-hrm-gatt
+      - ble-hr-relay
     evidence_count: 0
     claims_count: 0
     path: audits/ble-gatt-bridge-refs-2026-foreign
@@ -1581,8 +1581,8 @@ audits:
       - hid-cross-transport-bridge
       - bt-dual-mode-coex
       - bluetooth-a2dp
-      - bluetooth-spp
       - bluetooth-hfp
+      - bluetooth-spp
       - bluetooth-hid
       - avrcp
     evidence_count: 0
@@ -1642,8 +1642,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - bluetooth-spp
-      - esp-usb-host
       - bmw-etch-rpc
+      - esp-usb-host
       - bmw-nbt-evo
       - bmw-bcl
       - usb-aoa
@@ -1711,8 +1711,8 @@ audits:
       - bt-dual-mode-coex
       - bluetooth-a2dp
       - bluetooth-ftms
-      - bluetooth-spp
       - bluetooth-hfp
+      - bluetooth-spp
       - bluetooth-hid
       - ble-hrm-gatt
       - avrcp
@@ -2312,8 +2312,8 @@ audits:
     ended: null
     standard_version: 0.7.2
     technologies:
-      - esp32-polar-phy-tx
       - esp32-wifi-tone-tx
+      - esp32-polar-phy-tx
       - esp32-undoc-iq-rx
       - esp32-apll-fm-tx
     evidence_count: 2
@@ -2353,5 +2353,5 @@ audits:
       - esp-hub-base-template
       - esp32-undoc-iq-rx
     evidence_count: 0
-    claims_count: 6
+    claims_count: 11
     path: audits/esp32-esp-iq-2026-11
