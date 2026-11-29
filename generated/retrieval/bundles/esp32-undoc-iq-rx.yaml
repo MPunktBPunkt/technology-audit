@@ -18,6 +18,26 @@ current:
     - EVID-IQ-2026-11-29-TXA
   confirmed:
     -
+      id: C-PHY-008
+      statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
+      supported_by: []
+    -
+      id: C-PHY-009
+      statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
+      supported_by: []
+    -
+      id: C-PHY-010
+      statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+      supported_by: []
+    -
+      id: C-PHY-011
+      statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+      supported_by: []
+    -
+      id: C-PHY-012
+      statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+      supported_by: []
+    -
       id: C-IQ-001
       statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
       supported_by:
@@ -34,30 +54,6 @@ current:
       statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
       supported_by:
         - EVID-IQ-2026-11-29-006
-    -
-      id: C-IQ-004
-      statement: "\"Continuous capture\" keeps the dump engine writing a ring while spectra are computed; only a fraction of samples enter FFT windows. It is not a lossless full-rate I/Q stream to the host over USB Serial/JTAG."
-      supported_by:
-        - EVID-IQ-2026-11-29-CONT
-        - EVID-IQ-2026-11-29-REJ-80HOST
-    -
-      id: C-IQ-005
-      statement: "S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q."
-      supported_by:
-        - EVID-IQ-2026-11-29-IQS
-    -
-      id: C-IQ-006
-      statement: Public ESPARGOS esp-sdr implements RX only; any TX capability claims are withheld from public firmware (category A = RX-only).
-      supported_by:
-        - EVID-IQ-2026-11-29-TXA
-    -
-      id: C-IQ-008
-      statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
-      supported_by: []
-    -
-      id: C-IQ-011
-      statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
-      supported_by: []
   open_points:
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
     - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
@@ -66,9 +62,9 @@ current:
     - Phase-Kohärenz Multi-Chip (ESPARGOS-Array) für Hub-Szenarien?
     - "~~**Lab:** CAP/SPEC auf ESP32-S3 `.88`?~~ → **CAP16 + on-chip SPEC PASS** (`C-IQ-008`, `C-IQ-011`); LXC braucht `dev6: ttyACM1`"
     - "Unabhängige Bestätigung `librftest.a` / `adctrig` vs. dump-engine Registerwrites?"
-    - S3 Board-Inventar + Flash PoC
     - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
     - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
+    - "RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)"
   next_evidence: "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
   rejected_highlights:
     -
@@ -132,6 +128,11 @@ current:
       directory: esp32-raw-iq-modem-capture-2026-11
       status: active
       environment: mixed
+    -
+      audit_id: A-2026-122
+      directory: esp32-raw-iq-ble-phy-2026-11
+      status: active
+      environment: lab
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
@@ -141,6 +142,7 @@ source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
   - audits/c5vrx-2026-foreign/README.md
   - audits/esp-sdr-bridge-2026-foreign/README.md
+  - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/esp32sdr-2026-foreign/README.md
@@ -201,6 +203,13 @@ audits:
     environment: mixed
     path: audits/esp32-raw-iq-modem-capture-2026-11
     started: 2026-11-29
+  -
+    audit_id: A-2026-122
+    directory: esp32-raw-iq-ble-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-raw-iq-ble-phy-2026-11
+    started: 2026-11-29
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -237,6 +246,51 @@ facts:
     statement: Backend-Portabilität (G7)
     status: FACT
     source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-PHY-008
+    statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-009
+    statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-010
+    statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-011
+    statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-012
+    statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
   -
     id: C-IQ-001
     statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
@@ -339,8 +393,71 @@ facts:
       transport: native_USB
     audit_id: A-2026-121
     environment: lab
-inferences: []
+inferences:
+  -
+    id: C-PHY-001
+    statement: For ESP-SDR I/Q there exists a reusable open-source PHY path that can produce BLE 1M packet evidence with only an adapter (no greenfield demodulator).
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-002
+    statement: A-2026-121 S3 CAP16 artefacts are compatible with at least one existing PHY input format after a documented normalizer.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-003
+    statement: BLE 1M GFSK can be demodulated offline from ESP-SDR I/Q.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-006
+    statement: Snapshot CAP capture is sufficient for at least one complete BLE 1M packet decode.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-007
+    statement: Shipped continuous IQS / esp-sdr-bridge rates (≤250 kS/s) are insufficient for BLE 1M (1 Msps symbols) without a higher-rate continuous path.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
 hypotheses:
+  -
+    id: C-PHY-004
+    statement: A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-005
+    statement: Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
   -
     id: C-IQ-007
     statement: Espressif originally provided the dump path for factory RF testing via librftest.a adctrig.

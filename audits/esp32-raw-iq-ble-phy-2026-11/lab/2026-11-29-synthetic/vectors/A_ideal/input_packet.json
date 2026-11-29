@@ -1,0 +1,13 @@
+{
+  "access_address": "0x8E89BED6",
+  "channel_index": 37,
+  "description": "ADV_IND synthetic ground-truth vector",
+  "pdu_header_hex": "0009",
+  "payload_hex": "ffeeddccbbaa020106",
+  "crc_hex": "38fb8b",
+  "pdu_and_crc_hex": "0009ffeeddccbbaa02010638fb8b",
+  "whitened_pdu_and_crc_hex": "d32deff780d777607b0ad3af994c",
+  "preamble_hex": "aa",
+  "air_bytes_hex": "aad6be898ed32deff780d777607b0ad3af994c",
+  "n_air_bits": 152
+}

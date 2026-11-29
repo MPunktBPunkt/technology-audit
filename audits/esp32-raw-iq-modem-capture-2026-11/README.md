@@ -148,11 +148,11 @@ Lokaler Upstream-Checkout (nicht SoT, nicht committen): `work/upstream/esp-sdr@3
 |-----------|------------------|-----------|
 | Desk code forensics 2026-11-29 | `EVID-IQ-2026-11-29-*` | Sheet / Application |
 | S3 Lab 2026-11-29 CAP16 | `EVID-IQ-LAB-S3-*`, `C-IQ-008` | Application + Sheet field_evidence bump candidate |
-| S3 Lab SPEC blocked | `EVID-IQ-LAB-S3-SPEC`, `C-IQ-011` | FOLLOW-ON: fix `/dev/ttyACM1` |
+| S3 Lab SPEC blocked | `EVID-IQ-LAB-S3-SPEC`, `C-IQ-011` | FOLLOW-ON: fixed via CT100 `dev6` → `C-IQ-011` FACT |
+| CAP/SPEC closed | `C-IQ-008`, `C-IQ-011` | FOLLOW-ON: **A-2026-122** Raw I/Q → BLE 1M PHY reuse |
 
 ## Offene Punkte
 
-- S3 Board-Inventar + Flash PoC
 - `librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)
 - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
-- RF↔BT Advertising Korrelation
+- RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)

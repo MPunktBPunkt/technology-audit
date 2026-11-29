@@ -64,6 +64,10 @@ Kampagne [`esp32-raw-iq-modem-capture-2026-11`](../../../audits/esp32-raw-iq-mod
 
 Lab scorecard: [`LAB-RUN-RESULT.md`](../../../audits/esp32-raw-iq-modem-capture-2026-11/lab/2026-11-29-s3-88/LAB-RUN-RESULT.md).
 
+### Follow-on: BLE 1M PHY reuse (A-2026-122)
+
+[`esp32-raw-iq-ble-phy-2026-11`](../../../audits/esp32-raw-iq-ble-phy-2026-11/) — Raw I/Q → PHY → CRC-valid BLE 1M; desk reuse complete; synthetic/real pending. Desk: IQS ≤250 kS/s **insufficient** for BLE 1M; prefer long CAP @ 16 MS/s over continuous IQS.
+
 ## Verwandte Applications
 
 - [`c5vrx`](../../c5vrx/applications/esp32-undoc-iq-rx.md) — C5 continuous FPV

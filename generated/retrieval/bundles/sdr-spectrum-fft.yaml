@@ -59,11 +59,10 @@ current:
       statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
       supported_by: []
   open_points:
-    - S3 Board-Inventar + Flash PoC
     - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
     - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
-    - RF↔BT Advertising Korrelation
-  next_evidence: S3 Board-Inventar + Flash PoC
+    - "RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)"
+  next_evidence: "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
   rejected_highlights:
     -
       id: null

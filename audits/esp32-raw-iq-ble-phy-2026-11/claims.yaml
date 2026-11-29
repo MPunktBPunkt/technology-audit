@@ -1,0 +1,99 @@
+# A-2026-122 claims
+schema_version: 1
+audit_id: A-2026-122
+claims:
+  - id: C-PHY-001
+    statement: >
+      For ESP-SDR I/Q there exists a reusable open-source PHY path
+      that can produce BLE 1M packet evidence with only an adapter
+      (no greenfield demodulator).
+    status: INFERENCE
+    notes: >
+      Phase 5: gr-bluetooth blocked (no GR / archived). Achieved with B+D
+      (normalizer + minimal GFSK) + Scapy-compatible CRC — not pure A/B reuse.
+      C (GR port) remains optional later.
+
+  - id: C-PHY-002
+    statement: >
+      A-2026-121 S3 CAP16 artefacts are compatible with at least one
+      existing PHY input format after a documented normalizer.
+    status: INFERENCE
+    notes: >
+      Phase 5 proved CAP16-like (I,-Q) int8 → normalizer → cf32 for synthetic
+      samples at 80 MS/s. Real A-2026-121 files not yet re-decoded (Phase 6).
+
+  - id: C-PHY-003
+    statement: >
+      BLE 1M GFSK can be demodulated offline from ESP-SDR I/Q.
+    status: INFERENCE
+    notes: >
+      Proved on synthetic ESP-SDR-compatible I/Q only. Real RF = Phase 6.
+
+  - id: C-PHY-004
+    statement: >
+      A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
+    status: HYPOTHESIS
+    success_bar: "≥1 CRC-valid; prefer ≥3 independent captures"
+
+  - id: C-PHY-005
+    statement: >
+      Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: HYPOTHESIS
+
+  - id: C-PHY-006
+    statement: >
+      Snapshot CAP capture is sufficient for at least one complete BLE 1M packet decode.
+    status: INFERENCE
+    notes: >
+      Desk: default CAP16 4096@80e6 ≈51µs is shorter than typical ADV (176–376µs) →
+      REJECTED for default 4096 window. Longer CAP (16380@16e6 ≈1.02ms) remains
+      candidate — not yet lab-proven. Continuous IQS@≤250kS/s is REJECTED for BLE 1M
+      symbol recovery as currently shipped (EVID-PHY-IQS-VS-BLE).
+
+  - id: C-PHY-007
+    statement: >
+      Shipped continuous IQS / esp-sdr-bridge rates (≤250 kS/s) are insufficient
+      for BLE 1M (1 Msps symbols) without a higher-rate continuous path.
+    status: INFERENCE
+    related_evidence:
+      - EVID-PHY-BRIDGE-IQS
+      - EVID-PHY-IQS-VS-BLE
+
+  - id: C-PHY-008
+    statement: >
+      A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated
+      with ground truth fixed before decoding.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-VECTOR
+
+  - id: C-PHY-009
+    statement: >
+      The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into
+      complex float with explicit sample-rate / CF metadata for the PHY path.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-NORM
+
+  - id: C-PHY-010
+    statement: >
+      The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-DECODE
+      - EVID-PHY-GRBT-BLOCKED
+
+  - id: C-PHY-011
+    statement: >
+      The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-DECODE
+
+  - id: C-PHY-012
+    statement: >
+      Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz)
+      with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-MATRIX

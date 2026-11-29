@@ -105,5 +105,6 @@ Epistemic: Zellen sind **FACT als Upstream-Doku/Code** — nicht als eigene Lab-
 
 ## Verifikation (nicht foreign-desk)
 
-Independent campaign (code + planned lab): [`audits/esp32-raw-iq-modem-capture-2026-11/`](../../audits/esp32-raw-iq-modem-capture-2026-11/).  
+Independent RF→I/Q campaign: [`audits/esp32-raw-iq-modem-capture-2026-11/`](../../audits/esp32-raw-iq-modem-capture-2026-11/) (A-2026-121).  
+Follow-on I/Q→BLE 1M: [`audits/esp32-raw-iq-ble-phy-2026-11/`](../../audits/esp32-raw-iq-ble-phy-2026-11/) (A-2026-122).  
 On-device FFT (SPEC) ≠ Host-Muster [`sdr-spectrum-fft`](../sdr-spectrum-fft/SHEET.md).
