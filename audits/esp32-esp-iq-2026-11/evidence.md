@@ -33,6 +33,19 @@ updated: 2026-11-29
 Primary artefacts live in product repo:  
 `https://github.com/MPunktBPunkt/ESP32.esp-iq` → `docs/PHASE1-BUILD-VALIDATION.md`, `docs/evidence/phase1/`.
 
+## Phase 2 MEASURED (ESP32.esp-iq 0.2.0)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-CAP16-4096 | CAP16 4096@80 MS/s CRC-valid via EspSdrCaptureAdapter on `.88` | FACT | us≈56; multiple SHA-256 |
+| EVID-IQMOD-CAP16-16380 | CAP16 16380@80 MS/s CRC-valid | FACT | us≈209; 32760 B |
+| EVID-IQMOD-HOST-RT | UART host roundtrip preserves CRC (`tools/cap16_host.py`) | FACT | ACM0 115200 |
+| EVID-IQMOD-ERR-RATE | Invalid rate/samples rejected (`ERR bad_rate` / `bad_samples`) | FACT | SerialLab |
+| EVID-IQMOD-WIFI-RECOVER | After dump, WiFi stop/start restores Hub HTTP | FACT | soft connect alone failed |
+| EVID-IQMOD-PIN | Adapter pin string `ESPARGOS/esp-sdr@3ab3b65…` | FACT | status/VERSION |
+
+Product artefacts: `docs/PHASE2-CAP16-CAPTURE.md`, `docs/evidence/phase2/`.
+
 ## Rejected reopen attempts
 
 Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS.

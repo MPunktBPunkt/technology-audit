@@ -76,5 +76,13 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 | 2 | S3 Build OFF (`ESPHUB_ENABLE_IQ_MODULE=0`) PASS | erfüllt |
 | 3 | S3 Build ON PASS + IqModule init observable on `.88` | erfüllt |
 | 4 | Hub WiFi/Web/Heartbeat regression still ready | erfüllt |
-| 5 | No CAP16 dump / fake capture claimed as PASS | erfüllt (deferred Phase 2) |
+| 5 | Real CAP16 4096@80 MS/s + host CRC roundtrip | erfüllt (Phase 2) |
 | 6 | Claims/Evidence updated; index regenerated | erfüllt |
+| 7 | No fake IQ / no HTTP bulk IQ | erfüllt |
+
+## Phase 2 Ergebnis (PASS)
+
+- EspSdrCaptureAdapter (esp-sdr@`3ab3b65` dump+pack_iq8)
+- 4096 & 16380 CAP16 CRC-valid on `.88`
+- Host UART roundtrip (`cap16_host.py`)
+- Claims **C-IQMOD-002…004**, **012–014** → FACT

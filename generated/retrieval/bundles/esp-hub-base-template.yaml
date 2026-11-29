@@ -22,6 +22,18 @@ current:
       statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
       supported_by: []
     -
+      id: C-IQMOD-002
+      statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+      supported_by: []
+    -
+      id: C-IQMOD-003
+      statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+      supported_by: []
+    -
+      id: C-IQMOD-004
+      statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+      supported_by: []
+    -
       id: C-IQMOD-007
       statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
       supported_by: []
@@ -36,10 +48,6 @@ current:
     -
       id: C-IQMOD-010
       statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
-      supported_by: []
-    -
-      id: C-IQMOD-011
-      statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
       supported_by: []
   open_points:
     - "Wann Template vs. `esp-module-host` (toolnode)?"
@@ -173,6 +181,33 @@ facts:
     unknown_reason: null
     audit_id: A-2026-125
   -
+    id: C-IQMOD-002
+    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-003
+    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-004
+    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-IQMOD-007
     statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
     status: FACT
@@ -217,6 +252,33 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
+  -
+    id: C-IQMOD-012
+    statement: "A 4096-sample capture at 80 MS/s can be produced through the EspSdrCaptureAdapter (esp-sdr@3ab3b65 dump sequence) with on-device CRC validation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-013
+    statement: A 16380-sample CAP16 capture at 80 MS/s succeeds on .88 through ESP32.esp-iq.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-014
+    statement: Dump retune requires WiFi stop/start to restore Hub STA; soft connect alone is insufficient.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 inferences:
   -
     id: C-IQMOD-005
@@ -236,34 +298,7 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
-hypotheses:
-  -
-    id: C-IQMOD-002
-    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
-  -
-    id: C-IQMOD-003
-    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
-  -
-    id: C-IQMOD-004
-    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
-    status: HYPOTHESIS
-    source: audits/esp32-esp-iq-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-125
+hypotheses: []
 unknowns: []
 rejected:
   -
