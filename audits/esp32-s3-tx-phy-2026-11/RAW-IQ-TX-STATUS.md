@@ -2,8 +2,17 @@
 
 ```yaml
 updated: 2026-11-29
-epistemic: Desk + Phase-8 Lab on .89 ESP32SDR → .88 CAP16 (PARTIAL)
+epistemic: Desk + Lab Phases 8–12 (esp-iq). Historical Phase-1 body below retained.
 ```
+
+## Lab elevation (Phases 9–12) — authoritative over desk checkboxes below
+
+| Item | Status |
+|------|--------|
+| Arbitrary-IQ RF burst (tones, NCO-clear) | **FACT** — C-TX-005/014 scoped (Phases 9–11) |
+| Continuous new-sample stream | **not claimed** — MCU re-HOLD only (C-TX-009) |
+| BLE 1M GFSK IQ → RF → CAP16 → CRC | **FACT** — C-TX-017 + A-122 C-PHY-018 (Phase 12) |
+| Phone / stack / absolute Hz / dBm | **not claimed** |
 
 ## Status (check = Desk-best candidate)
 

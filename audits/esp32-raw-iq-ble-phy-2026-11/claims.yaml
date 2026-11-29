@@ -120,15 +120,23 @@ claims:
   - id: C-PHY-015
     statement: >
       A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
-    status: HYPOTHESIS
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
     notes: >
-      Phase 6 STOP without CRC-valid PDU. AA+candidate PDU observed; CRC fail (class G/F).
+      HISTORICAL: Phase 6 ambient host LE advertising — AA FACT, CRC not shown
+      (see C-PHY-017). Phase 12 controlled .89 Raw-IQ GFSK TX → .88 CAP16 yields
+      CRC-valid ADV_IND (multiple captures). Scope = lab controlled TX, not ambient phone.
 
   - id: C-PHY-016
     statement: >
       The decoded real-RF BLE-1M payload matches independently known ground truth.
-    status: UNKNOWN
-    notes: Blocked on C-PHY-015.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+    notes: >
+      Phase 12: decoder uses CAP16 IQ only; TX bitstream is comparison ground truth.
+      Payloads P0 and P2 matched on independent CRC-valid captures.
 
   - id: C-PHY-017
     statement: >
@@ -139,4 +147,27 @@ claims:
     related_evidence:
       - EVID-PHY-6B-SWEEP
     notes: >
-      Rejects "coarse sync alone fixes CRC" for this grid; boundary remains post-AA.
+      Rejects "coarse sync alone fixes CRC" for this ambient-advertising grid.
+      Does NOT contradict Phase-12 controlled-TX CRC (different RF source class).
+
+  - id: C-PHY-018
+    statement: >
+      A known BLE 1M ADV bitstream modulated to GFSK IQ10, transmitted on the
+      characterized .89 Raw-IQ path (NCO-clear), and captured on .88 CAP16 can be
+      reconstructed end-to-end to Access Address 0x8E89BED6, PDU, valid CRC, and payload.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+      - EVID-PHY-P12-OFFLINE
+    notes: >
+      ESP32.esp-iq Phase 12 FINAL PASS; Levels L1–L6. Not phone BLE / stack / conformity.
+
+  - id: C-PHY-019
+    statement: >
+      At least two distinct known BLE 1M payloads are reproducibly recovered with
+      valid CRC from independent .88 CAP16 captures of .89 Raw-IQ GFSK TX.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+    notes: >
+      Phase 12 matrix: P0 and P2 CRC+payload match (P1 AA/energy but CRC miss in primary run).

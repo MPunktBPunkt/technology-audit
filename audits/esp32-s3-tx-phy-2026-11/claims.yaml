@@ -213,3 +213,20 @@ claims:
       WHY: Phase-11 Tests A,C,D,E,F,G PASS on .89→.88.
       EVIDENCE: docs/evidence/phase11/phase11_bringup_summary.json.
       LIMIT: PSU power-cycle not automated — remains UNKNOWN (Test B).
+
+  - id: C-TX-017
+    statement: >
+      On the verified research/iq-tx + NCO-clear path, a host-generated BLE 1M
+      GFSK IQ10 buffer (modulation entirely in IQ; NCO cleared not used as FM)
+      produces RF bursts that an independent .88 CAP16 observer sees as
+      GFSK-like frequency modulation (not CW-only).
+    status: FACT
+    related_evidence:
+      - EVID-TX-2026-11-29-BLE1M-GFSK
+    notes: >
+      WHY: ESP32.esp-iq Phase 12B — GFSK energy/freq-std on CAP16 during HOLD;
+      offline 12A IQ10 roundtrip; E2E CRC chain uses same TX path.
+      EVIDENCE: ESP32.esp-iq docs/PHASE12-BLE-1M-GFSK-E2E.md;
+      docs/evidence/phase12/e2e_20261129T230057Z/.
+      LIMIT: Not continuous TX; not absolute Hz/dBm; not phone BLE; HOLD/re-HOLD
+      still intermittently empty without capture retries.

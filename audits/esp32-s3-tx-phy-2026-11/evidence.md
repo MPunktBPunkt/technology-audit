@@ -52,6 +52,7 @@ updated: 2026-11-29
 | `EVID-TX-2026-11-29-RETRIGGER` | MCU re-HOLD same IQ10 buffer gaps 200/50/0 ms → lock_rate=1.0 IQ peaks (not continuous stream) | FACT | Phase 10 `docs/evidence/phase10/retrigger/` — elevates C-TX-009 scoped |
 | `EVID-TX-2026-11-29-BOUNDARY` | IDF/FreeRTOS/MMIO/PHY boundary table for verified IQ TX path | FACT (code) | Phase 11 `docs/evidence/phase11/forensics/idf_boundary.md` |
 | `EVID-TX-2026-11-29-BRINGUP` | Reset/multi-burst/NCO/IQ bring-up tests A,C–G PASS; power-cycle UNKNOWN | FACT | Phase 11 `docs/evidence/phase11/phase11_bringup_summary.json` |
+| `EVID-TX-2026-11-29-BLE1M-GFSK` | BLE 1M GFSK IQ10 → `.89` Raw-IQ TX → `.88` CAP16 GFSK-like RF; E2E CRC with A-122 | FACT | ESP32.esp-iq Phase 12 `docs/evidence/phase12/`; elevates C-TX-017 |
 
 ## Widerspruchsregel (Historie)
 

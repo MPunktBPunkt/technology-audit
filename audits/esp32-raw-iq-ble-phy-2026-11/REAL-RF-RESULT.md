@@ -73,15 +73,21 @@
 
 In-repo: key AA-hit + R5 sample raws (`capture/RETENTION.md`). Full ~600-cap dumps live under gitignored `_bulk_excluded/` on the lab host.
 
-## Boundary (locked)
+## Boundary (locked — Phase 6 ambient)
 
 ```
-Real ESP32-S3 RF → BLE Advertising Access Address = FACT
-Real ESP32-S3 RF → CRC-valid BLE 1M packet         = not proven
+Real ESP32-S3 RF (ambient host LE ADV) → BLE Advertising Access Address = FACT
+Real ESP32-S3 RF (ambient host LE ADV) → CRC-valid BLE 1M packet         = not proven
 First observed limit                               = after AA (G/F)
 Coarse post-AA timing/CFO alone                    = insufficient (6B FACT)
 ```
 
+## Phase 12 addendum (controlled TX — do not erase above)
+
+Controlled `.89` Raw-IQ BLE 1M GFSK TX → `.88` CAP16 **does** recover AA → PDU → CRC → payload  
+(`C-PHY-015`/`016`/`018`/`019` FACT). Details: [`PHASE12-CONTROLLED-E2E.md`](PHASE12-CONTROLLED-E2E.md).  
+This is a **different RF source class** than the ambient advertising experiments above.
+
 ## Next (gated — needs new brief)
 
-Not auto-started: CAP20 / matched filter / representation hypothesis — still no greenfield PHY unless gap is FACT.
+Ambient CRC still open. Controlled E2E closed in Phase 12. Optional: CAP20 / matched filter for ambient — still no greenfield PHY unless gap is FACT.
