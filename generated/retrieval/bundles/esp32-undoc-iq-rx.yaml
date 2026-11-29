@@ -52,14 +52,14 @@ current:
   open_points:
     - "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
     - "[C-IQMOD-024] Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4."
+    - "[C-IQMOD-032] Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5."
+    - "[C-IQMOD-033] Absolute RF power (dBm) remains uncalibrated after Phase 5."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
     - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
     - "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
     - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
     - Welche Dump-Register bleiben über IDF-Versionen stabil?
-    - S31 DC-Peak / Signalqualität nach Upstream-Hinweis?
-    - Phase-Kohärenz Multi-Chip (ESPARGOS-Array) für Hub-Szenarien?
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -477,6 +477,51 @@ facts:
     unknown_reason: null
     audit_id: A-2026-125
   -
+    id: C-IQMOD-028
+    statement: ESP32.esp-iq can deliver a finished CAP16 burst to a host over WLAN using the IQTX v1 TCP envelope with payload and frame CRC validation.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-029
+    statement: At least ten consecutive remote CAP→reconnect→LAST captures succeed with unique capture IDs and CRC-valid payloads.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-030
+    statement: Two successive IQTX LAST fetches of the same finished buffer are bit-identical (payload SHA-256/CRC) and yield identical host FFT peak and RMS.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-031
+    statement: "Remote IQTX captures are analyzed by the existing host IQCAP/iqviz pipeline including burst waterfall, without a separate remote FFT implementation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-034
+    statement: HTTP POST /api/iq/capture may lose its response body because dump WiFi stop/start tears down the HTTP session; the finished capture remains retrievable via status + IQTX LAST after reconnect.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-002
     statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
     status: FACT
@@ -573,67 +618,6 @@ facts:
     unknown_reason: null
     audit_id: A-2026-121
     environment: lab
-  -
-    id: C-IQ-002
-    statement: "On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380 32-bit words; control register 0x60033d5c; lane select 0x60033d90; SRAM owner 0x600c101c."
-    status: FACT
-    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
-    supported_by:
-      - EVID-IQ-2026-11-29-004
-    transfer_limits:
-      - addresses_chip_specific
-    unknown_reason: null
-    audit_id: A-2026-121
-    environment: lab
-  -
-    id: C-IQ-003
-    statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
-    status: FACT
-    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
-    supported_by:
-      - EVID-IQ-2026-11-29-006
-    transfer_limits:
-      - lab_bitexact_validation_pending
-    unknown_reason: null
-    audit_id: A-2026-121
-    environment: lab
-  -
-    id: C-IQ-004
-    statement: "\"Continuous capture\" keeps the dump engine writing a ring while spectra are computed; only a fraction of samples enter FFT windows. It is not a lossless full-rate I/Q stream to the host over USB Serial/JTAG."
-    status: FACT
-    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
-    supported_by:
-      - EVID-IQ-2026-11-29-CONT
-      - EVID-IQ-2026-11-29-REJ-80HOST
-    transfer_limits:
-      - s31_parlio_stream_is_separate_path
-    unknown_reason: null
-    audit_id: A-2026-121
-    environment: lab
-  -
-    id: C-IQ-005
-    statement: "S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q."
-    status: FACT
-    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
-    supported_by:
-      - EVID-IQ-2026-11-29-IQS
-    transfer_limits:
-      - requires_native_usb
-    unknown_reason: null
-    audit_id: A-2026-121
-    environment: lab
-  -
-    id: C-IQ-006
-    statement: Public ESPARGOS esp-sdr implements RX only; any TX capability claims are withheld from public firmware (category A = RX-only).
-    status: FACT
-    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
-    supported_by:
-      - EVID-IQ-2026-11-29-TXA
-    transfer_limits:
-      - category_B_C_D_separate
-    unknown_reason: null
-    audit_id: A-2026-121
-    environment: desk
 inferences:
   -
     id: C-IQMOD-005
@@ -781,6 +765,15 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-125
   -
+    id: C-IQMOD-035
+    statement: Future ESP display feedback should prefer compact spectrum/parameter vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-003
     statement: "A minimal C#/.NET client can drive FREQ+CAP16, verify CRC, and persist IQCAP."
     status: HYPOTHESIS
@@ -915,6 +908,24 @@ unknowns:
   -
     id: C-IQMOD-024
     statement: Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-032
+    statement: Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-033
+    statement: Absolute RF power (dBm) remains uncalibrated after Phase 5.
     status: UNKNOWN
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []

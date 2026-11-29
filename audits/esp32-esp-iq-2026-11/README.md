@@ -104,3 +104,12 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 - Remote TCP capture + ESP analysis-display feedback → design only
 - Claims **C-IQMOD-019…022, 025** FACT; **023–024** UNKNOWN; **026** INFERENCE; **027** HYPOTHESIS
 - Product: `docs/PHASE4-IQ-QUALITY.md`, `docs/evidence/phase4/`
+
+## Phase 5 Ergebnis (PASS, RF UNKNOWN)
+
+- FW **0.3.0**: IQTX TCP remote CAP16 (dump/pack path unchanged)
+- Remote gates PASS: ping, 10× sequence, bit-identity, HTTP→LAST, waterfall
+- Controlled RF generator/SA → still **UNKNOWN**
+- Display return path design-only (prefer compact bins)
+- Claims **C-IQMOD-028…031, 034** FACT; **032–033** UNKNOWN; **035** HYPOTHESIS
+- Product: `docs/PHASE5-RF-REMOTE.md`, `docs/IQTX-TRANSPORT.md`, `docs/evidence/phase5/`

@@ -195,3 +195,59 @@ claims:
       is architecturally feasible later; not implemented in Phase 4.
     status: HYPOTHESIS
     notes: Phase 4I design-only; no new display stack invented.
+
+  - id: C-IQMOD-028
+    statement: >
+      ESP32.esp-iq can deliver a finished CAP16 burst to a host over WLAN using the
+      IQTX v1 TCP envelope with payload and frame CRC validation.
+    status: FACT
+    notes: Phase 5 FW 0.3.0; port 8745; EVID-IQMOD-P5-IQTX.
+
+  - id: C-IQMOD-029
+    statement: >
+      At least ten consecutive remote CAP→reconnect→LAST captures succeed with
+      unique capture IDs and CRC-valid payloads.
+    status: FACT
+    notes: EVID-IQMOD-P5-SEQ; remote_gate_summary.json.
+
+  - id: C-IQMOD-030
+    statement: >
+      Two successive IQTX LAST fetches of the same finished buffer are bit-identical
+      (payload SHA-256/CRC) and yield identical host FFT peak and RMS.
+    status: FACT
+    notes: EVID-IQMOD-P5-BIT; WLAN does not alter IQ samples.
+
+  - id: C-IQMOD-031
+    statement: >
+      Remote IQTX captures are analyzed by the existing host IQCAP/iqviz pipeline
+      including burst waterfall, without a separate remote FFT implementation.
+    status: FACT
+    notes: EVID-IQMOD-P5-WF.
+
+  - id: C-IQMOD-032
+    statement: >
+      Absolute RF frequency mapping from CAP16 baseband bins via a controlled
+      RF generator / SA comparison was not established in Phase 5.
+    status: UNKNOWN
+    notes: EVID-IQMOD-P5-RFREF; no generator available this session.
+
+  - id: C-IQMOD-033
+    statement: >
+      Absolute RF power (dBm) remains uncalibrated after Phase 5.
+    status: UNKNOWN
+    notes: AGC/gain path unchanged; no level sweep vs calibrated source.
+
+  - id: C-IQMOD-034
+    statement: >
+      HTTP POST /api/iq/capture may lose its response body because dump WiFi
+      stop/start tears down the HTTP session; the finished capture remains
+      retrievable via status + IQTX LAST after reconnect.
+    status: FACT
+    notes: MEASURED Phase 5 gate http_capture_tcp_last.
+
+  - id: C-IQMOD-035
+    statement: >
+      Future ESP display feedback should prefer compact spectrum/parameter
+      vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
+    status: HYPOTHESIS
+    notes: Phase 5L design-only.

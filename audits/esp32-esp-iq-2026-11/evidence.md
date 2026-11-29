@@ -75,6 +75,20 @@ Product artefacts: `docs/PHASE3-IQ-VISUALIZATION.md`, `docs/evidence/phase3/`.
 
 Product artefacts: `docs/PHASE4-IQ-QUALITY.md`, `docs/evidence/phase4/`.
 
+## Phase 5 MEASURED / documented (RF reference + remote IQTX)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-P5-RFREF | Controlled RF generator / SA comparison | UNKNOWN | `rf_reference_unknown.json` |
+| EVID-IQMOD-P5-IQTX | IQTX v1 TCP delivers CRC-valid CAP16 on :8745 | FACT | FW 0.3.0; `IQTX-TRANSPORT.md` |
+| EVID-IQMOD-P5-SEQ | 10 consecutive remote captures, unique IDs | FACT | `remote_gate_summary.json` |
+| EVID-IQMOD-P5-BIT | Dual LAST bit-identity (SHA/CRC/FFT/RMS) | FACT | WLAN ≠ sample mutation |
+| EVID-IQMOD-P5-WF | Remote burst waterfall via existing analyzer | FACT | same iqviz path |
+| EVID-IQMOD-P5-HTTP | HTTP capture response may drop; LAST recovers | FACT | WiFi recovery side effect |
+| EVID-IQMOD-P5-BIN | `iq.0.3.0.esp32s3.bin` sha256 recorded | FACT | `docs/evidence/phase5/bin-sha256.txt` |
+
+Product artefacts: `docs/PHASE5-RF-REMOTE.md`, `docs/evidence/phase5/`.
+
 ## Rejected reopen attempts
 
-Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone.
+Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone; absolute RF Hz from ambient peaks alone.
