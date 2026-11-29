@@ -1,0 +1,39 @@
+{
+  "case": "R1b_dense_2402",
+  "started": "2026-11-29T01:13:59.459195+00:00",
+  "n": 16380,
+  "rate": 6,
+  "fs": 16000000,
+  "freq_mhz": 2402,
+  "repeats": 300,
+  "aa_hits": [
+    {
+      "tag": "R1b_f2402_i159",
+      "ok": false,
+      "crc_ok": false,
+      "aa": "0x8E89BED6",
+      "aa_offset_bits": 314,
+      "pdu_and_crc_hex": "5cd47e18f9530cb217c5b1dfb6b4e68d493385b3a9fe6cf7a0",
+      "note": "crc_fail",
+      "cfo_hz": 0.0,
+      "conjugate": false,
+      "channel_index": 37
+    },
+    {
+      "tag": "R1b_f2402_i241",
+      "ok": false,
+      "crc_ok": false,
+      "aa": "0x8E89BED6",
+      "aa_offset_bits": 364,
+      "pdu_and_crc_hex": "5cd47e18f9530cb217c5b1dfb6b4e68d493385b3a9fe6cf7a0",
+      "note": "crc_fail",
+      "cfo_hz": 0.0,
+      "conjugate": false,
+      "channel_index": 37
+    }
+  ],
+  "first_crc_valid": null,
+  "runs_ok_cap": 300,
+  "ended": "2026-11-29T01:14:32.096251+00:00",
+  "phase6_pass": false
+}

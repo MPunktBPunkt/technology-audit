@@ -34,11 +34,14 @@ claims:
       A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
     status: HYPOTHESIS
     success_bar: "≥1 CRC-valid; prefer ≥3 independent captures"
+    notes: >
+      Phase 6: AA found on real CAP16; CRC-valid PDU not achieved (see C-PHY-015).
 
   - id: C-PHY-005
     statement: >
       Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
-    status: HYPOTHESIS
+    status: UNKNOWN
+    notes: No CRC-valid real PDU available for correlation.
 
   - id: C-PHY-006
     statement: >
@@ -97,3 +100,32 @@ claims:
     status: FACT
     related_evidence:
       - EVID-PHY-SYNTH-MATRIX
+
+  - id: C-PHY-013
+    statement: >
+      ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable
+      by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s).
+    status: FACT
+    related_evidence:
+      - EVID-PHY-REAL-CAP
+
+  - id: C-PHY-014
+    statement: >
+      A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline
+      to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    related_evidence:
+      - EVID-PHY-REAL-AA
+
+  - id: C-PHY-015
+    statement: >
+      A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    status: HYPOTHESIS
+    notes: >
+      Phase 6 STOP without CRC-valid PDU. AA+candidate PDU observed; CRC fail (class G/F).
+
+  - id: C-PHY-016
+    statement: >
+      The decoded real-RF BLE-1M payload matches independently known ground truth.
+    status: UNKNOWN
+    notes: Blocked on C-PHY-015.

@@ -1,0 +1,15 @@
+scapy CRC cross-check OK 38fb8b
+=== A_ideal ===
+  decode_ok=True crc=True payload_match=True note=crc_ok
+=== B_noise_snr12 ===
+  decode_ok=True crc=True payload_match=True note=crc_ok
+=== C_cfo_5khz ===
+  decode_ok=True crc=True payload_match=True note=crc_ok
+=== D_amplitude_0p3 ===
+  decode_ok=True crc=True payload_match=True note=crc_ok
+=== E_wrong_iq_order ===
+  decode_ok=False crc=False payload_match=False note=AA not found
+=== E_wrong_sample_rate ===
+  decode_ok=False crc=False payload_match=False note=AA not found
+
+PHASE5 success: True

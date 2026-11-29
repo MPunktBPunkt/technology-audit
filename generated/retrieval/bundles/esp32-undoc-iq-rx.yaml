@@ -38,23 +38,23 @@ current:
       statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
       supported_by: []
     -
+      id: C-PHY-013
+      statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
+      supported_by: []
+    -
+      id: C-PHY-014
+      statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+      supported_by: []
+    -
       id: C-IQ-001
       statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
       supported_by:
         - EVID-IQ-2026-11-29-001
         - EVID-IQ-2026-11-29-004
         - EVID-IQ-2026-11-29-005
-    -
-      id: C-IQ-002
-      statement: "On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380 32-bit words; control register 0x60033d5c; lane select 0x60033d90; SRAM owner 0x600c101c."
-      supported_by:
-        - EVID-IQ-2026-11-29-004
-    -
-      id: C-IQ-003
-      statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
-      supported_by:
-        - EVID-IQ-2026-11-29-006
   open_points:
+    - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
+    - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
     - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
     - Welche Dump-Register bleiben über IDF-Versionen stabil?
@@ -63,9 +63,7 @@ current:
     - "~~**Lab:** CAP/SPEC auf ESP32-S3 `.88`?~~ → **CAP16 + on-chip SPEC PASS** (`C-IQ-008`, `C-IQ-011`); LXC braucht `dev6: ttyACM1`"
     - "Unabhängige Bestätigung `librftest.a` / `adctrig` vs. dump-engine Registerwrites?"
     - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
-    - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
-    - "RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)"
-  next_evidence: "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
+  next_evidence: "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
   rejected_highlights:
     -
       id: null
@@ -292,6 +290,24 @@ facts:
     unknown_reason: null
     audit_id: A-2026-122
   -
+    id: C-PHY-013
+    statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-014
+    statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
     id: C-IQ-001
     statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
     status: FACT
@@ -450,8 +466,8 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-122
   -
-    id: C-PHY-005
-    statement: Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    id: C-PHY-015
+    statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
     status: HYPOTHESIS
     source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
     supported_by: []
@@ -479,6 +495,24 @@ unknowns:
     statement: C5/S31 = gleiche Caps wie S3
     status: UNKNOWN
     source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-PHY-005
+    statement: Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: UNKNOWN
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-016
+    statement: The decoded real-RF BLE-1M payload matches independently known ground truth.
+    status: UNKNOWN
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
 rejected:
   -
     statement: „ESP32 kann SDR“ gilt für alle Targets gleich

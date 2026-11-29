@@ -34,10 +34,20 @@
 | EVID-PHY-SYNTH-MATRIX | A–D PASS; E wrong IQ / wrong rate FAIL (AA not found) | FACT | `results/PHASE5-SUMMARY.json` |
 | EVID-PHY-LIBBTBB-BUILD | libbtbb not built (cmake missing); role remains post-demod | FACT | host env |
 
-## Pending (Phase 6+)
+## Phase 6 real RF (2026-11-29)
+
+| ID | Observation | Epistemic | Artefact |
+|----|-------------|-----------|----------|
+| EVID-PHY-R0 | Phase-5 synthetic control still PASS at `0a2fd40` | FACT | `lab/2026-11-29-real-rf/control/` |
+| EVID-PHY-REAL-CAP | CAP16 16380@rate6 (~16 MS/s, ~1026 µs) CRC-ok on `.88` @ 2402 MHz during host LE ADV | FACT | `capture/R1b_*.raw` + metadata |
+| EVID-PHY-REAL-AA | ADV AA `0x8E89BED6` exact match on multiple captures (e.g. `R1b_f2402_i159`) | FACT | `results/R1b-SUMMARY.json` |
+| EVID-PHY-REAL-CRC-FAIL | AA+PDU candidate present; CRC never valid after phase/CFO/slip search | FACT | `REAL-RF-RESULT.md` |
+| EVID-PHY-REAL-R5 | ADV off → 0/30 AA | FACT | `results/R5-R7.json` |
+| EVID-PHY-REAL-R67 | Wrong I/Q / wrong rate on AA-hit → AA lost | FACT | `results/R5-R7.json` |
+
+## Pending (later)
 
 | ID | Planned |
 |----|---------|
-| EVID-PHY-REAL-* | Controlled BLE sender + S3 capture |
-| EVID-PHY-CORR-* | HCI / bt-analyzer correlation |
-| EVID-PHY-NEG-RF-* | Empty channel / wrong CF on real RF |
+| EVID-PHY-CORR-* | HCI correlation after CRC-valid real PDU |
+| EVID-PHY-CRC-OK-* | First CRC-valid real packet |

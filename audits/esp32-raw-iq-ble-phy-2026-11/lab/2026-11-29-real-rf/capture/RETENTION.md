@@ -1,0 +1,1 @@
+Key CAP16 raws retained in-repo (AA hits, R5 samples). Full campaign dumps (~600) under `_bulk_excluded/` (gitignored); regenerate via `tools/run_r1_*.py` if needed. Summaries: `results/R1-SUMMARY.json`, `R1b-SUMMARY.json`, `R1c-SUMMARY.json`, `R5-R7.json`.

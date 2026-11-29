@@ -1,0 +1,18 @@
+{
+  "analysis": {
+    "duration_us": 1023.7499999999999,
+    "mag_mean": 0.21899864077568054,
+    "mag_max": 1.4142135381698608,
+    "mag_std": 0.18034546077251434,
+    "active_frac": 0.04407814407814408
+  },
+  "best": {
+    "channel_index": 37,
+    "ok": false,
+    "crc_ok": false,
+    "aa": "0x8E89BED6",
+    "aa_offset_bits": 969,
+    "pdu_and_crc_hex": null,
+    "note": "short PDU"
+  }
+}

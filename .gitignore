@@ -15,3 +15,6 @@ __pycache__/
 work/
 **/.venv/
 audits/**/lab/**/.venv/
+
+# Phase-6 bulk lab dumps (summaries + key captures retained)
+audits/**/_bulk_excluded/

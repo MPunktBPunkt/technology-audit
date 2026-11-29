@@ -59,8 +59,8 @@ audits:
     technologies:
       - esp-embedded-web-sse
       - esp-hub-telemetry
-      - ble-hrm-gatt
       - ble-hr-relay
+      - ble-hrm-gatt
     evidence_count: 0
     claims_count: 0
     path: audits/esp32-heartrate-2026-pilot
@@ -116,8 +116,8 @@ audits:
       - esp-hub-telemetry
       - hammer-varon-xtr
       - bluetooth-ftms
-      - ble-hrm-gatt
       - ble-hr-relay
+      - ble-hrm-gatt
     evidence_count: 0
     claims_count: 0
     path: audits/esp32-ergo-2026-pilot
@@ -455,8 +455,8 @@ audits:
     ended: null
     standard_version: 0.6.6
     technologies:
-      - sdr-spectrum-fft
       - esp32-apll-fm-tx
+      - sdr-spectrum-fft
       - rpi-gpio-fm-tx
       - bluetooth-a2dp
       - airband-am
@@ -574,9 +574,9 @@ audits:
     technologies:
       - esp-embedded-web-sse
       - mqtt-node-telemetry
-      - esp-now-messaging
       - esp-hub-telemetry
       - esp-lab-bus-tools
+      - esp-now-messaging
       - ssd1306-oled-ui
       - bluetooth-a2dp
       - ble-hrm-gatt
@@ -1451,8 +1451,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - esp32-apll-fm-tx
-      - rpi-gpio-fm-tx
       - sstv-martin-m1
+      - rpi-gpio-fm-tx
     evidence_count: 0
     claims_count: 0
     path: audits/tinysstv-2026-foreign
@@ -1535,8 +1535,8 @@ audits:
       - ble-http-gatt-probe
       - ble-gatt-dual-role
       - bluetooth-ftms
-      - ble-hrm-gatt
       - ble-hr-relay
+      - ble-hrm-gatt
     evidence_count: 0
     claims_count: 0
     path: audits/ble-gatt-bridge-refs-2026-foreign
@@ -1581,8 +1581,8 @@ audits:
       - hid-cross-transport-bridge
       - bt-dual-mode-coex
       - bluetooth-a2dp
-      - bluetooth-spp
       - bluetooth-hfp
+      - bluetooth-spp
       - bluetooth-hid
       - avrcp
     evidence_count: 0
@@ -1642,12 +1642,12 @@ audits:
     standard_version: 0.7.1
     technologies:
       - bluetooth-spp
-      - bmw-etch-rpc
       - esp-usb-host
+      - bmw-etch-rpc
       - bmw-nbt-evo
       - bmw-bcl
-      - usb-msc
       - usb-aoa
+      - usb-msc
     evidence_count: 4
     claims_count: 0
     path: audits/usb-aoa-bmw-connected-2026-desk
@@ -1670,8 +1670,8 @@ audits:
       - esp32-s3-silicon
       - esp-usb-host
       - bmw-bcl
-      - usb-msc
       - usb-aoa
+      - usb-msc
     evidence_count: 6
     claims_count: 0
     path: audits/esp32-usb-analyzer-2026-pilot
@@ -1711,8 +1711,8 @@ audits:
       - bt-dual-mode-coex
       - bluetooth-a2dp
       - bluetooth-ftms
-      - bluetooth-spp
       - bluetooth-hfp
+      - bluetooth-spp
       - bluetooth-hid
       - ble-hrm-gatt
       - avrcp
@@ -1755,8 +1755,8 @@ audits:
     technologies:
       - usb-msc-host-behaviour
       - bmw-nbt-evo
-      - usb-msc
       - usb-aoa
+      - usb-msc
     evidence_count: 0
     claims_count: 0
     path: audits/esp32-usb-analyzer-2026-field-host-matrix
@@ -2297,5 +2297,5 @@ audits:
     technologies:
       - esp32-undoc-iq-rx
     evidence_count: 0
-    claims_count: 12
+    claims_count: 16
     path: audits/esp32-raw-iq-ble-phy-2026-11

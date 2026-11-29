@@ -1,0 +1,160 @@
+{
+  "R5_aa_hits": 0,
+  "R5_n": 30,
+  "R5": [
+    {
+      "tag": "R5_noadv_i000",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i001",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i002",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i003",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i004",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i005",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i006",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i007",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i008",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i009",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i010",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i011",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i012",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i013",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i014",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i015",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i016",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i017",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i018",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i019",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i020",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i021",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i022",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i023",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i024",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i025",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i026",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i027",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i028",
+      "aa": null,
+      "note": "AA not found"
+    },
+    {
+      "tag": "R5_noadv_i029",
+      "aa": null,
+      "note": "AA not found"
+    }
+  ],
+  "R6_wrong_iq_aa": null,
+  "R6_note": "AA not found",
+  "R7_wrong_rate_aa": null,
+  "R7_note": "AA not found"
+}

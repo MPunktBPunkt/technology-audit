@@ -1,0 +1,10 @@
+S3SDR 6 burst 16380 VERSION {"revision":"3ab3b65bb62f2d9427ee33c2c3b627427e729294","build_date":"2026-11-16","build_timestamp":"2026-11-16T22:19:04Z","profile":"esp32s3"}
+... 0/300 caps ok=1 aa_hits=0
+... 50/300 caps ok=51 aa_hits=0
+... 100/300 caps ok=101 aa_hits=0
+... 150/300 caps ok=151 aa_hits=0
+R1b_f2402_i159 {'ok': False, 'crc_ok': False, 'aa': '0x8E89BED6', 'aa_offset_bits': 314, 'pdu_and_crc_hex': '5cd47e18f9530cb217c5b1dfb6b4e68d493385b3a9fe6cf7a0', 'note': 'crc_fail', 'cfo_hz': 0.0, 'conjugate': False, 'channel_index': 37}
+... 200/300 caps ok=201 aa_hits=1
+R1b_f2402_i241 {'ok': False, 'crc_ok': False, 'aa': '0x8E89BED6', 'aa_offset_bits': 364, 'pdu_and_crc_hex': '5cd47e18f9530cb217c5b1dfb6b4e68d493385b3a9fe6cf7a0', 'note': 'crc_fail', 'cfo_hz': 0.0, 'conjugate': False, 'channel_index': 37}
+... 250/300 caps ok=251 aa_hits=2
+phase6_pass False aa_hits 2

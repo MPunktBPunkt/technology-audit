@@ -69,8 +69,8 @@ reuse_outcomes:
 | 2 | IQ characterization from A-2026-121 artefacts | Teil |
 | 3 | Reuse assessment A–E for BLE 1M | Teil |
 | 4 | Normalizer design (no decoder yet) | **done** (+ lab impl) |
-| 5 | Synthetic BLE → candidate decoder | **PASS** — stop before RF |
-| 6 | Real S3 capture → CRC-valid BLE 1M (≥3) | offen (gated) |
+| 5 | Synthetic BLE → candidate decoder | **PASS** |
+| 6 | Real S3 capture → CRC-valid BLE 1M (≥3) | **AA FACT; CRC not yet** — STOP |
 | 7 | Ground-truth vs bt-analyzer / HCI | offen |
 | 8 | Snapshot vs continuous decision FACT | Teil (Desk math) |
 | 9 | `ta-assist index` | nach Scaffold |
@@ -95,7 +95,9 @@ reuse_outcomes:
 | [`PHY-REUSE-ASSESSMENT.md`](PHY-REUSE-ASSESSMENT.md) | A–E effort |
 | [`NORMALIZER-DESIGN.md`](NORMALIZER-DESIGN.md) | Adapter contract |
 | [`SYNTHETIC-BLE-RESULT.md`](SYNTHETIC-BLE-RESULT.md) | Phase 5 PASS |
+| [`REAL-RF-RESULT.md`](REAL-RF-RESULT.md) | Phase 6 AA / no CRC |
 | [`lab/2026-11-29-synthetic/`](lab/2026-11-29-synthetic/) | Repro runner + vectors |
+| [`lab/2026-11-29-real-rf/`](lab/2026-11-29-real-rf/) | Real CAP + decode |
 | [`REPORT.md`](REPORT.md) | Rolling report |
 
 Prior SoT: [`../esp32-raw-iq-modem-capture-2026-11/`](../esp32-raw-iq-modem-capture-2026-11/).
