@@ -251,3 +251,40 @@ claims:
       vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
     status: HYPOTHESIS
     notes: Phase 5L design-only.
+
+  - id: C-IQMOD-036
+    statement: >
+      With a controllable external Wi-Fi SoftAP as TX, CAP16 complex RMS on
+      .88 increases when SoftAP is ON versus OFF for matched channel tunes
+      (measured on channels 1 and 6).
+    status: FACT
+    notes: >
+      Phase 6 SoftAP loopback; OFDM not CW; EVID-IQMOD-P6-ONOFF.
+      TX is classic ESP32 SoftAP — not S3 tone/polar/raw-IQ.
+
+  - id: C-IQMOD-037
+    statement: >
+      Phase-6 loopback captures use the existing IQTX TCP remote path into
+      the same host IQCAP/FFT analyzer without changing CAP16 packing.
+    status: FACT
+    notes: EVID-IQMOD-P6-REMOTE.
+
+  - id: C-IQMOD-038
+    statement: >
+      CAP16 observes real 2.4 GHz Wi-Fi energy correlating with a known
+      SoftAP channel presence.
+    status: INFERENCE
+    notes: Supported by multi-channel ON/OFF RMS deltas; not LO calibration.
+
+  - id: C-IQMOD-039
+    statement: >
+      Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6.
+    status: UNKNOWN
+    notes: SoftAP is OFDM; no CW tone; no SA/generator calibration.
+
+  - id: C-IQMOD-040
+    statement: >
+      S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains
+      unproven in this campaign (no second S3 TX DUT).
+    status: UNKNOWN
+    notes: Cross-ref A-2026-123 C-TX-001/002/005 still HYPOTHESIS.

@@ -457,8 +457,8 @@ audits:
     technologies:
       - esp32-apll-fm-tx
       - sdr-spectrum-fft
-      - bluetooth-a2dp
       - rpi-gpio-fm-tx
+      - bluetooth-a2dp
       - airband-am
       - dab-plus
       - rtl-sdr
@@ -574,9 +574,9 @@ audits:
     technologies:
       - esp-embedded-web-sse
       - mqtt-node-telemetry
+      - esp-hub-telemetry
       - esp-lab-bus-tools
       - esp-now-messaging
-      - esp-hub-telemetry
       - ssd1306-oled-ui
       - bluetooth-a2dp
       - ble-hrm-gatt
@@ -758,8 +758,8 @@ audits:
     ended: null
     standard_version: 0.6.6
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 0
     claims_count: 0
@@ -777,8 +777,8 @@ audits:
     ended: null
     standard_version: 0.6.6
     technologies:
-      - esp32-polar-phy-tx
       - esp32-wifi-tone-tx
+      - esp32-polar-phy-tx
       - esp32-undoc-iq-rx
     evidence_count: 0
     claims_count: 0
@@ -1084,8 +1084,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - esp32-s3-usb-wifi-coex
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 0
     claims_count: 0
@@ -1103,8 +1103,8 @@ audits:
     ended: 2026-10-15
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 3
     claims_count: 0
@@ -1122,8 +1122,8 @@ audits:
     ended: null
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 1
     claims_count: 0
@@ -1178,8 +1178,8 @@ audits:
     ended: 2026-10-18
     standard_version: 0.7.1
     technologies:
-      - virtual-fat
       - bmw-nbt-evo
+      - virtual-fat
       - usb-msc
     evidence_count: 2
     claims_count: 0
@@ -1512,8 +1512,8 @@ audits:
       - bmw-etch-rpc
       - bmw-nbt-evo
       - bmw-rhmi
-      - bmw-bcl
       - usb-msc
+      - bmw-bcl
     evidence_count: 0
     claims_count: 0
     path: audits/bimmergestalt-idrive-2026-foreign
@@ -1642,12 +1642,12 @@ audits:
     standard_version: 0.7.1
     technologies:
       - bluetooth-spp
-      - esp-usb-host
       - bmw-etch-rpc
+      - esp-usb-host
       - bmw-nbt-evo
-      - bmw-bcl
       - usb-aoa
       - usb-msc
+      - bmw-bcl
     evidence_count: 4
     claims_count: 0
     path: audits/usb-aoa-bmw-connected-2026-desk
@@ -1669,9 +1669,9 @@ audits:
       - esp-hub-telemetry
       - esp32-s3-silicon
       - esp-usb-host
-      - bmw-bcl
       - usb-aoa
       - usb-msc
+      - bmw-bcl
     evidence_count: 6
     claims_count: 0
     path: audits/esp32-usb-analyzer-2026-pilot
@@ -1709,8 +1709,8 @@ audits:
     standard_version: 0.7.1
     technologies:
       - bt-dual-mode-coex
-      - bluetooth-a2dp
       - bluetooth-ftms
+      - bluetooth-a2dp
       - bluetooth-spp
       - bluetooth-hfp
       - bluetooth-hid
@@ -1735,8 +1735,8 @@ audits:
       - bmw-etch-rpc
       - bmw-sas-auth
       - bmw-rhmi
-      - bmw-bcl
       - usb-aoa
+      - bmw-bcl
     evidence_count: 0
     claims_count: 0
     path: audits/bmw-connected-sas-auth-2026-11-06
@@ -1929,8 +1929,8 @@ audits:
       - bmw-etch-rpc
       - bmw-sas-auth
       - bmw-rhmi
-      - bmw-bcl
       - usb-aoa
+      - bmw-bcl
       - avrcp
     evidence_count: 0
     claims_count: 0
@@ -2258,8 +2258,8 @@ audits:
     technologies:
       - bmw-sas-auth
       - bmw-rhmi
-      - bmw-bcl
       - usb-msc
+      - bmw-bcl
       - avrcp
     evidence_count: 0
     claims_count: 0
@@ -2312,8 +2312,8 @@ audits:
     ended: null
     standard_version: 0.7.2
     technologies:
-      - esp32-polar-phy-tx
       - esp32-wifi-tone-tx
+      - esp32-polar-phy-tx
       - esp32-undoc-iq-rx
       - esp32-apll-fm-tx
     evidence_count: 2
@@ -2353,5 +2353,5 @@ audits:
       - esp-hub-base-template
       - esp32-undoc-iq-rx
     evidence_count: 0
-    claims_count: 35
+    claims_count: 40
     path: audits/esp32-esp-iq-2026-11

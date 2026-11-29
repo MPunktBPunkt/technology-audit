@@ -54,12 +54,12 @@ current:
     - "[C-IQMOD-024] Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4."
     - "[C-IQMOD-032] Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5."
     - "[C-IQMOD-033] Absolute RF power (dBm) remains uncalibrated after Phase 5."
+    - "[C-IQMOD-039] Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6."
+    - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "Wann Template vs. `esp-module-host` (toolnode)?"
     - "Stufe C/D: welche Diag-APIs gehören in Produkt-Nodes?"
     - "M12 (Base **1.11.0** / D-021): `Lifecycle`/`SystemState` + `Fsm<>` — Sheet/Application/Evidence nachziehen (`sysState` additiv; Domain-FSMs bleiben lokal; `allowOta`-Hook)?"
     - "**1.12.0 / D-022:** UiTab-Shell — Application `esp32-wireguard` / Sheet `esp-module-host` (Flash-Budget dokumentiert)."
-    - "Bootstrap-Prompt (`ta-assist prepare bootstrap`) Ableiten-Checkliste nachziehen"
-    - BOOT 3 s WLAN-Reset manuell an Base
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -407,6 +407,24 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-125
+  -
+    id: C-IQMOD-036
+    statement: "With a controllable external Wi-Fi SoftAP as TX, CAP16 complex RMS on .88 increases when SoftAP is ON versus OFF for matched channel tunes (measured on channels 1 and 6)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-037
+    statement: Phase-6 loopback captures use the existing IQTX TCP remote path into the same host IQCAP/FFT analyzer without changing CAP16 packing.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 inferences:
   -
     id: C-IQMOD-005
@@ -429,6 +447,15 @@ inferences:
   -
     id: C-IQMOD-026
     statement: "Future remote IQ transport should use sequenced TCP bursts with CRC/metadata, not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host."
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-038
+    statement: CAP16 observes real 2.4 GHz Wi-Fi energy correlating with a known SoftAP channel presence.
     status: INFERENCE
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []
@@ -485,6 +512,24 @@ unknowns:
   -
     id: C-IQMOD-033
     statement: Absolute RF power (dBm) remains uncalibrated after Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-039
+    statement: Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-040
+    statement: S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT).
     status: UNKNOWN
     source: audits/esp32-esp-iq-2026-11/claims.yaml
     supported_by: []

@@ -43,6 +43,8 @@ updated: 2026-11-29
 | *(pending)* | Polar TX on `.88` | — | `lab/` |
 | *(pending)* | Tone TX on `.88` | — | `lab/` |
 | *(pending)* | Minimal IQ playback RF | — | `lab/` |
+| `EVID-TX-2026-11-29-NOS3TX` | No second ESP32-S3 available for TX flash; `.88` kept as esp-iq RX | FACT | A-2026-125 Phase 6 inventory |
+| `EVID-TX-2026-11-29-RXREADY` | Independent `.88` CAP16/IQTX RX correlates with external SoftAP RF (ch1/ch6 ON↑RMS) | FACT (RX path) | product `docs/evidence/phase6/loopback/` — **does not** PASS C-TX-001/002/005 |
 
 ## Widerspruchsregel (Historie)
 

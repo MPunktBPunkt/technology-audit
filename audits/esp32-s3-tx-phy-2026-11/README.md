@@ -147,9 +147,16 @@ Die alte REJECTED-Aussage darf weder ungeprüft beibehalten noch wegen README au
 
 2.4 GHz / 13 cm TX nur unter abgeschirmter / gedämpfter / leitungsgebundener Lab-Bedingung. Rechtliche Zulässigkeit ist **kein** technischer Claim und wird nicht aus Code abgeleitet.
 
+## Cross-campaign note (2026-11-29, A-2026-125 Phase 6)
+
+No second ESP32-S3 was available for Polar/Tone/Raw-IQ TX flash. `.88` stayed on esp-iq RX.  
+External classic-ESP32 SoftAP → `.88` CAP16/IQTX showed ON/OFF RMS correlation (`EVID-TX-2026-11-29-RXREADY`).  
+**C-TX-001 / C-TX-002 / C-TX-005 remain HYPOTHESIS.** SoftAP evidence must not be read as S3 TX FACT. C-TX-012 unchanged.
+
 ## Bezug SoT
 
 - A-2026-121 [`esp32-raw-iq-modem-capture-2026-11`](../esp32-raw-iq-modem-capture-2026-11/) — RX CAP16/SPEC `.88`
 - A-2026-122 [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/) — PHY/Normalizer (später TX-Vektor)
+- A-2026-125 [`esp32-esp-iq-2026-11`](../esp32-esp-iq-2026-11/) — esp-iq RX/IQTX + Phase-6 SoftAP loopback
 - Sheets: [`esp32-polar-phy-tx`](../../technologies/esp32-polar-phy-tx/SHEET.md), [`esp32-wifi-tone-tx`](../../technologies/esp32-wifi-tone-tx/SHEET.md), [`esp32-undoc-iq-rx`](../../technologies/esp32-undoc-iq-rx/SHEET.md)
 - Foreign: [`esp32-sdr-trx-2026-foreign`](../esp32-sdr-trx-2026-foreign/), [`esp32sdr-2026-foreign`](../esp32sdr-2026-foreign/)

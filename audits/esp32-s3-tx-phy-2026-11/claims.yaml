@@ -28,7 +28,11 @@ claims:
       (CAP16 / SPEC / equivalent).
     status: HYPOTHESIS
     environment: lab
-    notes: Requires C-TX-001 or C-TX-002 PASS plus A-2026-121 RX stack.
+    notes: >
+      Still HYPOTHESIS for S3 TX: no second S3 TX DUT in Phase-6 lab.
+      Supporting context (not this claim PASS): A-2026-125 Phase 6 showed
+      independent .88 CAP16/IQTX RX correlates with external SoftAP RF
+      (EVID-TX-2026-11-29-RXREADY). C-TX-001/002 remain HYPOTHESIS.
 
   - id: C-TX-004
     statement: >

@@ -113,3 +113,11 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 - Display return path design-only (prefer compact bins)
 - Claims **C-IQMOD-028…031, 034** FACT; **032–033** UNKNOWN; **035** HYPOTHESIS
 - Product: `docs/PHASE5-RF-REMOTE.md`, `docs/IQTX-TRANSPORT.md`, `docs/evidence/phase5/`
+
+## Phase 6 Ergebnis (PASS with limits)
+
+- External classic-ESP32 SoftAP → `.88` CAP16/IQTX ON/OFF energy correlation **PASS**
+- No second S3 → Polar/Tone/Raw-IQ TX claims **not** elevated (A-2026-123 still HYPOTHESIS)
+- Absolute LO / dBm / CW tone peak lock → **UNKNOWN** / not achieved
+- Claims **C-IQMOD-036…037** FACT; **038** INFERENCE; **039–040** UNKNOWN
+- Product: `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`, `lab/softap-rf-source/`

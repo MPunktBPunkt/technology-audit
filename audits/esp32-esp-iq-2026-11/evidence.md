@@ -89,6 +89,19 @@ Product artefacts: `docs/PHASE4-IQ-QUALITY.md`, `docs/evidence/phase4/`.
 
 Product artefacts: `docs/PHASE5-RF-REMOTE.md`, `docs/evidence/phase5/`.
 
+## Phase 6 MEASURED / documented (RF loopback SoftAP → CAP16)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-P6-INV | Lab: one S3 RX (.88); classic ESP32 SoftAP TX on USB0; no 2nd S3 | FACT | inventory |
+| EVID-IQMOD-P6-ONOFF | SoftAP ON↑ CAP16 RMS for ch1 (+48) and ch6 (+13) | FACT | `loopback_summary.json` |
+| EVID-IQMOD-P6-SWEEP | RX tune sweep with SoftAP fixed; matched tune strong | FACT/INFERENCE | OFDM energy |
+| EVID-IQMOD-P6-REP | N=10 remote captures; RMS variable; peak Hz unstable | FACT | OFDM+ambient |
+| EVID-IQMOD-P6-REMOTE | All via IQTX :8745 → IQCAP analyzer | FACT | CAP16 unchanged |
+| EVID-IQMOD-P6-S3TX | S3 tone/polar/raw-IQ TX not run | UNKNOWN | no 2nd S3 |
+
+Product artefacts: `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`, `lab/softap-rf-source/`.
+
 ## Rejected reopen attempts
 
-Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone; absolute RF Hz from ambient peaks alone.
+Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone; absolute RF Hz from ambient peaks alone; S3 TX FACT from SoftAP-only evidence.
