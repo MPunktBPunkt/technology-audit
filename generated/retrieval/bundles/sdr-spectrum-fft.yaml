@@ -81,6 +81,14 @@ current:
       statement: Uncalibrated tool spectra may be reported as absolute dBm.
       status: REJECTED
     -
+      id: C-CAP-009
+      statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+      status: REJECTED
+    -
+      id: C-CAP-010
+      statement: Concurrent RFMonitor WLAN/BLE monitoring and CAP16 IQ capture in one firmware process is a viable v1 architecture.
+      status: REJECTED
+    -
       id: C-IQ-009
       statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
       status: REJECTED
@@ -311,6 +319,15 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-124
+  -
+    id: C-CAP-011
+    statement: "A-2026-124 C# IQ host should remain a separate project from esp32.rfmonitor; RFMonitor stays environment monitor; acquisition FW remains esp-sdr@3ab3b65."
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
 hypotheses:
   -
     statement: "JSON/`<pre>` reicht als UI"
@@ -381,6 +398,24 @@ rejected:
   -
     id: C-CAP-008
     statement: Uncalibrated tool spectra may be reported as absolute dBm.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-009
+    statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-010
+    statement: Concurrent RFMonitor WLAN/BLE monitoring and CAP16 IQ capture in one firmware process is a viable v1 architecture.
     status: REJECTED
     source: audits/esp32-iq-capture-2026-11/claims.yaml
     supported_by: []

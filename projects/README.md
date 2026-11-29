@@ -2,7 +2,7 @@
 
 Projektkontext: Scope, Inventar, Applications. Technologie-Wissen → [`technologies/`](../technologies/).
 
-**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-11-29`, 78 Projekte). `python3 tools/ta-assist index`
+**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-11-29`, 79 Projekte). `python3 tools/ta-assist index`
 
 | Projekt | Titel | Profil | Status | Apps |
 |---------|-------|--------|--------|------|
@@ -38,6 +38,7 @@ Projektkontext: Scope, Inventar, Applications. Technologie-Wissen → [`technolo
 | [`esp32-doom`](esp32-doom/) | ESP32-DOOM — PrBoom PoC + PSRAM (Fremd) | lab-tool | active | 1 |
 | [`esp32-ergo`](esp32-ergo/) | esp32-ergo | — | — | 6 |
 | [`esp32-esp-hub`](esp32-esp-hub/) | esp32-esp-hub | firmware | — | 4 |
+| [`esp32-esp-iq`](esp32-esp-iq/) | ESP32.esp-iq — Hub IQ Capture Module | — | active | 0 |
 | [`esp32-ftmsprobe`](esp32-ftmsprobe/) | esp32-ftmsprobe | — | — | 5 |
 | [`esp32-hci-controller-refs`](esp32-hci-controller-refs/) | ESP32 as Bluetooth HCI Controller for Linux Hosts (Fremd) | lab-tool | active | 1 |
 | [`esp32-heartrate`](esp32-heartrate/) | esp32-heartrate | — | — | 4 |

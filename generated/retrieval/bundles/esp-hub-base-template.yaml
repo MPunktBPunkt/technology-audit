@@ -74,13 +74,19 @@ current:
       directory: esp32-wireguard-2026-11-dod-close
       status: closed
       environment: mixed
+    -
+      audit_id: A-2026-125
+      directory: esp32-esp-iq-2026-11
+      status: active
+      environment: desk
   methods: []
-  last_relevant_change: 2026-11-27
+  last_relevant_change: 2026-11-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp-hub-base-template/SHEET.md
   - audits/esp32-esp-hub-2026-1.10-validation/README.md
   - audits/esp32-esp-hub-2026-pilot/README.md
+  - audits/esp32-esp-iq-2026-11/README.md
   - audits/esp32-wireguard-2026-11-dod-close/README.md
 primary:
   - esp-hub-base-template
@@ -114,6 +120,13 @@ audits:
     environment: mixed
     path: audits/esp32-wireguard-2026-11-dod-close
     started: 2026-11-27
+  -
+    audit_id: A-2026-125
+    directory: esp32-esp-iq-2026-11
+    status: active
+    environment: desk
+    path: audits/esp32-esp-iq-2026-11
+    started: 2026-11-29
 methods: []
 evidence_ids:
   - EVID-BASE-2026-10-28-001
@@ -126,8 +139,62 @@ evidence_ids:
   - EVID-WEB-2026-10-28
   - EVID-WEB-2026-10-28-001
 facts: []
-inferences: []
-hypotheses: []
+inferences:
+  -
+    id: C-IQMOD-005
+    statement: ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+hypotheses:
+  -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-002
+    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-003
+    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-004
+    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
 unknowns: []
 rejected:
   -

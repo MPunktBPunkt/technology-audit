@@ -701,6 +701,15 @@ rejected:
     unknown_reason: null
     audit_id: A-2026-124
   -
+    id: C-CAP-009
+    statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
     statement: APLL-Äquivalent
     status: REJECTED
     source: technologies/esp32-apll-fm-tx/SHEET.md

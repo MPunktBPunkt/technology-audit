@@ -91,8 +91,8 @@ current:
       statement: Uncalibrated tool spectra may be reported as absolute dBm.
       status: REJECTED
     -
-      id: C-IQ-009
-      statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+      id: C-CAP-009
+      statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -142,6 +142,11 @@ current:
       directory: esp32-iq-capture-2026-11
       status: active
       environment: lab
+    -
+      audit_id: A-2026-125
+      directory: esp32-esp-iq-2026-11
+      status: active
+      environment: desk
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
@@ -151,6 +156,7 @@ source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
   - audits/c5vrx-2026-foreign/README.md
   - audits/esp-sdr-bridge-2026-foreign/README.md
+  - audits/esp32-esp-iq-2026-11/README.md
   - audits/esp32-iq-capture-2026-11/README.md
   - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
@@ -235,6 +241,13 @@ audits:
     status: active
     environment: lab
     path: audits/esp32-iq-capture-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-125
+    directory: esp32-esp-iq-2026-11
+    status: active
+    environment: desk
+    path: audits/esp32-esp-iq-2026-11
     started: 2026-11-29
 methods:
   - methods/esp32-modem-dump-capture.md
@@ -470,6 +483,15 @@ facts:
     environment: desk
 inferences:
   -
+    id: C-IQMOD-005
+    statement: ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-001
     statement: Existing esp-sdr S3 burst firmware is sufficient as the capture backend for a minimal host IQ tool (no new dump-engine firmware required for v1).
     status: INFERENCE
@@ -481,6 +503,15 @@ inferences:
   -
     id: C-CAP-004
     statement: Host FFT of CAP16 yields a useful relative (dBFS) spectrum for lab forensics.
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-011
+    statement: "A-2026-124 C# IQ host should remain a separate project from esp32.rfmonitor; RFMonitor stays environment monitor; acquisition FW remains esp-sdr@3ab3b65."
     status: INFERENCE
     source: audits/esp32-iq-capture-2026-11/claims.yaml
     supported_by: []
@@ -569,6 +600,51 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
 hypotheses:
+  -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-002
+    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-003
+    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-004
+    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
   -
     id: C-CAP-003
     statement: "A minimal C#/.NET client can drive FREQ+CAP16, verify CRC, and persist IQCAP."
@@ -752,6 +828,24 @@ rejected:
   -
     id: C-CAP-008
     statement: Uncalibrated tool spectra may be reported as absolute dBm.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-009
+    statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-010
+    statement: Concurrent RFMonitor WLAN/BLE monitoring and CAP16 IQ capture in one firmware process is a viable v1 architecture.
     status: REJECTED
     source: audits/esp32-iq-capture-2026-11/claims.yaml
     supported_by: []

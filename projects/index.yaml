@@ -3,7 +3,7 @@
 # Regenerate: python3 tools/ta-assist index
 
 generated: 2026-11-29
-project_count: 78
+project_count: 79
 projects:
   - id: a2dpsinkhfpclient
     title: a2dpSinkHfpClient — A2DP Sink + HFP + AVRC (Fremd)
@@ -197,6 +197,12 @@ projects:
     status: —
     applications: 4
     path: projects/esp32-esp-hub/
+  - id: esp32-esp-iq
+    title: ESP32.esp-iq — Hub IQ Capture Module
+    profile: —
+    status: active
+    applications: 0
+    path: projects/esp32-esp-iq/
   - id: esp32-ftmsprobe
     title: esp32-ftmsprobe
     profile: —

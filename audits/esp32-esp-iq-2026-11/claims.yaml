@@ -1,0 +1,44 @@
+# A-2026-125 claims — ESP32.esp-iq hub module
+# Do not duplicate C-IQ-* / C-CAP-* / C-PHY-* / C-TX-* from prior audits.
+
+audit_id: A-2026-125
+schema: technology-audit.claims.v1
+
+claims:
+  - id: C-IQMOD-001
+    statement: >
+      ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE
+      (and/or always-on sketch registration on the product firmware).
+    status: HYPOTHESIS
+    notes: Phase 0 scaffold defines the macro; build+runtime not yet MEASURED.
+
+  - id: C-IQMOD-002
+    statement: >
+      ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: HYPOTHESIS
+    notes: Requires Phase 2 CAP16 adapter; prior FACT remains C-IQ-008 on esp-sdr pin.
+
+  - id: C-IQMOD-003
+    statement: >
+      CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: HYPOTHESIS
+    notes: Inherits protocol/CRC contract from A-2026-121; hub-module path unproven.
+
+  - id: C-IQMOD-004
+    statement: >
+      Captured samples are wire-compatible with the esp32-iq-capture host contract
+      (cap16_i_negq_int8).
+    status: HYPOTHESIS
+    notes: Format FACT in A-121/A-124; module producer not yet MEASURED.
+
+  - id: C-IQMOD-005
+    statement: >
+      ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    notes: Product decision aligned with A-2026-124 DECISION.md REJECTED hard-hybrid.
+
+  - id: C-IQMOD-006
+    statement: >
+      Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: HYPOTHESIS
+    notes: S3 register path is S3-specific (A-121 FACT); classic remains UNKNOWN until tested.

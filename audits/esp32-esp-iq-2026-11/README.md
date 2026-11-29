@@ -1,0 +1,62 @@
+# Audit Campaign: ESP32.esp-iq Hub IQ Module
+
+```yaml
+id: esp32-esp-iq-2026-11
+audit_id: A-2026-125
+project_id: esp32-esp-iq
+started: 2026-11-29
+ended: null
+status: active
+profile: firmware
+environment: desk
+standard_version: "0.7.2"
+standard_gaps: []
+technologies:
+  - esp32-undoc-iq-rx
+  - esp-hub-base-template
+related_audits:
+  - esp32-raw-iq-modem-capture-2026-11
+  - esp32-raw-iq-ble-phy-2026-11
+  - esp32-s3-tx-phy-2026-11
+  - esp32-iq-capture-2026-11
+  - esp32-rfmonitor-2026-pilot
+upstream_pins:
+  ESPARGOS/esp-sdr: "3ab3b65bb62f2d9427ee33c2c3b627427e729294"
+  MPunktBPunkt/ESP32.esp-hub: "1.12.0"
+reuse_outcomes:
+  reused:
+    - esp-hub-base BaseModule / UiTab pattern (esp32.wireguard)
+    - A-2026-121 CAP16 contract
+    - A-2026-124 RFMonitor demarcation
+  new:
+    - ESP32.esp-iq hub module product
+    - C-IQMOD-* claims
+  not_helped: []
+  process: >
+    Phase 0 forensics only. Do not invent dump engine. Adapter-first.
+    Keep host viz in A-2026-124. Do not fold into rfmonitor.
+  decisions_touched:
+    - hub-module-not-greenfield
+    - not-in-rfmonitor
+    - define-ESPHUB_ENABLE_IQ_MODULE
+    - adapter-not-full-espsdr-copy
+    - rx-first-no-tx-v1
+```
+
+## Ziel
+
+**Leitfrage:** Wie wird Raw-IQ/CAP16 als **esp-hub Feature-Modul** aktivierbar, ohne RFMonitor zu forken und ohne die Host-Analyse in die Firmware zu ziehen?
+
+```text
+technology-audit → ESP32.esp-hub → #define IQ → ESP32.esp-iq → CAP16 → USB → esp32-iq-capture
+```
+
+## Abgrenzung
+
+| | A-121 | A-122 | A-123 | A-124 | **A-125** |
+|--|-------|-------|-------|-------|-----------|
+| Fokus | Dump Lab | BLE PHY | TX | Host viz | **Hub IQ module** |
+
+## Phase 0 Ergebnis
+
+Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP32-IQ-MODULE-ARCHITECTURE.md`.
