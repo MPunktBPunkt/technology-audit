@@ -27,7 +27,7 @@ updated: 2026-11-29
 | `EVID-TX-2026-11-29-DACREG` | `IQ_DAC_REG/PLAY 0x60033D64`; bank2 `0x3FCD0000`; 16384 words; rate bit15 | FACT (code) | `iqtest.h`; `esp32s3.c` @ pins |
 | `EVID-TX-2026-11-29-PACK` | Word = complex sample: I10[9:0], Q10[19:10] | FACT (code) | `radio.c` `iq_fill`; `iq_tx_pack` |
 | `EVID-TX-2026-11-29-SEQ` | Sequence: fill→key→grant4→NCO clear→PLAY run/poll done | FACT (code) | `radio_iq_op` / `iq_play`; `iq_backend_start` |
-| `EVID-TX-2026-11-29-NCOBIT` | Clear bit18 @ `0x60006040` (iq-tx also 044/04c) after tone prep for IQ RF | INFERENCE | IQ-TX-PHASE-A SOLVED; `iqtest.py`; `esp32s3.c` — **not MEASURED** |
+| `EVID-TX-2026-11-29-NCOBIT` | Clear bit18 @ `0x60006040` (iq-tx also 044/04c) after tone prep for IQ RF | **FACT** (Lab Phase 9) | was INFERENCE; elevated by `EVID-TX-2026-11-29-NCO-IQ-PASS` |
 | `EVID-TX-2026-11-29-RATE` | bit15 + `rom_dac_rate_set` select 40/80 Msps; author offset halves | INFERENCE | Stage6; esp32s3.c; Phase-A table |
 | `EVID-TX-2026-11-29-BURST` | Max one shot ≤16384 complex; ~204.8 µs @80 Msps; MCU re-trigger seam | INFERENCE | Stage6; `iq_play`; DESIGN-IQ-TX |
 | `EVID-TX-2026-11-29-STREAMFAIL` | CPU/GDMA refill while playing corrupts bank2 words (E1/E2) | INFERENCE (upstream lab) | DESIGN-IQ-TX.md — not our MEASURED |
@@ -46,7 +46,8 @@ updated: 2026-11-29
 | `EVID-TX-2026-11-29-NOS3TX` | *(historical)* initially no 2nd S3; superseded by `.89` inventory | SUPERSEDED | Phase 6/7/8 |
 | `EVID-TX-2026-11-29-RXREADY` | Independent `.88` CAP16 RX correlates with SoftAP + TXTONE RF | FACT (RX path) | phase6/phase7 evidence |
 | `EVID-TX-2026-11-29-TXTONE` | `.89` ESP32SDR TXTONE → `.88` CAP16 CW peak lock + relative BB mapping | FACT | `ESP32.esp-iq` Phase 7 |
-| `EVID-TX-2026-11-29-RAWIQ-PARTIAL` | `.89` `TXLOAD`/`TXDMA` accepts IQ + radiates PA CW; **no** digital IQ BB peak on `.88` | FACT (PARTIAL chain) | `ESP32.esp-iq` Phase 8 `docs/evidence/phase8/` — **does not** PASS full C-TX-005 |
+| `EVID-TX-2026-11-29-RAWIQ-PARTIAL` | `.89` `TXLOAD`/`TXDMA` accepts IQ + radiates PA CW; **no** digital IQ BB peak on `.88` | FACT (PARTIAL chain) | `ESP32.esp-iq` Phase 8 `docs/evidence/phase8/` — ESP32SDR path only |
+| `EVID-TX-2026-11-29-NCO-IQ-PASS` | `.89` esp32-iq-tx NCO-clear + IQ10 tones → `.88` CAP16 peaks track f0/±Δf; NCO-OFF = carrier-like | FACT | `ESP32.esp-iq` Phase 9 `docs/evidence/phase9/` — elevates C-TX-005 (scoped) |
 
 ## Widerspruchsregel (Historie)
 

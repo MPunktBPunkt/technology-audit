@@ -15,24 +15,30 @@ claims:
   - id: C-TX-002
     statement: >
       ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
-    status: HYPOTHESIS
+    status: FACT
     environment: lab
     scope:
-      board: ESP32-S3 .88
+      board: ESP32-S3 .89 TX / .88 RX
       contract: TX-003
-    notes: Upstream FACT in esp32-wifi-tone-tx; own MEASURED pending Phase 2.
+    related_evidence:
+      - EVID-TX-2026-11-29-TXTONE
+    notes: >
+      WHY: Phase 7 `.89` ESP32SDR TXTONE → `.88` CAP16 CW peak lock + relative BB.
+      Statement historically said ".88" as DUT; lab used .89 as TX. Scope note kept.
 
   - id: C-TX-003
     statement: >
       ESP32-S3 TX can be verified with an independent ESP32-S3 RX path
       (CAP16 / SPEC / equivalent).
-    status: HYPOTHESIS
+    status: FACT
     environment: lab
+    related_evidence:
+      - EVID-TX-2026-11-29-TXTONE
+      - EVID-TX-2026-11-29-NCO-IQ-PASS
+      - EVID-TX-2026-11-29-RXREADY
     notes: >
-      Still HYPOTHESIS for S3 TX: no second S3 TX DUT in Phase-6 lab.
-      Supporting context (not this claim PASS): A-2026-125 Phase 6 showed
-      independent .88 CAP16/IQTX RX correlates with external SoftAP RF
-      (EVID-TX-2026-11-29-RXREADY). C-TX-001/002 remain HYPOTHESIS.
+      WHY: Phase 7/8/9 use independent `.88` CAP16 (USB SerialLab) to prove `.89` TX
+      RF (TXTONE + NCO-IQ). SoftAP Phase 6 remains supporting RX context.
 
   - id: C-TX-004
     statement: >
@@ -53,17 +59,19 @@ claims:
     statement: >
       The Raw-I/Q playback mechanism actually drives an RF TX path
       (samples affect radiated / coupled RF, not only register done-bits).
-    status: HYPOTHESIS
-    unknown_reason: conflicting_evidence
+    status: FACT
     related_evidence:
+      - EVID-TX-2026-11-29-NCO-IQ-PASS
       - EVID-TX-2026-11-29-NCOBIT
-      - EVID-TX-2026-11-29-CONFLICT
+      - EVID-TX-2026-11-29-RAWIQ-PARTIAL
       - EVID-TONE-2026-10-12-003
     notes: >
-      WHY: Author Phase-A shows sidebands only after NCO bit18 clear; ESP32SDR reported
-      no IQ RF — likely different bring-up, not automatic disproof.
-      EVIDENCE: IQ-TX-PHASE-A.md (upstream); iqtest.py Esp.key; esp32s3.c NCO clears.
-      LIMIT: Not our MEASURED on .88. Done-bit alone ≠ RF.
+      WHY: Phase-9 lab on .89 (esp32-iq-tx / NCO-clear) → .88 CAP16: A/B/C tones at
+      f0, f0+Δf, f0−Δf lock when NCO bit18 cleared; NCO-OFF yields carrier-like only.
+      EVIDENCE: ESP32.esp-iq docs/PHASE9-NCO-IQ-TX-DISCRIMINATION.md;
+      docs/evidence/phase9/summary/nco_iq_loopback_summary.json.
+      SCOPE: research/iq-tx bring-up + single complex tones @ 40 Msps; NOT ESP32SDR/TXDMA
+      (Phase 8 PARTIAL: PA RF without IQ peak). NOT continuous stream / BLE / Polar / dBm.
 
   - id: C-TX-006
     statement: >
@@ -81,14 +89,16 @@ claims:
   - id: C-TX-007
     statement: >
       Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
-    status: INFERENCE
+    status: FACT
     related_evidence:
+      - EVID-TX-2026-11-29-NCO-IQ-PASS
       - EVID-TX-2026-11-29-DACREG
       - EVID-IQ-LAB-S3-ID
     notes: >
-      WHY: Both primary repos target ESP32-S3 register map; author boards were S3.
-      EVIDENCE: esp32s3.c; iqtest on S3; Stage6 notes.
-      LIMIT: Own .88 TX not MEASURED; Classic d8tx must not transfer.
+      WHY: Phase-9 TX DUT is .89 ESP32-S3 (MAC 68:b6:b3:2b:c5:68) with esp32-iq-tx;
+      independent proof via .88 CAP16.
+      EVIDENCE: PHASE9 doc; nco_iq_tx_idf; phase9 evidence.
+      LIMIT: Scoped to NCO-clear path; Classic d8tx must not transfer.
 
   - id: C-TX-008
     statement: >
@@ -136,9 +146,42 @@ claims:
     statement: >
       The prior "Raw-I/Q-DAC-TX = REJECTED" claim must be corrected
       (SUPERSEDED/REVISED) based on new evidence.
-    status: UNKNOWN
-    unknown_reason: conflicting_evidence
+    status: REVISED
+    related_evidence:
+      - EVID-TX-2026-11-29-NCO-IQ-PASS
+      - EVID-TX-2026-11-29-RAWIQ-PARTIAL
+      - EVID-TONE-2026-10-12-003
     notes: >
-      Decide ONLY at campaign end. Possible outcomes: keep REJECTED for
-      ESP32SDR path; SUPERSEDE with path distinction; REVISE scope.
-      Never silent overwrite of EVID-TONE-2026-10-12-003.
+      Path distinction: ESP32SDR/TXDMA remains negative for IQ-dependent RF
+      (Phase 8 + EVID-TONE-2026-10-12-003 kept). research/iq-tx + NCO-clear is
+      MEASURED FACT for IQ→RF (Phase 9). Do not delete historical REJECTED-for-ESP32SDR.
+
+  - id: C-TX-013
+    statement: >
+      On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits
+      at the same carrier/PA-keying level as TXTONE; digital IQ content did not
+      produce an observable carrier offset on .88 CAP16.
+    status: INFERENCE
+    related_evidence:
+      - EVID-TX-2026-11-29-RAWIQ-PARTIAL
+      - EVID-TX-2026-11-29-TXTONE
+    notes: >
+      WHY: Phase-8 TXDMA + tone/zero IQ and TXTONE all peaked at the same BB
+      position (matched LO or −30 MHz offset run); no ±f digital peak.
+      LIMIT: Does not prove TXDMA uses the complete identical RF chain as TXTONE —
+      only that the observed effect is carrier/PA-like and IQ-independent.
+      Not stronger than INFERENCE.
+
+  - id: C-TX-014
+    statement: >
+      Explicit NCO bit18 clear after factory tone prep is causally required for
+      IQ-dependent RF sidebands on the research/iq-tx S3 path.
+    status: FACT
+    related_evidence:
+      - EVID-TX-2026-11-29-NCO-IQ-PASS
+      - EVID-TX-2026-11-29-NCOBIT
+    notes: >
+      WHY: Phase-9 A/B identical IQ/HOLD; NCO-OFF → carrier-like lock=0; NCO-ON →
+      A/B/C peaks at commanded offsets.
+      EVIDENCE: phase9 nco_off/ vs nco_on/; PHASE9 doc.
+      LIMIT: Does not prove bit18 is the only necessary condition.
