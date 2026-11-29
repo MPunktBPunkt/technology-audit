@@ -48,6 +48,8 @@ updated: 2026-11-29
 | `EVID-TX-2026-11-29-TXTONE` | `.89` ESP32SDR TXTONE → `.88` CAP16 CW peak lock + relative BB mapping | FACT | `ESP32.esp-iq` Phase 7 |
 | `EVID-TX-2026-11-29-RAWIQ-PARTIAL` | `.89` `TXLOAD`/`TXDMA` accepts IQ + radiates PA CW; **no** digital IQ BB peak on `.88` | FACT (PARTIAL chain) | `ESP32.esp-iq` Phase 8 `docs/evidence/phase8/` — ESP32SDR path only |
 | `EVID-TX-2026-11-29-NCO-IQ-PASS` | `.89` esp32-iq-tx NCO-clear + IQ10 tones → `.88` CAP16 peaks track f0/±Δf; NCO-OFF = carrier-like | FACT | `ESP32.esp-iq` Phase 9 `docs/evidence/phase9/` — elevates C-TX-005 (scoped) |
+| `EVID-TX-2026-11-29-TXCHAR` | Phase-10 quantitative: freq sweep R²≈1, error σ~5 kHz; repeat lock=1.0; amp relative monotone; 30 min drift ≤1 bin | FACT | `ESP32.esp-iq` Phase 10 `docs/evidence/phase10/` |
+| `EVID-TX-2026-11-29-RETRIGGER` | MCU re-HOLD same IQ10 buffer gaps 200/50/0 ms → lock_rate=1.0 IQ peaks (not continuous stream) | FACT | Phase 10 `docs/evidence/phase10/retrigger/` — elevates C-TX-009 scoped |
 
 ## Widerspruchsregel (Historie)
 

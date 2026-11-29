@@ -62,16 +62,17 @@ claims:
     status: FACT
     related_evidence:
       - EVID-TX-2026-11-29-NCO-IQ-PASS
+      - EVID-TX-2026-11-29-TXCHAR
       - EVID-TX-2026-11-29-NCOBIT
       - EVID-TX-2026-11-29-RAWIQ-PARTIAL
       - EVID-TONE-2026-10-12-003
     notes: >
       WHY: Phase-9 lab on .89 (esp32-iq-tx / NCO-clear) → .88 CAP16: A/B/C tones at
       f0, f0+Δf, f0−Δf lock when NCO bit18 cleared; NCO-OFF yields carrier-like only.
-      EVIDENCE: ESP32.esp-iq docs/PHASE9-NCO-IQ-TX-DISCRIMINATION.md;
-      docs/evidence/phase9/summary/nco_iq_loopback_summary.json.
-      SCOPE: research/iq-tx bring-up + single complex tones @ 40 Msps; NOT ESP32SDR/TXDMA
-      (Phase 8 PARTIAL: PA RF without IQ peak). NOT continuous stream / BLE / Polar / dBm.
+      Phase-10 quantifies relative BB accuracy (~kHz error, R²≈1) and repeatability.
+      EVIDENCE: PHASE9 + PHASE10 docs; docs/evidence/phase9|phase10.
+      SCOPE: research/iq-tx bring-up + complex tones @ 40 Msps; NOT ESP32SDR/TXDMA
+      (Phase 8 PARTIAL). NOT continuous stream / BLE / Polar / absolute Hz / dBm.
 
   - id: C-TX-006
     statement: >
@@ -114,19 +115,19 @@ claims:
   - id: C-TX-009
     statement: >
       Raw-I/Q playback can run reproducibly longer than a single short SRAM burst
-      (continuous / multi-buffer without fatal seam).
-    status: INFERENCE
+      (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+    status: FACT
     related_evidence:
+      - EVID-TX-2026-11-29-RETRIGGER
       - EVID-TX-2026-11-29-BURST
       - EVID-TX-2026-11-29-STREAMFAIL
     notes: >
-      WHY: MCU re-trigger of one preloaded buffer for many ms is coded (iq_play) and
-      author-operated — longer than one 204.8 us shot, but with seam (~337 ns).
-      REJECTED subclaim: continuous *new* sample stream via CPU/GDMA refill while
-      playing (E1/E2 corrupt). Host 80 Msps stream impossible. HW loop bit19 =
-      CONFLICT (hold vs loop) across repos.
-      EVIDENCE: iq_play; DESIGN-IQ-TX.md E1/E2; esp32s3.c BIT(19).
-      LIMIT: Own Lab must classify seam vs HW-loop; not MEASURED on .88.
+      WHY: Phase-10 lab — load IQ10 once; re-HOLD with gaps 200/50/0 ms; lock_rate=1.0
+      and ~kHz BB error at each gap (EVID-TX-2026-11-29-RETRIGGER).
+      REJECTED / NOT CLAIMED: continuous *new* sample stream via CPU/GDMA refill while
+      playing (E1/E2); host 80 Msps stream; seamless infinite TX.
+      EVIDENCE: ESP32.esp-iq docs/PHASE10-TX-CHARACTERIZATION.md; phase10/retrigger/.
+      LIMIT: FACT is multi-burst MCU retrigger of same SRAM contents, not continuous DMA.
 
   - id: C-TX-010
     statement: >
