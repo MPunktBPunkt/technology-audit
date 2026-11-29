@@ -86,3 +86,11 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 - 4096 & 16380 CAP16 CRC-valid on `.88`
 - Host UART roundtrip (`cap16_host.py`)
 - Claims **C-IQMOD-002…004**, **012–014** → FACT
+
+## Phase 3 Ergebnis (PASS)
+
+- IQCAP v1 host container with bit-exact CAP16 payload preservation
+- deterministic Python host prototype for stats + FFT + PNG artefacts
+- time-domain, complex scatter, relative spectrum, burst waterfall
+- synthetic +10 MHz tone recovered at expected FFT peak
+- Claims **C-IQMOD-015…018** → FACT

@@ -98,3 +98,31 @@ claims:
       Dump retune requires WiFi stop/start to restore Hub STA; soft connect alone is insufficient.
     status: FACT
     notes: MEASURED Phase 2 WiFi recovery path.
+
+  - id: C-IQMOD-015
+    statement: >
+      CAP16 payloads from ESP32.esp-iq can be converted into IQCAP without
+      modifying the stored IQ payload bytes.
+    status: FACT
+    notes: Payload SHA-256 preserved across CAP16 -> IQCAP roundtrip.
+
+  - id: C-IQMOD-016
+    statement: >
+      IQCAP files derived from ESP32.esp-iq CAP16 data can be rendered as
+      I/Q time-domain, complex scatter, relative spectrum, and burst waterfall.
+    status: FACT
+    notes: Phase 3 host prototype outputs PNG artefacts from reference captures.
+
+  - id: C-IQMOD-017
+    statement: >
+      The FFT frequency axis for IQCAP analysis is correctly derived from the
+      capture sample rate and represented as baseband frequency.
+    status: FACT
+    notes: 80 MS/s => about -40 MHz .. +40 MHz; synthetic tone validates bin mapping.
+
+  - id: C-IQMOD-018
+    statement: >
+      A synthetic +10 MHz complex tone is recovered at the expected FFT peak
+      by the Phase 3 host analysis pipeline.
+    status: FACT
+    notes: Synthetic IQCAP validation PASS at Fs=80 MHz, N=4096.

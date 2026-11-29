@@ -46,6 +46,20 @@ Primary artefacts live in product repo:
 
 Product artefacts: `docs/PHASE2-CAP16-CAPTURE.md`, `docs/evidence/phase2/`.
 
+## Phase 3 MEASURED (IQCAP / host visualization)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-IQCAP-RT | CAP16 payload SHA-256 preserved inside IQCAP | FACT | `reference_captures.json` / IQCAP inspect |
+| EVID-IQMOD-IQCAP-REF | Three reference IQCAP files created (A/B/C) | FACT | 4096/4096/16380 |
+| EVID-IQMOD-IQ-STATS | Deterministic I/Q statistics emitted for references | FACT | `analysis_summary.json` |
+| EVID-IQMOD-IQ-PLOTS | Time/scatter/spectrum PNGs generated from IQCAP | FACT | host prototype |
+| EVID-IQMOD-WATERFALL | Burst waterfall PNG generated from reference burst set | FACT | not continuous-stream claim |
+| EVID-IQMOD-FFT-AXIS | Baseband frequency axis derived from `sample_rate_hz` | FACT | ±40 MHz at 80 MS/s |
+| EVID-IQMOD-SYNTH-10M | Synthetic +10 MHz tone recovered at expected FFT peak | FACT | `tone_10MHz_80Msps_4096.synthetic.json` |
+
+Product artefacts: `docs/PHASE3-IQ-VISUALIZATION.md`, `docs/evidence/phase3/`.
+
 ## Rejected reopen attempts
 
 Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS.

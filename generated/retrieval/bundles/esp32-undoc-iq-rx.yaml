@@ -396,6 +396,42 @@ facts:
     unknown_reason: null
     audit_id: A-2026-125
   -
+    id: C-IQMOD-015
+    statement: CAP16 payloads from ESP32.esp-iq can be converted into IQCAP without modifying the stored IQ payload bytes.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-016
+    statement: "IQCAP files derived from ESP32.esp-iq CAP16 data can be rendered as I/Q time-domain, complex scatter, relative spectrum, and burst waterfall."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-017
+    statement: The FFT frequency axis for IQCAP analysis is correctly derived from the capture sample rate and represented as baseband frequency.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-018
+    statement: A synthetic +10 MHz complex tone is recovered at the expected FFT peak by the Phase 3 host analysis pipeline.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
     id: C-CAP-002
     statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
     status: FACT
