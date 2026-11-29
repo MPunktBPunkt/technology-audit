@@ -7,7 +7,7 @@ primary: A
 tags: [radio-rx, sdr, lab-only, fragile, esp-idf]
 type: implementation
 status: active
-seen_in: [espargos-espsdr, c5vrx, esp32-sdr-trx, esp32sdr, esp-sdr-bridge]
+seen_in: [espargos-espsdr, c5vrx, esp32-sdr-trx, esp32sdr, esp-sdr-bridge, esp32-iq-capture]
 maturity:
   technology: R2
   implementation: R2

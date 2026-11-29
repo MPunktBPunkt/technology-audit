@@ -1,0 +1,54 @@
+# Evidence — A-2026-123 (ESP32-S3 TX PHY)
+
+```yaml
+audit_id: A-2026-123
+updated: 2026-11-29
+```
+
+## Prior cross-refs (not new FACTS of this campaign)
+
+| ID | Claim (Kurz) | Status | Quelle |
+|----|--------------|--------|--------|
+| `EVID-IQ-LAB-S3-ID` | Board `.88` = ESP32-S3 MAC `68:b6:b3:29:33:9c` | MEASURED | A-2026-121 |
+| `EVID-IQ-LAB-S3-FW` | Flashed esp-sdr@3ab3b65 on `.88` (RX campaign) | MEASURED | A-2026-121 — **TX-FW currently overwritten** |
+| `EVID-IQ-LAB-S3-CAP` / `C-IQ-008` | CAP16 RX PASS on `.88` | FACT | A-2026-121 |
+| `EVID-IQ-LAB-S3-SPEC-USB` / `C-IQ-011` | On-chip SPEC PASS | FACT | A-2026-121 |
+| `EVID-PHY-SYNTH-VECTOR` | BLE 1M synthetic IQ vector | FACT | A-2026-122 |
+| `EVID-TONE-2026-10-12-003` | ESP32SDR DAC replay completes, no commanded RF on S3 | FACT (upstream desk) | A-2026-043 — **Konfliktpartner** |
+| `EVID-POLAR-2026-10-11-001` | Polar TX protocol + LO in code | FACT (desk) | A-2026-030 |
+| `EVID-POLAR-2026-10-11-003` | Release-TX = polar; raw I/Q on research only | FACT (desk) | A-2026-030 |
+
+## Desk — this campaign (Phase 0 + Phase 1 deep)
+
+| ID | Claim (Kurz) | Status | Quelle |
+|----|--------------|--------|--------|
+| `EVID-TX-2026-11-29-PIN` | Upstream shallow pins recorded | FACT | README pins |
+| `EVID-TX-2026-11-29-CONFLICT` | Two incompatible upstream narratives on S3 DAC/I/Q TX RF | FACT (meta) | ESP32SDR vs IQ-TX-PHASE-A / esp32-iq-tx; `A121-CONFLICT.md` |
+| `EVID-TX-2026-11-29-DACREG` | `IQ_DAC_REG/PLAY 0x60033D64`; bank2 `0x3FCD0000`; 16384 words; rate bit15 | FACT (code) | `iqtest.h`; `esp32s3.c` @ pins |
+| `EVID-TX-2026-11-29-PACK` | Word = complex sample: I10[9:0], Q10[19:10] | FACT (code) | `radio.c` `iq_fill`; `iq_tx_pack` |
+| `EVID-TX-2026-11-29-SEQ` | Sequence: fill→key→grant4→NCO clear→PLAY run/poll done | FACT (code) | `radio_iq_op` / `iq_play`; `iq_backend_start` |
+| `EVID-TX-2026-11-29-NCOBIT` | Clear bit18 @ `0x60006040` (iq-tx also 044/04c) after tone prep for IQ RF | INFERENCE | IQ-TX-PHASE-A SOLVED; `iqtest.py`; `esp32s3.c` — **not MEASURED** |
+| `EVID-TX-2026-11-29-RATE` | bit15 + `rom_dac_rate_set` select 40/80 Msps; author offset halves | INFERENCE | Stage6; esp32s3.c; Phase-A table |
+| `EVID-TX-2026-11-29-BURST` | Max one shot ≤16384 complex; ~204.8 µs @80 Msps; MCU re-trigger seam | INFERENCE | Stage6; `iq_play`; DESIGN-IQ-TX |
+| `EVID-TX-2026-11-29-STREAMFAIL` | CPU/GDMA refill while playing corrupts bank2 words (E1/E2) | INFERENCE (upstream lab) | DESIGN-IQ-TX.md — not our MEASURED |
+| `EVID-TX-2026-11-29-BIT19` | bit19 semantics CONFLICT: hold (sdr-trx Stage6) vs loop (esp32-iq-tx) | FACT (meta conflict) | Stage6 table vs `esp32s3.c` `BIT(19)` |
+| `EVID-TX-2026-11-29-D8CHIP` | d8tx = Classic + 39 kHz tones — not S3 IQ | FACT | desk/esp32-d8tx README |
+| `EVID-TX-2026-11-29-28P6` | ESPtransceiver 28.6 Hz + gain — polar-class | FACT | desk/ESPtransceiver |
+| `EVID-TX-2026-11-29-IQTX-SAME` | esp32-iq-tx = same dactrig/SRAM family as research/iq-tx | FACT (code) | REGISTERS.md + esp32s3.c parity |
+
+## Lab — MEASURED (Phase 2+)
+
+| ID | Claim | Status | Artefakt |
+|----|-------|--------|----------|
+| *(pending)* | Polar TX on `.88` | — | `lab/` |
+| *(pending)* | Tone TX on `.88` | — | `lab/` |
+| *(pending)* | Minimal IQ playback RF | — | `lab/` |
+
+## Widerspruchsregel (Historie)
+
+Wenn Lab `C-TX-005`/`C-TX-007` FACT wird und den ESP32SDR-Pfad technisch unterscheidet:
+
+1. `EVID-TONE-2026-10-12-003` behalten (historisch wahr für diesen Pfad/Stand)
+2. Neuer Claim + Evidence für den `dactrig`/NCO-clear Pfad
+3. Sheet-Fallstrick: Status `SUPERSEDED`/`REVISED` mit Verweis — **nicht löschen**
+4. `C-TX-012` entscheiden

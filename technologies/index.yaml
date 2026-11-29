@@ -546,7 +546,7 @@ sheets:
     evidence_max: R1
     evidence_scope: []
     evidence_scope_source: derived
-    seen_in: [espargos-espsdr, c5vrx, esp32-sdr-trx, esp32sdr, esp-sdr-bridge]
+    seen_in: [espargos-espsdr, c5vrx, esp32-sdr-trx, esp32sdr, esp-sdr-bridge, esp32-iq-capture]
     path: technologies/esp32-undoc-iq-rx/SHEET.md
   - slug: esp32-wifi-tone-tx
     title: ESP32-S3 Wi-Fi PHY CW Tone Keying TX

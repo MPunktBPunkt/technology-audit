@@ -2,7 +2,7 @@
 
 Projektkontext: Scope, Inventar, Applications. Technologie-Wissen → [`technologies/`](../technologies/).
 
-**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-11-29`, 77 Projekte). `python3 tools/ta-assist index`
+**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-11-29`, 78 Projekte). `python3 tools/ta-assist index`
 
 | Projekt | Titel | Profil | Status | Apps |
 |---------|-------|--------|--------|------|
@@ -43,6 +43,7 @@ Projektkontext: Scope, Inventar, Applications. Technologie-Wissen → [`technolo
 | [`esp32-heartrate`](esp32-heartrate/) | esp32-heartrate | — | — | 4 |
 | [`esp32-i2s-ble`](esp32-i2s-ble/) | esp32-i2s-BLE — I2S Mic → BLE PCM (Fremd) | lab-tool | active | 2 |
 | [`esp32-io-control`](esp32-io-control/) | esp32-io-control | firmware | — | 3 |
+| [`esp32-iq-capture`](esp32-iq-capture/) | ESP32-S3 IQ Capture & RF Visualization | — | active | 1 |
 | [`esp32-marauder`](esp32-marauder/) | ESP32 Marauder — WiFi/BLE Lab Toolkit (Fremd) | lab-tool | active | 1 |
 | [`esp32-metermaster`](esp32-metermaster/) | esp32-metermaster | firmware | — | 3 |
 | [`esp32-msc-gadget-refs`](esp32-msc-gadget-refs/) | ESP32 USB-MSC Gadget References — Callback / Virtual FAT / Perf (Fremd) | lab-tool | active | 2 |

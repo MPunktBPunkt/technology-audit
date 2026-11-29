@@ -3,7 +3,7 @@
 # Regenerate: python3 tools/ta-assist index
 
 generated: 2026-11-29
-project_count: 77
+project_count: 78
 projects:
   - id: a2dpsinkhfpclient
     title: a2dpSinkHfpClient — A2DP Sink + HFP + AVRC (Fremd)
@@ -227,6 +227,12 @@ projects:
     status: —
     applications: 3
     path: projects/esp32-io-control/
+  - id: esp32-iq-capture
+    title: "ESP32-S3 IQ Capture & RF Visualization"
+    profile: —
+    status: active
+    applications: 1
+    path: projects/esp32-iq-capture/
   - id: esp32-marauder
     title: ESP32 Marauder — WiFi/BLE Lab Toolkit (Fremd)
     profile: lab-tool

@@ -7,31 +7,22 @@ current:
   family: esp32-polar-phy-tx
   status: partial
   evidence_maturity: R0
-  strongest_evidence: []
+  strongest_evidence:
+    - EVID-IQ-LAB-S3-ID
+    - EVID-TONE-2026-10-12-003
   confirmed:
     -
-      id: null
-      statement: Trägerquelle ohne Sample-Buffer
-      supported_by: []
-    -
-      id: null
-      statement: Schmalband-FM/SSB/RTTY
-      supported_by: []
-    -
-      id: null
-      statement: Polar (mag)
-      supported_by: []
-    -
-      id: null
-      statement: Live-Modulation
+      id: C-TX-004
+      statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
       supported_by: []
   open_points:
+    - "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     - "[UNKNOWN] Pegel, Nebenaussendungen"
     - "[UNKNOWN] Transfer"
     - Reproduktion polar-TX auf zweitem Lab-Board (fremde Messung)?
     - Spurious / ACLR / Harmonics messbar?
     - Übertragbarkeit C5 5 GHz-PHY (vermutlich nein ohne Gate)?
-  next_evidence: "[UNKNOWN] Pegel, Nebenaussendungen"
+  next_evidence: "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
   rejected_highlights:
     -
       id: null
@@ -66,12 +57,19 @@ current:
       directory: esp32sdr-2026-foreign
       status: active
       environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
   methods:
+    - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-10-12
+  last_relevant_change: 2026-11-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-polar-phy-tx/SHEET.md
+  - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/esp32sdr-2026-foreign/README.md
 primary:
@@ -98,9 +96,19 @@ audits:
     environment: lab
     path: audits/esp32sdr-2026-foreign
     started: 2026-10-12
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
 methods:
+  - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
-evidence_ids: []
+evidence_ids:
+  - EVID-IQ-LAB-S3-ID
+  - EVID-TONE-2026-10-12-003
 facts:
   -
     statement: Trägerquelle ohne Sample-Buffer
@@ -118,16 +126,119 @@ facts:
     statement: Live-Modulation
     status: FACT
     source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-004
+    statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: desk
 inferences:
   -
     statement: kHz-Drift ohne Korrektur
     status: INFERENCE
     source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
 hypotheses:
   -
     statement: S3 Universal-RF-Node „fertig“
     status: HYPOTHESIS
     source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
 unknowns:
   -
     statement: "Pegel, Nebenaussendungen"
@@ -137,6 +248,15 @@ unknowns:
     statement: Transfer
     status: UNKNOWN
     source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: UNKNOWN
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
 rejected:
   -
     statement: Polar-TX = APLL-FM auf anderem Chip

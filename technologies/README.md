@@ -16,7 +16,7 @@ Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Be
 |------|-------|---|------|-------|------------|
 | [`airband-am`](airband-am/SHEET.md) | VHF Airband AM Reception | W2 | R2 | — | `pidrive` |
 | [`dab-plus`](dab-plus/SHEET.md) | DAB+ Digital Audio Broadcasting | W3 | R2 | — | `pidrive`, `welle-io` |
-| [`esp32-undoc-iq-rx`](esp32-undoc-iq-rx/SHEET.md) | ESP32 Undocumented I/Q RX Dump | W2 | R1 | — | `espargos-espsdr`, `c5vrx`, `esp32-sdr-trx`, `esp32sdr`, `esp-sdr-bridge` |
+| [`esp32-undoc-iq-rx`](esp32-undoc-iq-rx/SHEET.md) | ESP32 Undocumented I/Q RX Dump | W2 | R1 | — | `espargos-espsdr`, `c5vrx`, `esp32-sdr-trx`, `esp32sdr`, `esp-sdr-bridge`, `esp32-iq-capture` |
 | [`pmr446`](pmr446/SHEET.md) | PMR446 (EU License-Free UHF) | W2 | R2 | — | `pidrive` |
 | [`rtl-sdr`](rtl-sdr/SHEET.md) | RTL-SDR (RTL2832U Host Stack) | W3 | R2 | — | `pidrive`, `welle-io` |
 | [`sstv-martin-m1`](sstv-martin-m1/SHEET.md) | Martin M1 SSTV Tone Transmit (AF) | W1 | R0 | — | `tinysstv` |

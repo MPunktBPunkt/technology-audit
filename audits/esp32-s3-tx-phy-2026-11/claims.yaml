@@ -1,0 +1,140 @@
+# A-2026-123 claims
+schema_version: 1
+audit_id: A-2026-123
+claims:
+  - id: C-TX-001
+    statement: >
+      ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    environment: lab
+    scope:
+      board: ESP32-S3 .88
+      contract: TX-002
+    notes: Upstream FACT in esp32-polar-phy-tx; own MEASURED pending Phase 2.
+
+  - id: C-TX-002
+    statement: >
+      ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    environment: lab
+    scope:
+      board: ESP32-S3 .88
+      contract: TX-003
+    notes: Upstream FACT in esp32-wifi-tone-tx; own MEASURED pending Phase 2.
+
+  - id: C-TX-003
+    statement: >
+      ESP32-S3 TX can be verified with an independent ESP32-S3 RX path
+      (CAP16 / SPEC / equivalent).
+    status: HYPOTHESIS
+    environment: lab
+    notes: Requires C-TX-001 or C-TX-002 PASS plus A-2026-121 RX stack.
+
+  - id: C-TX-004
+    statement: >
+      esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism
+      (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    environment: desk
+    related_evidence:
+      - EVID-TX-2026-11-29-DACREG
+      - EVID-TX-2026-11-29-SEQ
+    notes: >
+      WHY: IQTEST/dactrig path is code-separate from polar record TX and Wi-Fi tone keying.
+      EVIDENCE: firmware/protocol/iqtest.h; radio.c iq_fill/iq_play; esp32-iq-tx esp32s3.c PLAY.
+      LIMIT: FACT is mechanism-existence (code), not RF success (see C-TX-005). RF conflict
+      with ESP32SDR remains documented in A121-CONFLICT.md — does not undo this code FACT.
+
+  - id: C-TX-005
+    statement: >
+      The Raw-I/Q playback mechanism actually drives an RF TX path
+      (samples affect radiated / coupled RF, not only register done-bits).
+    status: HYPOTHESIS
+    unknown_reason: conflicting_evidence
+    related_evidence:
+      - EVID-TX-2026-11-29-NCOBIT
+      - EVID-TX-2026-11-29-CONFLICT
+      - EVID-TONE-2026-10-12-003
+    notes: >
+      WHY: Author Phase-A shows sidebands only after NCO bit18 clear; ESP32SDR reported
+      no IQ RF — likely different bring-up, not automatic disproof.
+      EVIDENCE: IQ-TX-PHASE-A.md (upstream); iqtest.py Esp.key; esp32s3.c NCO clears.
+      LIMIT: Not our MEASURED on .88. Done-bit alone ≠ RF.
+
+  - id: C-TX-006
+    statement: >
+      The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples
+      (independent I and Q, not only tone-generator parameters).
+    status: INFERENCE
+    related_evidence:
+      - EVID-TX-2026-11-29-PACK
+    notes: >
+      WHY: Code packs independent I10/Q10; modes CONST/ROTATOR/RAW/LDI+LDQ; iq_tx_load
+      accepts user words (upper12 must be 0).
+      EVIDENCE: radio.c iq_fill; iq_tx.h iq_tx_pack/load.
+      LIMIT: Code acceptance ≠ proven RF fidelity for arbitrary waveforms (needs C-TX-005 Lab).
+
+  - id: C-TX-007
+    statement: >
+      Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: INFERENCE
+    related_evidence:
+      - EVID-TX-2026-11-29-DACREG
+      - EVID-IQ-LAB-S3-ID
+    notes: >
+      WHY: Both primary repos target ESP32-S3 register map; author boards were S3.
+      EVIDENCE: esp32s3.c; iqtest on S3; Stage6 notes.
+      LIMIT: Own .88 TX not MEASURED; Classic d8tx must not transfer.
+
+  - id: C-TX-008
+    statement: >
+      Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    related_evidence:
+      - EVID-TX-2026-11-29-RATE
+    notes: >
+      WHY: bit15 + rom_dac_rate_set encode 40/80; author saw offset halve with rate bit.
+      EVIDENCE: iq_play/Stage6; esp32s3.c rom_dac_rate_set; IQ-TX-PHASE-A rate row.
+      LIMIT: Configured rate ≠ calibrated physical DAC clock; Lab ladder required.
+
+  - id: C-TX-009
+    statement: >
+      Raw-I/Q playback can run reproducibly longer than a single short SRAM burst
+      (continuous / multi-buffer without fatal seam).
+    status: INFERENCE
+    related_evidence:
+      - EVID-TX-2026-11-29-BURST
+      - EVID-TX-2026-11-29-STREAMFAIL
+    notes: >
+      WHY: MCU re-trigger of one preloaded buffer for many ms is coded (iq_play) and
+      author-operated — longer than one 204.8 us shot, but with seam (~337 ns).
+      REJECTED subclaim: continuous *new* sample stream via CPU/GDMA refill while
+      playing (E1/E2 corrupt). Host 80 Msps stream impossible. HW loop bit19 =
+      CONFLICT (hold vs loop) across repos.
+      EVIDENCE: iq_play; DESIGN-IQ-TX.md E1/E2; esp32s3.c BIT(19).
+      LIMIT: Own Lab must classify seam vs HW-loop; not MEASURED on .88.
+
+  - id: C-TX-010
+    statement: >
+      Raw-I/Q TX can transmit a known BLE-1M I/Q test vector
+      (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    notes: Gated on C-TX-005/006/007 PASS. No BLE before minimal IQ RF proof.
+
+  - id: C-TX-011
+    statement: >
+      S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay
+      with payload identical to the TX vector.
+    status: HYPOTHESIS
+    notes: TX-Level 6. Gated on C-TX-010 + A-2026-122 decoder path.
+
+  - id: C-TX-012
+    statement: >
+      The prior "Raw-I/Q-DAC-TX = REJECTED" claim must be corrected
+      (SUPERSEDED/REVISED) based on new evidence.
+    status: UNKNOWN
+    unknown_reason: conflicting_evidence
+    notes: >
+      Decide ONLY at campaign end. Possible outcomes: keep REJECTED for
+      ESP32SDR path; SUPERSEDE with path distinction; REVISE scope.
+      Never silent overwrite of EVID-TONE-2026-10-12-003.

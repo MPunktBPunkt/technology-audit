@@ -18,3 +18,7 @@ audits/**/lab/**/.venv/
 
 # Phase-6 bulk lab dumps (summaries + key captures retained)
 audits/**/_bulk_excluded/
+
+# Shallow desk clones (regenerate from audit upstream_pins)
+audits/**/desk/**
+!audits/**/desk/README.md

@@ -18,6 +18,10 @@ current:
     - EVID-IQ-2026-11-29-TXA
   confirmed:
     -
+      id: C-CAP-002
+      statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
+      supported_by: []
+    -
       id: C-IQ-001
       statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
       supported_by:
@@ -54,10 +58,6 @@ current:
       id: C-IQ-008
       statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
       supported_by: []
-    -
-      id: C-IQ-011
-      statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
-      supported_by: []
   open_points:
     - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
     - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
@@ -71,6 +71,14 @@ current:
     -
       id: null
       statement: FFT parallel zu Demod auf einem Stick
+      status: REJECTED
+    -
+      id: C-CAP-007
+      statement: Continuous lossless 80 MS/s host IQ streaming is required for the tool.
+      status: REJECTED
+    -
+      id: C-CAP-008
+      statement: Uncalibrated tool spectra may be reported as absolute dBm.
       status: REJECTED
     -
       id: C-IQ-009
@@ -98,6 +106,11 @@ current:
       directory: esp32-raw-iq-modem-capture-2026-11
       status: active
       environment: mixed
+    -
+      audit_id: A-2026-124
+      directory: esp32-iq-capture-2026-11
+      status: active
+      environment: lab
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
@@ -105,6 +118,7 @@ current:
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/sdr-spectrum-fft/SHEET.md
+  - audits/esp32-iq-capture-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/pidrive-2026-radio-bt/README.md
   - audits/welle-io-2026-foreign/README.md
@@ -139,6 +153,13 @@ audits:
     environment: mixed
     path: audits/esp32-raw-iq-modem-capture-2026-11
     started: 2026-11-29
+  -
+    audit_id: A-2026-124
+    directory: esp32-iq-capture-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-iq-capture-2026-11
+    started: 2026-11-29
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -159,6 +180,16 @@ evidence_ids:
   - EVID-IQ-LAB-S3
   - EVID-IQ-LAB-S3-SPEC
 facts:
+  -
+    id: C-CAP-002
+    statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
+    status: FACT
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+    environment: lab
   -
     id: C-IQ-001
     statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
@@ -261,7 +292,25 @@ facts:
       transport: native_USB
     audit_id: A-2026-121
     environment: lab
-inferences: []
+inferences:
+  -
+    id: C-CAP-001
+    statement: Existing esp-sdr S3 burst firmware is sufficient as the capture backend for a minimal host IQ tool (no new dump-engine firmware required for v1).
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-004
+    statement: Host FFT of CAP16 yields a useful relative (dBFS) spectrum for lab forensics.
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
 hypotheses:
   -
     statement: "JSON/`<pre>` reicht als UI"
@@ -271,6 +320,33 @@ hypotheses:
     statement: Averaging optional ohne DC/Offset-Bewusstsein
     status: HYPOTHESIS
     source: technologies/sdr-spectrum-fft/SHEET.md
+  -
+    id: C-CAP-003
+    statement: "A minimal C#/.NET client can drive FREQ+CAP16, verify CRC, and persist IQCAP."
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-005
+    statement: IQCAP save/load enables identical offline re-analysis without the ESP32.
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-006
+    statement: The tool can serve as independent RX instrumentation for A-2026-123 IQ-01…05.
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
   -
     id: C-IQ-007
     statement: Espressif originally provided the dump path for factory RF testing via librftest.a adctrig.
@@ -293,6 +369,24 @@ rejected:
     statement: FFT parallel zu Demod auf einem Stick
     status: REJECTED
     source: technologies/sdr-spectrum-fft/SHEET.md
+  -
+    id: C-CAP-007
+    statement: Continuous lossless 80 MS/s host IQ streaming is required for the tool.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-008
+    statement: Uncalibrated tool spectra may be reported as absolute dBm.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
   -
     id: C-IQ-009
     statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.

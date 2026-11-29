@@ -5,7 +5,7 @@ schema: technology-audit.retrieval-index.v1
 generated: 2026-11-29
 model_doc: docs/EVIDENCE-CLAIM-MODEL.md
 audit_index: audits/INDEX.yaml
-bundle_count: 94
+bundle_count: 96
 tech_bundles:
   - airband-am
   - avrcp
@@ -102,6 +102,8 @@ topic_bundles:
   - topic-bmw-bcl-etch-transport
   - topic-usb-msc-nbt-cache
   - topic-audio-boundary-dual-plane
+  - topic-esp32-s3-tx-phy-playback
+  - topic-esp32-iq-capture-viz
 ai_entry:
   - generated/retrieval/index.yaml
   - audits/INDEX.yaml

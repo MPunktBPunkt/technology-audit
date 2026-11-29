@@ -1,0 +1,741 @@
+# GENERATED topic bundle esp32-s3-tx-phy-playback
+# generated: 2026-11-29
+
+topic: esp32-s3-tx-phy-playback
+title: "ESP32-S3 TX PHY & Raw-I/Q Playback"
+question: Welche S3-TX-Contracts sind lab-reproduzierbar — und widerlegt research/iq-tx das bisherige Raw-I/Q-DAC REJECTED?
+generated: 2026-11-29
+current:
+  family: esp32-s3-tx-phy-playback
+  status: partial
+  evidence_maturity: R1
+  strongest_evidence:
+    - EVID-IQ-2026-11-29-001
+    - EVID-IQ-2026-11-29-004
+    - EVID-IQ-2026-11-29-005
+    - EVID-IQ-2026-11-29-006
+    - EVID-IQ-2026-11-29-CONT
+    - EVID-IQ-2026-11-29-REJ-80HOST
+    - EVID-IQ-2026-11-29-IQS
+    - EVID-IQ-2026-11-29-TXA
+  confirmed:
+    -
+      id: C-PHY-008
+      statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
+      supported_by: []
+    -
+      id: C-PHY-009
+      statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
+      supported_by: []
+    -
+      id: C-PHY-010
+      statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+      supported_by: []
+    -
+      id: C-PHY-011
+      statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+      supported_by: []
+    -
+      id: C-PHY-012
+      statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+      supported_by: []
+    -
+      id: C-PHY-013
+      statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
+      supported_by: []
+    -
+      id: C-PHY-014
+      statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+      supported_by: []
+    -
+      id: C-PHY-017
+      statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
+      supported_by: []
+  open_points:
+    - "[C-PHY-004] A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture."
+    - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
+    - "[C-PHY-015] A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet."
+    - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
+    - "[C-IQ-007] Espressif originally provided the dump path for factory RF testing via librftest.a adctrig."
+    - "[C-TX-001] ESP32-S3 Polar PHY TX can be reproduced on lab board .88."
+    - "[C-TX-002] ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88."
+    - "[C-TX-003] ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent)."
+    - "[C-TX-005] The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    - "[C-TX-010] Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse)."
+  next_evidence: "[C-PHY-004] A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture."
+  rejected_highlights:
+    -
+      id: C-IQ-009
+      statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+      status: REJECTED
+    -
+      id: C-IQ-010
+      statement: "The ESPARGOS \"debug path\" is CPU JTAG/GDB debugging."
+      status: REJECTED
+    -
+      id: null
+      statement: Polar-TX = APLL-FM auf anderem Chip
+      status: REJECTED
+    -
+      id: null
+      statement: "Author-Hz/dB = KB-`MEASURED`"
+      status: REJECTED
+    -
+      id: null
+      statement: Raw I/Q TX ist Release-Pfad
+      status: REJECTED
+    -
+      id: null
+      statement: Thermal-Modell board-übertragbar
+      status: REJECTED
+    -
+      id: null
+      statement: Ohne Lizenz Antenne ok
+      status: REJECTED
+    -
+      id: null
+      statement: Phase / DAC replay
+      status: REJECTED
+  transfer_limits:
+    - burst_vs_continuous_iq_streaming
+    - lab_not_field
+    - prior_dac_rejected_conflict_until_own_lab
+    - s3_not_classic_without_register_proof
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-030
+      directory: esp32-sdr-trx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-043
+      directory: esp32sdr-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-121
+      directory: esp32-raw-iq-modem-capture-2026-11
+      status: active
+      environment: mixed
+    -
+      audit_id: A-2026-122
+      directory: esp32-raw-iq-ble-phy-2026-11
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
+  methods:
+    - methods/esp32-modem-dump-capture.md
+    - methods/hw-path-gate.md
+    - methods/kb-cross-check.md
+    - methods/rf-loopback-rds-acceptance.md
+  last_relevant_change: 2026-11-29
+  note: GENERATED snapshot from SoT — not a second truth
+primary:
+  - esp32-polar-phy-tx
+  - esp32-wifi-tone-tx
+  - esp32-undoc-iq-rx
+  - esp32-apll-fm-tx
+applications:
+  - projects/c5vrx/applications/esp32-undoc-iq-rx.md
+  - projects/esp-fm-tx/applications/esp32-apll-fm-tx.md
+  - projects/esp-sdr-bridge/applications/esp32-undoc-iq-rx.md
+  - projects/esp32-iq-capture/applications/esp32-undoc-iq-rx.md
+  - projects/esp32-sdr-trx/applications/esp32-polar-phy-tx.md
+  - projects/esp32-sdr-trx/applications/esp32-undoc-iq-rx.md
+  - projects/esp32sdr/applications/esp32-undoc-iq-rx.md
+  - projects/esp32sdr/applications/esp32-wifi-tone-tx.md
+  - projects/espargos-espsdr/applications/esp32-undoc-iq-rx.md
+audits:
+  -
+    audit_id: A-2026-030
+    directory: esp32-sdr-trx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32-sdr-trx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-043
+    directory: esp32sdr-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32sdr-2026-foreign
+    started: 2026-10-12
+  -
+    audit_id: A-2026-121
+    directory: esp32-raw-iq-modem-capture-2026-11
+    status: active
+    environment: mixed
+    path: audits/esp32-raw-iq-modem-capture-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-122
+    directory: esp32-raw-iq-ble-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-raw-iq-ble-phy-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
+methods:
+  - methods/esp32-modem-dump-capture.md
+  - methods/hw-path-gate.md
+  - methods/kb-cross-check.md
+  - methods/rf-loopback-rds-acceptance.md
+evidence_ids:
+  - EVID-FMRDS-2026-10-13-001
+  - EVID-FMRDS-2026-10-13-003
+  - EVID-FMRDS-2026-10-13-004
+  - EVID-FMRDS-2026-10-13-005
+  - EVID-FMRDS-2026-10-13-008
+  - EVID-FMRDS-2026-10-13-010
+  - EVID-FMRDS-2026-10-13-012
+  - EVID-FMRDS-2026-10-13-022
+  - EVID-FMRDS-2026-10-13-023
+  - EVID-FMRDS-2026-10-13-026
+  - EVID-FMRDS-2026-10-13-027
+  - EVID-FMRDS-2026-10-13-030
+  - EVID-IQ-2026-11-29
+  - EVID-IQ-2026-11-29-001
+  - EVID-IQ-2026-11-29-003
+  - EVID-IQ-2026-11-29-004
+  - EVID-IQ-2026-11-29-005
+  - EVID-IQ-2026-11-29-006
+  - EVID-IQ-2026-11-29-CONT
+  - EVID-IQ-2026-11-29-FFT
+  - EVID-IQ-2026-11-29-IQS
+  - EVID-IQ-2026-11-29-REJ-80HOST
+  - EVID-IQ-2026-11-29-REJ-JTAG
+  - EVID-IQ-2026-11-29-REJ-TUNE
+  - EVID-IQ-2026-11-29-TXA
+  - EVID-IQ-LAB-S3
+  - EVID-IQ-LAB-S3-ID
+  - EVID-IQ-LAB-S3-SPEC
+  - EVID-TONE-2026-10-12-003
+facts:
+  -
+    id: C-PHY-008
+    statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-009
+    statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-010
+    statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-011
+    statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-012
+    statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-013
+    statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-014
+    statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-017
+    statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-IQ-001
+    statement: "ESP32-family chips expose an undocumented on-chip \"dump engine\" that can copy receiver baseband samples into a fixed SRAM aperture for CPU readout, bypassing the fixed-function Wi-Fi/Bluetooth modem datapath."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-001
+      - EVID-IQ-2026-11-29-004
+      - EVID-IQ-2026-11-29-005
+    transfer_limits:
+      - not_yet_lab_measured_on_our_s3
+      - undoc_may_break_across_idf
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-002
+    statement: "On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380 32-bit words; control register 0x60033d5c; lane select 0x60033d90; SRAM owner 0x600c101c."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-004
+    transfer_limits:
+      - addresses_chip_specific
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-003
+    statement: "Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-006
+    transfer_limits:
+      - lab_bitexact_validation_pending
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-004
+    statement: "\"Continuous capture\" keeps the dump engine writing a ring while spectra are computed; only a fraction of samples enter FFT windows. It is not a lossless full-rate I/Q stream to the host over USB Serial/JTAG."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-CONT
+      - EVID-IQ-2026-11-29-REJ-80HOST
+    transfer_limits:
+      - s31_parlio_stream_is_separate_path
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-005
+    statement: "S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-IQS
+    transfer_limits:
+      - requires_native_usb
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-006
+    statement: Public ESPARGOS esp-sdr implements RX only; any TX capability claims are withheld from public firmware (category A = RX-only).
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-TXA
+    transfer_limits:
+      - category_B_C_D_separate
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-IQ-008
+    statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: "esp-sdr@3ab3b65"
+      transport: UART_2Mbaud
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-IQ-011
+    statement: "On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0)."
+    status: FACT
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: "esp-sdr@3ab3b65"
+      transport: native_USB
+    audit_id: A-2026-121
+    environment: lab
+  -
+    id: C-TX-004
+    statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: desk
+inferences:
+  -
+    id: C-PHY-001
+    statement: For ESP-SDR I/Q there exists a reusable open-source PHY path that can produce BLE 1M packet evidence with only an adapter (no greenfield demodulator).
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-002
+    statement: A-2026-121 S3 CAP16 artefacts are compatible with at least one existing PHY input format after a documented normalizer.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-003
+    statement: BLE 1M GFSK can be demodulated offline from ESP-SDR I/Q.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-006
+    statement: Snapshot CAP capture is sufficient for at least one complete BLE 1M packet decode.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-007
+    statement: Shipped continuous IQS / esp-sdr-bridge rates (≤250 kS/s) are insufficient for BLE 1M (1 Msps symbols) without a higher-rate continuous path.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+unknowns:
+  -
+    id: C-PHY-004
+    statement: A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-005
+    statement: Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: UNKNOWN
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-015
+    statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-016
+    statement: The decoded real-RF BLE-1M payload matches independently known ground truth.
+    status: UNKNOWN
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-IQ-007
+    statement: Espressif originally provided the dump path for factory RF testing via librftest.a adctrig.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-003
+    transfer_limits:
+      - needs_independent_idf_blob_audit
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: UNKNOWN
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
+rejected:
+  -
+    id: C-IQ-009
+    statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-TUNE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-IQ-010
+    statement: "The ESPARGOS \"debug path\" is CPU JTAG/GDB debugging."
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-JTAG
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    statement: Polar-TX = APLL-FM auf anderem Chip
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: "Author-Hz/dB = KB-`MEASURED`"
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Raw I/Q TX ist Release-Pfad
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Thermal-Modell board-übertragbar
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Ohne Lizenz Antenne ok
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Phase / DAC replay
+    status: REJECTED
+    source: technologies/esp32-wifi-tone-tx/SHEET.md
+  -
+    statement: Tone-TX = polar PHY TX
+    status: REJECTED
+    source: technologies/esp32-wifi-tone-tx/SHEET.md
+  -
+    statement: DAC-Replay auf S3 strahlt I/Q
+    status: REJECTED
+    source: technologies/esp32-wifi-tone-tx/SHEET.md
+  -
+    statement: GFSK = echte Gauss-Formung
+    status: REJECTED
+    source: technologies/esp32-wifi-tone-tx/SHEET.md
+  -
+    statement: „ESP32 kann SDR“ gilt für alle Targets gleich
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: S3-80 Msps ohne FPGA = Universal-Node
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Undokumentiert = stabiler Vendor-Contract
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: TX öffentlich in ESPARGOS-Firmware
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Tutorial/AI-Code ersetzt Messung
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-CAP-007
+    statement: Continuous lossless 80 MS/s host IQ streaming is required for the tool.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-008
+    statement: Uncalibrated tool spectra may be reported as absolute dBm.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    statement: APLL-Äquivalent
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: „ESP32 kann FM“ gilt für alle ESP32-Serien
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: "Alexxdal `#error`-Text „S2 hat kein APLL“"
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: ESP32-S3 erbt APLL-FM automatisch
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Antenne am GPIO = harmlos
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Spektrum ist „sauberes FM“
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: GPIO0 immer ideal
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: RDS = Text an den Sender
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+transfer_limits:
+  - burst_vs_continuous_iq_streaming
+  - lab_not_field
+  - prior_dac_rejected_conflict_until_own_lab
+  - s3_not_classic_without_register_proof
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED from docs/retrieval-topics.yaml + SoT — do not hand-edit

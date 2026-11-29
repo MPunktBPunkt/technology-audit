@@ -18,34 +18,11 @@ current:
     - EVID-FMRDS-2026-10-13-022
   confirmed:
     -
-      id: null
-      statement: Referenz für APLL
-      supported_by: []
-    -
-      id: null
-      statement: "Lock-Fenster; `o_div`/`sdm*`"
-      supported_by: []
-    -
-      id: null
-      statement: Träger im UKW-nahen Bereich
-      supported_by: []
-    -
-      id: null
-      statement: Pin-Mux Routing
-      supported_by: []
-    -
-      id: null
-      statement: GPIO0 oder GPIO16 (projektabhängig)
-      supported_by: []
-    -
-      id: null
-      statement: APLL vorhanden
-      supported_by: []
-    -
-      id: null
-      statement: I2S teilt APLL-Ausgang oft ÷2
+      id: C-TX-004
+      statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
       supported_by: []
   open_points:
+    - "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     - "[UNKNOWN] Pegel, Spurious"
     - "[UNKNOWN] Pi-DMA-Exit-Risiko existiert identisch am ESP"
     - "Welche max. Clock-Out-Frequenz erreicht ein **ESP32-S3**-Pad messbar? (E-0/E-1; LCD-PCLK-Kandidat aus Forum)"
@@ -55,7 +32,7 @@ current:
     - "G-MPX-0, G-IC-1 und G-LIC-1 als nächste Desk-Gates."
     - "Lab/Field bleiben `UNKNOWN`."
     - Keine Folgedatei oder Shared-Navigation wurde in dieser Kampagne geändert.
-  next_evidence: "[UNKNOWN] Pegel, Spurious"
+  next_evidence: "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
   rejected_highlights:
     -
       id: null
@@ -122,16 +99,23 @@ current:
       directory: tinysstv-2026-foreign
       status: active
       environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
   methods:
+    - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
     - methods/kb-cross-check.md
     - methods/rf-loopback-rds-acceptance.md
-  last_relevant_change: 2026-10-25
+  last_relevant_change: 2026-11-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-apll-fm-tx/SHEET.md
   - audits/esp-fm-rds-node-2026-foreign/README.md
   - audits/esp-fm-tx-2026-foreign/README.md
+  - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/pi-fm-tx-2026-foreign/README.md
   - audits/pidrive-2026-radio-bt/README.md
@@ -188,7 +172,15 @@ audits:
     environment: lab
     path: audits/tinysstv-2026-foreign
     started: 2026-10-25
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
 methods:
+  - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
   - methods/kb-cross-check.md
   - methods/rf-loopback-rds-acceptance.md
@@ -205,6 +197,8 @@ evidence_ids:
   - EVID-FMRDS-2026-10-13-026
   - EVID-FMRDS-2026-10-13-027
   - EVID-FMRDS-2026-10-13-030
+  - EVID-IQ-LAB-S3-ID
+  - EVID-TONE-2026-10-12-003
 facts:
   -
     statement: Referenz für APLL
@@ -234,6 +228,16 @@ facts:
     statement: I2S teilt APLL-Ausgang oft ÷2
     status: FACT
     source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-004
+    statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: desk
 inferences:
   -
     statement: LEDC als drop-in 32 MHz/UKW-Clock auf S3
@@ -243,11 +247,104 @@ inferences:
     statement: Naive APLL-Search = genaue Audio-/Trägerfreq
     status: INFERENCE
     source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
 hypotheses:
   -
     statement: Clock-Tree-Ausgang ist der einzige UKW-Kandidat auf S3
     status: HYPOTHESIS
     source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
 unknowns:
   -
     statement: "Pegel, Spurious"
@@ -257,6 +354,15 @@ unknowns:
     statement: Pi-DMA-Exit-Risiko existiert identisch am ESP
     status: UNKNOWN
     source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: UNKNOWN
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: conflicting_evidence
+    audit_id: A-2026-123
 rejected:
   -
     statement: APLL-Äquivalent

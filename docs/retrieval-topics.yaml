@@ -91,3 +91,34 @@ topics:
       - post_play_4004_not_default_audio
       - audible_not_observed_in_b3
       - dual_plane_required
+
+  - id: esp32-s3-tx-phy-playback
+    title: ESP32-S3 TX PHY & Raw-I/Q Playback
+    question: "Welche S3-TX-Contracts sind lab-reproduzierbar — und widerlegt research/iq-tx das bisherige Raw-I/Q-DAC REJECTED?"
+    technologies: [esp32-polar-phy-tx, esp32-wifi-tone-tx, esp32-undoc-iq-rx, esp32-apll-fm-tx]
+    audits:
+      - esp32-s3-tx-phy-2026-11
+      - esp32-raw-iq-modem-capture-2026-11
+      - esp32-raw-iq-ble-phy-2026-11
+      - esp32-sdr-trx-2026-foreign
+      - esp32sdr-2026-foreign
+    transfer_limits:
+      - lab_not_field
+      - s3_not_classic_without_register_proof
+      - prior_dac_rejected_conflict_until_own_lab
+      - burst_vs_continuous_iq_streaming
+
+  - id: esp32-iq-capture-viz
+    title: ESP32-S3 IQ Capture & RF Visualization Tool
+    question: "Wie wenig Software brauchen wir, um den S3 CAP16-Pfad als eigenes HF-Messfrontend (Spectrum/Waterfall/IQCAP) zu nutzen?"
+    technologies: [esp32-undoc-iq-rx, sdr-spectrum-fft]
+    audits:
+      - esp32-iq-capture-2026-11
+      - esp32-raw-iq-modem-capture-2026-11
+      - esp32-raw-iq-ble-phy-2026-11
+      - esp32-s3-tx-phy-2026-11
+    transfer_limits:
+      - burst_not_continuous_80msps_host
+      - relative_dbfs_not_dbm
+      - lab_not_field
+      - no_ble_decoder_in_v1
