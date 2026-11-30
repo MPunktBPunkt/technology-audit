@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "esp32_c6": "NOT_PRESENT",
+  "esp32_h2": "NOT_PRESENT",
+  "notes": "No Espressif native USB 303a VID observed. ACM*=CH340 1a86:55d3; USB0=CP2104 SoftAP path.",
+  "ports": {
+    "/dev/ttyACM0": {
+      "exists": true,
+      "idProduct": "55d3",
+      "idVendor": "1a86",
+      "product": "USB Single Serial",
+      "serial": "54CE026242",
+      "manufacturer": "Linux 7.0.14-14-pve xhci-hcd"
+    },
+    "/dev/ttyACM1": {
+      "exists": true,
+      "err": "Command '['udevadm', 'info', '-a', '-n', '/dev/ttyACM1']' returned non-zero exit status 1."
+    },
+    "/dev/ttyACM2": {
+      "exists": true,
+      "idProduct": "55d3",
+      "idVendor": "1a86",
+      "product": "USB Single Serial",
+      "serial": "54CE025095",
+      "manufacturer": "GenesysLogic"
+    },
+    "/dev/ttyUSB0": {
+      "exists": true,
+      "idProduct": "ea60",
+      "idVendor": "10c4",
+      "manufacturer": "Silicon Labs",
+      "product": "CP2104 USB to UART Bridge Controller",
+      "serial": "0258691B"
+    }
+  },
+  "conclusion": "HARDWARE-EVIDENCE for C6/H2 sniffer RX = unavailable this session"
+}
