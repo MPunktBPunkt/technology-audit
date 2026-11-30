@@ -58,4 +58,28 @@ claims:
     status: FACT
     related_evidence:
       - EVID-AN-P14-ARCH
-    notes: Aligns with Phase 12/13 UNKNOWN absolute RF/dBm.
+      - EVID-AN-P15-CORE
+    notes: Aligns with Phase 12/13 / A-127 C-RX-010; Phase-15 Analyzer enforces UNKNOWN abs RF.
+
+  - id: C-AN-007
+    statement: >
+      Phase-15 Analyzer Core applies a shared Capture model to both IQCAP files and
+      live SerialLab CAP16 bursts, with an A-127-derived trust gate (±5 MHz BB;
+      RMS≥170 → spectrum_trust false) separating capture existence from trusted
+      spectral frequency measurement.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P15-CORE
+      - EVID-AN-P15-LIVE
+    notes: >
+      ESP32.esp-iq host/analyzer + phase15 evidence; references A-2026-127 C-RX-005/007
+      without re-declaring those claims as new physics.
+
+  - id: C-AN-008
+    statement: >
+      A live CAP16 capture on .88 can be analyzed, frozen, and exported as IQCAP with
+      bit-exact payload roundtrip through the Phase-15 Analyzer path.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P15-LIVE
+    notes: docs/evidence/phase15/live/LIVE-SUMMARY.json + live_freeze.iqcap

@@ -19,12 +19,16 @@ Specify how CAP16/IQCAP/GFSK/BLE FACT stacks become an extensible software-defin
 - `docs/PHASE14-TRIGGER-ARCHITECTURE.md`
 - `docs/PHASE14-DATA-MODEL.md`
 - `docs/PHASE14-ROADMAP.md`
+- `docs/PHASE15-LIVE-IQ-ANALYZER.md`
 - `docs/evidence/phase14/`
-- `host/analyzer-web/` (V0 validation UI)
+- `docs/evidence/phase15/`
+- `host/analyzer/` (Capture / Trust / Analyzer Core)
+- `host/analyzer-web/` (Live + offline UI)
 
 ## Related audits
 
-A-2026-121 … A-2026-125 (capture, BLE PHY, TX, IQCAP plan, esp-iq module).
+A-2026-121 … A-2026-125 (capture, BLE PHY, TX, IQCAP plan, esp-iq module).  
+A-2026-127 (trusted span / saturation — referenced by Phase-15 trust gate).
 
 ## Follow-on capability chain
 
