@@ -1,0 +1,87 @@
+IEEE 802.15.4 Low-Rate Wireless PAN	IEEE 802.15.4	wpan	T	T	T
+IEEE 802.15.4 Low-Rate Wireless PAN non-ASK PHY	IEEE 802.15.4 non-ASK PHY	wpan-nonask-phy	T	T	T
+IEEE 802.15.4 Low-Rate Wireless PAN TAP	IEEE 802.15.4 TAP	wpan-tap	T	T	T
+ZigBee SCoP	SCoP	scop	T	T	T
+ZBOSS Network Coprocessor product	ZB NCP	zbncp	T	T	T
+Zigbee TLV	ZB TLV	zbee_tlv	T	T	T
+ZigBee Direct	ZBD	zbd	T	T	T
+ZBOSS IEEE 802.15.4 dump	ZBOSS dump	wpan-zboss	T	T	T
+ZigBee ZCL Alarms	ZCL Alarms	zbee_zcl_general.alarms	T	T	T
+ZigBee ZCL Analog Input Basic	ZCL Analog Input Basic	zbee_zcl_general.analog.input.basic	T	T	T
+ZigBee ZCL Analog Output Basic	ZCL Analog Output Basic	zbee_zcl_general.analog.output.basic	T	T	T
+ZigBee ZCL Analog Value Basic	ZCL Analog Value Basic	zbee_zcl_general.analog.value.basic	T	T	T
+ZigBee ZCL Appliance Control	ZCL Appliance Control	zbee_zcl_general.applctrl	T	T	T
+ZigBee ZCL Appliance Events & Alert	ZCL Appliance Events & Alert	zbee_zcl_ha.applevtalt	T	T	T
+ZigBee ZCL Appliance Identification	ZCL Appliance Identification	zbee_zcl_ha.applident	T	T	T
+ZigBee ZCL Appliance Statistics	ZCL Appliance Statistics	zbee_zcl_ha.applstats	T	T	T
+ZigBee ZCL Ballast Configuration	ZCL Ballast Configuration	zbee_zcl_lighting.ballast_ctrl	T	T	T
+ZigBee ZCL Basic	ZCL Basic	zbee_zcl_general.basic	T	T	T
+ZigBee ZCL Binary Input Basic	ZCL Binary Input Basic	zbee_zcl_general.binary_input_basic	T	T	T
+ZigBee ZCL Binary Output Basic	ZCL Binary Output Basic	zbee_zcl_general.binary_output_basic	T	T	T
+ZigBee ZCL Binary Value Basic	ZCL Binary Value Basic	zbee_zcl_general.binary_value_basic	T	T	T
+ZigBee ZCL Calendar	ZCL Calendar	zbee_zcl_se.calendar	T	T	T
+ZigBee ZCL Color Control	ZCL Color Control	zbee_zcl_lighting.color_ctrl	T	T	T
+ZigBee ZCL Commissioning	ZCL Commissioning	zbee_zcl_general.commissioning	T	T	T
+ZigBee ZCL Daily Schedule	ZCL Daily Schedule	zbee_zcl_se.daily_schedule	T	T	T
+ZigBee ZCL Dehumidification Control	ZCL Dehumidification Control	zbee_zcl_hvac.dehum_ctrl	T	T	T
+ZigBee ZCL Device Management	ZCL Device Management	zbee_zcl_se.dm	T	T	T
+ZigBee ZCL Device Temperature Configuration	ZCL Device Temperature Configuration	zbee_zcl_general.device_temperature_config	T	T	T
+ZigBee ZCL DLRC	ZCL DLRC	zbee_zcl_se.drlc	T	T	T
+ZigBee ZCL Door Lock	ZCL Door Lock	zbee_zcl_closures.door_lock	T	T	T
+ZigBee ZCL Electrical Measurement	ZCL Electrical Measurement	zbee_zcl_meas_sensing.elecmes	T	T	T
+ZigBee ZCL Energy Management	ZCL Energy Management	zbee_zcl_se.em	T	T	T
+ZigBee ZCL Events	ZCL Events	zbee_zcl_se.events	T	T	T
+ZigBee ZCL Fan Control	ZCL Fan Control	zbee_zcl_hvac.fan_ctrl	T	T	T
+ZigBee ZCL Flow Meas.	ZCL Flow Meas.	zbee_zcl_meas_sensing.flowmeas	T	T	T
+ZigBee ZCL Green Power	ZCL Green Power	zbee_zcl_general.gp	T	T	T
+ZigBee ZCL Groups	ZCL Groups	zbee_zcl_general.groups	T	T	T
+ZigBee ZCL IAS ACE	ZCL IAS ACE	zbee_zcl_ias.ace	T	T	T
+ZigBee ZCL IAS WD	ZCL IAS WD	zbee_zcl_ias.wd	T	T	T
+ZigBee ZCL IAS Zone	ZCL IAS Zone	zbee_zcl_ias.zone	T	T	T
+ZigBee ZCL Identify	ZCL Identify	zbee_zcl_general.identify	T	T	T
+ZigBee ZCL Illuminance Level Sensing	ZCL Illuminance Level Sensing	zbee_zcl_meas_sensing.illumlevelsen	T	T	T
+ZigBee ZCL Illuminance Meas.	ZCL Illuminance Meas.	zbee_zcl_meas_sensing.illummeas	T	T	T
+ZigBee ZCL Keep-Alive	ZCL Keep-Alive	zbee_zcl_se.keep_alive	T	T	T
+ZigBee ZCL Key Establishment	ZCL Key Establishment	zbee_zcl_se.ke	T	T	T
+ZigBee ZCL Level Control	ZCL Level Control	zbee_zcl_general.level_control	T	T	T
+ZigBee ZCL MDU Pairing	ZCL MDU Pairing	zbee_zcl_se.mdu_pairing	T	T	T
+ZigBee ZCL Messaging	ZCL Messaging	zbee_zcl_se.msg	T	T	T
+ZigBee ZCL Meter Identification	ZCL Meter Identification	zbee_zcl_ha.metidt	T	T	T
+ZigBee ZCL Metering	ZCL Metering	zbee_zcl_se.met	T	T	T
+ZigBee ZCL Multistate Input Basic	ZCL Multistate Input Basic	zbee_zcl_general.multistate.input.basic	T	T	T
+ZigBee ZCL Multistate Output Basic	ZCL Multistate Output Basic	zbee_zcl_general.multistate.output.basic	T	T	T
+ZigBee ZCL Multistate Value Basic	ZCL Multistate Value Basic	zbee_zcl_general.multistate.value.basic	T	T	T
+ZigBee ZCL Occupancy Sensing	ZCL Occupancy Sensing	zbee_zcl_meas_sensing.occsen	T	T	T
+ZigBee ZCL OnOff	ZCL OnOff	zbee_zcl_general.onoff	T	T	T
+ZigBee ZCL OnOff Switch Configuration	ZCL OnOff Switch Configuration	zbee_zcl_general.onoff.switch.configuration	T	T	T
+ZigBee ZCL OTA	ZCL OTA	zbee_zcl_general.ota	T	T	T
+ZigBee ZCL Partition	ZCL Partition	zbee_zcl_general.part	T	T	T
+ZigBee ZCL Poll Control	ZCL Poll Control	zbee_zcl_general.poll	T	T	T
+ZigBee ZCL Power Configuration	ZCL Power Configuration	zbee_zcl_general.power_config	T	T	T
+ZigBee ZCL Power Profile	ZCL Power Profile	zbee_zcl_general.pwrprof	T	T	T
+ZigBee ZCL Prepayment	ZCL Prepayment	zbee_zcl_se.pp	T	T	T
+ZigBee ZCL Pressure Meas.	ZCL Pressure Meas.	zbee_zcl_meas_sensing.pressmeas	T	T	T
+ZigBee ZCL Price	ZCL Price	zbee_zcl_se.price	T	T	T
+ZigBee ZCL Pump Configuration and Control	ZCL Pump Configuration and Control	zbee_zcl_hvac.pump_config_ctrl	T	T	T
+ZigBee ZCL Rel. Humidity Meas.	ZCL Relative Humidity Meas.	zbee_zcl_meas_sensing.relhummeas	T	T	T
+ZigBee ZCL RSSI Location	ZCL RSSI Location	zbee_zcl_general.rssi_location	T	T	T
+ZigBee ZCL Scenes	ZCL Scenes	zbee_zcl_general.scenes	T	T	T
+ZigBee ZCL Shade Configuration	ZCL Shade Configuration	zbee_zcl_closures.shade_config	T	T	T
+ZigBee ZCL Sub-Ghz	ZCL Sub-Ghz	zbee_zcl_se.sub_ghz	T	T	T
+ZigBee ZCL Temperature Meas.	ZCL Temperature Meas.	zbee_zcl_meas_sensing.tempmeas	T	T	T
+ZigBee ZCL Thermostat	ZCL Thermostat	zbee_zcl_hvac.thermostat	T	T	T
+ZigBee ZCL Thermostat User Interface Configuration	ZCL Thermostat User Interface Configuration	zbee_zcl_hvac.thermo_ui_config	T	T	T
+ZigBee ZCL Time	ZCL Time	zbee_zcl_general.time	T	T	T
+ZigBee ZCL Touchlink	ZCL Touchlink	zbee_zcl_general.touchlink	T	T	T
+ZigBee ZCL Tunneling	ZCL Tunneling	zbee_zcl_se.tun	T	T	T
+ZigBee ZCL Window Covering	ZCL Window Covering	zbee_zcl_closures.window_covering	T	T	T
+ZigBee Encapsulation Protocol	ZEP	zep	T	T	T
+ZigBee Network Layer	ZigBee	zbee_nwk	T	T	T
+ZigBee Application Framework	ZigBee APF	zbee_apf	T	T	T
+ZigBee Application Support Layer	ZigBee APS	zbee_aps	T	T	T
+ZigBee Beacon	ZigBee Beacon	zbee_beacon	T	T	T
+ZigBee Green Power Profile	ZigBee Green Power	zbee_nwk_gp	T	T	T
+ZigBee IE	ZigBee IE	zbee_ie	T	T	T
+ZigBee IP Beacon	ZigBee IP Beacon	zbip_beacon	T	T	T
+ZigBee Cluster Library	ZigBee ZCL	zbee_zcl	T	T	T
+ZigBee Device Profile	ZigBee ZDP	zbee_zdp	T	T	T
