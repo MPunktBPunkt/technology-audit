@@ -1,0 +1,46 @@
+schema_version: 1
+audit_id: A-2026-130
+claims:
+  - id: C-AMB-001
+    statement: >
+      Controlled lab BLE 1M GFSK TX→CAP16 decode to CRC-valid PDU/payload remains FACT
+      (Phase 12/13); this audit does not reopen that path.
+    status: FACT
+    related_evidence: [EVID-PHY-P12-E2E, EVID-PHY-P13-BLIND-CONTROLLED]
+  - id: C-AMB-002
+    statement: >
+      Unknown ambient BLE advertising full reconstruction (AA→CRC→payload) from CAP16
+      alone is not demonstrated; C-PHY-022 remains HYPOTHESIS.
+    status: HYPOTHESIS
+    related_evidence: [EVID-PHY-P13-AMBIENT, EVID-AMB-A130-LAB]
+  - id: C-AMB-003
+    statement: >
+      In the A-130 ambient multi-tune session (140 CAP16 @ 16 MS/s), ≥84% of captures
+      met the RMS≥170 saturation gate, making spectral/packet analysis unreliable.
+    status: FACT
+    related_evidence: [EVID-AMB-A130-LAB]
+  - id: C-AMB-004
+    statement: >
+      The controlled→ambient BLE gap is not primarily caused by A-127 trusted analysis
+      span (±5 MHz): BLE 1M channel bandwidth is ~1 MHz, well inside that window.
+    status: INFERENCE
+    related_evidence: [EVID-RX-A127-VERDICT, EVID-AMB-A130-LAB]
+  - id: C-AMB-005
+    statement: >
+      Dominant ambient gap drivers are AGC/saturation, lack of hardware pretrigger,
+      unknown timing/CFO/collisions, and search cost for whitening/CRCInit — not missing
+      digital Nyquist bandwidth.
+    status: INFERENCE
+    related_evidence: [EVID-AMB-A130-LAB, EVID-PHY-P13-HOLDCAP, EVID-PHY-P13-AMBIENT]
+  - id: C-AMB-006
+    statement: >
+      Ambient BLE decode is as reliable as controlled BLE decode on ESP-IQ CAP16.
+    status: REJECTED
+    related_evidence: [EVID-PHY-P12-E2E, EVID-PHY-P13-AMBIENT, EVID-AMB-A130-LAB]
+  - id: C-AMB-007
+    statement: >
+      “BLE decoding stays near-LO” means the Analyzer/decoder assumes the packet energy
+      lies near the tuned LO inside the trusted relative span — not that absolute RF Hz
+      is calibrated.
+    status: FACT
+    related_evidence: [EVID-RX-A127-VERDICT, EVID-AN-P14-ARCH]
