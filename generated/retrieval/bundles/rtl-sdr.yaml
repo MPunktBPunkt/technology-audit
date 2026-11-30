@@ -5,10 +5,38 @@ topic: rtl-sdr
 generated: 2026-11-30
 current:
   family: rtl-sdr
-  status: UNKNOWN
+  status: partial
   evidence_maturity: R0
   strongest_evidence: []
-  confirmed: []
+  confirmed:
+    -
+      id: C-RFCHAR-001
+      statement: "Known CW IQ10 waveforms at Fs=40 MS/s can be loaded on .89 NCO-IQ-TX and observed via .88 CAP16 (rate_code=6, LO label 2404 MHz) with per-point relative peak frequency and quality metrics; absolute RF Hz remains UNKNOWN."
+      supported_by: []
+    -
+      id: C-RFCHAR-002
+      statement: Linear regression f_RX ≈ a·f_TX + b on unsaturated non-near-DC CW points is ESTIMATED characterization only and must not be applied as a silent frequency correction; residuals remain evidence.
+      supported_by: []
+    -
+      id: C-RFCHAR-003
+      statement: CAP16 rate_code=6 (16 MS/s) digital BB is ±8 MHz; requested CW offsets of ±10/15/20 MHz are out of that Nyquist span and were not claimed as measured at this rate.
+      supported_by: []
+    -
+      id: C-RFCHAR-004
+      statement: Dual-tone IQ generation and detection are implemented; live detection is intermittent under HOLD/CAP alignment and must be reported without fabricating IMD products from noise.
+      supported_by: []
+    -
+      id: C-RFCHAR-005
+      statement: A deterministic RRC-shaped 16-QAM known waveform can be transmitted and recovered into separated Raw IQ / Symbol Scatter / Equalized views with ESTIMATED EVM-like metrics; this is not WLAN OFDM demodulation.
+      supported_by: []
+    -
+      id: C-RFCHAR-006
+      statement: RTL2832U is present on USB in the lab host but userspace open failed in the Phase-17B session (usb_open error); RTL is an independent qualitative receiver candidate only — not a calibrated frequency/power reference; antenna LIMITED.
+      supported_by: []
+    -
+      id: C-RFCHAR-007
+      statement: "Offline Q=+sin vs Q=-sin CW packing reverses observed baseband peak sign on synthetic CAP16-decoded IQ, documenting IQ sense for the packing convention."
+      supported_by: []
   open_points:
     - UNKNOWN
   next_evidence: UNKNOWN
@@ -41,6 +69,10 @@ current:
       id: null
       statement: Jeder USB-SDR erbt denselben Lock/Gain-Contract
       status: REJECTED
+    -
+      id: C-RFCHAR-008
+      statement: Absolute dBm and calibrated absolute RF Hz are REJECTED as claims for this characterization campaign.
+      status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
   audits:
@@ -59,12 +91,18 @@ current:
       directory: welle-io-2026-foreign
       status: active
       environment: lab
+    -
+      audit_id: A-2026-133
+      directory: esp32-rf-iq-characterization-2026-11
+      status: evidence
+      environment: mixed
   methods:
     - methods/hw-path-gate.md
   last_relevant_change: 2026-10-11
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/rtl-sdr/SHEET.md
+  - audits/esp32-rf-iq-characterization-2026-11/README.md
   - audits/espargos-espsdr-2026-foreign/README.md
   - audits/pidrive-2026-radio-bt/README.md
   - audits/welle-io-2026-foreign/README.md
@@ -100,10 +138,80 @@ audits:
     environment: lab
     path: audits/welle-io-2026-foreign
     started: 2026-10-11
+  -
+    audit_id: A-2026-133
+    directory: esp32-rf-iq-characterization-2026-11
+    status: evidence
+    environment: mixed
+    path: audits/esp32-rf-iq-characterization-2026-11
+    started: ""
 methods:
   - methods/hw-path-gate.md
 evidence_ids: []
-facts: []
+facts:
+  -
+    id: C-RFCHAR-001
+    statement: "Known CW IQ10 waveforms at Fs=40 MS/s can be loaded on .89 NCO-IQ-TX and observed via .88 CAP16 (rate_code=6, LO label 2404 MHz) with per-point relative peak frequency and quality metrics; absolute RF Hz remains UNKNOWN."
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-002
+    statement: Linear regression f_RX ≈ a·f_TX + b on unsaturated non-near-DC CW points is ESTIMATED characterization only and must not be applied as a silent frequency correction; residuals remain evidence.
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-003
+    statement: CAP16 rate_code=6 (16 MS/s) digital BB is ±8 MHz; requested CW offsets of ±10/15/20 MHz are out of that Nyquist span and were not claimed as measured at this rate.
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-004
+    statement: Dual-tone IQ generation and detection are implemented; live detection is intermittent under HOLD/CAP alignment and must be reported without fabricating IMD products from noise.
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-005
+    statement: A deterministic RRC-shaped 16-QAM known waveform can be transmitted and recovered into separated Raw IQ / Symbol Scatter / Equalized views with ESTIMATED EVM-like metrics; this is not WLAN OFDM demodulation.
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-006
+    statement: RTL2832U is present on USB in the lab host but userspace open failed in the Phase-17B session (usb_open error); RTL is an independent qualitative receiver candidate only — not a calibrated frequency/power reference; antenna LIMITED.
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
+  -
+    id: C-RFCHAR-007
+    statement: "Offline Q=+sin vs Q=-sin CW packing reverses observed baseband peak sign on synthetic CAP16-decoded IQ, documenting IQ sense for the packing convention."
+    status: FACT
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
 inferences: []
 hypotheses:
   -
@@ -140,6 +248,15 @@ rejected:
     statement: Jeder USB-SDR erbt denselben Lock/Gain-Contract
     status: REJECTED
     source: technologies/rtl-sdr/SHEET.md
+  -
+    id: C-RFCHAR-008
+    statement: Absolute dBm and calibrated absolute RF Hz are REJECTED as claims for this characterization campaign.
+    status: REJECTED
+    source: audits/esp32-rf-iq-characterization-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-133
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

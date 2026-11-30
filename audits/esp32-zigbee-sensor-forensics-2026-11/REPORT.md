@@ -225,4 +225,7 @@ Battery temp/humidity or occupancy using standard ZCL clusters (Wireshark alread
 
 ## 15. Next dependency
 
-**A-2026-133 — Real Zigbee Sensor Capture Proof** (hardware-gated).
+**A-2026-134 — Real Zigbee Sensor Capture Proof** (hardware-gated).
+
+Note: **A-2026-133** was assigned to Phase-17B RF/IQ Characterization
+(`esp32-rf-iq-characterization-2026-11`), not Zigbee capture proof.
