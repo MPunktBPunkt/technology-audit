@@ -23,3 +23,7 @@ Empirically characterize TX `.89` → RF → RX `.88` CAP16 → Analyzer using k
 ## Related
 
 A-2026-121…127 (capture/RX/TX facts). A-2026-126 analyzer architecture. A-2026-128 remains TX capability audit (ID not reused).
+
+## Addendum 2026-11-30
+
+RTL LXC passthrough + PPM **27** + qualitative CW compare PASS + TX Grenzfrequenzen ≈±15 MHz BB: see `ADDENDUM-RTL-PPM-GRENZ.md` and product `docs/evidence/phase17b/rtl/`.
