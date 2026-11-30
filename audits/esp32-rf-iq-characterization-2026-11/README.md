@@ -31,3 +31,7 @@ RTL LXC passthrough + PPM **27** + qualitative CW compare PASS + TX Grenzfrequen
 ## Addendum 2026-11-30 (CW RF amplitude)
 
 Relative CW amplitude vs TX carrier labels 2412–2472 MHz (+ experimental 250 MHz coarse grid): `ADDENDUM-CW-RF-AMPLITUDE.md` · product `docs/PHASE17B-CW-RF-AMPLITUDE-RESPONSE.md`.
+
+## Addendum 2026-11-30 (freq-limit verify)
+
+Cross-check BB vs RF vs trust vs RTL PLL against A-127/128/133: `ADDENDUM-FREQ-LIMITS-VERIFY.md`.
