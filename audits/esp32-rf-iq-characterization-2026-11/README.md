@@ -1,0 +1,25 @@
+# A-2026-133 — ESP32 RF/IQ Characterization (Known-Waveform Foundation)
+
+```yaml
+audit_id: A-2026-133
+title: ESP32 RF/IQ path characterization via known IQ waveforms
+status: evidence
+product_repo: ESP32.esp-iq
+date: 2026-11-30
+```
+
+## Purpose
+
+Empirically characterize TX `.89` → RF → RX `.88` CAP16 → Analyzer using known CW / dual-tone / 16-QAM IQ waveforms, with optional RTL-SDR qualitative comparison. Does **not** claim absolute RF calibration, dBm, continuous streaming, or WLAN/BLE decode.
+
+## SoT in product repo
+
+- `docs/PHASE17B-RF-IQ-CHARACTERIZATION.md`
+- `docs/evidence/phase17b/`
+- `host/analyzer/waveforms/`
+- `host/analyzer/vsa_known.py`
+- `host/analyzer/rtl_compare.py`
+
+## Related
+
+A-2026-121…127 (capture/RX/TX facts). A-2026-126 analyzer architecture. A-2026-128 remains TX capability audit (ID not reused).
