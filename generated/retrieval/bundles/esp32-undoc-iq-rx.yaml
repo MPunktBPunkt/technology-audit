@@ -57,9 +57,9 @@ current:
     - "[C-IQMOD-039] Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6."
     - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
+    - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
     - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
-    - Welche Dump-Register bleiben über IDF-Versionen stabil?
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -147,10 +147,15 @@ current:
       directory: esp32-esp-iq-2026-11
       status: active
       environment: desk
+    -
+      audit_id: A-2026-127
+      directory: esp32-rx-capability-2026-11
+      status: closed
+      environment: lab
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-11-29
+  last_relevant_change: 2026-11-30
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
@@ -160,6 +165,7 @@ source_of_truth:
   - audits/esp32-iq-capture-2026-11/README.md
   - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
+  - audits/esp32-rx-capability-2026-11/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/esp32sdr-2026-foreign/README.md
@@ -249,6 +255,13 @@ audits:
     environment: desk
     path: audits/esp32-esp-iq-2026-11
     started: 2026-11-29
+  -
+    audit_id: A-2026-127
+    directory: esp32-rx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-rx-capability-2026-11
+    started: 2026-11-30
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -723,6 +736,15 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-122
   -
+    id: C-RX-013
+    statement: "Upstream esp-sdr documents an S3 analog RX bandwidth control curve of approximately 13–69 MHz two-sided noise width; esp-iq CAP16 currently leaves LPF in PHY AUTO, so the effective −3 dB width on lab .88 is not MEASURED here."
+    status: INFERENCE
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
     id: C-TX-006
     statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
     status: INFERENCE
@@ -926,6 +948,15 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-122
   -
+    id: C-RX-010
+    statement: Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference.
+    status: UNKNOWN
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-127
+  -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     status: REVISED
@@ -1013,6 +1044,33 @@ rejected:
     unknown_reason: null
     audit_id: A-2026-121
     environment: desk
+  -
+    id: C-RX-009
+    statement: Continuous lossless ~80 MS/s host IQ streaming is not available on the current esp-iq CAP16/IQTX path and is not required for trusted-span analysis.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-011
+    statement: Full digital Nyquist (±40 MHz at 80 MS/s) is the trusted analysis span for ESP-IQ CAP16.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-012
+    statement: "On A-127 NCO clean-amp lab (amp 120), tones at ±18 MHz did not meet mapping trust gates (clean frames present but peak ≠ commanded tone)."
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

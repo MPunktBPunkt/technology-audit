@@ -39,3 +39,5 @@ A-2026-127…130 ──► A-2026-131 Measurement Model ──► Phase 14 Analy
 ```
 
 Prep prompt: [`artifacts/prompts/pilot-prep-esp-iq-capability-chain-20261130.md`](../../artifacts/prompts/pilot-prep-esp-iq-capability-chain-20261130.md).
+
+**A-2026-127 status:** closed (PARTIAL) — trusted analysis span **±5 MHz** relative BB; see [`../esp32-rx-capability-2026-11/`](../esp32-rx-capability-2026-11/).
