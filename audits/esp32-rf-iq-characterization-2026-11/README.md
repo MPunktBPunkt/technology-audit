@@ -27,3 +27,7 @@ A-2026-121…127 (capture/RX/TX facts). A-2026-126 analyzer architecture. A-2026
 ## Addendum 2026-11-30
 
 RTL LXC passthrough + PPM **27** + qualitative CW compare PASS + TX Grenzfrequenzen ≈±15 MHz BB: see `ADDENDUM-RTL-PPM-GRENZ.md` and product `docs/evidence/phase17b/rtl/`.
+
+## Addendum 2026-11-30 (CW RF amplitude)
+
+Relative CW amplitude vs TX carrier labels 2412–2472 MHz (+ experimental 250 MHz coarse grid): `ADDENDUM-CW-RF-AMPLITUDE.md` · product `docs/PHASE17B-CW-RF-AMPLITUDE-RESPONSE.md`.
