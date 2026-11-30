@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-undoc-iq-rx
-# generated: 2026-11-29
+# generated: 2026-11-30
 
 topic: esp32-undoc-iq-rx
-generated: 2026-11-29
+generated: 2026-11-30
 current:
   family: esp32-undoc-iq-rx
   status: partial
@@ -57,9 +57,9 @@ current:
     - "[C-IQMOD-039] Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6."
     - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
-    - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
-    - "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
+    - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
+    - Welche Dump-Register bleiben über IDF-Versionen stabil?
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -270,6 +270,7 @@ evidence_ids:
   - EVID-IQ-LAB-S3-ID
   - EVID-IQ-LAB-S3-SPEC
   - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
 facts:
   -
     statement: I/Q oder Diagnose-Samples
@@ -731,15 +732,6 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
   -
-    id: C-TX-007
-    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
-    status: INFERENCE
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-  -
     id: C-TX-008
     statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
     status: INFERENCE
@@ -749,8 +741,8 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
   -
-    id: C-TX-009
-    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
     status: INFERENCE
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
@@ -813,8 +805,8 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-122
   -
-    id: C-PHY-015
-    statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    id: C-PHY-022
+    statement: An unknown real BLE advertising packet can be fully reconstructed from a CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→ valid CRC→payload) without decoder knowledge of the original payload.
     status: HYPOTHESIS
     source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
     supported_by: []
@@ -843,35 +835,6 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-123
     environment: lab
-  -
-    id: C-TX-002
-    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-003
-    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-005
-    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: conflicting_evidence
-    audit_id: A-2026-123
   -
     id: C-TX-010
     statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
@@ -963,22 +926,13 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-122
   -
-    id: C-PHY-016
-    statement: The decoded real-RF BLE-1M payload matches independently known ground truth.
-    status: UNKNOWN
-    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-122
-  -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
-    status: UNKNOWN
+    status: REVISED
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
-    unknown_reason: conflicting_evidence
+    unknown_reason: null
     audit_id: A-2026-123
 rejected:
   -

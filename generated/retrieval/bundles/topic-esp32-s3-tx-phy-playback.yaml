@@ -1,10 +1,10 @@
 # GENERATED topic bundle esp32-s3-tx-phy-playback
-# generated: 2026-11-29
+# generated: 2026-11-30
 
 topic: esp32-s3-tx-phy-playback
 title: "ESP32-S3 TX PHY & Raw-I/Q Playback"
 question: Welche S3-TX-Contracts sind lab-reproduzierbar — und widerlegt research/iq-tx das bisherige Raw-I/Q-DAC REJECTED?
-generated: 2026-11-29
+generated: 2026-11-30
 current:
   family: esp32-s3-tx-phy-playback
   status: partial
@@ -48,20 +48,20 @@ current:
       statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
       supported_by: []
     -
-      id: C-PHY-017
-      statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
+      id: C-PHY-015
+      statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
       supported_by: []
   open_points:
     - "[C-PHY-004] A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
-    - "[C-PHY-015] A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet."
-    - "[C-PHY-016] The decoded real-RF BLE-1M payload matches independently known ground truth."
+    - "[C-PHY-022] An unknown real BLE advertising packet can be fully reconstructed from a CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→ valid CRC→payload) without decoder knowledge of the original payload."
     - "[C-IQ-007] Espressif originally provided the dump path for factory RF testing via librftest.a adctrig."
     - "[C-TX-001] ESP32-S3 Polar PHY TX can be reproduced on lab board .88."
-    - "[C-TX-002] ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88."
-    - "[C-TX-003] ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent)."
-    - "[C-TX-005] The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
     - "[C-TX-010] Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse)."
+    - "[C-TX-011] S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector."
+    - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
+    - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
+    - "RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)"
   next_evidence: "[C-PHY-004] A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture."
   rejected_highlights:
     -
@@ -221,6 +221,7 @@ evidence_ids:
   - EVID-IQ-LAB-S3-ID
   - EVID-IQ-LAB-S3-SPEC
   - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
 facts:
   -
     id: C-PHY-008
@@ -286,8 +287,62 @@ facts:
     unknown_reason: null
     audit_id: A-2026-122
   -
+    id: C-PHY-015
+    statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-016
+    statement: The decoded real-RF BLE-1M payload matches independently known ground truth.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
     id: C-PHY-017
     statement: "On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase, CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover a CRC-valid BLE 1M PDU using the Phase-5 demod core."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-018
+    statement: "A known BLE 1M ADV bitstream modulated to GFSK IQ10, transmitted on the characterized .89 Raw-IQ path (NCO-clear), and captured on .88 CAP16 can be reconstructed end-to-end to Access Address 0x8E89BED6, PDU, valid CRC, and payload."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-019
+    statement: At least two distinct known BLE 1M payloads are reproducibly recovered with valid CRC from independent .88 CAP16 captures of .89 Raw-IQ GFSK TX.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-020
+    statement: "From controlled .88 CAP16 captures of .89 BLE-1M GFSK TX, advertising whitening channel and CRCInit can be uniquely determined by protocol-allowed search over channels {37,38,39} and CRCInit candidates including 0x555555 plus negatives, without supplying expected payload or CRC to the decoder."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-021
+    statement: "On the controlled BLE-1M HOLD→CAP16 path, single-shot (no energy-retry) trials separate empty_capture, aa_miss, aa_hit_crc_fail, and crc_pass; empty captures are common and are not classified as automatic TX failures."
     status: FACT
     source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
     supported_by: []
@@ -397,6 +452,26 @@ facts:
     audit_id: A-2026-121
     environment: lab
   -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
     id: C-TX-004
     statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
     status: FACT
@@ -406,6 +481,78 @@ facts:
     unknown_reason: null
     audit_id: A-2026-123
     environment: desk
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-014
+    statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-015
+    statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-016
+    statement: The verified IQ→RF burst path remains reproducible after MCU hard reset (RTS) and after STOP→TX / multi-burst / NCO toggle / IQ change on the same boot.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-017
+    statement: "On the verified research/iq-tx + NCO-clear path, a host-generated BLE 1M GFSK IQ10 buffer (modulation entirely in IQ; NCO cleared not used as FM) produces RF bursts that an independent .88 CAP16 observer sees as GFSK-like frequency modulation (not CW-only)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-018
+    statement: "On the BLE-1M GFSK IQ10 HOLD→independent CAP16 path, single-shot trials (no energy-based CAP retries) yield a high empty-capture rate while HOLD UART completion still reports play activity — empty CAP is a distinct failure class from AA-miss or CRC-fail."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
 inferences:
   -
     id: C-PHY-001
@@ -462,15 +609,6 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
   -
-    id: C-TX-007
-    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
-    status: INFERENCE
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-  -
     id: C-TX-008
     statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
     status: INFERENCE
@@ -480,8 +618,8 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
   -
-    id: C-TX-009
-    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
     status: INFERENCE
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
@@ -508,18 +646,9 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-122
   -
-    id: C-PHY-015
-    statement: A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    id: C-PHY-022
+    statement: An unknown real BLE advertising packet can be fully reconstructed from a CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→ valid CRC→payload) without decoder knowledge of the original payload.
     status: HYPOTHESIS
-    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-122
-  -
-    id: C-PHY-016
-    statement: The decoded real-RF BLE-1M payload matches independently known ground truth.
-    status: UNKNOWN
     source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
@@ -548,35 +677,6 @@ unknowns:
     audit_id: A-2026-123
     environment: lab
   -
-    id: C-TX-002
-    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-003
-    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-005
-    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: conflicting_evidence
-    audit_id: A-2026-123
-  -
     id: C-TX-010
     statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
     status: HYPOTHESIS
@@ -597,11 +697,11 @@ unknowns:
   -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
-    status: UNKNOWN
+    status: REVISED
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
-    unknown_reason: conflicting_evidence
+    unknown_reason: null
     audit_id: A-2026-123
 rejected:
   -

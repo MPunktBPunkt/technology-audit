@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-wifi-tone-tx
-# generated: 2026-11-29
+# generated: 2026-11-30
 
 topic: esp32-wifi-tone-tx
-generated: 2026-11-29
+generated: 2026-11-30
 current:
   family: esp32-wifi-tone-tx
   status: partial
@@ -10,18 +10,46 @@ current:
   strongest_evidence:
     - EVID-IQ-LAB-S3-ID
     - EVID-TONE-2026-10-12-003
+    - EVID-TX-2026-11-29-RXREADY
   confirmed:
+    -
+      id: C-TX-002
+      statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+      supported_by: []
+    -
+      id: C-TX-003
+      statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+      supported_by: []
     -
       id: C-TX-004
       statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
       supported_by: []
+    -
+      id: C-TX-005
+      statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+      supported_by: []
+    -
+      id: C-TX-007
+      statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+      supported_by: []
+    -
+      id: C-TX-009
+      statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+      supported_by: []
+    -
+      id: C-TX-014
+      statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+      supported_by: []
+    -
+      id: C-TX-015
+      statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+      supported_by: []
   open_points:
-    - "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     - "[UNKNOWN] —"
     - "[UNKNOWN] Alle ESP32-Serien gleich"
     - Tone-API Stabilität über IDF/PHY-Rev?
     - Übertragbarkeit C5/S31?
-  next_evidence: "[C-TX-012] The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+  next_evidence: "[UNKNOWN] —"
   rejected_highlights:
     -
       id: null
@@ -91,6 +119,7 @@ methods:
 evidence_ids:
   - EVID-IQ-LAB-S3-ID
   - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
 facts:
   -
     statement: CW carrier on Wi-Fi channel
@@ -109,6 +138,26 @@ facts:
     status: FACT
     source: technologies/esp32-wifi-tone-tx/SHEET.md
   -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
     id: C-TX-004
     statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
     status: FACT
@@ -118,15 +167,10 @@ facts:
     unknown_reason: null
     audit_id: A-2026-123
     environment: desk
-inferences:
   -
-    statement: "0 % BER board-to-board = Produktqualität"
-    status: INFERENCE
-    source: technologies/esp32-wifi-tone-tx/SHEET.md
-  -
-    id: C-TX-006
-    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
-    status: INFERENCE
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: FACT
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
@@ -135,6 +179,74 @@ inferences:
   -
     id: C-TX-007
     statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-014
+    statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-015
+    statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-016
+    statement: The verified IQ→RF burst path remains reproducible after MCU hard reset (RTS) and after STOP→TX / multi-burst / NCO toggle / IQ change on the same boot.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-017
+    statement: "On the verified research/iq-tx + NCO-clear path, a host-generated BLE 1M GFSK IQ10 buffer (modulation entirely in IQ; NCO cleared not used as FM) produces RF bursts that an independent .88 CAP16 observer sees as GFSK-like frequency modulation (not CW-only)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-018
+    statement: "On the BLE-1M GFSK IQ10 HOLD→independent CAP16 path, single-shot trials (no energy-based CAP retries) yield a high empty-capture rate while HOLD UART completion still reports play activity — empty CAP is a distinct failure class from AA-miss or CRC-fail."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+inferences:
+  -
+    statement: "0 % BER board-to-board = Produktqualität"
+    status: INFERENCE
+    source: technologies/esp32-wifi-tone-tx/SHEET.md
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
     status: INFERENCE
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
@@ -151,8 +263,8 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-123
   -
-    id: C-TX-009
-    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (continuous / multi-buffer without fatal seam).
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
     status: INFERENCE
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
@@ -170,35 +282,6 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-123
     environment: lab
-  -
-    id: C-TX-002
-    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-003
-    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-123
-    environment: lab
-  -
-    id: C-TX-005
-    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
-    status: HYPOTHESIS
-    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: conflicting_evidence
-    audit_id: A-2026-123
   -
     id: C-TX-010
     statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
@@ -229,11 +312,11 @@ unknowns:
   -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
-    status: UNKNOWN
+    status: REVISED
     source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
     supported_by: []
     transfer_limits: []
-    unknown_reason: conflicting_evidence
+    unknown_reason: null
     audit_id: A-2026-123
 rejected:
   -
