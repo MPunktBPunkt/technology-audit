@@ -1,0 +1,150 @@
+# A-2026-127 claims — Effective RX Analysis Bandwidth
+schema_version: 1
+audit_id: A-2026-127
+claims:
+  - id: C-RX-001
+    statement: >
+      ESP32-S3 CAP16 in esp-iq / esp-sdr@3ab3b65 supports nominal sample rates
+      80 MS/s (rate code 0), 40 MS/s (1), and 16 MS/s (6) via hardware dump-clock
+      selectors (no software resampling).
+    status: FACT
+    scope: "chip=esp32s3; fw=esp-iq 0.3.0; pin=esp-sdr@3ab3b65"
+    related_evidence: [EVID-RX-CODE-RATES, EVID-IQ-LAB-S3-CAP]
+    interpretation: Nominal Fs for bandwidth math.
+    limitations: Actual achievable rate on a given board is assumed from code+prior lab timing.
+
+  - id: C-RX-002
+    statement: >
+      For complex CAP16 captures, digital capture bandwidth equals ±Fs/2
+      (±40 MHz at 80 MS/s, ±20 MHz at 40 MS/s, ±8 MHz at 16 MS/s).
+    status: FACT
+    scope: "math + Nyquist; not a trust claim"
+    related_evidence: [EVID-RX-CODE-RATES, EVID-RX-P4-AXIS]
+    interpretation: Upper bound on instantaneous spectral span in the digital domain.
+    limitations: Analog LPF and artefacts reduce usable/trusted span below this.
+
+  - id: C-RX-003
+    statement: >
+      Relative baseband frequency mapping for Wi-Fi Tone TX channel offsets obeys
+      f_bb ≈ (TX_MHz − RX_MHz) × 1e6 with measured peak error 0 Hz on clean captures
+      at offsets −30, −20, −10, and +20 MHz (RX 2442 MHz, CAP16 80 MS/s).
+    status: FACT
+    scope: "relative BB; TXTONE grid; Phase 7; abs RF UNKNOWN"
+    related_evidence: [EVID-RX-P7-CWMAP]
+    interpretation: Observed spectral span (location) includes at least −30…+20 MHz.
+    limitations: Matched 0 MHz contaminated; amplitude not uniform; not trusted-span alone.
+
+  - id: C-RX-004
+    statement: >
+      Relative baseband mapping for NCO-clear Raw-IQ TX tones at 0.5–5 MHz locks
+      with mean error ≈ −2.93 kHz (σ ≈ 5.22 kHz) on CAP16 80 MS/s, linear fit R² ≈ 0.999995.
+    status: FACT
+    scope: "Phase 10; TX=RX=2412; relative BB"
+    related_evidence: [EVID-RX-P10-NCO]
+    interpretation: Core quantitative mapping for trusted-span gate.
+    limitations: Absolute RF Hz UNKNOWN; amp anomalies documented in Phase 10.
+
+  - id: C-RX-005
+    statement: >
+      Trusted analysis span for the current ESP-IQ CAP16 Analyzer path is ±5 MHz
+      relative baseband (10 MHz total) on clean frames (RMS < 170), with mapping
+      |error| within 50 kHz and typical image rejection ≥ 20 dB.
+    status: FACT
+    scope: "Analyzer trust; relative BB; boards .88/.89 lab; not abs RF"
+    related_evidence: [EVID-RX-P10-NCO, EVID-RX-A127-CLEAN, EVID-RX-A127-VERDICT]
+    interpretation: Core answer to the audit Leitfrage for practical analysis trust.
+    limitations: >
+      Does not imply energy outside ±5 MHz is invisible; CW location FACT extends
+      further (C-RX-003) but without equal trust elevation.
+
+  - id: C-RX-006
+    statement: >
+      Matched TX≈RX (near-DC) CAP16 captures are contaminated for precise frequency
+      mapping and must not be used alone to claim trusted span at 0 Hz offset.
+    status: FACT
+    scope: "Phase 7 CW-03 matched row; Phase 4 DC cases"
+    related_evidence: [EVID-RX-P7-CWMAP, EVID-RX-P4-DC]
+    interpretation: Exclude near-DC from trusted mapping claims.
+    limitations: DC spike still always present to some degree.
+
+  - id: C-RX-007
+    statement: >
+      CAP16 frames with complex RMS ≥ 170 indicate clip/AGC latch and produce
+      unreliable spectral peaks; they are excluded from trusted analysis.
+    status: FACT
+    scope: "Phase 7 saturation note; A-127 lab"
+    related_evidence: [EVID-RX-P7-CWMAP, EVID-RX-A127-CLEAN]
+    interpretation: Usable measurement span requires clean-frame gate.
+    limitations: Threshold inherited from Phase-7 methodology; not a physics constant.
+
+  - id: C-RX-008
+    statement: >
+      Increasing CAP16 sample count (4096 → 8192 → 16380) at fixed Fs improves
+      FFT resolution / duration but does not increase instantaneous frequency span.
+    status: FACT
+    scope: "Phase 7 length check; BUFFER-SAMPLING math"
+    related_evidence: [EVID-RX-P7-LENGTH, EVID-RX-CODE-RATES]
+    interpretation: time-domain length ≠ instantaneous span.
+    limitations: Longer captures may still help protocol decode timing, not BW.
+
+  - id: C-RX-009
+    statement: >
+      Continuous lossless ~80 MS/s host IQ streaming is not available on the
+      current esp-iq CAP16/IQTX path and is not required for trusted-span analysis.
+    status: REJECTED
+    scope: "host continuous stream claim"
+    related_evidence: [EVID-IQ-2026-11-29-REJ-80HOST, EVID-AN-P14-ARCH]
+    interpretation: Burst-native Analyzer remains correct architecture.
+    limitations: Separate S31/streaming paths out of scope.
+
+  - id: C-RX-010
+    statement: >
+      Absolute RF carrier frequency in Hz and absolute power in dBm are not
+      established for CAP16 on lab .88 without an external calibrated reference.
+    status: UNKNOWN
+    scope: "calibration"
+    related_evidence: [EVID-RX-P7-CWMAP, EVID-RX-P10-NCO, EVID-AN-P14-ARCH]
+    unknown_reason: no_calibrated_rf_reference
+    interpretation: Analyzer must not present abs Hz/dBm as truth.
+    limitations: Relative BB mapping remains FACT.
+
+  - id: C-RX-011
+    statement: >
+      Full digital Nyquist (±40 MHz at 80 MS/s) is the trusted analysis span
+      for ESP-IQ CAP16.
+    status: REJECTED
+    scope: "equating Nyquist with trust"
+    related_evidence: [EVID-RX-A127-CLEAN, EVID-RX-A127-VERDICT, EVID-RX-P7-CWMAP]
+    interpretation: ±18 MHz NCO mapping failed this session; amplitude/IRR not proven to edge.
+    limitations: Energy may still appear near edges; trust ≠ visibility.
+
+  - id: C-RX-012
+    statement: >
+      On A-127 NCO clean-amp lab (amp 120), tones at ±18 MHz did not meet mapping
+      trust gates (clean frames present but peak ≠ commanded tone).
+    status: REJECTED
+    scope: "A-127 session; NCO RATE40; ±18 MHz trust"
+    related_evidence: [EVID-RX-A127-CLEAN]
+    interpretation: Negative evidence against expanding trusted span to ±18 MHz via NCO.
+    limitations: Different TX (TXTONE) still maps −30 MHz location (C-RX-003).
+
+  - id: C-RX-013
+    statement: >
+      Upstream esp-sdr documents an S3 analog RX bandwidth control curve of
+      approximately 13–69 MHz two-sided noise width; esp-iq CAP16 currently leaves
+      LPF in PHY AUTO, so the effective −3 dB width on lab .88 is not MEASURED here.
+    status: INFERENCE
+    scope: "upstream curve FACT; .88 effective UNKNOWN→INFERENCE only for existence of LPF"
+    related_evidence: [EVID-RX-UPSTREAM-LPF]
+    interpretation: Analog front-end can bound usable span below digital Nyquist.
+    limitations: Need LPF?/BANDWIDTH lab on .88 for MEASURED effective BW.
+
+  - id: C-RX-014
+    statement: >
+      Image rejection on clean NCO tone captures is typically about 25–45 dB
+      (relative mirrored-bin metric), not a calibrated IRR instrument reading.
+    status: FACT
+    scope: "relative metric; Phase 7/10/A-127"
+    related_evidence: [EVID-RX-P7-CWMAP, EVID-RX-P10-NCO, EVID-RX-A127-CLEAN]
+    interpretation: Used as trust gate (≥20 dB) not as datasheet IRR.
+    limitations: Ambient energy at −f can inflate/deflate metric.

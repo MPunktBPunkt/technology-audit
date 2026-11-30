@@ -1,0 +1,82 @@
+{
+  "audit_id": "A-2026-127",
+  "date": "2026-11-30",
+  "hardware": {
+    "rx": ".88 esp-iq 0.3.0 MAC 68:b6:b3:29:33:9c SerialLab /dev/ttyACM0",
+    "tx_nco": ".89 nco_iq_tx 0.1.0-phase9 /dev/ttyACM2 @2Mbaud",
+    "softap": "classic ESP32 softap-rf-source /dev/ttyUSB0",
+    "fw_pin": "ESPARGOS/esp-sdr@3ab3b65",
+    "esp_iq_commit": "ac53c91"
+  },
+  "layers": {
+    "nominal_sample_rate_hz": {
+      "rate0": 80000000.0,
+      "rate1": 40000000.0,
+      "rate6": 16000000.0,
+      "status": "FACT"
+    },
+    "digital_capture_bandwidth_hz": {
+      "rate0_pm": 40000000.0,
+      "rate1_pm": 20000000.0,
+      "rate6_pm": 8000000.0,
+      "status": "FACT_math",
+      "note": "complex Fs \u2192 \u00b1Fs/2"
+    },
+    "observed_spectral_span": {
+      "phase7_cw_txtone_bb_mhz": [
+        -30,
+        -20,
+        -10,
+        20
+      ],
+      "phase7_mapping_error_hz": 0,
+      "phase10_nco_mhz": [
+        0.5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "phase10_error_mean_hz": -2929.7,
+      "a127_nco_clean_lock_mhz": [
+        -1.0,
+        5.0,
+        10.0,
+        12.0,
+        15.0
+      ],
+      "status": "FACT_relative_BB"
+    },
+    "usable_measurement_span": {
+      "exclude": "RMS>=170 AGC latch/saturation",
+      "near_dc": "matched TX=RX contaminated (Phase7)",
+      "status": "FACT_limits"
+    },
+    "trusted_analysis_span": {
+      "core_pm_mhz": 5,
+      "core_total_mhz": 10,
+      "core_status": "FACT",
+      "core_basis": [
+        "Phase10 NCO 0.5-5 MHz lock",
+        "A-127 amp120 clean locks at +5/+10/+12/+15 and -1",
+        "IRR typically >=20 dB on clean frames",
+        "|error| within 50 kHz tol"
+      ],
+      "extended_cw_mapping_mhz": {
+        "min": -30,
+        "max": 20,
+        "status": "FACT_location_only",
+        "basis": "Phase7 CW-03",
+        "not": "uniform amplitude/IRR trust"
+      },
+      "rejected_as_trusted": [
+        "full \u00b140 MHz Nyquist",
+        "\u00b118 MHz NCO this session",
+        "absolute RF Hz",
+        "dBm"
+      ],
+      "statement": "trusted analysis span = \u00b15 MHz (relative BB, clean frames); observed CW mapping location span = \u221230\u2026+20 MHz (not equal to trusted)"
+    }
+  }
+}

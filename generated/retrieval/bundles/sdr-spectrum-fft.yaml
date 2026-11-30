@@ -59,10 +59,11 @@ current:
       statement: "Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65 delivers reproducible CRC-valid CAP16 modem-dump samples over UART (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with the documented (I,-Q) int8 packing."
       supported_by: []
   open_points:
+    - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
     - "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
     - esp-web-sdr / Soapy / eSpDR / C5VRX Deep-Dive Pins
     - "RF↔BT Advertising Korrelation → **A-2026-122** [`esp32-raw-iq-ble-phy-2026-11`](../esp32-raw-iq-ble-phy-2026-11/)"
-  next_evidence: "`librftest.a` / `adctrig` in gepinntem IDF verifizieren (nicht nur ESPARGOS-Doku)"
+  next_evidence: "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
   rejected_highlights:
     -
       id: null
@@ -119,15 +120,21 @@ current:
       directory: esp32-iq-capture-2026-11
       status: active
       environment: lab
+    -
+      audit_id: A-2026-127
+      directory: esp32-rx-capability-2026-11
+      status: closed
+      environment: lab
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-11-29
+  last_relevant_change: 2026-11-30
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/sdr-spectrum-fft/SHEET.md
   - audits/esp32-iq-capture-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
+  - audits/esp32-rx-capability-2026-11/README.md
   - audits/pidrive-2026-radio-bt/README.md
   - audits/welle-io-2026-foreign/README.md
 primary:
@@ -168,6 +175,13 @@ audits:
     environment: lab
     path: audits/esp32-iq-capture-2026-11
     started: 2026-11-29
+  -
+    audit_id: A-2026-127
+    directory: esp32-rx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-rx-capability-2026-11
+    started: 2026-11-30
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -300,6 +314,87 @@ facts:
       transport: native_USB
     audit_id: A-2026-121
     environment: lab
+  -
+    id: C-RX-001
+    statement: "ESP32-S3 CAP16 in esp-iq / esp-sdr@3ab3b65 supports nominal sample rates 80 MS/s (rate code 0), 40 MS/s (1), and 16 MS/s (6) via hardware dump-clock selectors (no software resampling)."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-002
+    statement: "For complex CAP16 captures, digital capture bandwidth equals ±Fs/2 (±40 MHz at 80 MS/s, ±20 MHz at 40 MS/s, ±8 MHz at 16 MS/s)."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-003
+    statement: "Relative baseband frequency mapping for Wi-Fi Tone TX channel offsets obeys f_bb ≈ (TX_MHz − RX_MHz) × 1e6 with measured peak error 0 Hz on clean captures at offsets −30, −20, −10, and +20 MHz (RX 2442 MHz, CAP16 80 MS/s)."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-004
+    statement: "Relative baseband mapping for NCO-clear Raw-IQ TX tones at 0.5–5 MHz locks with mean error ≈ −2.93 kHz (σ ≈ 5.22 kHz) on CAP16 80 MS/s, linear fit R² ≈ 0.999995."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-005
+    statement: "Trusted analysis span for the current ESP-IQ CAP16 Analyzer path is ±5 MHz relative baseband (10 MHz total) on clean frames (RMS < 170), with mapping |error| within 50 kHz and typical image rejection ≥ 20 dB."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-006
+    statement: Matched TX≈RX (near-DC) CAP16 captures are contaminated for precise frequency mapping and must not be used alone to claim trusted span at 0 Hz offset.
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-007
+    statement: CAP16 frames with complex RMS ≥ 170 indicate clip/AGC latch and produce unreliable spectral peaks; they are excluded from trusted analysis.
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-008
+    statement: Increasing CAP16 sample count (4096 → 8192 → 16380) at fixed Fs improves FFT resolution / duration but does not increase instantaneous frequency span.
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-014
+    statement: "Image rejection on clean NCO tone captures is typically about 25–45 dB (relative mirrored-bin metric), not a calibrated IRR instrument reading."
+    status: FACT
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
 inferences:
   -
     id: C-CAP-001
@@ -328,6 +423,15 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-124
+  -
+    id: C-RX-013
+    statement: "Upstream esp-sdr documents an S3 analog RX bandwidth control curve of approximately 13–69 MHz two-sided noise width; esp-iq CAP16 currently leaves LPF in PHY AUTO, so the effective −3 dB width on lab .88 is not MEASURED here."
+    status: INFERENCE
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
 hypotheses:
   -
     statement: "JSON/`<pre>` reicht als UI"
@@ -376,7 +480,16 @@ hypotheses:
     unknown_reason: null
     audit_id: A-2026-121
     environment: desk
-unknowns: []
+unknowns:
+  -
+    id: C-RX-010
+    statement: Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference.
+    status: UNKNOWN
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-127
 rejected:
   -
     statement: Ein Spektrum-Endpunkt für alle Bänder
@@ -444,6 +557,33 @@ rejected:
     unknown_reason: null
     audit_id: A-2026-121
     environment: desk
+  -
+    id: C-RX-009
+    statement: Continuous lossless ~80 MS/s host IQ streaming is not available on the current esp-iq CAP16/IQTX path and is not required for trusted-span analysis.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-011
+    statement: Full digital Nyquist (±40 MHz at 80 MS/s) is the trusted analysis span for ESP-IQ CAP16.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-012
+    statement: "On A-127 NCO clean-amp lab (amp 120), tones at ±18 MHz did not meet mapping trust gates (clean frames present but peak ≠ commanded tone)."
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

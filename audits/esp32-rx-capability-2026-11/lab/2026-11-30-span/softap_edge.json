@@ -1,0 +1,66 @@
+{
+  "suite": "a127_softap_edge",
+  "rx_mhz": 2442,
+  "rows": [
+    {
+      "tx_ch": 1,
+      "tx_mhz": 2412,
+      "expected_bb_hz": -30000000.0,
+      "off_rms": 8.048467682189573,
+      "on_rms": 179.60512242138307,
+      "off_peak": 5996093.75,
+      "on_peak": 29296.875,
+      "off_sat": false,
+      "on_sat": true,
+      "delta_rms": 171.5566547391935
+    },
+    {
+      "tx_ch": 3,
+      "tx_mhz": 2422,
+      "expected_bb_hz": -20000000.0,
+      "off_rms": 179.60512242138307,
+      "on_rms": 179.60512242138307,
+      "off_peak": 29296.875,
+      "on_peak": 29296.875,
+      "off_sat": true,
+      "on_sat": true,
+      "delta_rms": 0.0
+    },
+    {
+      "tx_ch": 6,
+      "tx_mhz": 2437,
+      "expected_bb_hz": -5000000.0,
+      "off_rms": 179.60512242138307,
+      "on_rms": 179.60512242138307,
+      "off_peak": 29296.875,
+      "on_peak": 29296.875,
+      "off_sat": true,
+      "on_sat": true,
+      "delta_rms": 0.0
+    },
+    {
+      "tx_ch": 11,
+      "tx_mhz": 2462,
+      "expected_bb_hz": 20000000.0,
+      "off_rms": 27.727472732663987,
+      "on_rms": 179.60512242138307,
+      "off_peak": -5673828.125,
+      "on_peak": 29296.875,
+      "off_sat": false,
+      "on_sat": true,
+      "delta_rms": 151.8776496887191
+    },
+    {
+      "tx_ch": 13,
+      "tx_mhz": 2472,
+      "expected_bb_hz": 30000000.0,
+      "off_rms": 179.60512242138307,
+      "on_rms": 179.60512242138307,
+      "off_peak": 29296.875,
+      "on_peak": 29296.875,
+      "off_sat": true,
+      "on_sat": true,
+      "delta_rms": 0.0
+    }
+  ]
+}
