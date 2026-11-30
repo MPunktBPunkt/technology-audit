@@ -83,3 +83,43 @@ claims:
     related_evidence:
       - EVID-AN-P15-LIVE
     notes: docs/evidence/phase15/live/LIVE-SUMMARY.json + live_freeze.iqcap
+
+  - id: C-AN-009
+    statement: >
+      Phase-16 TriggerEngine evaluates POWER/BAND/PEAK/IQ conditions on Capture IQ
+      independently of the Web UI and records trigger_sample plus trigger_parameters
+      on each Event.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+      - EVID-AN-P16-LIVE
+    notes: host/analyzer/trigger/; docs/PHASE16-TRIGGER-AND-RF-FORENSICS.md
+
+  - id: C-AN-010
+    statement: >
+      Pretrigger/posttrigger in Phase 16 are configurable software sample marks inside
+      a CAP16/IQCAP window; a hardware on-chip pretrigger ring to host remains
+      UNKNOWN/not proven (extends C-AN-005, does not claim continuous SDR).
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+    notes: PrePostConfig.strategy=software_mark_within_cap16_window
+
+  - id: C-AN-011
+    statement: >
+      A successful trigger does not imply measurement trust; saturated Events
+      (RMS≥170 per A-127) are retained for forensics with spectrum_trust=false.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+      - EVID-AN-P16-LIVE
+    notes: References A-2026-127 saturation rule; does not re-declare RX physics.
+
+  - id: C-AN-012
+    statement: >
+      Controlled .89 NCO tone → .88 CAP16 → TriggerEngine produces Band/Peak Events
+      with Event→IQCAP forensic export; multiple Events per Capture are supported.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-LIVE
+    notes: docs/evidence/phase16/live/CONTROLLED-RF-TRIGGER.json
