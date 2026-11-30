@@ -10,7 +10,7 @@ Date: 2026-11-30
 | A-2026-128 TX | PARTIAL | YES | `esp32-tx-capability-2026-11/REPORT.md` | `c1b0476` / merge `40f7b8a` |
 | A-2026-129 Zigbee | PARTIAL | YES | `esp32-zigbee-iq-feasibility-2026-11/REPORT.md` | `1b2b919` / merge `7ba7eb6` |
 | A-2026-130 Ambient BLE | PARTIAL | YES | `esp32-ambient-ble-gap-2026-11/REPORT.md` | `d69fc17` / merge `aa2189d` |
-| A-2026-131 Measurement Model | PASS | YES | this audit | *(this commit)* |
+| A-2026-131 Measurement Model | PASS | YES | `esp32-iq-measurement-model-2026-11/REPORT.md` | `13c7e41` / merge `10ee649` |
 
 ## PROVEN
 
