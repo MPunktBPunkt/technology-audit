@@ -1,0 +1,71 @@
+# A-2026-128 claims
+schema_version: 1
+audit_id: A-2026-128
+claims:
+  - id: C-WFM-001
+    statement: >
+      ESP-IQ lab TX can emit CW / single-tone RF (Wi-Fi TXTONE and/or NCO IQ tone)
+      that an independent CAP16 RX measures at the expected relative baseband frequency.
+    status: FACT
+    related_evidence: [EVID-TX-2026-11-29-TXTONE, EVID-TX-2026-11-29-NCO-IQ-PASS, EVID-RX-P10-NCO, EVID-WFM-A128-LAB]
+  - id: C-WFM-002
+    statement: >
+      Programmed positive and negative frequency offsets (±Δf) on the NCO-clear Raw-IQ
+      path are MEASURED on CAP16 within ~50 kHz for Δf in 0.5–5 MHz (Phase 10), relative BB only.
+    status: FACT
+    related_evidence: [EVID-RX-P10-NCO, EVID-TX-2026-11-29-TXCHAR]
+  - id: C-WFM-003
+    statement: >
+      Amplitude steps and 0°/90° phase variants of a tone are RF-observable as same locked
+      frequency with changing relative RMS/phase metrics (not absolute dBm/phase cal).
+    status: FACT
+    related_evidence: [EVID-TX-2026-11-29-TXCHAR, EVID-WFM-A128-LAB]
+  - id: C-WFM-004
+    statement: >
+      Burst IQ TX via MCU re-HOLD of a preloaded SRAM buffer is reproducible RF;
+      continuous new-sample 80 Msps TX stream is not available.
+    status: FACT
+    related_evidence: [EVID-TX-2026-11-29-TXCHAR]
+    notes: Continuous stream REJECTED separately as C-WFM-009.
+  - id: C-WFM-005
+    statement: >
+      GFSK BLE 1M advertising waveforms generated as IQ10, transferred to TX buffer,
+      emitted on .89, MEASURED on .88 CAP16, and DEMODULATED to CRC-valid PDU/payload
+      are FACT on the controlled lab path.
+    status: FACT
+    related_evidence: [EVID-PHY-P12-E2E, EVID-WFM-A128-LAB]
+  - id: C-WFM-006
+    statement: >
+      A simple 2-FSK alternating-tone IQ buffer can be GENERATED and LOADed; RF emission
+      and symbol demodulation are not fully gated in A-128 → not FACT as FSK modem.
+    status: INFERENCE
+    related_evidence: [EVID-WFM-A128-LAB]
+  - id: C-WFM-007
+    statement: >
+      Independent I/Q sample load (arbitrary buffer words) exists in code and accepts
+      multi-tone IQ; full arbitrary-waveform RF fidelity across modulations is not proven.
+    status: INFERENCE
+    related_evidence: [EVID-TX-2026-11-29-PACK, EVID-WFM-A128-LAB]
+  - id: C-WFM-008
+    statement: >
+      The evidence-backed TX class for ESP-IQ lab is a programmable narrowband IQ burst
+      transmitter (not an unrestricted arbitrary IQ transmitter, not continuous SDR TX).
+    status: FACT
+    related_evidence: [EVID-WFM-A128-MATRIX, EVID-PHY-P12-E2E, EVID-TX-2026-11-29-TXCHAR]
+  - id: C-WFM-009
+    statement: >
+      Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+    status: REJECTED
+    related_evidence: [EVID-TX-2026-11-29-TXCHAR]
+  - id: C-WFM-010
+    statement: >
+      Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+    status: REJECTED
+    related_evidence: []
+    notes: Remains HYPOTHESIS per C-TX-001; A-128 does not elevate.
+  - id: C-WFM-011
+    statement: >
+      Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX.
+    status: UNKNOWN
+    unknown_reason: no_calibrated_rf_reference
+    related_evidence: [EVID-RX-P10-NCO]
