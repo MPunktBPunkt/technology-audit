@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp-usb-host
-# generated: 2026-11-29
+# generated: 2026-11-30
 
 topic: esp-usb-host
-generated: 2026-11-29
+generated: 2026-11-30
 current:
   family: esp-usb-host
   status: partial

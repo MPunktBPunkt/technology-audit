@@ -25,3 +25,17 @@ Specify how CAP16/IQCAP/GFSK/BLE FACT stacks become an extensible software-defin
 ## Related audits
 
 A-2026-121 … A-2026-125 (capture, BLE PHY, TX, IQCAP plan, esp-iq module).
+
+## Follow-on capability chain
+
+Architecture stays here (A-2026-126). Next campaigns (remapped IDs):
+
+```text
+A-2026-127 RX capability ──┬──► A-2026-129 Zigbee feasibility
+                           └──► A-2026-130 Ambient BLE gap
+A-2026-128 TX capability ──┘──► A-2026-129 / A-2026-130
+         │
+A-2026-127…130 ──► A-2026-131 Measurement Model ──► Phase 14 Analyzer impl
+```
+
+Prep prompt: [`artifacts/prompts/pilot-prep-esp-iq-capability-chain-20261130.md`](../../artifacts/prompts/pilot-prep-esp-iq-capability-chain-20261130.md).
