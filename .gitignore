@@ -22,3 +22,4 @@ audits/**/_bulk_excluded/
 # Shallow desk clones (regenerate from audit upstream_pins)
 audits/**/desk/**
 !audits/**/desk/README.md
+audits/esp32-ambient-ble-gap-2026-11/lab/**/*.cap16
