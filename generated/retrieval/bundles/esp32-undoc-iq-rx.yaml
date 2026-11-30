@@ -58,8 +58,8 @@ current:
     - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
     - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
+    - "[C-WFM-011] Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX."
     - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
-    - "[UNKNOWN] C5/S31 = gleiche Caps wie S3"
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -152,6 +152,11 @@ current:
       directory: esp32-rx-capability-2026-11
       status: closed
       environment: lab
+    -
+      audit_id: A-2026-128
+      directory: esp32-tx-capability-2026-11
+      status: closed
+      environment: lab
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
@@ -168,6 +173,7 @@ source_of_truth:
   - audits/esp32-rx-capability-2026-11/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
+  - audits/esp32-tx-capability-2026-11/README.md
   - audits/esp32sdr-2026-foreign/README.md
   - audits/espargos-espsdr-2026-foreign/README.md
 primary:
@@ -261,6 +267,13 @@ audits:
     status: closed
     environment: lab
     path: audits/esp32-rx-capability-2026-11
+    started: 2026-11-30
+  -
+    audit_id: A-2026-128
+    directory: esp32-tx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-tx-capability-2026-11
     started: 2026-11-30
 methods:
   - methods/esp32-modem-dump-capture.md
@@ -771,6 +784,24 @@ inferences:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-123
+  -
+    id: C-WFM-006
+    statement: A simple 2-FSK alternating-tone IQ buffer can be GENERATED and LOADed; RF emission and symbol demodulation are not fully gated in A-128 → not FACT as FSK modem.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-007
+    statement: Independent I/Q sample load (arbitrary buffer words) exists in code and accepts multi-tone IQ; full arbitrary-waveform RF fidelity across modulations is not proven.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
 hypotheses:
   -
     id: C-IQMOD-027
@@ -965,6 +996,15 @@ unknowns:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-123
+  -
+    id: C-WFM-011
+    statement: Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX.
+    status: UNKNOWN
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-128
 rejected:
   -
     statement: „ESP32 kann SDR“ gilt für alle Targets gleich
@@ -1071,6 +1111,24 @@ rejected:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-127
+  -
+    id: C-WFM-009
+    statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-010
+    statement: Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

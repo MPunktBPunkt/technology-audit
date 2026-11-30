@@ -93,8 +93,8 @@ current:
       statement: Ohne Lizenz Antenne ok
       status: REJECTED
     -
-      id: null
-      statement: Phase / DAC replay
+      id: C-WFM-009
+      statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
       status: REJECTED
   transfer_limits:
     - burst_vs_continuous_iq_streaming
@@ -746,6 +746,24 @@ rejected:
     statement: Ohne Lizenz Antenne ok
     status: REJECTED
     source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-WFM-009
+    statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-010
+    statement: Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
   -
     statement: Phase / DAC replay
     status: REJECTED
