@@ -123,3 +123,43 @@ claims:
     related_evidence:
       - EVID-AN-P16-LIVE
     notes: docs/evidence/phase16/live/CONTROLLED-RF-TRIGGER.json
+
+  - id: C-AN-013
+    statement: >
+      Phase-17A Spectrum results expose an explicit baseband frequency axis with Fs,
+      FFT size, resolution, window, peak BB, and separate digital-capture vs A-127
+      trusted vs estimated occupied bandwidth fields; absolute RF remains UNKNOWN.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: docs/PHASE17A-MEASUREMENT-AND-SPECTRUM.md
+
+  - id: C-AN-014
+    statement: >
+      SignalCharacterizer provides generic relative metrics (RMS/peak/DC/OBW/etc.)
+      with VALID|ESTIMATED|UNKNOWN|NOT_APPLICABLE statuses and does not identify
+      WLAN/BLE from spectrum shape alone.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: host/analyzer/characterization.py
+
+  - id: C-AN-015
+    statement: >
+      Pipeline status separates capture availability, signal presence, and Event
+      objects; events=0 must not be interpreted as absence of RF energy.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: host/analyzer/status_model.py
+
+  - id: C-AN-016
+    statement: >
+      Live CAP16 measurement of ambient 2.4 GHz activity at LO labels 2437/2435/2439
+      MHz is documented as an RF test-signal exercise; LO MHz is a command label;
+      WLAN PHY identification is not claimed; 16 MS/s does not capture full nominal
+      20 MHz 802.11 channel span.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-LIVE
+    notes: docs/evidence/phase17a/live/WLAN-CH6-MEASUREMENT.json

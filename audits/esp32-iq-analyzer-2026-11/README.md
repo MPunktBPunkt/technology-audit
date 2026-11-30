@@ -21,11 +21,13 @@ Specify how CAP16/IQCAP/GFSK/BLE FACT stacks become an extensible software-defin
 - `docs/PHASE14-ROADMAP.md`
 - `docs/PHASE15-LIVE-IQ-ANALYZER.md`
 - `docs/PHASE16-TRIGGER-AND-RF-FORENSICS.md`
+- `docs/PHASE17A-MEASUREMENT-AND-SPECTRUM.md`
 - `docs/evidence/phase14/`
 - `docs/evidence/phase15/`
 - `docs/evidence/phase16/`
-- `host/analyzer/` (Capture / Trust / Analyzer Core / TriggerEngine)
-- `host/analyzer-web/` (Live + offline + Burst Explorer / Timeline)
+- `docs/evidence/phase17a/`
+- `host/analyzer/` (Capture / Trust / Analyzer Core / TriggerEngine / Characterization)
+- `host/analyzer-web/` (Live + offline + Burst Explorer / Timeline / Spectrum foundation)
 
 ## Related audits
 
