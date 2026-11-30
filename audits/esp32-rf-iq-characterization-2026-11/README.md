@@ -35,3 +35,7 @@ Relative CW amplitude vs TX carrier labels 2412–2472 MHz (+ experimental 250 M
 ## Addendum 2026-11-30 (freq-limit verify)
 
 Cross-check BB vs RF vs trust vs RTL PLL against A-127/128/133: `ADDENDUM-FREQ-LIMITS-VERIFY.md`.
+
+## Addendum 2026-11-30 (TX RF coverage INTERIM)
+
+Aborted Part-B sweep (WLAN interference); no independent TX_RF_CONFIRMED: `ADDENDUM-TX-RF-COVERAGE-INTERIM.md`.
