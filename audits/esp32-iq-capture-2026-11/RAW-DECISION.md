@@ -18,6 +18,19 @@ SKIP:  esp-web-sdr, Soapy, GNU Radio (v1), new dump firmware, continuous 80 MS/s
 
 **Wie wenig:** Ein Host-Client auf dem **bereits bewiesenen** Protokoll — keine Neuerfindung des IQ-Dump-Pfads.
 
+## RFMonitor boundary (2026-11-29 forensics)
+
+Phase-0 **confirmed**, not overturned:
+
+```text
+KEEP:  esp-sdr CAP16 path (not rfmonitor Arduino FW)
+KEEP:  A-124 C# host as separate project
+SKIP:  folding IQ into esp32.rfmonitor (Option A REJECTED)
+SOFT:  image-swap / dual-board with rfmonitor for env context only
+```
+
+See `DECISION.md`, `RFMONITOR-REUSE-FORENSICS.md`.
+
 ## Next
 
 1. Implement C# CAP16 CRC path (`HOST-PLAN.md`)  
@@ -33,6 +46,7 @@ SKIP:  esp-web-sdr, Soapy, GNU Radio (v1), new dump firmware, continuous 80 MS/s
 [x] Reuse matrix filled
 [x] Protocol subset frozen (draft)
 [x] IQCAP draft
+[x] RFMonitor reuse forensics + boundary decision
 [ ] Host code
 [ ] Lab MEASURED with new host
 ```

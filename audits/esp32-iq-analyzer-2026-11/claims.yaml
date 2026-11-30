@@ -1,0 +1,61 @@
+# A-2026-126 claims
+schema_version: 1
+audit_id: A-2026-126
+claims:
+  - id: C-AN-001
+    statement: >
+      ESP32 IQ Analyzer V1 can be built by reusing CAP16, IQCAP, iqviz FFT/views,
+      IQTX burst transport, and Phase-12/13 GFSK/BLE decode without inventing a
+      competing raw IQ file format.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-REUSE
+    notes: >
+      Phase 14 reuse matrix; product docs PHASE14-*.md.
+
+  - id: C-AN-002
+    statement: >
+      Continuous lossless ~80 MS/s host IQ streaming is not available in the
+      current esp-iq CAP16/IQTX path and must not be assumed by the Analyzer UI.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-ARCH
+    notes: Reuses A-121/A-124 REJECTED continuous-stream conclusions.
+
+  - id: C-AN-003
+    statement: >
+      Cross-view linking via a shared SelectionRange on one IQSampleBlock is the
+      required UX/architecture rule so Spectrum, Waterfall, I/Q, Demod, and
+      Protocol views refer to the same RF event.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-UI
+    notes: Spec + V0 web prototype demonstrates selection → multi-view refresh.
+
+  - id: C-AN-004
+    statement: >
+      Primary V0/V1 UI shell for the Linux lab is a local Web UI + Python analyzer
+      host; Avalonia remains an optional long-term desktop shell on the same
+      IQCAP/Measurement JSON contracts; WPF/WinUI are rejected as primary.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-UI
+    notes: Decision recorded in PHASE14-UI-DESIGN.md.
+
+  - id: C-AN-005
+    statement: >
+      True on-chip pretrigger IQ ring to host is not proven; V1 trigger uses
+      software gating on burst-loop CAP16 and/or post-hoc selection inside a capture.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-TRIGGER
+    notes: PHASE14-TRIGGER-ARCHITECTURE.md.
+
+  - id: C-AN-006
+    statement: >
+      Absolute RF Hz and dBm must not be presented as calibrated truth in the
+      Analyzer until independent calibration evidence exists.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-ARCH
+    notes: Aligns with Phase 12/13 UNKNOWN absolute RF/dBm.

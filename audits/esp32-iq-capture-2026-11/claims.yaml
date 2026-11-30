@@ -56,3 +56,27 @@ claims:
       Uncalibrated tool spectra may be reported as absolute dBm.
     status: REJECTED
     notes: Relative dBFS / normalized amplitude only until cal chain exists.
+
+  - id: C-CAP-009
+    statement: >
+      esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as
+      A-2026-124 capture backend.
+    status: REJECTED
+    notes: >
+      Desk forensics pin afcd137 — zero CAP16/dump hits; Arduino WiFi/NimBLE
+      owns radio; S3 CDC off. See RFMONITOR-REUSE-FORENSICS.md.
+
+  - id: C-CAP-010
+    statement: >
+      Concurrent RFMonitor WLAN/BLE monitoring and CAP16 IQ capture in one
+      firmware process is a viable v1 architecture.
+    status: REJECTED
+    notes: Radio ownership + stack conflict; A-121 exclusivity. Soft hybrid =
+      image swap or second board only.
+
+  - id: C-CAP-011
+    statement: >
+      A-2026-124 C# IQ host should remain a separate project from esp32.rfmonitor;
+      RFMonitor stays environment monitor; acquisition FW remains esp-sdr@3ab3b65.
+    status: INFERENCE
+    notes: DECISION.md recommendation B_with_soft_hybrid; Phase-0 confirmed.

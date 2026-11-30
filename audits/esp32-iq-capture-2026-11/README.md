@@ -39,6 +39,8 @@ reuse_outcomes:
     - burst-not-continuous-80msps
     - relative-dbfs-not-dbm
     - no-ble-decoder-in-v1
+    - rfmonitor-not-iq-backend
+    - a124-separate-from-rfmonitor
 ```
 
 ## Ziel
@@ -93,6 +95,7 @@ Nicht ESP-SDR ersetzen. Parallel zu **A-2026-123** (TX), nicht als Ersatz.
 | Burst workflow | Continuous 80 MS/s? | A-2026-121 CONT REJECTED | Capture→transfer→analyze | KNOWN BEFORE TEST |
 | dBFS not dBm | Calibrated power? | no cal chain | relative spectrum only | KNOWN BEFORE TEST |
 | No BLE in v1 | Decoder needed? | A-2026-122 separate | viz first | KNOWN BEFORE TEST |
+| RFMonitor ≠ IQ backend | Extend rfmonitor? | REUSE-FORENSICS desk | A-124 separate; soft hybrid = swap/2nd board | KNOWN BEFORE TEST |
 
 ## Kill-Kriterien
 
@@ -124,6 +127,10 @@ A-2026-121 already MEASURED CAP16 on .88 with this FW pin.
 | [`evidence.md`](evidence.md) | Cross-refs + desk IDs |
 | [`SOURCE-MATRIX.md`](SOURCE-MATRIX.md) | Pins |
 | [`RAW-DECISION.md`](RAW-DECISION.md) | Compact Phase-0 answer |
+| [`RFMONITOR-REUSE-FORENSICS.md`](RFMONITOR-REUSE-FORENSICS.md) | esp32.rfmonitor code map + reuse ratings |
+| [`RFMONITOR-IQ-ARCHITECTURE.md`](RFMONITOR-IQ-ARCHITECTURE.md) | Radio/transport/session conflicts |
+| [`RFMONITOR-VS-A124.md`](RFMONITOR-VS-A124.md) | Boundary + decision matrix |
+| [`DECISION.md`](DECISION.md) | B + soft hybrid; RX-01 path |
 
 ## Bezug
 

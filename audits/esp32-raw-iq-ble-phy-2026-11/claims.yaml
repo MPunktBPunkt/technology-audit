@@ -146,9 +146,12 @@ claims:
     status: FACT
     related_evidence:
       - EVID-PHY-6B-SWEEP
+      - EVID-PHY-P13-PHASE6-REVISIT
     notes: >
       Rejects "coarse sync alone fixes CRC" for this ambient-advertising grid.
       Does NOT contradict Phase-12 controlled-TX CRC (different RF source class).
+      Phase 13L revisit with independent whitening/{37,38,39}+0–39 and CRCInit
+      candidate search still yields 0 CRC on the same AA-hit raws.
 
   - id: C-PHY-018
     statement: >
@@ -171,3 +174,42 @@ claims:
       - EVID-PHY-P12-E2E
     notes: >
       Phase 12 matrix: P0 and P2 CRC+payload match (P1 AA/energy but CRC miss in primary run).
+
+  - id: C-PHY-020
+    statement: >
+      From controlled .88 CAP16 captures of .89 BLE-1M GFSK TX, advertising whitening
+      channel and CRCInit can be uniquely determined by protocol-allowed search over
+      channels {37,38,39} and CRCInit candidates including 0x555555 plus negatives,
+      without supplying expected payload or CRC to the decoder.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P13-BLIND-CONTROLLED
+    notes: >
+      Phase 13 offline: 6/6 Phase-12 CRC captures → UNIQUE ch37 + UNIQUE 0x555555.
+      Live holdcap CRC passes likewise report w=UNIQUE c=UNIQUE; payload match is
+      post-hoc only. Scope = controlled TX path — not unknown ambient.
+
+  - id: C-PHY-021
+    statement: >
+      On the controlled BLE-1M HOLD→CAP16 path, single-shot (no energy-retry) trials
+      separate empty_capture, aa_miss, aa_hit_crc_fail, and crc_pass; empty captures
+      are common and are not classified as automatic TX failures.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P13-HOLDCAP
+    notes: >
+      Phase 13C n=50: empty 74%, aa_miss 8%, aa_hit_crc_fail 4%, crc_pass 14%.
+      HOLD UART reply still OK on empties.
+
+  - id: C-PHY-022
+    statement: >
+      An unknown real BLE advertising packet can be fully reconstructed from a
+      CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→
+      valid CRC→payload) without decoder knowledge of the original payload.
+    status: HYPOTHESIS
+    success_bar: "≥1 unknown ambient ADV with UNIQUE whitening+CRCInit and valid CRC"
+    related_evidence:
+      - EVID-PHY-P13-AMBIENT
+    notes: >
+      Phase 13 Track B: 480 ambient snapshots this session → 0 AA; Phase-6 revisit
+      still 0 CRC. Controlled blind path (C-PHY-020) does not satisfy this ambient bar.

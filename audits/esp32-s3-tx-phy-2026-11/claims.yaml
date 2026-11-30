@@ -230,3 +230,22 @@ claims:
       docs/evidence/phase12/e2e_20261129T230057Z/.
       LIMIT: Not continuous TX; not absolute Hz/dBm; not phone BLE; HOLD/re-HOLD
       still intermittently empty without capture retries.
+      Phase 13C quantifies single-shot empty_capture ≈74% on BLE GFSK HOLD→CAP
+      (n=50; see C-TX-018) — retries remain operationally required.
+
+  - id: C-TX-018
+    statement: >
+      On the BLE-1M GFSK IQ10 HOLD→independent CAP16 path, single-shot trials
+      (no energy-based CAP retries) yield a high empty-capture rate while HOLD
+      UART completion still reports play activity — empty CAP is a distinct
+      failure class from AA-miss or CRC-fail.
+    status: FACT
+    related_evidence:
+      - EVID-TX-2026-11-30-HOLDCAP
+    notes: >
+      WHY: ESP32.esp-iq Phase 13C n=50 nominal P0 amp400: empty 74%, aa_miss 8%,
+      aa_hit_crc_fail 4%, crc_pass 14%.
+      EVIDENCE: docs/evidence/phase13/holdcap/series_20261130T062853Z/;
+      docs/PHASE13-BLE-ROBUSTNESS-AND-BLIND-AMBIENT.md.
+      LIMIT: Does not isolate root cause (PLAY timing vs buffer vs WiFi/PHY race);
+      PSU cold power-cycle still UNKNOWN (C-TX-016).
