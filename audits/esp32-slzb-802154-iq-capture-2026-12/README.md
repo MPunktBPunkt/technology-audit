@@ -31,3 +31,24 @@ Classification boundary:
 ## Related
 
 A-2026-132 (C6/H2 sniffer architecture), A-2026-133 / Phase 17B, A-2026-127 trust/saturation.
+
+## Phase 2c
+
+PARTIAL — coordinator WXKG edges proven under zigbee.0 ZNP ownership; CAP16 RF attribution NOT PROVEN.  
+SoT: `docs/evidence/phase18-a134-slzb-iq/phase2c/` · `PHASE2C-REPORT.md`.
+
+## Phase 2d
+
+FAIL — CH25 idle CAP16 sat_frac identical to CH11 (0.75); environment NOT IMPROVED; armed press on CH25 produced no coordinator edge (WXKG not live after channel move). Flat-DC CAP16 saturation remains primary blocker.  
+SoT: `docs/evidence/phase18-a134-slzb-iq/phase2d/` · `PHASE2D-REPORT.md`.
+
+Classification boundary (Phase 2d):
+
+| Class | Content |
+|-------|---------|
+| FACT | channel 11↔25 via adapter native; dual baselines; armed CAP16 trial; restore to CH11 |
+| INFERENCE | CH25 does not clear sat duty; sat often flat-DC artifact |
+| HYPOTHESIS | RX/CAP16 path state vs ambient-only |
+| UNKNOWN | abs Hz/dBm; rejoined-CH25 attribution |
+| REJECTED | LO=RF; channel-change ⇒ quieter Zigbee; PASS without IQ correlation |
+
