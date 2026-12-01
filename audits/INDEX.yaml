@@ -2489,3 +2489,21 @@ audits:
     evidence_count: 0
     claims_count: 8
     path: audits/esp32-rf-iq-characterization-2026-11
+  -
+    audit_id: A-2026-134
+    directory: esp32-slzb-802154-iq-capture-2026-12
+    id: esp32-slzb-802154-iq-capture-2026-12
+    display_name: "A-2026-134 — SLZB-06 802.15.4 IQ Capture (Phase 1)"
+    project_id: esp32-esp-iq
+    status: evidence
+    profile: lab-tool
+    environment: lab
+    started: 2026-12-01
+    ended: null
+    standard_version: ""
+    technologies:
+      - zigbee
+      - ieee802154
+    evidence_count: 0
+    claims_count: 0
+    path: audits/esp32-slzb-802154-iq-capture-2026-12
