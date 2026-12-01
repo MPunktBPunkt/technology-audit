@@ -63,3 +63,13 @@ SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2e/` · `PHASE2E-RE
 | INFERENCE | Phase2d sat pattern dominated by CAP16 path artifact |
 | REJECTED | host/USB replay; Zigbee detection from Phase2e |
 
+## Phase 2f
+
+PASS — measurement chain / Aqara NOT_REACHED. CAP16 burst-loop Sentinel (Phase15/16 reuse; no true continuous dump) + relative band-energy trigger + Phase2e INVALID_CAPTURE rail reject. Controlled `.89` CW: detection_rate=1.0, capture_success_rate=1.0, false_trigger_rate=0.0 (8/8). WXKG LQI=10 → press campaign not started. No decoder.  
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2f/` · `PHASE2F-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | baseline trust; .89 8/8 RF ENERGY EVENT + trusted CAP16; LQI=10 skip |
+| INFERENCE | chain ready for live-ED attribution trials |
+| REJECTED | continuous DMA stream invention; dBm claims; merged Aqara PASS |
