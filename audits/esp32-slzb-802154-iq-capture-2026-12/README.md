@@ -52,3 +52,14 @@ Classification boundary (Phase 2d):
 | UNKNOWN | abs Hz/dBm; rejoined-CH25 attribution |
 | REJECTED | LO=RF; channel-change ⇒ quieter Zigbee; PASS without IQ correlation |
 
+## Phase 2e
+
+PASS — CAP16 acquisition trust restored. Pre-fix matrix proved exact sticky constant-rail replay (`sha256=19d396bc…`, RMS≈179.6 flat-DC). Root class: acquisition artifact after WiFi/PHY cycle (not host USB replay). Fix: `wait_sta_assoc` + reject/retry constant packed IQ. Post-fix regression: Matrix A 5/5 trusted unique SHA, 0 exact-replay pairs. **No** 802.15.4 / Aqara RF attribution claimed.  
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2e/` · `PHASE2E-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | byte-identical sticky rail pre-fix; CRC host=device; post-fix trusted diversity |
+| INFERENCE | Phase2d sat pattern dominated by CAP16 path artifact |
+| REJECTED | host/USB replay; Zigbee detection from Phase2e |
+
