@@ -73,3 +73,14 @@ SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2f/` · `PHASE2F-RE
 | FACT | baseline trust; .89 8/8 RF ENERGY EVENT + trusted CAP16; LQI=10 skip |
 | INFERENCE | chain ready for live-ED attribution trials |
 | REJECTED | continuous DMA stream invention; dBm claims; merged Aqara PASS |
+
+## Phase 2g
+
+PASS — measurement chain (cadence PARTIAL). On-device CAP16 cadence/sentinel without per-dump WiFi cycle; Phase2e rail-retry retained. Controlled `.89` **2 ms** HOLD detection_rate=1.0 with latched CAP16. WSDCGQ LQI≈200 preferred over WXKG LQI=10; overnight sensor arm. No decoder.  
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g/` · `PHASE2G-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | dense dumps w/o WiFi teardown; 2 ms pulse detect; WSDCGQ live |
+| INFERENCE | on-device required for Zigbee-length pulses |
+| UNKNOWN | soak-rail mechanism; overnight Δt pending |
