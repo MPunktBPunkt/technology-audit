@@ -124,3 +124,13 @@ RX ends at `DUMP_CTRL` `0x60033d5c` and `pack_iq8`. TX begins at `PLAY` `0x60033
 1. Read `0x63:3/4/5`, `0x62:12`, `0x65:0`, `0x67:4/5` after the product's `prepare_rx(2405)` and after a grid `set_chanfreq(2437)`.
 2. One external CW, two call paths: product `set_chanfreq(2405)` versus esp-sdr `set_rf_freq_offset(0, 2405, 0)`.
 3. Only if those disagree with `lo_plan.h`, disassemble the S3 ROM copies of `set_chanfreq` and `set_rf_freq_offset`.
+
+## Silicon follow-up (esp-iq FW 0.3.2)
+
+All three steps were run on the product RX. Evidence: `esp-iq` `docs/evidence/phase18-a134-slzb-iq/pll-probe/`.
+
+Product `set_chanfreq(2405)` wrote W=`306666`, the 2412 word, on both I2C hosts. Product `set_chanfreq(2437)` wrote W=`313bbb`, one count under `lo_plan.h` round and equal to truncation. CKGEN bit 4 was clear. `0x67:4/5` read `0x20` (table code 32) on hosts 0 and 1. `0x62:12` was `00`, `0x62:7` was `03`.
+
+The same CW (TX `FREQ 2412` plus a +500 kHz IQ tone) peaked at +508 kHz on the product path and at +7.504 MHz on `set_chanfreq(2412)` + `set_rf_freq_offset(0, 2405, 0)`. Difference 6.996 MHz. After the offset call, blocks `0x63`/`0x62`/`0x65` read as 0 while `0x67` still read `0x20`; that zero image is not a PLL word of zero.
+
+Disassembly of `libphy.a` `phy_rfpll.o` (core 3.3.11) and ROM `rom_chan_to_freq` (`0x40035e3c`): `set_chanfreq` reduces the argument to an int8 channel before the SDM write, and `rom_chan_to_freq` maps an illegal channel to 2412. `set_rf_freq_offset` calls `rfpll_set_freq` with the megahertz value. For crystal selector 0 the word is `trunc(f_Hz * 65536 / 30000000) - 32*65536`. Absolute hertz remains unknown; the TX is the same ROM class.
