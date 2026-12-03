@@ -218,3 +218,16 @@ Live: SLZB CH11, N=**16380** (~1.02 ms), LO**2403**/**2407**, 200 TX + 100 IDL
 | Measurement | remains **COMPLETE** |
 
 SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REPORT.md` + `PHASE2G-STIMULUS-AUDIT-REPORT.md`.
+
+### Stimulus CONFIRM (2026-12-03) — MAC TX attempt
+
+| Item | Result |
+|------|--------|
+| Broadcast DataConfirm SUCCESS | **NOT_PROVEN** (0/40 @3 s, 0/20 @15 s) |
+| Unicast DataConfirm | **40/40 `MAC_NO_ACK` (0xE9)** ≈12 s |
+| `MAC_TX_ATTEMPT` | **PROVEN** (unicast path) |
+| `STIMULUS_PHANTOM` | **REJECTED** |
+| Off-DC metric | +540 kHz mirror excluded; old “8 outliers” mostly artifact bleed |
+| 3B | still **not** auto-opened (broadcast SUCCESS gate unmet) |
+
+SoT: `PHASE2G-CONFIRM-REPORT.md`.
