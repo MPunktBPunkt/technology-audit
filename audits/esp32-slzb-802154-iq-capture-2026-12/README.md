@@ -246,3 +246,25 @@ Controlled `0x6DE4` MAC_NO_ACK while dense CAP16 N=16380 @ LO2403 (15 MAC / 30 I
 | 3B | still not implemented |
 
 SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2h-rx-decision/PHASE2H-RX-DECISION-REPORT.md`.
+
+### LO channel scan (2026-12-03) — measurement
+
+Unique CAP16 LO=2402…2480 @ rate6 N=16380; format_ok 79/79. Heuristic EXTERNAL_RF YES only 2402–2411 (DC-bin; identity UNKNOWN). WIFICH=CH11/2462 energy NOT_OBSERVED in-aperture.
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/lo-channel-scan/LO-CHANNEL-SCAN-REPORT.md`.
+
+### Source audit (2026-12-03) — RF/LO/CAP modes
+
+Source forensics against esp-iq CAP path + desk `esp-sdr@3ab3b65` (no new RAW campaign).
+
+| Item | Result |
+|------|--------|
+| CAP16 | wire **16-bit (8+8)**; rate independent (0/1/6 → 80/40/16 MS/s) |
+| CAP20 | **FOUND upstream** (`pack_iq` IQ10); **NOT in esp-iq product source**; ≠ 20 MS/s; same Max N |
+| Max N | **16380** = S3 dump SRAM aperture (`IQ_WORDS` / DUMP_CTRL) |
+| FREQ/LO | receive LO label; esp-iq soft clamp 2400–2484 via `set_chanfreq`; upstream FREQ 100–6000 |
+| NCO | **≠** RX LO (TX lab path) |
+| Analog BW | upstream `BANDWIDTH`/BBTOP; **not ported** in esp-iq CAP |
+| Corrected | CAP16≠16 MS/s; CAP20≠20 MS/s; CAP20 does not extend aperture |
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/source-audit/RF-LO-CAPTURE-SOURCE-AUDIT-REPORT.md`.
