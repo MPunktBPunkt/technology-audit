@@ -187,3 +187,15 @@ SoT: `…/phase2f-rf-anchor/` · `PHASE2F-REPORT.md`, `PHASE2F-ADDENDUM-DUMP-DIS
 | WSDCGQ attribution | NOT_STARTED (Gate B) |
 | Absolute Hz/dBm / wide-offset map | UNKNOWN |
 | Decoder | not in scope |
+
+## Format gate + Phase 3A (2026-12-03)
+
+- Product SoT: `docs/CAP16-RAW-FORMAT.md` — new RAW sidecars require `format` + `format_check` (Q_wire=−Q, aperture_s, device/port, metric units). Legacy `windows.*.energy` UNSPECIFIED for slopes.
+- Phase 3 plan: `docs/evidence/phase18-a134-slzb-iq/PHASE3-PLAN.md` — order 2G → 3A → 3B. **PHY FACT:** single CAP16 dump max **N=16380** (`DUMP_CTRL` packing); 4–50 ms aperture ⇒ Stage‑2 multi-dump/PSRAM ring, not larger N.
+- Phase 3A offline COMPLETE: `phase3a-agc/PHASE3A-AGC-CHARACTERIZATION-REPORT.md` — E∝amp² **REJECTED**; clip onset amp500; high-floor @2405 ≠ amp steps @2437.
+
+| Class | Content |
+|-------|---------|
+| FACT | format contract; PHY N≤16380; Char‑D non-monotonic amp table |
+| REJECTED | clean linear `.89` amp scale; single-shot N=64k/256k on CAP16 dump path |
+| NEXT | Phase 2G duty harness (`live_a134_phase2g_duty.py`); then 3B Stage0 soak @16380 + Stage2 ring |
