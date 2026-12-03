@@ -121,3 +121,11 @@ Siehe Produkt-Repo: `PROJECT-DECISION.md`, `docs/PHASE0-FORENSICS.md`, `docs/ESP
 - Absolute LO / dBm / CW tone peak lock → **UNKNOWN** / not achieved
 - Claims **C-IQMOD-036…037** FACT; **038** INFERENCE; **039–040** UNKNOWN
 - Product: `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`, `lab/softap-rf-source/`
+
+## Lab instrument pin (post-Phase 6)
+
+- Product FW advanced to **0.3.1** (Phase-5/6 remote IQTX evidence remains historically pinned at **0.3.0**)
+- **0.3.1** adds `IQ WIFICH` STA channel readout for EXTERNAL_RF WLAN anchors
+- Deep RX / Zigbee-capture evidence continues under **A-2026-134** (through Phase 2F; `SLZB_CH11_RF` still NOT_PROVEN)
+- Host analyzer / known-waveform characterization: **A-2026-126…133** (product Phases 14–17B)
+- Product SoT: `ESP32.esp-iq` HEAD; bins `iq.0.3.1.esp32s3.bin`

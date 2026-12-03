@@ -102,6 +102,13 @@ Product artefacts: `docs/PHASE5-RF-REMOTE.md`, `docs/evidence/phase5/`.
 
 Product artefacts: `docs/PHASE6-RF-LOOPBACK.md`, `docs/evidence/phase6/`, `lab/softap-rf-source/`.
 
+## Post-Phase 6 lab pin (FW 0.3.1)
+
+| ID | Statement | Tag | Notes |
+|----|-----------|-----|-------|
+| EVID-IQMOD-P6P-FW031 | Product FW **0.3.1** ships `IQ WIFICH` STA channel readout | FACT | lab instrument for EXTERNAL_RF anchors; Phase 5 bin evidence remains 0.3.0 |
+| EVID-IQMOD-P6P-A134 | Deep RX / SLZB attribution SoT continues in **A-2026-134** through Phase 2F | FACT | `SLZB_CH11_RF` NOT_PROVEN; EXTERNAL_RF@2437/@2462 PROVEN there |
+
 ## Rejected reopen attempts
 
 Do not reopen without new lab evidence: continuous 80 MS/s host IQ; HTTP/SSE CAP16 bulk; RFMonitor hard hybrid; fake capture data as PASS; absolute dBm from int8; BLE demod claimed from ambient CAP16 alone; absolute RF Hz from ambient peaks alone; S3 TX FACT from SoftAP-only evidence.

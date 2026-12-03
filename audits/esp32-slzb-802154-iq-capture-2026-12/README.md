@@ -1,11 +1,31 @@
 # A-2026-134 — SLZB-06 802.15.4 IQ Capture
 
 ```yaml
+id: esp32-slzb-802154-iq-capture-2026-12
 audit_id: A-2026-134
 title: SLZB-06 Coordinator Source Characterization & 802.15.4 IQ Capture
+project_id: esp32-esp-iq
+started: 2026-12-01
+updated: 2026-12-02
 status: evidence
-date: 2026-12-01
+profile: lab-tool
+environment: lab
+standard_version: "0.7.2"
 product_repo: ESP32.esp-iq
+fw_pin: "0.3.1"
+technologies:
+  - esp32-undoc-iq-rx
+  - zigbee
+  - ieee802154
+related_audits:
+  - esp32-esp-iq-2026-11
+  - esp32-zigbee-sensor-forensics-2026-11
+  - esp32-rf-iq-characterization-2026-11
+  - esp32-rx-capability-2026-11
+note: >
+  Early Phase 2e/2f (lowercase) = CAP16 trust / Sentinel chain.
+  Later Phase 2E/2F (uppercase) = RX characterization / EXTERNAL_RF@2462.
+  Product SoT under docs/evidence/phase18-a134-slzb-iq/.
 ```
 
 ## Phase 1
@@ -84,3 +104,86 @@ SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g/` · `PHASE2G-RE
 | FACT | dense dumps w/o WiFi teardown; 2 ms pulse detect; WSDCGQ live |
 | INFERENCE | on-device required for Zigbee-length pulses |
 | UNKNOWN | soak-rail mechanism; overnight Δt pending |
+
+## Phase 2h
+
+PARTIAL — WLAN frequency anchor PASS (1 EXTERNAL_RF point via Fritz STA + FW **0.3.1** `IQ WIFICH`); multi-point mapping INFERENCE; WSDCGQ RF attribution **NOT PROVEN**. Single-point ratio metric suggested ~+25 MHz label offset — **not** closed as FACT (energy metric disagrees).  
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2h/` · `PHASE2H-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | FW 0.3.1 + `IQ WIFICH`; STA CH6@2437 known RF; trusted LO-dependent WLAN response |
+| INFERENCE | possible ~+25 MHz LO-label vs RF (ratio-only, single channel) |
+| REJECTED | `.89` loopback as absolute RF calibration; WSDCGQ PASS |
+
+## Phase 2i
+
+PARTIAL — digital rate/BW selectable FACT (codes 0/1/6 → 80/40/16 MS/s; no separate analog-BW register); SLZB stack TX confirmed (`tx_ok` floods); ESP TX−idle RF contrast **NOT PROVEN**. Sentinel latches without TX>idle → ambient false trips. Floor forensics: −540 kHz shared TX/idle; rail ≠ Phase2e sticky. RAW decode/FFT pipeline PASS (synthetic) + WLAN/BT raw persisted.  
+SoT: `…/phase2i/` · `PHASE2I-REPORT.md`, `PHASE2I-FLOOR-FORENSICS-REPORT.md`, `RAW-PIPELINE-AUDIT-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | rate codes set digital Nyquist; SLZB CH11 stack TX; no meaningful TX>idle at LO2405; OBW90≈12 MHz not Zigbee-typical |
+| INFERENCE | Fall C/D — stack TX ≠ ESP-visible 802.15.4 lobe |
+| REJECTED | Sentinel latch alone as SLZB RF PASS; prove 25/30 MHz offset from this run |
+
+## Phase 2j
+
+PARTIAL — EXTERNAL_RF Fritz CH6@2437 with LO∈{2437,2412,2405,2462}×rate 0/1/6. LO=RF=2437 → WLAN lobe near BB≈0 (**FACT**). Offset LOs: no WLAN-scale lobe at ±25/±32 MHz → analog RX acceptance **near-LO only** (≪ digital Nyquist). Occupied width ≈9 MHz across rates. −540 kHz = FIXED-BB ARTIFACT CANDIDATE (dominant @ LO2405).  
+SoT: `…/phase2j/` · `PHASE2J-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | EXTERNAL_RF@2437 LO≈RF → BB≈0; no usable ±40 MHz RF window for this WLAN; −540 kHz ≠ WLAN lobe |
+| INFERENCE | analog frontend filter dominates observed BW |
+| REJECTED | plan Zigbee searches assuming rate0 ⇒ ±40 MHz RF coverage |
+| UNKNOWN | exact analog −3 dB edge; wide-offset identity mapping |
+
+## Phase 2k (+ 2k-D)
+
+PARTIAL — 2k-A/B PASS (LO2405 floor ≫ LO2437; empirical WLAN passband −6 dB ≈ (−12,+10) MHz). 2k-C Case D: SLZB CH11 @ LO2403/05/07 → **`SLZB_CH11_RF = NOT_PROVEN`**. 2k-D PASS: controlled `.89` +3 MHz CW visible at both LO2437 and LO2405 → massive LO2405 off-DC deafness **REJECTED**; DESENSE **NOT_SUPPORTED**.  
+SoT: `…/phase2k/` · `PHASE2K-REPORT.md`, `PHASE2K-D-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | passband curve; −540 kHz IDLE/TX stable; relative Off-DC CW @ both LOs |
+| INFERENCE | TX−idle under −540 floor cannot reliably reveal weak Zigbee |
+| REJECTED | RMS alone ⇒ AGC desense; SLZB RF proven |
+| UNKNOWN | NEAR_DC_MASKING as sole Phase-2i-miss explanation |
+
+## Phase 2E (RX characterization)
+
+PARTIAL — systematic `.88` RX characterization strong; SLZB nearfield attempt still **`SLZB_CH11_RF = NOT_PROVEN`**. Relative CW ±8 MHz @ LO2437 tracks Δf; floor/waterfall evidence; dynamic amp response non-monotonic → dBm **NOT_AVAILABLE**.  
+SoT: `…/phase2e-rx-characterization/` · `PHASE2E-RX-CHARACTERIZATION-REPORT.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | relative frequency response; −540 kHz floor; no reproducible SLZB TX−idle lobe |
+| INFERENCE | miss more likely coupling/timing than RX deafness |
+| REJECTED | «SLZB sendet nicht»; `.89` as absolute RF anchor; amp→dBm |
+
+## Phase 2F (RF anchor) + dump-distribution addendum
+
+PARTIAL — second EXTERNAL_RF@**2462** (WIFICH CH11) LO=2462 → BB≈0 **PROVEN**; local two-point affine `a≈1,b≈0` **PARTIAL** (local only); `WIDE_OFFSET_MAPPING` **UNKNOWN**. r500@LO2405 CHARACTERIZED (window overlaps −540 kHz artifact — not a Zigbee detector). Operator-confirmed physical nearfield (addendum supersedes prior geometry caveat). 108 unique SLZB dumps: Off-DC TX−idle **NOT_OBSERVED** as reproducible separation; `SLZB_BURST_IN_APERTURE: WEAK_PARTIAL` ≠ PROVEN. Gate **B** → **no WSDCGQ**.  
+SoT: `…/phase2f-rf-anchor/` · `PHASE2F-REPORT.md`, `PHASE2F-ADDENDUM-DUMP-DISTRIBUTION.md`.
+
+| Class | Content |
+|-------|---------|
+| FACT | EXTERNAL_RF_2437 + EXTERNAL_RF_2462; nearfield geometry; r500 anomaly class; 108-dump forensics |
+| INFERENCE | aperture/timing/duty still plausible miss modes; “too far” rejected as primary |
+| REJECTED | global LO→RF law; r500 alone as Zigbee present/absent; WEAK_PARTIAL as detection success |
+| UNKNOWN | absolute dBm / coupling; on-air duty vs CAP16 aperture |
+
+## Current register (post-2F)
+
+| Claim | Status |
+|-------|--------|
+| CAP16 acquisition trust (Phase 2e) | PASS / restored |
+| EXTERNAL_RF@2437 / @2462 (LO≈RF → BB≈0) | PROVEN |
+| Local identity affine | PARTIAL |
+| Analog usable BW ≪ digital Nyquist | FACT / INFERENCE |
+| −540 kHz fixed-BB artifact @ LO≈2405 | CHARACTERIZED |
+| `SLZB_CH11_RF` / Zigbee attribution | **NOT_PROVEN** |
+| WSDCGQ attribution | NOT_STARTED (Gate B) |
+| Absolute Hz/dBm / wide-offset map | UNKNOWN |
+| Decoder | not in scope |
