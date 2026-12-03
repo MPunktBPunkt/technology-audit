@@ -202,8 +202,19 @@ SoT: `…/phase2f-rf-anchor/` · `PHASE2F-REPORT.md`, `PHASE2F-ADDENDUM-DUMP-DIS
 
 ## Phase 2G (2026-12-03) — duty test COMPLETE
 
-Live: SLZB CH11, N=**16380** (~1.02 ms), LO**2403**/**2407**, 200 TX + 100 IDLE each, format-gated (600/600). Flood ~27 accepts/s, payload 100 B, SetTxPower req +5 dBm (rsp=0 ambiguous).
+Live: SLZB CH11, N=**16380** (~1.02 ms), LO**2403**/**2407**, 200 TX + 100 IDLE each, format-gated (600/600). Flood ~27 accepts/s, payload 100 B, SetTxPower req value 5 (rsp=0 ambiguous; **absolute dBm UNKNOWN**).
 
 **`SLZB_BURST_IN_APERTURE: NOT_OBSERVED`** — Off-DC TX does not exceed IDLE_max on either LO (Fall B). **`SLZB_CH11_RF: NOT_PROVEN`**. −540 kHz artifact TX≈IDLE. Does **not** prove “SLZB emits no RF”.
 
-SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REPORT.md`.
+### Stimulus assurance correction (2026-12-03)
+
+| Item | Result |
+|------|--------|
+| Destination | `DstAddr=0xFFFF` **broadcast** (FACT) |
+| Broadcast MAC-ACK | **NOT_APPLICABLE** |
+| Prior `tx_ok`⇒ACK/RF inference | **REJECTED** (`tx_ok` = AF.DataRequest SREQ accept only) |
+| `TX_POWER_ABSOLUTE` | **UNKNOWN** |
+| `STIMULUS_RF_ASSURANCE` | **INCOMPLETE** |
+| Measurement | remains **COMPLETE** |
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REPORT.md` + `PHASE2G-STIMULUS-AUDIT-REPORT.md`.
