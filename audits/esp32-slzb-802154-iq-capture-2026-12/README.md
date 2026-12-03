@@ -198,4 +198,12 @@ SoT: `…/phase2f-rf-anchor/` · `PHASE2F-REPORT.md`, `PHASE2F-ADDENDUM-DUMP-DIS
 |-------|---------|
 | FACT | format contract; PHY N≤16380; Char‑D non-monotonic amp table |
 | REJECTED | clean linear `.89` amp scale; single-shot N=64k/256k on CAP16 dump path |
-| NEXT | Phase 2G duty harness (`live_a134_phase2g_duty.py`); then 3B Stage0 soak @16380 + Stage2 ring |
+| NEXT | 3B Stage2 multi-dump/PSRAM ring (single-shot long N blocked by DUMP_CTRL) |
+
+## Phase 2G (2026-12-03) — duty test COMPLETE
+
+Live: SLZB CH11, N=**16380** (~1.02 ms), LO**2403**/**2407**, 200 TX + 100 IDLE each, format-gated (600/600). Flood ~27 accepts/s, payload 100 B, SetTxPower req +5 dBm (rsp=0 ambiguous).
+
+**`SLZB_BURST_IN_APERTURE: NOT_OBSERVED`** — Off-DC TX does not exceed IDLE_max on either LO (Fall B). **`SLZB_CH11_RF: NOT_PROVEN`**. −540 kHz artifact TX≈IDLE. Does **not** prove “SLZB emits no RF”.
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REPORT.md`.
