@@ -1,0 +1,189 @@
+schema_version: 1
+audit_id: A-2026-135
+claims:
+  - id: C-S3PLL-001
+    statement: >
+      On ESP32.esp-iq, FREQ inside 2400..2484 MHz is passed to ROM set_chanfreq(mhz, 0),
+      including off-grid values such as 2405. The adapter does not call set_rf_freq_offset,
+      does not write CKGEN 0x65, and does not write SDM 0x63.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-ESPIQ]
+    transfer_limits: [esp32_s3_product_adapter]
+
+  - id: C-S3PLL-002
+    statement: >
+      Upstream esp-sdr S3 at 3ab3b65 tunes a Wi-Fi-grid MHz with set_chanfreq(mhz, 0)
+      and any other MHz with set_chanfreq(2412, 0) plus set_rf_freq_offset.
+      FREQ 2405 takes the second path. FREQ 2437 and 2462 take the first.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-sdr@3ab3b65
+    supported_by: [EVID-S3PLL-ESPSDR]
+    transfer_limits: [not_the_esp_iq_product_path]
+
+  - id: C-S3PLL-003
+    statement: >
+      The integer LO formula LO = step*(32 + W/65536), step 30 MHz or 25 MHz,
+      with W = round(hz*65536/step) - 32*65536, is implemented in eSpDR lo_plan.h
+      at f279bf8. It is not implemented in esp-sdr or esp-iq. Whether the S3 ROM
+      uses the same rounding is not determined.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: eSpDR@f279bf8
+    supported_by: [EVID-S3PLL-ESPDR, EVID-S3PLL-PLANNER]
+    notes: The FACT is the planner. ROM equivalence stays UNKNOWN (C-S3PLL-004).
+
+  - id: C-S3PLL-004
+    statement: >
+      S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference,
+      and capacitor code as eSpDR tune_pll.
+    status: UNKNOWN
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPDR]
+    unknown_reason: ROM set_chanfreq and set_rf_freq_offset have no body in the pinned trees; this audit did not disassemble them.
+
+  - id: C-S3PLL-005
+    statement: >
+      esp-sdr commit 9cfc5e0fbf (2026-10-02) adds the 5/6 receive divider by
+      scaling the requested MHz by 6/5 and toggling CKGEN 0x65 host 1 reg 0 bit 4,
+      and its message credits eSpDR. It does not paste tune_pll or the SDM writes.
+      esp-iq does not contain rx_lo_select.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-PROVENANCE, EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPIQ]
+
+  - id: C-S3PLL-006
+    statement: >
+      At 2405, 2437, and 2462 MHz the esp-sdr 5/6 selector stays in normal mode.
+      The 5/6 bit is not an explanation of the A-134 ±10–12 MHz passband.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPSDR]
+
+  - id: C-S3PLL-007
+    statement: >
+      Open S3 sources in esp-sdr and esp-iq do not scan the VCO capacitor bank.
+      eSpDR tune_pll does scan 512 codes and keeps the midpoint of the longest
+      run whose 0x62:12 bits 3:2 equal 0. Any S3 scan inside the ROM was not recovered.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPDR, EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPIQ]
+    transfer_limits: [s2_and_c61_scans_are_not_s3]
+
+  - id: C-S3PLL-008
+    statement: >
+      A successful esp-iq CAP16 or an esp-sdr FREQ OK does not read a PLL status bit.
+      Command success does not prove the RF LO matches the requested MHz.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-ESPIQ, EVID-S3PLL-ESPSDR]
+
+  - id: C-S3PLL-009
+    statement: >
+      esp-iq CAP16 does not write BBTOP 0x67. The S3 table 13–69 MHz is a menu of
+      approximate full-width codes in esp-sdr rx_bandwidth.h, not the live filter code.
+      The live code after PHY-auto set_chanfreq is unread.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-ESPIQ, EVID-S3PLL-ESPSDR]
+
+  - id: C-S3PLL-010
+    statement: >
+      The empirical A-134 edges near −12 and +10 MHz are the PHY-auto BBTOP code
+      nearest 21–25 MHz in the esp-sdr noise table.
+    status: HYPOTHESIS
+    environment: lab
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPSDR, EVID-S3PLL-MEAS]
+    notes: Same order of magnitude, different metric (−6 dB edges vs approximate −3 dB full width). Register not read.
+
+  - id: C-S3PLL-011
+    statement: >
+      CAP16 N max 16380 is a software ceiling. The S3 dump bank is 16384 words
+      (64 KiB at 0x3fcd0000). CAP20 packs 10+10 bits and does not raise N or the
+      sample rate. Rate codes 0/1/6 remain 80/40/16 MS/s via DUMP_CTRL bits 15 and 16.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPIQ]
+
+  - id: C-S3PLL-012
+    statement: >
+      Upstream RINGCAP can extend a gapless aperture across up to three 16384-pair
+      banks. esp-iq does not port it. Repeating CAP16 extends observation time only
+      with gaps. CAP20 does not.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPIQ]
+
+  - id: C-S3PLL-013
+    statement: >
+      The TX NCO/playback path uses PLAY 0x60033d64 and clears three bits peeked
+      as NCO. The RX dump uses 0x60033d5c. The NCO word is not a readout of the RX LO.
+      Both paths can still call set_chanfreq, so a .89 tone is not an independent
+      absolute calibration of the RX LO.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-TXTREE, EVID-S3PLL-ESPIQ]
+
+  - id: C-S3PLL-014
+    statement: >
+      Absolute RF frequency of the product LO equals the requested FREQ label
+      at the hertz level, globally.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-MEAS, EVID-S3PLL-ESPIQ]
+    unknown_reason: Two WLAN anchors agree near BB 0 only at channel resolution. They do not identify the ROM quantizer, the crystal, or the off-grid set_chanfreq(2405) path.
+
+  - id: C-S3PLL-015
+    statement: >
+      The eSpDR W table is the LO the A-134 firmware programmed for FREQ 2405,
+      2437, or 2462.
+    status: REJECTED
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-S3PLL-ESPDR, EVID-S3PLL-ESPIQ]
+    notes: Those captures called set_chanfreq. They did not write 0x63.
+
+  - id: C-S3PLL-016
+    statement: >
+      CAP20 means 20 MS/s or a longer aperture than CAP16 at the same N and rate.
+    status: REJECTED
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-S3PLL-ESPSDR, EVID-S3PLL-ESPIQ]

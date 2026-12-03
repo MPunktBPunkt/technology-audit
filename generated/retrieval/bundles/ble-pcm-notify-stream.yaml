@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for ble-pcm-notify-stream
-# generated: 2026-11-30
+# generated: 2026-12-03
 
 topic: ble-pcm-notify-stream
-generated: 2026-11-30
+generated: 2026-12-03
 current:
   family: ble-pcm-notify-stream
   status: UNKNOWN

@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bluez-pairing-agent
-# generated: 2026-11-30
+# generated: 2026-12-03
 
 topic: bluez-pairing-agent
-generated: 2026-11-30
+generated: 2026-12-03
 current:
   family: bluez-pairing-agent
   status: UNKNOWN

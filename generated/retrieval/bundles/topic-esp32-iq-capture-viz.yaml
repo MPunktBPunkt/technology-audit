@@ -1,10 +1,10 @@
 # GENERATED topic bundle esp32-iq-capture-viz
-# generated: 2026-11-30
+# generated: 2026-12-03
 
 topic: esp32-iq-capture-viz
 title: "ESP32-S3 IQ Capture & RF Visualization Tool"
 question: "Wie wenig Software brauchen wir, um den S3 CAP16-Pfad als eigenes HF-Messfrontend (Spectrum/Waterfall/IQCAP) zu nutzen?"
-generated: 2026-11-30
+generated: 2026-12-03
 current:
   family: esp32-iq-capture-viz
   status: partial
@@ -188,6 +188,14 @@ evidence_ids:
   - EVID-IQ-LAB-S3
   - EVID-IQ-LAB-S3-ID
   - EVID-IQ-LAB-S3-SPEC
+  - EVID-S3PLL-ESP32SDR
+  - EVID-S3PLL-ESPDR
+  - EVID-S3PLL-ESPIQ
+  - EVID-S3PLL-ESPSDR
+  - EVID-S3PLL-MEAS
+  - EVID-S3PLL-PLANNER
+  - EVID-S3PLL-PROVENANCE
+  - EVID-S3PLL-TXTREE
   - EVID-TONE-2026-10-12-003
   - EVID-TX-2026-11-29-RXREADY
 facts:

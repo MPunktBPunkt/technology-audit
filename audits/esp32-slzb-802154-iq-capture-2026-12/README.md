@@ -284,3 +284,19 @@ SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/source-audit/RF-LO-CAPTU
 | Next | Stage-2 multi-dump primary; optional BANDWIDTH lab falsifier |
 
 SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/source-audit/RX-BANDWIDTH-CAUSE-ANALYSIS-REPORT.md`.
+
+### RFPLL source forensics (2026-12-03) — A-2026-135
+
+Desk read of eSpDR `f279bf8`, esp-sdr `3ab3b65`, esp-iq `prepare_rx`, and esp32-iq-tx `cf88cb6`. No new RAW.
+
+| Item | Result |
+|------|--------|
+| Product `FREQ 2405` | `set_chanfreq(2405, 0)` only. No `W`, no `0x63`, no 5/6 bit |
+| Upstream `FREQ 2405` | `set_chanfreq(2412, 0)` + `set_rf_freq_offset(0, 2405, 0)`. Different call |
+| SDM formula | FACT of eSpDR `lo_plan.h`. Not the product writer. ROM body UNKNOWN |
+| 5/6 | Adopted into esp-sdr by `9cfc5e0fbf` (credits eSpDR). Not ported to esp-iq. Off at 2405 |
+| S3 VCO scan | Not in open product/esp-sdr S3 code. Present in eSpDR and on S2 |
+| API OK | Does not read PLL lock |
+| CAP16 / CAP20 / Nmax | Prior facts stand (16380 software cap, bank 16384, CAP20 is a packer) |
+
+SoT: `audits/esp32-s3-rfpll-source-forensics-2026-12/`.

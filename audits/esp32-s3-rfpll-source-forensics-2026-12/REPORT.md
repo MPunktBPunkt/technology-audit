@@ -1,0 +1,126 @@
+# Report — FREQ to RF on the ESP32-S3
+
+Desk forensics, 2026-12-03. Pins and files: [SOURCE-MATRIX.md](SOURCE-MATRIX.md). No new RF capture.
+
+The chain the brief asked for is real in **one** tree and stops at a ROM call in the tree that was measured.
+
+```
+eSpDR (open)                         esp-iq (A-134 product)
+FREQ Hz                              FREQ MHz
+  → esp32s3_plan_lo → W                → set_chanfreq(mhz, 0)     ← chain breaks
+  → 0x63 SDM bytes                     → PBUS RX
+  → 0x62 cal + 512-code VCO scan       → DUMP_CTRL
+  → CKGEN 0x65:0[4] if below 2210      → CAP16
+  → RX setup
+  → CAP engine
+```
+
+esp-sdr S3 sits between them: it has the CKGEN bit and `set_rf_freq_offset`, and it still does not compute `W`.
+
+## Contradictions
+
+| A | B | Resolution |
+|---|---|------------|
+| esp-sdr README / `rx-controls.md`: 5/6 below 2210, credit eSpDR | `rx_lo.h` scales by 6/5 and toggles `0x65:0[4]`; it does not write `0x63` | The docs describe the **policy**. They do not claim the SDM writer was copied. Commit `9cfc5e0fbf` matches that smaller change. |
+| eSpDR docs: `0x63` → `0x73` for 5/6 | That is a full-byte example if the other bits are `0x63` | Code preserves unrelated bits and only forces mask `0x10`. The example is a test seed, not a required reset. |
+| "13–69 MHz S3 bandwidth" | Table of codes in `rx_bandwidth.h` | Menu, not the live filter. esp-iq writes none of them. |
+| `how-it-works.md`: bits 0–14 are the sample count | eSpDR comment: bits 0–15 are the ring length; circular mode sets bit 14 | One-shot N=16380 leaves bit 14 clear. Circular mode uses bit 14 as part of `0x24000`. Not two meanings in the same write. |
+| Product `FREQ 2405` vs upstream `FREQ 2405` | `set_chanfreq(2405)` vs `set_chanfreq(2412)` + `set_rf_freq_offset(0,2405,0)` | Both are in the source. They are different calls. Silicon equality is UNKNOWN. |
+| Deleted esp-sdr comment: lock 2196–2806 MHz | eSpDR constants: 2210–2790 MHz | Different notes. Neither was remeasured here. |
+| A-134 BB centroid ≈ −0.1 MHz at 2462 | eSpDR residual at 2462 is −31 Hz | The centroid is of a 13–19 MHz WLAN lobe. It does not confirm or refute `W`. |
+
+## Q1 — What happens at FREQ(2405) on the product?
+
+`prepare_rx` keeps 2405 (it is inside 2400–2484 and not a Wi-Fi channel), calls `set_chanfreq(2405, 0)`, stops the TX tone, turns RX PBUS and the RX clock on, waits 3 ms, forces AGC manual=0. Then `dump_once` writes `DUMP_CTRL`. No `W`, no `0x62`, no `0x63`, no `0x65`.
+
+Upstream esp-sdr, same number: `set_chanfreq(2412, 0)` then `set_rf_freq_offset(0, 2405, 0)`, CKGEN left in normal mode. That path is not in the product.
+
+## Q2 — Which registers are written?
+
+Visible in the product: `0x60033d5c`, `0x60033d90`, `0x600c101c`, plus whatever ROM `set_chanfreq` writes. The analog blocks are not written by open product code.
+
+Visible in eSpDR only: `0x63:0/3/4/5`, `0x62:0/1/2/11`, read `0x62:7` and `0x62:12`, then `0x65:0[4]`.
+
+## Q3 — How is the PLL word calculated?
+
+In eSpDR, as integer arithmetic in `lo_plan.h` (see [PLL-VCO.md](PLL-VCO.md)). In the product, **not in source**. Status of the ROM formula: UNKNOWN.
+
+## Q4 — What is W?
+
+In eSpDR, the 24-bit sigma-delta word
+
+```
+W = round(f_Hz × 65536 / step) − 32 × 65536
+```
+
+with `step` 30 MHz (normal) or 25 MHz (5/6). One normal step is 457.763671875 Hz. For 2405 MHz the planner yields `W = 0x302aab` and a coordinate 153 Hz above 2405 MHz. That number was not written by the firmware that produced the A-134 dumps.
+
+## Q5 — What does the 5/6 divider do?
+
+It is CKGEN `0x65` host 1, register 0, bit 4. esp-sdr sets it only for requests in 1842..2209 MHz, after RX setup, having first programmed a PLL coordinate at 6/5 of the request. eSpDR does the same policy with an explicit `W` for the unscaled LO and a 25 MHz step. At 2405 MHz both policies leave the bit clear. esp-iq never writes it. Provenance of the bit and the 6/5 scale into esp-sdr: commit `9cfc5e0fbf` the same day as eSpDR `f279bf8`. Provenance into esp-iq: not taken.
+
+## Q6 — Which VCO frequency results?
+
+No open S3 function converts `W` or `set_chanfreq` into a VCO hertz value. eSpDR's `pll_hz` is the **normal-mode PLL coordinate** (2405.000153 MHz for a 2405 MHz request), not a separately measured VCO tank frequency. VCO hertz: UNKNOWN.
+
+## Q7 — How does the capacitor calibration work?
+
+Fully, only in eSpDR `tune_pll` and, on other chips, in esp-sdr S2 `pll.h`. Scan 0..511, 20 µs, accept `0x62:12[3:2] == 0`, keep the middle of the longest run, restore the old fields if none lock. The S3 product and esp-sdr S3 do not contain this loop. Whether the ROM runs an equivalent scan: UNKNOWN.
+
+## Q8 — What does a successful PLL lock mean?
+
+In eSpDR: cal-done bit `0x62:7[1]`, then at least one capacitor code inside the window, then the CKGEN bit reads back. Failure returns `ESP_RADIO_PLL_FAILED`.
+
+In esp-sdr S3 and esp-iq: nothing. `FREQ` / `prepare_rx` succeed without reading `0x62`. A later dump only proves the dump engine stored non-marker words. esp-sdr's own rx-controls note says those window bits are not reported as lock, because reception and the window have disagreed on some chips. So "API OK" ≠ "LO is the requested frequency".
+
+## Q9 — How does FREQ relate to the actual RF LO?
+
+On the product, `FREQ` is the integer MHz argument of `set_chanfreq`, clamped to 2412 outside 2400–2484. On a Wi-Fi channel, esp-sdr does the same. Off-grid, esp-sdr does not: it parks the channel call on 2412 and passes the requested MHz to `set_rf_freq_offset`. Absolute hertz equality is UNKNOWN. The two WLAN anchors (2437, 2462) show energy near baseband 0 and support channel-level agreement only. They do not identify `W`.
+
+## Q10 — Which BANDWIDTH is actually active?
+
+UNKNOWN. esp-iq never writes `0x67:4/5`. esp-sdr's default is "leave the PHY value". The 13–69 MHz list is a calibration menu, applied only after `BANDWIDTH` or `LPF`.
+
+## Q11 — Why might the observed RX bandwidth be only about ±10–12 MHz?
+
+Not the sample rate, not CAP16's 8-bit pack, and not the 5/6 divider. The analog code table can be that narrow (code 32 ≈ 21 MHz full width, code 48 ≈ 16). The live code was not read, so "PHY-auto left a mid code" stays a hypothesis. Phase 2H's ±2 MHz Zigbee offset sits inside the measured passband either way; this forensics does not reopen that miss as a bandwidth miss.
+
+## Q12 — Why is CAP16 limited to N=16380?
+
+The constant is in source (`IQ_WORDS`, `IQ_CAP16_MAX_SAMPLES`). The bank is 16384 words. 16380 is not the maximum of the 15-bit count field. Bit 14 is also part of the circular-mode constant, so a one-shot count of 16384 would set a bit the ring uses as a flag; 16380 avoids that, and so would 16383. The extra margin of 3 is unexplained in the S3 comments. It is a software cap, not a second hardware aperture.
+
+## Q13 — What is CAP20?
+
+A packer. Low 20 bits of each dump word, two samples per five bytes, LSB-first as in `pack_iq`. Upstream `CAP16` is that capture packed with `pack_iq8` instead. Not 20 MS/s. Same maximum N. Not in the product.
+
+## Q14 — Can a ring or multi-dump lengthen the aperture?
+
+Repeated CAP16: more observation time, with gaps (re-arm, and upstream `RXRUN` even delays 1 tick). Upstream ring: gapless units of 16384 pairs, at most three banks per `RINGCAP` (about 3.07 ms at 16 MS/s), and only while the CPU keeps up. The product reserves the three banks and does not run the ring. CAP20 does not help.
+
+## Q15 — Where does RX end and TX/NCO begin?
+
+RX ends at `DUMP_CTRL` `0x60033d5c` and `pack_iq8`. TX begins at `PLAY` `0x60033d64`, the three NCO-bit clears, `rom_dac_rate_set`, and `esp_phy_wifi_tx_tone`. They meet at the shared ROM `set_chanfreq` and the shared SRAM bank `0x3fcd0000`, not at the NCO word. The `.89` tone is not an independent RX-LO anchor.
+
+## Classification
+
+| Thema | FACT | INFERENCE | HYPOTHESIS | UNKNOWN | REJECTED |
+|-------|------|-----------|------------|---------|----------|
+| FREQ semantics | Product: MHz into `set_chanfreq` in 2400–2484. Upstream grid vs offset split. | — | — | Second argument of `set_chanfreq` | FREQ is already a calibrated hertz LO |
+| FREQ→PLL | Call sites and the eSpDR integer planner | — | — | ROM body | eSpDR `W` was what A-134 wrote |
+| 5/6 mode | Bit, 6/5 scale, thresholds, esp-iq omits it, off at 2.4 GHz. Commit `9cfc5e0fbf` adds that mechanism and credits eSpDR | — | — | Silicon ratio on this board (not remeasured) | 5/6 explains the ±12 MHz passband |
+| Sigma-delta | eSpDR byte order and `W` | — | — | ROM uses the same `W` | — |
+| VCO | No hertz figure in S3 open code. eSpDR `pll_hz` is the PLL coordinate | — | — | Tank frequency | — |
+| Capacitor calibration | eSpDR and S2 scans; absent on S3 open path | — | ROM may scan inside `set_chanfreq` | Whether it does, and the code it keeps | S2/C61 scan is the S3 product behavior |
+| PLL lock | Product does not read it. eSpDR fail path exists | API OK ≠ LO correct | — | Lock bit meaning vs actual RF on this S3 | Dump OK proves the LO |
+| BANDWIDTH | Product writes none. Table is a menu | — | Mid-table code matches the measured width | Live `0x67` value | "S3 bandwidth is 13–69 MHz" as the current setting |
+| DUMP_CTRL | Bits 31, 19, 18, 16, 15 and the count | Bit 14 kept clear on purpose | — | Why 16380 not 16383 | — |
+| CAP16 | 8+8 from bits 9:2 and 19:12, N≤16380, rates 0/1/6 | — | — | — | CAP16 means 16 MS/s |
+| CAP20 | 10+10 pack, same N | — | — | — | 20 MS/s; longer aperture |
+| RX/TX separation | Different control registers; shared `set_chanfreq` symbol | Loopback cancels a shared LO error | — | — | NCO word calibrates RX LO |
+| Absolute RF | Channel-level BB≈0 at 2437 and 2462 (prior FACT) | — | Crystal-ppm reading of the 2462 centroid | Global hertz law; off-grid ROM vs `set_chanfreq(2405)` | Two-point affine as the PLL formula |
+
+## Open, in order
+
+1. Read `0x63:3/4/5`, `0x62:12`, `0x65:0`, `0x67:4/5` after the product's `prepare_rx(2405)` and after a grid `set_chanfreq(2437)`.
+2. One external CW, two call paths: product `set_chanfreq(2405)` versus esp-sdr `set_rf_freq_offset(0, 2405, 0)`.
+3. Only if those disagree with `lo_plan.h`, disassemble the S3 ROM copies of `set_chanfreq` and `set_rf_freq_offset`.

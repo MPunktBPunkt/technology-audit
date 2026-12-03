@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-undoc-iq-rx
-# generated: 2026-11-30
+# generated: 2026-12-03
 
 topic: esp32-undoc-iq-rx
-generated: 2026-11-30
+generated: 2026-12-03
 current:
   family: esp32-undoc-iq-rx
   status: partial
@@ -16,6 +16,10 @@ current:
     - EVID-IQ-2026-11-29-REJ-80HOST
     - EVID-IQ-2026-11-29-IQS
     - EVID-IQ-2026-11-29-TXA
+    - EVID-S3PLL-ESPIQ
+    - EVID-S3PLL-ESPSDR
+    - EVID-S3PLL-ESPDR
+    - EVID-S3PLL-PLANNER
   confirmed:
     -
       id: C-IQMOD-001
@@ -58,8 +62,8 @@ current:
     - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
     - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
-    - "[C-WFM-011] Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX."
-    - "[UNKNOWN] Sensitivität, Spurs, DC-Peak"
+    - "[C-S3PLL-004] S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference, and capacitor code as eSpDR tune_pll."
+    - "[C-S3PLL-014] Absolute RF frequency of the product LO equals the requested FREQ label at the hertz level, globally."
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -160,7 +164,7 @@ current:
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-11-30
+  last_relevant_change: 2026-12-03
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
@@ -171,11 +175,11 @@ source_of_truth:
   - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/esp32-rx-capability-2026-11/README.md
+  - audits/esp32-s3-rfpll-source-forensics-2026-12/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
+  - audits/esp32-slzb-802154-iq-capture-2026-12/README.md
   - audits/esp32-tx-capability-2026-11/README.md
-  - audits/esp32sdr-2026-foreign/README.md
-  - audits/espargos-espsdr-2026-foreign/README.md
 primary:
   - esp32-undoc-iq-rx
 maturity:
@@ -275,6 +279,20 @@ audits:
     environment: lab
     path: audits/esp32-tx-capability-2026-11
     started: 2026-11-30
+  -
+    audit_id: A-2026-134
+    directory: esp32-slzb-802154-iq-capture-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-slzb-802154-iq-capture-2026-12
+    started: 2026-12-01
+  -
+    audit_id: A-2026-135
+    directory: esp32-s3-rfpll-source-forensics-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rfpll-source-forensics-2026-12
+    started: 2026-12-03
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -295,6 +313,14 @@ evidence_ids:
   - EVID-IQ-LAB-S3
   - EVID-IQ-LAB-S3-ID
   - EVID-IQ-LAB-S3-SPEC
+  - EVID-S3PLL-ESP32SDR
+  - EVID-S3PLL-ESPDR
+  - EVID-S3PLL-ESPIQ
+  - EVID-S3PLL-ESPSDR
+  - EVID-S3PLL-MEAS
+  - EVID-S3PLL-PLANNER
+  - EVID-S3PLL-PROVENANCE
+  - EVID-S3PLL-TXTREE
   - EVID-TONE-2026-10-12-003
   - EVID-TX-2026-11-29-RXREADY
 facts:
@@ -879,6 +905,20 @@ hypotheses:
     audit_id: A-2026-121
     environment: desk
   -
+    id: C-S3PLL-010
+    statement: The empirical A-134 edges near −12 and +10 MHz are the PHY-auto BBTOP code nearest 21–25 MHz in the esp-sdr noise table.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-MEAS
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: lab
+  -
     id: C-TX-001
     statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
     status: HYPOTHESIS
@@ -987,6 +1027,35 @@ unknowns:
     transfer_limits: []
     unknown_reason: no_calibrated_rf_reference
     audit_id: A-2026-127
+  -
+    id: C-S3PLL-004
+    statement: "S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference, and capacitor code as eSpDR tune_pll."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-ESPDR
+    transfer_limits: []
+    unknown_reason: ROM set_chanfreq and set_rf_freq_offset have no body in the pinned trees; this audit did not disassemble them.
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: desk
+  -
+    id: C-S3PLL-014
+    statement: "Absolute RF frequency of the product LO equals the requested FREQ label at the hertz level, globally."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-MEAS
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: "Two WLAN anchors agree near BB 0 only at channel resolution. They do not identify the ROM quantizer, the crystal, or the off-grid set_chanfreq(2405) path."
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-135
+    environment: lab
   -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
@@ -1111,6 +1180,35 @@ rejected:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-127
+  -
+    id: C-S3PLL-015
+    statement: "The eSpDR W table is the LO the A-134 firmware programmed for FREQ 2405, 2437, or 2462."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPDR
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-135
+    environment: desk
+  -
+    id: C-S3PLL-016
+    statement: CAP20 means 20 MS/s or a longer aperture than CAP16 at the same N and rate.
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: desk
   -
     id: C-WFM-009
     statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
