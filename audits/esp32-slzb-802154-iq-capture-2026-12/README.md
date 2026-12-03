@@ -231,3 +231,18 @@ SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2g-duty/PHASE2G-REP
 | 3B | still **not** auto-opened (broadcast SUCCESS gate unmet) |
 
 SoT: `PHASE2G-CONFIRM-REPORT.md`.
+
+### Phase 2H (2026-12-03) — Unicast TX window ↔ CAP16 RX
+
+Controlled `0x6DE4` MAC_NO_ACK while dense CAP16 N=16380 @ LO2403 (15 MAC / 30 IDLE+30 TX) and LO2407 (8 / 15+15). Overlap **PROVEN**; Zigbee-band A-vs-IDLE **NOT_OBSERVED**.
+
+| Item | Result |
+|------|--------|
+| `MAC_TX_ATTEMPT` | PROVEN |
+| `EXACT_RF_TIMESTAMP` | UNKNOWN |
+| `SLZB_RF_AT_CAP16` | **NOT_OBSERVED** |
+| `SLZB_CH11_RF` | NOT_PROVEN |
+| `RX_SIDE_HYPOTHESIS` | **STRONGLY_SUPPORTED** |
+| 3B | still not implemented |
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/phase2h-rx-decision/PHASE2H-RX-DECISION-REPORT.md`.
