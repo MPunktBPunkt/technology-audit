@@ -16,10 +16,10 @@ current:
     - EVID-IQ-2026-11-29-REJ-80HOST
     - EVID-IQ-2026-11-29-IQS
     - EVID-IQ-2026-11-29-TXA
-    - EVID-S3PLL-ESPIQ
-    - EVID-S3PLL-ESPSDR
-    - EVID-S3PLL-ESPDR
-    - EVID-S3PLL-PLANNER
+    - EVID-RFPLL-TRM
+    - EVID-RFPLL-IDF
+    - EVID-RFPLL-DS
+    - EVID-RFPLL-HDG
   confirmed:
     -
       id: C-IQMOD-001
@@ -62,8 +62,8 @@ current:
     - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
     - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
     - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
-    - "[C-S3PLL-004] S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference, and capacitor code as eSpDR tune_pll."
-    - "[C-S3PLL-014] Absolute RF frequency of the product LO equals the requested FREQ label at the hertz level, globally."
+    - "[C-RFPLL-008] The radio PLL reference divider and PFD frequency are the digital BBPLL div_ref on block 0x66, or are otherwise known from public Espressif documents."
+    - "[C-RFPLL-009] VCO frequency, tuning voltage, output-divider ratio, and the capacitor code kept in 0x62:1 and 0x62:2 after prepare_rx are known for the product RX path."
   next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
   rejected_highlights:
     -
@@ -175,11 +175,11 @@ source_of_truth:
   - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/esp32-rx-capability-2026-11/README.md
+  - audits/esp32-s3-rfpll-basics-vco-2026-12/README.md
   - audits/esp32-s3-rfpll-source-forensics-2026-12/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
   - audits/esp32-slzb-802154-iq-capture-2026-12/README.md
-  - audits/esp32-tx-capability-2026-11/README.md
 primary:
   - esp32-undoc-iq-rx
 maturity:
@@ -293,6 +293,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rfpll-source-forensics-2026-12
     started: 2026-12-03
+  -
+    audit_id: A-2026-136
+    directory: esp32-s3-rfpll-basics-vco-2026-12
+    status: closed
+    environment: lab
+    path: audits/esp32-s3-rfpll-basics-vco-2026-12
+    started: 2026-12-03
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -313,6 +320,14 @@ evidence_ids:
   - EVID-IQ-LAB-S3
   - EVID-IQ-LAB-S3-ID
   - EVID-IQ-LAB-S3-SPEC
+  - EVID-RFPLL-A135
+  - EVID-RFPLL-BASE
+  - EVID-RFPLL-DS
+  - EVID-RFPLL-ESPDR
+  - EVID-RFPLL-HDG
+  - EVID-RFPLL-IDF
+  - EVID-RFPLL-PROBE
+  - EVID-RFPLL-TRM
   - EVID-S3PLL-ESP32SDR
   - EVID-S3PLL-ESPDR
   - EVID-S3PLL-ESPIQ
@@ -784,6 +799,23 @@ inferences:
     unknown_reason: null
     audit_id: A-2026-127
   -
+    id: C-RFPLL-005
+    statement: "The product grid words match W = trunc(f_Hz * 65536 / 30000000) - 32*65536 after the ROM channel map, which sends an out-of-range channel to 2412. The 2405 request matching 306666 is that map, not the 2405 term of the formula."
+    status: INFERENCE
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-PROBE
+    transfer_limits:
+      - phy_blob_core_3_3_11
+      - not_an_espressif_specification
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: lab
+  -
     id: C-TX-006
     statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
     status: INFERENCE
@@ -1028,6 +1060,37 @@ unknowns:
     unknown_reason: no_calibrated_rf_reference
     audit_id: A-2026-127
   -
+    id: C-RFPLL-008
+    statement: "The radio PLL reference divider and PFD frequency are the digital BBPLL div_ref on block 0x66, or are otherwise known from public Espressif documents."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-IDF
+      - EVID-RFPLL-TRM
+      - EVID-RFPLL-HDG
+    transfer_limits: []
+    unknown_reason: Public documents put div_ref on the 320/480 MHz BBPLL. They do not state the divider between the 40 MHz pin and the 2.4 GHz phase detector. 30 MHz in the reverse-engineered word is not that statement.
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-136
+    environment: desk
+  -
+    id: C-RFPLL-009
+    statement: "VCO frequency, tuning voltage, output-divider ratio, and the capacitor code kept in 0x62:1 and 0x62:2 after prepare_rx are known for the product RX path."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-DS
+      - EVID-RFPLL-A135
+      - EVID-RFPLL-PROBE
+    transfer_limits: []
+    unknown_reason: "The datasheet names varactors and calibration only. eSpDR's 512-code scan was not read back on the product. pll_hz in eSpDR is a PLL coordinate, not a measured tank frequency."
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: desk
+  -
     id: C-S3PLL-004
     statement: "S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference, and capacitor code as eSpDR tune_pll."
     status: UNKNOWN
@@ -1180,6 +1243,55 @@ rejected:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-127
+  -
+    id: C-RFPLL-007
+    statement: "Calling 0x63 the official fractional-N sigma-delta register, or calling 0x62:7 bit 1 or 0x62:12 bits 3:2 a proven PLL-lock flag, is not supported. The bytes were read. The names come from eSpDR's scanner, which itself does not call the window bits a lock report."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-DS
+      - EVID-RFPLL-ESPDR
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-A135
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-136
+    environment: desk
+  -
+    id: C-RFPLL-010
+    statement: "The raw pack (0x67:4 << 8) | 0x67:5 = 0x2020 is a bandwidth in hertz, and a function named PHY-AUTO set that bandwidth."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-A135
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: lab
+  -
+    id: C-RFPLL-011
+    statement: "set_rf_freq_offset(0, mhz, 0) is a direct programming of W that is still visible in 0x63 when the call returns. On the recorded offset path the blocks 0x62, 0x63, and 0x65 read as 0 while 0x67 stayed 0x20, and the baseband peak still moved by about 7 MHz relative to the product 2405 path."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-PROBE
+    transfer_limits:
+      - one_board
+      - differential_not_absolute
+      - same_rom_class_tx
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: 0.3.2
+    audit_id: A-2026-136
+    environment: lab
   -
     id: C-S3PLL-015
     statement: "The eSpDR W table is the LO the A-134 firmware programmed for FREQ 2405, 2437, or 2462."

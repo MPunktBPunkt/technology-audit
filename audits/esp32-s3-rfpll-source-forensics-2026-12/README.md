@@ -15,6 +15,7 @@ product_repo: ESP32.esp-iq
 technologies:
   - esp32-undoc-iq-rx
 related_audits:
+  - esp32-s3-rfpll-basics-vco-2026-12
   - esp32-slzb-802154-iq-capture-2026-12
   - esp32-esp-iq-2026-11
   - esp32-iq-capture-2026-11
