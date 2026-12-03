@@ -268,3 +268,19 @@ Source forensics against esp-iq CAP path + desk `esp-sdr@3ab3b65` (no new RAW ca
 | Corrected | CAP16≠16 MS/s; CAP20≠20 MS/s; CAP20 does not extend aperture |
 
 SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/source-audit/RF-LO-CAPTURE-SOURCE-AUDIT-REPORT.md`.
+
+
+### RX bandwidth cause analysis (2026-12-03)
+
+| Item | Result |
+|------|--------|
+| ANALOG_BW ≠ NYQUIST_BW | **FACT** |
+| esp-iq CAP writes BANDWIDTH/BBTOP? | **No** (PHY auto / unread) |
+| ~13–69 MHz upstream | approx. two-sided noise-width (−3 dB full-width style), not datasheet edge |
+| Phase2H Zigbee miss explained by BANDWIDTH? | **NOT_SUPPORTED** (±2 MHz inside empirical passband) |
+| LO-scan EXTERNAL_RF YES | **REJECTED as RF anchors** (DC-locked) |
+| LO2469 anomaly | **NOT_REPRODUCIBLE** |
+| CAP20 now? | **No** (no timing benefit) |
+| Next | Stage-2 multi-dump primary; optional BANDWIDTH lab falsifier |
+
+SoT: `ESP32.esp-iq` `docs/evidence/phase18-a134-slzb-iq/source-audit/RX-BANDWIDTH-CAUSE-ANALYSIS-REPORT.md`.
