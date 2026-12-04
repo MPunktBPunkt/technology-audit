@@ -1,0 +1,73 @@
+schema_version: 1
+audit_id: A-2026-143
+claims:
+  - id: C-143-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.8.0 git
+      30cdfa6e08fc, IDF v5.5.5, a synthetic int8 IQ ping-pong was copied
+      by AHB-GDMA from internal RAM directly into two PSRAM buffers.
+      The 64 KiB full-check stream moved 58916864 bytes in 5004971 µs
+      (11.77 MB/s) and 58916864 bytes in 5004146 µs (11.77 MB/s).
+      Mismatches were 0. After the warmup intervals, 895 blocks in each
+      run were slower than a 32 MB/s slot. 32 MB/s, 80 MB/s, and 160 MB/s
+      were not held. This is a copy rate. It is not a CAP16 or RF sample
+      rate and it is not a PSRAM maximum.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.8.0
+    supported_by: [EVID-143-STREAM, EVID-143-STREAM2, EVID-143-ID]
+    transfer_limits: [one_board, direct_psram_dma, full_check_every_block, about_5s, below_32MBps, not_cap16_or_rf, not_a_psram_maximum]
+
+  - id: C-143-002
+    statement: >
+      On the same two runs, the same DMA path with a sequence and end
+      check on every block and a full compare on every 8th block moved
+      64 KiB blocks at 18.06 MB/s (90374144 bytes in 5003696 µs) and
+      18.10 MB/s (90636288 bytes in 5008712 µs). Mismatches were 0.
+      DMA wait was 4132913 µs and 4140725 µs of those windows. The
+      checker was 670626 µs and 668998 µs. This transport rate is also
+      below 32 MB/s.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.8.0
+    supported_by: [EVID-143-STREAM, EVID-143-STREAM2]
+    transfer_limits: [transport_check, dma_wait_dominates, below_32MBps, not_cap16_or_rf]
+
+  - id: C-143-003
+    statement: >
+      Full-check 5 s rates on the same runs were about 9.00 MB/s at
+      4 KiB, 11.01 and 11.02 MB/s at 16 KiB, 11.51 MB/s at 32 KiB, and
+      11.77 MB/s at 64 KiB, each with mismatch 0. The full-check ladder
+      passes 8 MB/s and fails 12 MB/s. Eight-block series at 64 KiB were
+      11.23 and 11.33 MB/s. The two PSRAM destinations at 64 KiB are
+      131072 bytes together.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.8.0
+    supported_by: [EVID-143-STREAM, EVID-143-STREAM2]
+    transfer_limits: [block_4_16_32_64kib, psram_pair_131072_at_64kib, ladder_fails_12MBps]
+
+  - id: C-143-004
+    statement: >
+      The 4 KiB transport line was not stored in the measurement object.
+      Whether that single line was a few MB/s below the 64 KiB transport
+      rate was not recorded as its own number. The stored transport peak
+      remains the 64 KiB result, so that missing line did not exceed it.
+    status: UNKNOWN
+    unknown_reason: other
+    reason_note: the 12th JSON step did not fit; only the peak that includes it was stored
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-143-STREAM, EVID-143-STREAM2]
+    transfer_limits: [four_kib_transport_line_not_stored]

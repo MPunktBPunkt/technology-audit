@@ -78,12 +78,12 @@ current:
     - "[C-140-004] The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate."
     - "[C-141-006] No rate from 289 kHz through 335 kHz was configured. Whether the driver would accept a rate inside that gap, and whether the pattern would match there, was not measured."
     - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
+    - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
     - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
     - "Method Note `host-gold-before-flash` bei zweitem Projekt"
     - "Lab: Light-Sleep aus vs. an unter USB-MSC + WiFi (Coex-Method)."
-    - "Feld: Chip-Revision / Date Code der eingesetzten Module dokumentieren."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -195,11 +195,11 @@ source_of_truth:
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
+  - audits/esp32-s3-psram-dma-stream-2026-12/README.md
   - audits/esp32-s3-tune-trace-2026-12/README.md
   - audits/esp32-system-inventory-2026-12/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/hu-probe-heimfahrt-2026-10-22/README.md
-  - audits/hu-probe-media-ladder-2026-10-22/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -304,6 +304,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-memory-dma-synthetic-iq-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-143
+    directory: esp32-s3-psram-dma-stream-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-psram-dma-stream-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -335,6 +342,9 @@ evidence_ids:
   - EVID-142-HOLD
   - EVID-142-HOLD2
   - EVID-142-ID
+  - EVID-143-ID
+  - EVID-143-STREAM
+  - EVID-143-STREAM2
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -732,6 +742,66 @@ facts:
     audit_id: A-2026-138
     environment: desk
   -
+    id: C-143-001
+    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.8.0 git 30cdfa6e08fc, IDF v5.5.5, a synthetic int8 IQ ping-pong was copied by AHB-GDMA from internal RAM directly into two PSRAM buffers. The 64 KiB full-check stream moved 58916864 bytes in 5004971 µs (11.77 MB/s) and 58916864 bytes in 5004146 µs (11.77 MB/s). Mismatches were 0. After the warmup intervals, 895 blocks in each run were slower than a 32 MB/s slot. 32 MB/s, 80 MB/s, and 160 MB/s were not held. This is a copy rate. It is not a CAP16 or RF sample rate and it is not a PSRAM maximum."
+    status: FACT
+    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
+    supported_by:
+      - EVID-143-STREAM
+      - EVID-143-STREAM2
+      - EVID-143-ID
+    transfer_limits:
+      - one_board
+      - direct_psram_dma
+      - full_check_every_block
+      - about_5s
+      - below_32MBps
+      - not_cap16_or_rf
+      - not_a_psram_maximum
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.8.0
+    audit_id: A-2026-143
+    environment: lab
+  -
+    id: C-143-002
+    statement: "On the same two runs, the same DMA path with a sequence and end check on every block and a full compare on every 8th block moved 64 KiB blocks at 18.06 MB/s (90374144 bytes in 5003696 µs) and 18.10 MB/s (90636288 bytes in 5008712 µs). Mismatches were 0. DMA wait was 4132913 µs and 4140725 µs of those windows. The checker was 670626 µs and 668998 µs. This transport rate is also below 32 MB/s."
+    status: FACT
+    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
+    supported_by:
+      - EVID-143-STREAM
+      - EVID-143-STREAM2
+    transfer_limits:
+      - transport_check
+      - dma_wait_dominates
+      - below_32MBps
+      - not_cap16_or_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.8.0
+    audit_id: A-2026-143
+    environment: lab
+  -
+    id: C-143-003
+    statement: "Full-check 5 s rates on the same runs were about 9.00 MB/s at 4 KiB, 11.01 and 11.02 MB/s at 16 KiB, 11.51 MB/s at 32 KiB, and 11.77 MB/s at 64 KiB, each with mismatch 0. The full-check ladder passes 8 MB/s and fails 12 MB/s. Eight-block series at 64 KiB were 11.23 and 11.33 MB/s. The two PSRAM destinations at 64 KiB are 131072 bytes together."
+    status: FACT
+    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
+    supported_by:
+      - EVID-143-STREAM
+      - EVID-143-STREAM2
+    transfer_limits:
+      - block_4_16_32_64kib
+      - psram_pair_131072_at_64kib
+      - ladder_fails_12MBps
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.8.0
+    audit_id: A-2026-143
+    environment: lab
+  -
     id: C-139-001
     statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
     status: FACT
@@ -959,6 +1029,21 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-143-004
+    statement: "The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
+    status: UNKNOWN
+    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
+    supported_by:
+      - EVID-143-STREAM
+      - EVID-143-STREAM2
+    transfer_limits:
+      - four_kib_transport_line_not_stored
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-143
     environment: lab
   -
     id: C-139-005
