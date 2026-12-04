@@ -161,3 +161,5 @@ Not current:
 - That single CW is not a reproducible +7 MHz air shift. The held-on softap series above already falsifies that reading.
 - The 0..511 capacitor walk is eSpDR source, and the PHY blob contains `rfpll_cap_init_cal`. The walk was not sampled. The observed endpoints are cap 220 and cap 224.
 - The next step is not more ROM disassembly, not an eSpDR code sweep, not a Zigbee search, not a 1 MHz `FREQ` map, and not opening `.88` for a board swap.
+
+The standing summary is `esp-iq` `docs/evidence/phase18-a134-slzb-iq/rfpll-vco-calibration/STAND.md`. A baseband spectrum can be taken and drawn from the CAP16 dump. It is trustworthy on the product path only when the softap burst is inside the 1.024 ms window. The offset path is not a proven 2405 MHz receiver: the same `302aaa` / cap 224 line carries both a near-DC image and an upper-band image. No lab command tunes once and then dumps without retuning. No absolute-hertz source is connected.
