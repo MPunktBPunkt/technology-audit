@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Read-only ESP32 inventory. See README.md. Never writes flash or eFuses.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+exec python3 "$ROOT/esp32_inventory.py" "$@"

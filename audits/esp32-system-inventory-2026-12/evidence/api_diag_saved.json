@@ -1,0 +1,48 @@
+{
+  "url": "http://192.168.178.88/api/diag/saved",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"saved\":true,\"fw\":\"0.3.4\",\"bootGen\":1,\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"chip\":\"ESP32-S3\",\"flashKb\":8192,\"psramSize\":2097152,\"hasPsram\":true,\"diag\":{\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"bootGen\":1,\"uptimeMs\":701,\"panicNow\":{\"generation\":1,\"count\":1,\"breadcrumbs\":[{\"code\":1,\"name\":\"boot\",\"t_ms\":550,\"arg\":1}]},\"panicTail\":null,\"checkpoint\":{\"generation\":1,\"open\":[],\"lastOpen\":null},\"recovery\":{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}}}",
+  "json": {
+    "saved": true,
+    "fw": "0.3.4",
+    "bootGen": 1,
+    "resetReason": "power_on",
+    "restartCause": "none",
+    "chip": "ESP32-S3",
+    "flashKb": 8192,
+    "psramSize": 2097152,
+    "hasPsram": true,
+    "diag": {
+      "resetReason": "power_on",
+      "restartCause": "none",
+      "bootGen": 1,
+      "uptimeMs": 701,
+      "panicNow": {
+        "generation": 1,
+        "count": 1,
+        "breadcrumbs": [
+          {
+            "code": 1,
+            "name": "boot",
+            "t_ms": 550,
+            "arg": 1
+          }
+        ]
+      },
+      "panicTail": null,
+      "checkpoint": {
+        "generation": 1,
+        "open": [],
+        "lastOpen": null
+      },
+      "recovery": {
+        "hardCount": 0,
+        "historyCount": 0,
+        "prevCause": "none",
+        "history": []
+      }
+    }
+  },
+  "evidence": "RUNTIME"
+}

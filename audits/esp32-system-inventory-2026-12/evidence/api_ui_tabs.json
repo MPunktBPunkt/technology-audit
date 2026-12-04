@@ -1,0 +1,16 @@
+{
+  "url": "http://192.168.178.88/api/ui/tabs",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "[{\"id\":\"iq\",\"title\":\"IQ\",\"order\":50,\"panel\":\"/ui/tab/iq\",\"script\":\"/ui/tab/iq.js\"}]",
+  "json": [
+    {
+      "id": "iq",
+      "title": "IQ",
+      "order": 50,
+      "panel": "/ui/tab/iq",
+      "script": "/ui/tab/iq.js"
+    }
+  ],
+  "evidence": "RUNTIME"
+}

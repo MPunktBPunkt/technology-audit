@@ -1,39 +1,65 @@
 # GENERATED retrieval bundle for esp32-s3-silicon
-# generated: 2026-12-03
+# generated: 2026-12-04
 
 topic: esp32-s3-silicon
-generated: 2026-12-03
+generated: 2026-12-04
 current:
   family: esp32-s3-silicon
   status: partial
   evidence_maturity: R0
   strongest_evidence:
-    - EVID-DOOM-2026-10-25-001
-    - EVID-DOOM-2026-10-25-002
-    - EVID-DOOM-2026-10-25-003
-    - EVID-DOOM-2026-10-25-005
-    - EVID-ESP32AI-2026-10-25-002
-    - EVID-ESP32AI-2026-10-25-003
-    - EVID-ESP32AI-2026-10-25-004
-    - EVID-ESP32AI-2026-10-25-005
+    - EVID-INV-HTTP-88
+    - EVID-INV-ACM0
+    - EVID-INV-HASH
+    - EVID-INV-ACM1
+    - EVID-INV-HTTP-89
+    - EVID-INV-USB0
+    - EVID-INV-HTTP-87
+    - EVID-INV-SDK
   confirmed:
     -
-      id: null
-      statement: CACHE-126 Write-Back Hit-Fehler; No fix; IDF-Bypass
-      supported_by: []
+      id: C-INV-001
+      statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."
+      supported_by:
+        - EVID-INV-HTTP-88
     -
-      id: null
-      statement: ANALOG-160 kann Chip zerstören (BIAS_SLEEP∧PD_CUR)
-      supported_by: []
+      id: C-INV-002
+      statement: "esptool v5.6.0 on /dev/ttyACM0 (USB 1a86:55d3 serial 54CE026242) reported ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:29:33:9c, features including embedded PSRAM 2MB (AP_3v3), flash manufacturer 20 device 4017 detected 8MB, secure boot disabled, flash encryption disabled, security flags 0. The same port's app0 validation hash equals iq.0.3.4.esp32s3.bin, and that file contains the ASCII string 0.3.4. ESP-IDF in the app descriptor is v5.5.5. There is no separate numeric chip id; esptool said ESP32-S3 has no chip ID."
+      supported_by:
+        - EVID-INV-ACM0
+        - EVID-INV-HASH
     -
-      id: null
-      statement: RTC-126 nach Light-Sleep; RTC nicht power-down
-      supported_by: []
+      id: C-INV-003
+      statement: "/dev/ttyACM1 (USB 1a86:55d3 serial 54CE025095) is a second ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:2b:c5:68, same flash id 20/4017 8MB and the same partition-table MD5 as ACM0. Its app0 validation hash equals iq.0.3.6.esp32s3.bin. After the read-only reset, GET http://192.168.178.89/api/status returned name HuProbe, version 0.3.6, and the same MAC. The two CH343 adapters are not the same SoC."
+      supported_by:
+        - EVID-INV-ACM1
+        - EVID-INV-HTTP-89
+        - EVID-INV-HASH
     -
-      id: null
-      statement: "USBOTG-4289: alte Batches ohne OTG Download"
-      supported_by: []
+      id: C-INV-004
+      statement: "/dev/ttyUSB0 is an ESP32-D0WDQ6 revision v1.0, crystal 40 MHz, MAC c8:c9:a3:cb:7b:08, flash manufacturer 5e device 4016 detected 4MB. The image at flash offset 0 is not an ESP image (magic 0xFF). The bootloader image at 0x1000 reports ESP-IDF v5.5.5, DIO, 80m, 4MB, compile time Jul 20 2026 11:13:25. get-security-info failed with command not implemented, so secure boot and flash encryption on this chip are UNKNOWN. This MAC is not the HTTP device 192.168.178.87."
+      supported_by:
+        - EVID-INV-USB0
+    -
+      id: C-INV-005
+      statement: "GET http://192.168.178.87/api/status returned name bt-analyzer, version 0.4.8, chip ESP32-D0WDQ6, MAC C8C9A3CB3794, chipRev 100, flashKb 4096, psramSize 0, module N4, flashVendor Zbit, uptime 159h 2min. No serial port for this MAC was identified in this session, and its flash was not read."
+      supported_by:
+        - EVID-INV-HTTP-87
+    -
+      id: C-INV-006
+      statement: "The installed Arduino-ESP32 3.3.11 esp32s3-libs tree has esp_idf_version.h 5.5.5 and FreeRTOS task.h tskKERNEL_VERSION_NUMBER V10.5.1. The S3 app images' descriptors say project arduino-lib-builder, app version ee57070, compile time Jul 20 2026 10:51:03, ESP-IDF v5.5.5. Those descriptor strings are in libesp_app_format.a of that package. ESP32.esp-iq has no dependencies.lock. Per-component git revisions and the FreeRTOS kernel git commit are UNKNOWN."
+      supported_by:
+        - EVID-INV-SDK
+        - EVID-INV-HASH
+    -
+      id: C-INV-007
+      statement: "esp_chip_info.h in that core says revision is MXX (wafer major, then minor). esptool revision v0.1 on both S3 boards and HTTP chipRev 1 are that encoding. esptool revision v1.0 on the D0WDQ6 and HTTP chipRev 100 on the other D0WDQ6 are the same encoding. chipRev 1 is not silicon v1.0."
+      supported_by:
+        - EVID-INV-SDK
+        - EVID-INV-ACM0
+        - EVID-INV-HTTP-88
   open_points:
+    - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
     - "Method Note `host-gold-before-flash` bei zweitem Projekt"
     - "Lab: Light-Sleep aus vs. an unter USB-MSC + WiFi (Coex-Method)."
@@ -43,7 +69,6 @@ current:
     - "Upstream `docs/GATES.md` „Current pointer“ vs Gate-7 Badge — Doc-Drift notieren (kein Auto-Fix im Fremdrepo)"
     - "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
     - "P0: Play-Intent-Unterscheidung (Eager ≠ hörbar)"
-    - "P1: Cache-Key / Identity (`seq_ident`)"
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -65,6 +90,10 @@ current:
     -
       id: null
       statement: Issue-Tracker-Titel = Root-Cause Projekt X
+      status: REJECTED
+    -
+      id: C-INV-009
+      statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -104,19 +133,26 @@ current:
       directory: esp32-usb-analyzer-2026-pilot
       status: closed
       environment: lab
+    -
+      audit_id: A-2026-137
+      directory: esp32-system-inventory-2026-12
+      status: evidence
+      environment: lab
   methods:
+    - methods/hw-path-gate.md
     - methods/msc-host-read-semantics.md
     - methods/msc-lba-timing-instrument.md
     - methods/usb-bot-command-observation.md
     - methods/usb-otg-loop-baseline.md
     - methods/usb-wifi-coex-discrimination.md
-  last_relevant_change: 2026-10-31
+  last_relevant_change: 2026-12-04
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-s3-silicon/SHEET.md
   - audits/esp32-ai-2026-foreign/README.md
   - audits/esp32-doom-2026-foreign/README.md
   - audits/esp32-s3-hw-limits-2026/README.md
+  - audits/esp32-system-inventory-2026-12/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/hu-probe-heimfahrt-2026-10-22/README.md
   - audits/hu-probe-media-ladder-2026-10-22/README.md
@@ -183,7 +219,15 @@ audits:
     environment: lab
     path: audits/esp32-usb-analyzer-2026-pilot
     started: 2026-10-31
+  -
+    audit_id: A-2026-137
+    directory: esp32-system-inventory-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-system-inventory-2026-12
+    started: 2026-12-04
 methods:
+  - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
   - methods/msc-lba-timing-instrument.md
   - methods/usb-bot-command-observation.md
@@ -202,6 +246,16 @@ evidence_ids:
   - EVID-ESP32AI-2026-10-25-008
   - EVID-ESP32AI-2026-10-25-009
   - EVID-ESP32AI-2026-10-25-012
+  - EVID-INV-ACM0
+  - EVID-INV-ACM1
+  - EVID-INV-HASH
+  - EVID-INV-HTTP-87
+  - EVID-INV-HTTP-88
+  - EVID-INV-HTTP-89
+  - EVID-INV-POLICY
+  - EVID-INV-RF
+  - EVID-INV-SDK
+  - EVID-INV-USB0
   - EVID-S3HW-2026-10-18
   - EVID-USBA-2026-10-31-001
   - EVID-USBA-2026-10-31-004
@@ -226,13 +280,142 @@ facts:
     statement: "USBOTG-4289: alte Batches ohne OTG Download"
     status: FACT
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-INV-001
+    statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-HTTP-88
+    transfer_limits:
+      - one_board
+      - pre_reset_snapshot
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: 0.3.4
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-002
+    statement: "esptool v5.6.0 on /dev/ttyACM0 (USB 1a86:55d3 serial 54CE026242) reported ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:29:33:9c, features including embedded PSRAM 2MB (AP_3v3), flash manufacturer 20 device 4017 detected 8MB, secure boot disabled, flash encryption disabled, security flags 0. The same port's app0 validation hash equals iq.0.3.4.esp32s3.bin, and that file contains the ASCII string 0.3.4. ESP-IDF in the app descriptor is v5.5.5. There is no separate numeric chip id; esptool said ESP32-S3 has no chip ID."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-ACM0
+      - EVID-INV-HASH
+    transfer_limits:
+      - one_board
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: 0.3.4
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-003
+    statement: "/dev/ttyACM1 (USB 1a86:55d3 serial 54CE025095) is a second ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:2b:c5:68, same flash id 20/4017 8MB and the same partition-table MD5 as ACM0. Its app0 validation hash equals iq.0.3.6.esp32s3.bin. After the read-only reset, GET http://192.168.178.89/api/status returned name HuProbe, version 0.3.6, and the same MAC. The two CH343 adapters are not the same SoC."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-ACM1
+      - EVID-INV-HTTP-89
+      - EVID-INV-HASH
+    transfer_limits:
+      - one_board
+      - http_is_post_reset
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: 0.3.6
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-004
+    statement: "/dev/ttyUSB0 is an ESP32-D0WDQ6 revision v1.0, crystal 40 MHz, MAC c8:c9:a3:cb:7b:08, flash manufacturer 5e device 4016 detected 4MB. The image at flash offset 0 is not an ESP image (magic 0xFF). The bootloader image at 0x1000 reports ESP-IDF v5.5.5, DIO, 80m, 4MB, compile time Jul 20 2026 11:13:25. get-security-info failed with command not implemented, so secure boot and flash encryption on this chip are UNKNOWN. This MAC is not the HTTP device 192.168.178.87."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-USB0
+    transfer_limits:
+      - one_board
+      - security_unread
+    unknown_reason: null
+    scope:
+      device: esp32
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-005
+    statement: "GET http://192.168.178.87/api/status returned name bt-analyzer, version 0.4.8, chip ESP32-D0WDQ6, MAC C8C9A3CB3794, chipRev 100, flashKb 4096, psramSize 0, module N4, flashVendor Zbit, uptime 159h 2min. No serial port for this MAC was identified in this session, and its flash was not read."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-HTTP-87
+    transfer_limits:
+      - http_only
+      - flash_not_read
+    unknown_reason: null
+    scope:
+      device: esp32
+      firmware: 0.4.8
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-006
+    statement: "The installed Arduino-ESP32 3.3.11 esp32s3-libs tree has esp_idf_version.h 5.5.5 and FreeRTOS task.h tskKERNEL_VERSION_NUMBER V10.5.1. The S3 app images' descriptors say project arduino-lib-builder, app version ee57070, compile time Jul 20 2026 10:51:03, ESP-IDF v5.5.5. Those descriptor strings are in libesp_app_format.a of that package. ESP32.esp-iq has no dependencies.lock. Per-component git revisions and the FreeRTOS kernel git commit are UNKNOWN."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-SDK
+      - EVID-INV-HASH
+    transfer_limits:
+      - prebuilt_core
+      - no_link_map
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-INV-007
+    statement: "esp_chip_info.h in that core says revision is MXX (wafer major, then minor). esptool revision v0.1 on both S3 boards and HTTP chipRev 1 are that encoding. esptool revision v1.0 on the D0WDQ6 and HTTP chipRev 100 on the other D0WDQ6 are the same encoding. chipRev 1 is not silicon v1.0."
+    status: FACT
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-SDK
+      - EVID-INV-ACM0
+      - EVID-INV-HTTP-88
+    transfer_limits:
+      - idf_5_5_revision_encoding
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
 inferences: []
 hypotheses:
   -
     statement: Flash-mmap Sparse-Table ≈ kostenlos vs. sequentieller PSRAM-Head
     status: HYPOTHESIS
     source: technologies/esp32-s3-silicon/SHEET.md
-unknowns: []
+unknowns:
+  -
+    id: C-INV-008
+    statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
+    status: UNKNOWN
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-RF
+    transfer_limits:
+      - not_a_control_claim
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
 rejected:
   -
     statement: Light-Sleep + USB-MSC Freeze = Silicon-Erratum
@@ -254,6 +437,20 @@ rejected:
     statement: Issue-Tracker-Titel = Root-Cause Projekt X
     status: REJECTED
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-INV-009
+    statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
+    status: REJECTED
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-ACM0
+      - EVID-INV-ACM1
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

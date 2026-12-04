@@ -1,0 +1,73 @@
+{
+  "url": "http://192.168.178.88/api/diag/boot",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"bootGen\":1,\"uptimeMs\":46533155,\"panicNow\":{\"generation\":1,\"count\":6,\"breadcrumbs\":[{\"code\":1,\"name\":\"boot\",\"t_ms\":550,\"arg\":1},{\"code\":2,\"name\":\"wifi_up\",\"t_ms\":2464,\"arg\":0},{\"code\":4,\"name\":\"web_up\",\"t_ms\":2477,\"arg\":0},{\"code\":3,\"name\":\"hub_ok\",\"t_ms\":2558,\"arg\":0},{\"code\":6,\"name\":\"wifi_lost\",\"t_ms\":9050,\"arg\":0},{\"code\":3,\"name\":\"hub_ok\",\"t_ms\":46514320,\"arg\":0,\"repeat\":1549}]},\"panicTail\":null,\"checkpoint\":{\"generation\":1,\"open\":[],\"lastOpen\":null,\"lastLeave\":{\"phase\":\"hub\",\"arg\":0,\"t_ms\":46514316}},\"recovery\":{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}}",
+  "json": {
+    "resetReason": "power_on",
+    "restartCause": "none",
+    "bootGen": 1,
+    "uptimeMs": 46533155,
+    "panicNow": {
+      "generation": 1,
+      "count": 6,
+      "breadcrumbs": [
+        {
+          "code": 1,
+          "name": "boot",
+          "t_ms": 550,
+          "arg": 1
+        },
+        {
+          "code": 2,
+          "name": "wifi_up",
+          "t_ms": 2464,
+          "arg": 0
+        },
+        {
+          "code": 4,
+          "name": "web_up",
+          "t_ms": 2477,
+          "arg": 0
+        },
+        {
+          "code": 3,
+          "name": "hub_ok",
+          "t_ms": 2558,
+          "arg": 0
+        },
+        {
+          "code": 6,
+          "name": "wifi_lost",
+          "t_ms": 9050,
+          "arg": 0
+        },
+        {
+          "code": 3,
+          "name": "hub_ok",
+          "t_ms": 46514320,
+          "arg": 0,
+          "repeat": 1549
+        }
+      ]
+    },
+    "panicTail": null,
+    "checkpoint": {
+      "generation": 1,
+      "open": [],
+      "lastOpen": null,
+      "lastLeave": {
+        "phase": "hub",
+        "arg": 0,
+        "t_ms": 46514316
+      }
+    },
+    "recovery": {
+      "hardCount": 0,
+      "historyCount": 0,
+      "prevCause": "none",
+      "history": []
+    }
+  },
+  "evidence": "RUNTIME"
+}

@@ -1,10 +1,10 @@
 # GENERATED topic bundle usb-msc-nbt-cache
-# generated: 2026-12-03
+# generated: 2026-12-04
 
 topic: usb-msc-nbt-cache
 title: USB-MSC Host Caching (NBT Evo)
 question: Welche USB-MSC-Caching-/Prefetch-Erkenntnisse gelten — und welche nur für BMW NBT Evo?
-generated: 2026-12-03
+generated: 2026-12-04
 current:
   family: usb-msc-nbt-cache
   status: UNKNOWN

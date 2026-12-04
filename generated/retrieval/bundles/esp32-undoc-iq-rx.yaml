@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-undoc-iq-rx
-# generated: 2026-12-03
+# generated: 2026-12-04
 
 topic: esp32-undoc-iq-rx
-generated: 2026-12-03
+generated: 2026-12-04
 current:
   family: esp32-undoc-iq-rx
   status: partial
@@ -164,7 +164,7 @@ current:
   methods:
     - methods/esp32-modem-dump-capture.md
     - methods/hw-path-gate.md
-  last_relevant_change: 2026-12-03
+  last_relevant_change: 2026-12-04
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-undoc-iq-rx/SHEET.md
@@ -300,10 +300,27 @@ audits:
     environment: lab
     path: audits/esp32-s3-rfpll-basics-vco-2026-12
     started: 2026-12-03
+  -
+    audit_id: A-2026-137
+    directory: esp32-system-inventory-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-system-inventory-2026-12
+    started: 2026-12-04
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
 evidence_ids:
+  - EVID-INV-ACM0
+  - EVID-INV-ACM1
+  - EVID-INV-HASH
+  - EVID-INV-HTTP-87
+  - EVID-INV-HTTP-88
+  - EVID-INV-HTTP-89
+  - EVID-INV-POLICY
+  - EVID-INV-RF
+  - EVID-INV-SDK
+  - EVID-INV-USB0
   - EVID-IQ-2026-11-29
   - EVID-IQ-2026-11-29-001
   - EVID-IQ-2026-11-29-003
@@ -1129,6 +1146,20 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-123
   -
+    id: C-INV-008
+    statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
+    status: UNKNOWN
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-RF
+    transfer_limits:
+      - not_a_control_claim
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
+  -
     id: C-WFM-011
     statement: Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX.
     status: UNKNOWN
@@ -1321,6 +1352,20 @@ rejected:
       device: esp32-s3
     audit_id: A-2026-135
     environment: desk
+  -
+    id: C-INV-009
+    statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
+    status: REJECTED
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-ACM0
+      - EVID-INV-ACM1
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
   -
     id: C-WFM-009
     statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
