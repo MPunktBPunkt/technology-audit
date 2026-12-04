@@ -196,10 +196,10 @@ source_of_truth:
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
+  - audits/esp32-s3-rf-observability-2026-12/README.md
   - audits/esp32-s3-tune-trace-2026-12/README.md
   - audits/esp32-s3-wifi-csi-psram-2026-12/README.md
   - audits/esp32-system-inventory-2026-12/README.md
-  - audits/esp32-usb-analyzer-2026-pilot/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -318,6 +318,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-wifi-csi-psram-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-145
+    directory: esp32-s3-rf-observability-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-observability-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -359,6 +366,13 @@ evidence_ids:
   - EVID-144-CSI5B
   - EVID-144-MATRIX
   - EVID-144-SNAP
+  - EVID-145-CSI-A
+  - EVID-145-CSI-B
+  - EVID-145-CSI-C
+  - EVID-145-CSI-D
+  - EVID-145-HEADERS
+  - EVID-145-ROUTE-C
+  - EVID-145-ROUTE-D
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -816,6 +830,65 @@ facts:
     audit_id: A-2026-143
     environment: lab
   -
+    id: C-145-001
+    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.10.0, IDF v5.5.5, two boots associated to BSSID 5c:49:79:d1:8e:a6 on primary channel 11. Four RF.CSI.5 holds stored every callback. Boot fa153763e369 stored 21 callbacks and 2688 bytes in 5003934 µs, then 19 callbacks and 2432 bytes in 5003933 µs. Boot 8314f937b880 stored 17 callbacks and 2432 bytes in 5004935 µs, with len_max 384, then 19 callbacks and 2432 bytes in 5003936 µs, with every callback 128 bytes. Drops, gaps, and checksum misses were 0. On all four holds the nineteen read-only bytes matched the associated image in A-2026-144, including 0x62 host 1 address 0x01 = 0xbe and digital BBPLL 0x66 host 1 address 0x08 = 0xc3. A 1 ms re-read matched. No register was written. The bytes are not a PLL word in hertz, and block 0x66 is not a 2.4 GHz LO measurement."
+    status: FACT
+    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
+    supported_by:
+      - EVID-145-CSI-A
+      - EVID-145-CSI-B
+      - EVID-145-CSI-C
+      - EVID-145-CSI-D
+    transfer_limits:
+      - one_board
+      - one_ap
+      - associated_sta
+      - csi_not_iq
+      - read_only
+      - bytes_not_hertz
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.10.0
+    audit_id: A-2026-145
+    environment: lab
+  -
+    id: C-145-002
+    statement: "On the same board, image 8314f937b880, GPIO4 was sampled for 200 ms per connection and then released with SIG_GPIO_OUT_IDX. With the input buffer enabled, a driven low read 0 on all 38912 samples and a driven high read 1 on all 38912 samples, on both windows. Index 34 (GPIO_WLAN_ACTIVE) and index 250 (NBT_BLE) held the pad high for both windows, with 0 edges. Indices 245 (CH_IDX), 246 (RX_WINDOW), and 248 (RX_STATUS) held the pad low for both windows, with 0 edges. Index 35 (BB_DIAG0) had 38 edges and 109 high samples in the first window and 0 edges in the second. A floating input changed once in each window. These are pad levels of named matrix indices. They are not an identified baseband node, not a PHY ADC stream, and not IQ. The BLE host was not started, so the high level on index 250 is not evidence that BLE was active."
+    status: FACT
+    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
+    supported_by:
+      - EVID-145-ROUTE-C
+      - EVID-145-ROUTE-D
+    transfer_limits:
+      - one_pin
+      - pad_level_not_a_sample
+      - not_phy_adc
+      - not_iq
+      - ble_host_not_started
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.10.0
+    audit_id: A-2026-145
+    environment: lab
+  -
+    id: C-145-003
+    statement: "In the ESP-IDF headers shipped with Arduino-ESP32 3.3.11 for ESP32-S3, which report IDF v5.5.5, BB_DIAG0 through BB_DIAG18 occur only as GPIO-matrix indices in gpio_sig_map.h. No header in that tree selects the node that drives those indices. No CSI or Wi-Fi PHY DMA API is declared in the esp_wifi headers. The public SAR ADC DMA path is a different peripheral and was not started. This is an absence in that header tree. It is not a proof that the silicon has no internal test mux."
+    status: FACT
+    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
+    supported_by:
+      - EVID-145-HEADERS
+    transfer_limits:
+      - idf_5_5_5_headers_only
+      - not_a_silicon_impossibility
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.10.0
+    audit_id: A-2026-145
+    environment: desk
+  -
     id: C-139-001
     statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
     status: FACT
@@ -986,55 +1059,6 @@ facts:
     unknown_reason: null
     scope:
       device: esp32
-    audit_id: A-2026-137
-    environment: lab
-  -
-    id: C-INV-005
-    statement: "GET http://192.168.178.87/api/status returned name bt-analyzer, version 0.4.8, chip ESP32-D0WDQ6, MAC C8C9A3CB3794, chipRev 100, flashKb 4096, psramSize 0, module N4, flashVendor Zbit, uptime 159h 2min. No serial port for this MAC was identified in this session, and its flash was not read."
-    status: FACT
-    source: audits/esp32-system-inventory-2026-12/claims.yaml
-    supported_by:
-      - EVID-INV-HTTP-87
-    transfer_limits:
-      - http_only
-      - flash_not_read
-    unknown_reason: null
-    scope:
-      device: esp32
-      firmware: 0.4.8
-    audit_id: A-2026-137
-    environment: lab
-  -
-    id: C-INV-006
-    statement: "The installed Arduino-ESP32 3.3.11 esp32s3-libs tree has esp_idf_version.h 5.5.5 and FreeRTOS task.h tskKERNEL_VERSION_NUMBER V10.5.1. The S3 app images' descriptors say project arduino-lib-builder, app version ee57070, compile time Jul 20 2026 10:51:03, ESP-IDF v5.5.5. Those descriptor strings are in libesp_app_format.a of that package. ESP32.esp-iq has no dependencies.lock. Per-component git revisions and the FreeRTOS kernel git commit are UNKNOWN."
-    status: FACT
-    source: audits/esp32-system-inventory-2026-12/claims.yaml
-    supported_by:
-      - EVID-INV-SDK
-      - EVID-INV-HASH
-    transfer_limits:
-      - prebuilt_core
-      - no_link_map
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      project: esp32-esp-iq
-    audit_id: A-2026-137
-    environment: lab
-  -
-    id: C-INV-007
-    statement: "esp_chip_info.h in that core says revision is MXX (wafer major, then minor). esptool revision v0.1 on both S3 boards and HTTP chipRev 1 are that encoding. esptool revision v1.0 on the D0WDQ6 and HTTP chipRev 100 on the other D0WDQ6 are the same encoding. chipRev 1 is not silicon v1.0."
-    status: FACT
-    source: audits/esp32-system-inventory-2026-12/claims.yaml
-    supported_by:
-      - EVID-INV-SDK
-      - EVID-INV-ACM0
-      - EVID-INV-HTTP-88
-    transfer_limits:
-      - idf_5_5_revision_encoding
-    unknown_reason: null
-    scope:
-      device: esp32-s3
     audit_id: A-2026-137
     environment: lab
 inferences:
