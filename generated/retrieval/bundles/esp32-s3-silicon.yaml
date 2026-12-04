@@ -346,6 +346,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-register-decode-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-149
+    directory: esp32-s3-rf-word-cap-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-word-cap-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -403,6 +410,10 @@ evidence_ids:
   - EVID-148-147
   - EVID-148-HEADERS
   - EVID-148-TABLE
+  - EVID-149-CROSS
+  - EVID-149-FORMULA
+  - EVID-149-RAMP
+  - EVID-149-WORD
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1002,6 +1013,23 @@ facts:
     audit_id: A-2026-147
     environment: lab
   -
+    id: C-149-002
+    statement: "On the same series, 0x62 host 1 address 0x01 and address 0x05 are equal at every channel. The shared byte is e3, df, db, d8, d4, d0, cd, c9, c5, c2, be from channel 1 through 11. It is strictly decreasing. The two readings of channels 1, 6, and 11 match. The first differences are 4, 4, 3, 4, 4, 3, 4, 4, 3, 4. This is a channel-dependent code ramp on this station. It does not by itself name a VCO capacitor. At the nominal 2412 MHz label, this station read 227 and the A-2026-139 snapshot on .89, MAC 68:b6:b3:2b:c5:68, after set_chanfreq(2412, 0), read 220, with 0x62:5 equal to 0x62:1 in that snapshot. The .89 offset snapshot at the 2405 request read 224. That audit does not treat the 2405 request as a measured frequency. A same slope across the two boards is INSUFFICIENT DATA."
+    status: FACT
+    source: audits/esp32-s3-rf-word-cap-2026-12/claims.yaml
+    supported_by:
+      - EVID-149-RAMP
+      - EVID-149-CROSS
+    transfer_limits:
+      - one_station_series
+      - cap_name_not_adopted
+      - slope_insufficient
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-149
+    environment: desk
+  -
     id: C-139-001
     statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
     status: FACT
@@ -1088,26 +1116,6 @@ facts:
       firmware: esp-capability 0.9.0
     audit_id: A-2026-144
     environment: lab
-  -
-    id: C-144-003
-    statement: "Nineteen register bytes were read and not written. On every associated hold the bytes were 0x62 host 1: 00=a8, 01=be, 02=88, 07=03, 0b=48, 0c=00; 0x63 host 1: 00=17, 03=32, 04=11, 05=11; 0x65 host 1: 00=63; 0x67 hosts 0 and 1 addresses 04 and 05: 20; 0x66 host 1: 02=50, 03=08, 04=6b, 08=c3. A 1 ms re-read matched. Bit 4 of 0x65:00 was 0. 0x62:01 was be, which is neither of the previously published bytes dc and e0. While the station was not associated, 0x62 (except 0c, already 00), 0x63, and 0x65 read 00, 0x67 stayed 20, BBPLL 02/03/04 stayed, and 0x66:08 read c2. After the station associated again the nineteen bytes matched the original image. A zero read of 0x62/0x63/0x65 is not a PLL word of zero. Block 0x66 is the digital BBPLL from regi2c_bbpll.h and is not a 2.4 GHz LO measurement. No field meaning is assigned."
-    status: FACT
-    source: audits/esp32-s3-wifi-csi-psram-2026-12/claims.yaml
-    supported_by:
-      - EVID-144-CSI5
-      - EVID-144-MATRIX
-      - EVID-144-AFTER
-    transfer_limits:
-      - read_only
-      - bytes_not_hertz
-      - zero_image_not_a_pll_word
-      - bbpll_is_not_rf_lo
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.9.0
-    audit_id: A-2026-144
-    environment: lab
 inferences:
   -
     id: C-148-002
@@ -1142,6 +1150,25 @@ inferences:
     scope:
       device: esp32-s3
     audit_id: A-2026-148
+    environment: desk
+  -
+    id: C-149-001
+    statement: "On the A-2026-147 associated HT20 series, 0x63 host 1 addresses 0x03, 0x04, and 0x05 form one big-endian 24-bit value that matches W = trunc(f_MHz * 65536 / 30) - 32 * 65536 for all 11 nominal centers from 2412 MHz through 2462 MHz. The difference is 0 on every channel. The periods of addresses 0x04 and 0x05 are the carries of that value: plus 32768 every three channels and plus 65536 every six. The expression is the algebraic reduction of the operations the pll-probe report records inside rfpll_set_freq in libphy.a phy_rfpll.o (crystal 40, divisor = crystal * 3000, the numer construction, three truncating bytes). The literal 0xbb8 is in that function's literal pool. The closed form is not an Espressif specification, and it is not a measurement of the LO. 0x62:01 and 0x62:05 are not bytes of this value."
+    status: INFERENCE
+    source: audits/esp32-s3-rf-word-cap-2026-12/claims.yaml
+    supported_by:
+      - EVID-149-WORD
+      - EVID-149-FORMULA
+    transfer_limits:
+      - nominal_channel_plan
+      - not_an_espressif_specification
+      - not_a_measured_lo
+      - eleven_channels
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.12.0
+    audit_id: A-2026-149
     environment: desk
   -
     id: C-144-004

@@ -1,0 +1,50 @@
+schema_version: 1
+audit_id: A-2026-149
+claims:
+  - id: C-149-001
+    statement: >
+      On the A-2026-147 associated HT20 series, 0x63 host 1 addresses
+      0x03, 0x04, and 0x05 form one big-endian 24-bit value that matches
+      W = trunc(f_MHz * 65536 / 30) - 32 * 65536 for all 11 nominal
+      centers from 2412 MHz through 2462 MHz. The difference is 0 on
+      every channel. The periods of addresses 0x04 and 0x05 are the
+      carries of that value: plus 32768 every three channels and plus
+      65536 every six. The expression is the algebraic reduction of the
+      operations the pll-probe report records inside rfpll_set_freq in
+      libphy.a phy_rfpll.o (crystal 40, divisor = crystal * 3000,
+      the numer construction, three truncating bytes). The literal
+      0xbb8 is in that function's literal pool. The closed form is not
+      an Espressif specification, and it is not a measurement of the
+      LO. 0x62:01 and 0x62:05 are not bytes of this value.
+    status: INFERENCE
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.12.0
+    supported_by: [EVID-149-WORD, EVID-149-FORMULA]
+    transfer_limits: [nominal_channel_plan, not_an_espressif_specification, not_a_measured_lo, eleven_channels]
+    notes: The 11 zero differences are the arithmetic. The inference is that this value is the word that function builds.
+
+  - id: C-149-002
+    statement: >
+      On the same series, 0x62 host 1 address 0x01 and address 0x05 are
+      equal at every channel. The shared byte is e3, df, db, d8, d4,
+      d0, cd, c9, c5, c2, be from channel 1 through 11. It is strictly
+      decreasing. The two readings of channels 1, 6, and 11 match.
+      The first differences are 4, 4, 3, 4, 4, 3, 4, 4, 3, 4.
+      This is a channel-dependent code ramp on this station. It does
+      not by itself name a VCO capacitor. At the nominal 2412 MHz label,
+      this station read 227 and the A-2026-139 snapshot on .89, MAC
+      68:b6:b3:2b:c5:68, after set_chanfreq(2412, 0), read 220, with
+      0x62:5 equal to 0x62:1 in that snapshot. The .89 offset snapshot
+      at the 2405 request read 224. That audit does not treat the
+      2405 request as a measured frequency. A same slope across the
+      two boards is INSUFFICIENT DATA.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-149-RAMP, EVID-149-CROSS]
+    transfer_limits: [one_station_series, cap_name_not_adopted, slope_insufficient]
