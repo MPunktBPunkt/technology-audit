@@ -8,19 +8,32 @@ current:
   status: partial
   evidence_maturity: R0
   strongest_evidence:
+    - EVID-140-LOOP
+    - EVID-140-REPEAT
+    - EVID-140-ID
     - EVID-138-LINK
     - EVID-138-HOLD2
     - EVID-138-PRIOR-PLL
     - EVID-138-PRIOR-HOLD
     - EVID-138-POLICY
+    - EVID-139-RUN
+    - EVID-139-IQ
     - EVID-INV-HTTP-88
     - EVID-INV-ACM0
-    - EVID-INV-HASH
-    - EVID-INV-ACM1
-    - EVID-INV-HTTP-89
-    - EVID-INV-USB0
-    - EVID-INV-HTTP-87
   confirmed:
+    -
+      id: C-140-001
+      statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability firmware 0.5.0 git bbc4849a7233, IDF v5.5.5, I2S0 full duplex Philips 16-bit stereo with dout and din both on GPIO4 and BCLK and WS not pinned returned a known pattern at 8 kHz, 16 kHz, and 48 kHz. Slot 0 is the frame counter as a little-endian uint16. Slot 1 cycles 0x0000, 0xFFFF, 0xAAAA, 0x5555. Two runs on the same boot each sent 1440 samples, received 1440, compared 1438 starting at byte 4, and counted 0 mismatches. on_recv fired 3 times per step, with overflow 0 and error 0. There was no external wire."
+      supported_by:
+        - EVID-140-LOOP
+        - EVID-140-REPEAT
+        - EVID-140-ID
+    -
+      id: C-140-002
+      statement: On those same six steps the received slot order matched the transmitted order. The evidence field swap is 0. A swapped-slot match would have been recorded as a failure and was not.
+      supported_by:
+        - EVID-140-LOOP
+        - EVID-140-REPEAT
     -
       id: C-138-001
       statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
@@ -52,29 +65,17 @@ current:
       supported_by:
         - EVID-138-LINK
         - EVID-138-PRIOR-PLL
-    -
-      id: C-138-006
-      statement: "The bytes 0x63:3/4/5, 0x62:1, 0x62:7, 0x62:12, and 0x65:0 are readable after the existing tune commands. Matching a 24-bit word to the truncating formula, or seeing 0x62:1 change across one offset call, does not by itself name the field as an RFPLL frequency word or a VCO capacitor. Absolute hertz stays unknown."
-      supported_by:
-        - EVID-138-PRIOR-PLL
-        - EVID-138-PRIOR-HOLD
-    -
-      id: C-138-007
-      statement: "Decision is C. Registers in the existing lab set are readable and the tune symbols are linked. PHY version, calibration mode, CPU and APB hertz, NCO state, and the meaning of the regi2c fields are not closed. The next step is not a new product API and not an external analyzer."
-      supported_by:
-        - EVID-138-POLICY
-        - EVID-138-LINK
   open_points:
+    - "[C-140-003] An external two-pin I2S cable was not fitted, so a wired TX pin to a different RX pin was not measured. BCLK and WS were not brought out to header pins."
+    - "[C-140-004] The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate."
+    - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
     - "Method Note `host-gold-before-flash` bei zweitem Projekt"
     - "Lab: Light-Sleep aus vs. an unter USB-MSC + WiFi (Coex-Method)."
     - "Feld: Chip-Revision / Date Code der eingesetzten Module dokumentieren."
     - "PSRAM-Pfad in `esp32.pidrive` (falls Octal): #18806 beobachten."
-    - "Exit 7/8: transparent MITM / HU deferred — Nachzug Soft-Lab: [`esp32-usb-analyzer-2026-0.0.50`](../esp32-usb-analyzer-2026-0.0.50/)"
-    - "Upstream `docs/GATES.md` „Current pointer“ vs Gate-7 Badge — Doc-Drift notieren (kein Auto-Fix im Fremdrepo)"
-    - "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
-    - "P0: Play-Intent-Unterscheidung (Eager ≠ hörbar)"
+    - No external wire was fitted. A two-pin cable remains untested.
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -96,6 +97,10 @@ current:
     -
       id: null
       statement: Issue-Tracker-Titel = Root-Cause Projekt X
+      status: REJECTED
+    -
+      id: C-139-004
+      statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
       status: REJECTED
     -
       id: C-INV-009
@@ -149,6 +154,16 @@ current:
       directory: esp32-s3-phy-runtime-boundary-2026-12
       status: evidence
       environment: lab
+    -
+      audit_id: A-2026-139
+      directory: esp32-s3-tune-trace-2026-12
+      status: evidence
+      environment: lab
+    -
+      audit_id: A-2026-140
+      directory: esp32-s3-i2s-pad-loopback-2026-12
+      status: evidence
+      environment: lab
   methods:
     - methods/hw-path-gate.md
     - methods/msc-host-read-semantics.md
@@ -163,7 +178,9 @@ source_of_truth:
   - audits/esp32-ai-2026-foreign/README.md
   - audits/esp32-doom-2026-foreign/README.md
   - audits/esp32-s3-hw-limits-2026/README.md
+  - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
+  - audits/esp32-s3-tune-trace-2026-12/README.md
   - audits/esp32-system-inventory-2026-12/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/hu-probe-heimfahrt-2026-10-22/README.md
@@ -245,6 +262,20 @@ audits:
     environment: lab
     path: audits/esp32-s3-phy-runtime-boundary-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-139
+    directory: esp32-s3-tune-trace-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-tune-trace-2026-12
+    started: 2026-12-04
+  -
+    audit_id: A-2026-140
+    directory: esp32-s3-i2s-pad-loopback-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-i2s-pad-loopback-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -258,6 +289,12 @@ evidence_ids:
   - EVID-138-POLICY
   - EVID-138-PRIOR-HOLD
   - EVID-138-PRIOR-PLL
+  - EVID-139-IQ
+  - EVID-139-PRIOR
+  - EVID-139-RUN
+  - EVID-140-ID
+  - EVID-140-LOOP
+  - EVID-140-REPEAT
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -304,6 +341,40 @@ facts:
     statement: "USBOTG-4289: alte Batches ohne OTG Download"
     status: FACT
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-140-001
+    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability firmware 0.5.0 git bbc4849a7233, IDF v5.5.5, I2S0 full duplex Philips 16-bit stereo with dout and din both on GPIO4 and BCLK and WS not pinned returned a known pattern at 8 kHz, 16 kHz, and 48 kHz. Slot 0 is the frame counter as a little-endian uint16. Slot 1 cycles 0x0000, 0xFFFF, 0xAAAA, 0x5555. Two runs on the same boot each sent 1440 samples, received 1440, compared 1438 starting at byte 4, and counted 0 mismatches. on_recv fired 3 times per step, with overflow 0 and error 0. There was no external wire."
+    status: FACT
+    source: audits/esp32-s3-i2s-pad-loopback-2026-12/claims.yaml
+    supported_by:
+      - EVID-140-LOOP
+      - EVID-140-REPEAT
+      - EVID-140-ID
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.5.0
+      project: esp32-esp-iq
+    audit_id: A-2026-140
+    environment: lab
+  -
+    id: C-140-002
+    statement: On those same six steps the received slot order matched the transmitted order. The evidence field swap is 0. A swapped-slot match would have been recorded as a failure and was not.
+    status: FACT
+    source: audits/esp32-s3-i2s-pad-loopback-2026-12/claims.yaml
+    supported_by:
+      - EVID-140-LOOP
+      - EVID-140-REPEAT
+    transfer_limits:
+      - philips_16bit_stereo
+      - not_a_separate_slot_only_test
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.5.0
+    audit_id: A-2026-140
+    environment: lab
   -
     id: C-138-001
     statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
@@ -424,6 +495,52 @@ facts:
       project: esp32-esp-iq
     audit_id: A-2026-138
     environment: desk
+  -
+    id: C-139-001
+    statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
+    status: FACT
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+    transfer_limits:
+      - one_run
+      - not_a_measured_frequency
+    unknown_reason: null
+    scope:
+      device: esp32-s3 .89
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
+    id: C-139-002
+    statement: "During that set_rf_freq_offset call the four hooked PHY-table slots logged 290 calls, all stored, only blocks 0x62 and 0x63. Slot 0x190 wrote 0x62:1 thirteen times, in order 220, 219, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 224. The same slot wrote 0x63:3/4/5 once as 0x30, 0x2a, 0xaa. 0x62:12 was read twelve times and was not written. Its read values were 0x00 ten times, 0x04 once, and 0x08 once. Every snapshot of 0x62:12, including the one 6 us after the call returned, was 0x00."
+    status: FACT
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+    transfer_limits:
+      - four_slots_only
+      - one_call
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
+    id: C-139-003
+    statement: "Both CAP16 captures of that hold have CRC-valid 16380 samples at rate code 6. After the PLLHOLD spectrum contract the peak of each is bin -2, -1953.60 Hz at 16000000/16380 Hz per bin. Both put 0.989 of the mean-removed power in -2..+2 MHz and about 0.003 in +4..+8 MHz. The sample CRCs differ. DC magnitude moved from 139.18 to 143.83 and RMS from 156.78 to 159.36. W and cap did not move between the captures."
+    status: FACT
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-IQ
+    transfer_limits:
+      - one_hold
+      - not_the_old_cw_pair
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
   -
     id: C-INV-001
     statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."
@@ -547,6 +664,51 @@ hypotheses:
     source: technologies/esp32-s3-silicon/SHEET.md
 unknowns:
   -
+    id: C-140-003
+    statement: "An external two-pin I2S cable was not fitted, so a wired TX pin to a different RX pin was not measured. BCLK and WS were not brought out to header pins."
+    status: UNKNOWN
+    source: audits/esp32-s3-i2s-pad-loopback-2026-12/claims.yaml
+    supported_by:
+      - EVID-140-LOOP
+    transfer_limits:
+      - not_a_cable_result
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-140
+    environment: lab
+  -
+    id: C-140-004
+    statement: The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate.
+    status: UNKNOWN
+    source: audits/esp32-s3-i2s-pad-loopback-2026-12/claims.yaml
+    supported_by:
+      - EVID-140-LOOP
+      - EVID-140-REPEAT
+    transfer_limits:
+      - not_a_silicon_maximum
+      - not_iq_or_cap16
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-140
+    environment: lab
+  -
+    id: C-139-005
+    statement: "NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
+    status: UNKNOWN
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - not_logged
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
     id: C-INV-008
     statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     status: UNKNOWN
@@ -581,6 +743,21 @@ rejected:
     statement: Issue-Tracker-Titel = Root-Cause Projekt X
     status: REJECTED
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-139-004
+    statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
+    status: REJECTED
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - this_call_only
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
   -
     id: C-INV-009
     statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."

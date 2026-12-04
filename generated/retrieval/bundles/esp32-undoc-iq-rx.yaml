@@ -178,8 +178,8 @@ source_of_truth:
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-rfpll-basics-vco-2026-12/README.md
   - audits/esp32-s3-rfpll-source-forensics-2026-12/README.md
+  - audits/esp32-s3-tune-trace-2026-12/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
-  - audits/esp32-sdr-trx-2026-foreign/README.md
 primary:
   - esp32-undoc-iq-rx
 maturity:
@@ -314,6 +314,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-phy-runtime-boundary-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-139
+    directory: esp32-s3-tune-trace-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-tune-trace-2026-12
+    started: 2026-12-04
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
@@ -323,6 +330,9 @@ evidence_ids:
   - EVID-138-POLICY
   - EVID-138-PRIOR-HOLD
   - EVID-138-PRIOR-PLL
+  - EVID-139-IQ
+  - EVID-139-PRIOR
+  - EVID-139-RUN
   - EVID-INV-ACM0
   - EVID-INV-ACM1
   - EVID-INV-HASH
@@ -1149,6 +1159,21 @@ unknowns:
     audit_id: A-2026-135
     environment: lab
   -
+    id: C-139-005
+    statement: "NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
+    status: UNKNOWN
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - not_logged
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
     id: C-TX-012
     statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
     status: REVISED
@@ -1364,6 +1389,21 @@ rejected:
       device: esp32-s3
     audit_id: A-2026-135
     environment: desk
+  -
+    id: C-139-004
+    statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
+    status: REJECTED
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - this_call_only
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
   -
     id: C-INV-009
     statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
