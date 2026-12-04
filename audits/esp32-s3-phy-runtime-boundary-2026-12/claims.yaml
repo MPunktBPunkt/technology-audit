@@ -1,0 +1,97 @@
+schema_version: 1
+audit_id: A-2026-138
+claims:
+  - id: C-138-001
+    statement: >
+      The esp-iq 0.3.7 ELF at sha256
+      b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9
+      links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan.
+      set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's
+      only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq,
+      write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: "0.3.7"
+    supported_by: [EVID-138-LINK]
+    transfer_limits: [one_elf, not_a_register_meaning]
+
+  - id: C-138-002
+    statement: >
+      phy_version_str is a 0x28-byte .dram0.bss symbol. get_phy_version_str
+      and phy_get_rf_cal_version are linked from ld/libphy.a. esp_clk_cpu_freq
+      and esp_clk_apb_freq are linked from libesp_hw_support. The esp-iq
+      sketch does not reference these four symbols. Their runtime values
+      were not read.
+    status: FACT
+    environment: desk
+    scope:
+      firmware: "0.3.7"
+    supported_by: [EVID-138-LINK]
+    transfer_limits: [not_a_runtime_readout]
+
+  - id: C-138-003
+    statement: >
+      libesp_phy.a in Arduino-ESP32 3.3.11 contains six members. The 0.3.7
+      link includes five. btbb_init.c.obj is not in the map. The closed
+      PHY objects, including phy_rfpll.o, phy_rx_cal.o, and phy_tx_cal.o,
+      come from ld/libphy.a and are linked. Presence of an archive member
+      is not execution.
+    status: FACT
+    environment: desk
+    scope:
+      firmware: "0.3.7"
+    supported_by: [EVID-138-LINK]
+
+  - id: C-138-004
+    statement: >
+      Product CAP16 on this source prints an RFBASE line after prepare_rx
+      and serves /api/iq/status and /api/status. Those routes expose
+      firmware version, IQ config, last capture error, and Wi-Fi channel
+      only through the serial WIFICH command. They do not expose a PHY
+      version, a calibration mode, CPU hertz, or an NCO word.
+    status: FACT
+    environment: desk
+    scope:
+      firmware: "0.3.7"
+      project: esp32-esp-iq
+    supported_by: [EVID-138-LINK]
+    transfer_limits: [source_and_link, http_not_re_read_after_0_3_7_flash]
+
+  - id: C-138-005
+    statement: >
+      CAP20 is not implemented in the esp-iq product sources and is not a
+      command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.
+    status: FACT
+    environment: desk
+    scope:
+      firmware: "0.3.7"
+    supported_by: [EVID-138-LINK, EVID-138-PRIOR-PLL]
+
+  - id: C-138-006
+    statement: >
+      The bytes 0x63:3/4/5, 0x62:1, 0x62:7, 0x62:12, and 0x65:0 are readable
+      after the existing tune commands. Matching a 24-bit word to the
+      truncating formula, or seeing 0x62:1 change across one offset call,
+      does not by itself name the field as an RFPLL frequency word or a VCO
+      capacitor. Absolute hertz stays unknown.
+    status: FACT
+    environment: desk
+    scope:
+      project: esp32-esp-iq
+    supported_by: [EVID-138-PRIOR-PLL, EVID-138-PRIOR-HOLD]
+    transfer_limits: [classification_boundary, not_a_new_measurement]
+
+  - id: C-138-007
+    statement: >
+      Decision is C. Registers in the existing lab set are readable and the
+      tune symbols are linked. PHY version, calibration mode, CPU and APB
+      hertz, NCO state, and the meaning of the regi2c fields are not closed.
+      The next step is not a new product API and not an external analyzer.
+    status: FACT
+    environment: desk
+    scope:
+      project: esp32-esp-iq
+    supported_by: [EVID-138-POLICY, EVID-138-LINK]

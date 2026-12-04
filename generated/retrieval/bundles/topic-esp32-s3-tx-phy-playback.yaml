@@ -192,6 +192,10 @@ methods:
   - methods/kb-cross-check.md
   - methods/rf-loopback-rds-acceptance.md
 evidence_ids:
+  - EVID-138-LINK
+  - EVID-138-POLICY
+  - EVID-138-PRIOR-HOLD
+  - EVID-138-PRIOR-PLL
   - EVID-FMRDS-2026-10-13-001
   - EVID-FMRDS-2026-10-13-003
   - EVID-FMRDS-2026-10-13-004

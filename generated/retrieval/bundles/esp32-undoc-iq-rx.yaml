@@ -16,10 +16,10 @@ current:
     - EVID-IQ-2026-11-29-REJ-80HOST
     - EVID-IQ-2026-11-29-IQS
     - EVID-IQ-2026-11-29-TXA
-    - EVID-RFPLL-TRM
-    - EVID-RFPLL-IDF
-    - EVID-RFPLL-DS
-    - EVID-RFPLL-HDG
+    - EVID-138-LINK
+    - EVID-138-PRIOR-PLL
+    - EVID-138-PRIOR-HOLD
+    - EVID-138-POLICY
   confirmed:
     -
       id: C-IQMOD-001
@@ -175,11 +175,11 @@ source_of_truth:
   - audits/esp32-raw-iq-ble-phy-2026-11/README.md
   - audits/esp32-raw-iq-modem-capture-2026-11/README.md
   - audits/esp32-rx-capability-2026-11/README.md
+  - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-rfpll-basics-vco-2026-12/README.md
   - audits/esp32-s3-rfpll-source-forensics-2026-12/README.md
   - audits/esp32-s3-tx-phy-2026-11/README.md
   - audits/esp32-sdr-trx-2026-foreign/README.md
-  - audits/esp32-slzb-802154-iq-capture-2026-12/README.md
 primary:
   - esp32-undoc-iq-rx
 maturity:
@@ -307,10 +307,21 @@ audits:
     environment: lab
     path: audits/esp32-system-inventory-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-138
+    directory: esp32-s3-phy-runtime-boundary-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-phy-runtime-boundary-2026-12
+    started: 2026-12-04
 methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
 evidence_ids:
+  - EVID-138-LINK
+  - EVID-138-POLICY
+  - EVID-138-PRIOR-HOLD
+  - EVID-138-PRIOR-PLL
   - EVID-INV-ACM0
   - EVID-INV-ACM1
   - EVID-INV-HASH

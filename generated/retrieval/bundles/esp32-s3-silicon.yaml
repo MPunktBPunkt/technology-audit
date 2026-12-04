@@ -8,6 +8,10 @@ current:
   status: partial
   evidence_maturity: R0
   strongest_evidence:
+    - EVID-138-LINK
+    - EVID-138-PRIOR-PLL
+    - EVID-138-PRIOR-HOLD
+    - EVID-138-POLICY
     - EVID-INV-HTTP-88
     - EVID-INV-ACM0
     - EVID-INV-HASH
@@ -18,45 +22,47 @@ current:
     - EVID-INV-SDK
   confirmed:
     -
+      id: C-138-001
+      statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
+      supported_by:
+        - EVID-138-LINK
+    -
+      id: C-138-002
+      statement: phy_version_str is a 0x28-byte .dram0.bss symbol. get_phy_version_str and phy_get_rf_cal_version are linked from ld/libphy.a. esp_clk_cpu_freq and esp_clk_apb_freq are linked from libesp_hw_support. The esp-iq sketch does not reference these four symbols. Their runtime values were not read.
+      supported_by:
+        - EVID-138-LINK
+    -
+      id: C-138-003
+      statement: "libesp_phy.a in Arduino-ESP32 3.3.11 contains six members. The 0.3.7 link includes five. btbb_init.c.obj is not in the map. The closed PHY objects, including phy_rfpll.o, phy_rx_cal.o, and phy_tx_cal.o, come from ld/libphy.a and are linked. Presence of an archive member is not execution."
+      supported_by:
+        - EVID-138-LINK
+    -
+      id: C-138-004
+      statement: "Product CAP16 on this source prints an RFBASE line after prepare_rx and serves /api/iq/status and /api/status. Those routes expose firmware version, IQ config, last capture error, and Wi-Fi channel only through the serial WIFICH command. They do not expose a PHY version, a calibration mode, CPU hertz, or an NCO word."
+      supported_by:
+        - EVID-138-LINK
+    -
+      id: C-138-005
+      statement: CAP20 is not implemented in the esp-iq product sources and is not a command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.
+      supported_by:
+        - EVID-138-LINK
+        - EVID-138-PRIOR-PLL
+    -
+      id: C-138-006
+      statement: "The bytes 0x63:3/4/5, 0x62:1, 0x62:7, 0x62:12, and 0x65:0 are readable after the existing tune commands. Matching a 24-bit word to the truncating formula, or seeing 0x62:1 change across one offset call, does not by itself name the field as an RFPLL frequency word or a VCO capacitor. Absolute hertz stays unknown."
+      supported_by:
+        - EVID-138-PRIOR-PLL
+        - EVID-138-PRIOR-HOLD
+    -
+      id: C-138-007
+      statement: "Decision is C. Registers in the existing lab set are readable and the tune symbols are linked. PHY version, calibration mode, CPU and APB hertz, NCO state, and the meaning of the regi2c fields are not closed. The next step is not a new product API and not an external analyzer."
+      supported_by:
+        - EVID-138-POLICY
+        - EVID-138-LINK
+    -
       id: C-INV-001
       statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."
       supported_by:
-        - EVID-INV-HTTP-88
-    -
-      id: C-INV-002
-      statement: "esptool v5.6.0 on /dev/ttyACM0 (USB 1a86:55d3 serial 54CE026242) reported ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:29:33:9c, features including embedded PSRAM 2MB (AP_3v3), flash manufacturer 20 device 4017 detected 8MB, secure boot disabled, flash encryption disabled, security flags 0. The same port's app0 validation hash equals iq.0.3.4.esp32s3.bin, and that file contains the ASCII string 0.3.4. ESP-IDF in the app descriptor is v5.5.5. There is no separate numeric chip id; esptool said ESP32-S3 has no chip ID."
-      supported_by:
-        - EVID-INV-ACM0
-        - EVID-INV-HASH
-    -
-      id: C-INV-003
-      statement: "/dev/ttyACM1 (USB 1a86:55d3 serial 54CE025095) is a second ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:2b:c5:68, same flash id 20/4017 8MB and the same partition-table MD5 as ACM0. Its app0 validation hash equals iq.0.3.6.esp32s3.bin. After the read-only reset, GET http://192.168.178.89/api/status returned name HuProbe, version 0.3.6, and the same MAC. The two CH343 adapters are not the same SoC."
-      supported_by:
-        - EVID-INV-ACM1
-        - EVID-INV-HTTP-89
-        - EVID-INV-HASH
-    -
-      id: C-INV-004
-      statement: "/dev/ttyUSB0 is an ESP32-D0WDQ6 revision v1.0, crystal 40 MHz, MAC c8:c9:a3:cb:7b:08, flash manufacturer 5e device 4016 detected 4MB. The image at flash offset 0 is not an ESP image (magic 0xFF). The bootloader image at 0x1000 reports ESP-IDF v5.5.5, DIO, 80m, 4MB, compile time Jul 20 2026 11:13:25. get-security-info failed with command not implemented, so secure boot and flash encryption on this chip are UNKNOWN. This MAC is not the HTTP device 192.168.178.87."
-      supported_by:
-        - EVID-INV-USB0
-    -
-      id: C-INV-005
-      statement: "GET http://192.168.178.87/api/status returned name bt-analyzer, version 0.4.8, chip ESP32-D0WDQ6, MAC C8C9A3CB3794, chipRev 100, flashKb 4096, psramSize 0, module N4, flashVendor Zbit, uptime 159h 2min. No serial port for this MAC was identified in this session, and its flash was not read."
-      supported_by:
-        - EVID-INV-HTTP-87
-    -
-      id: C-INV-006
-      statement: "The installed Arduino-ESP32 3.3.11 esp32s3-libs tree has esp_idf_version.h 5.5.5 and FreeRTOS task.h tskKERNEL_VERSION_NUMBER V10.5.1. The S3 app images' descriptors say project arduino-lib-builder, app version ee57070, compile time Jul 20 2026 10:51:03, ESP-IDF v5.5.5. Those descriptor strings are in libesp_app_format.a of that package. ESP32.esp-iq has no dependencies.lock. Per-component git revisions and the FreeRTOS kernel git commit are UNKNOWN."
-      supported_by:
-        - EVID-INV-SDK
-        - EVID-INV-HASH
-    -
-      id: C-INV-007
-      statement: "esp_chip_info.h in that core says revision is MXX (wafer major, then minor). esptool revision v0.1 on both S3 boards and HTTP chipRev 1 are that encoding. esptool revision v1.0 on the D0WDQ6 and HTTP chipRev 100 on the other D0WDQ6 are the same encoding. chipRev 1 is not silicon v1.0."
-      supported_by:
-        - EVID-INV-SDK
-        - EVID-INV-ACM0
         - EVID-INV-HTTP-88
   open_points:
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
@@ -138,6 +144,11 @@ current:
       directory: esp32-system-inventory-2026-12
       status: evidence
       environment: lab
+    -
+      audit_id: A-2026-138
+      directory: esp32-s3-phy-runtime-boundary-2026-12
+      status: evidence
+      environment: lab
   methods:
     - methods/hw-path-gate.md
     - methods/msc-host-read-semantics.md
@@ -152,6 +163,7 @@ source_of_truth:
   - audits/esp32-ai-2026-foreign/README.md
   - audits/esp32-doom-2026-foreign/README.md
   - audits/esp32-s3-hw-limits-2026/README.md
+  - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-system-inventory-2026-12/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/hu-probe-heimfahrt-2026-10-22/README.md
@@ -226,6 +238,13 @@ audits:
     environment: lab
     path: audits/esp32-system-inventory-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-138
+    directory: esp32-s3-phy-runtime-boundary-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-phy-runtime-boundary-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -234,6 +253,10 @@ methods:
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - EVID-138-LINK
+  - EVID-138-POLICY
+  - EVID-138-PRIOR-HOLD
+  - EVID-138-PRIOR-PLL
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -280,6 +303,110 @@ facts:
     statement: "USBOTG-4289: alte Batches ohne OTG Download"
     status: FACT
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-138-001
+    statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-LINK
+    transfer_limits:
+      - one_elf
+      - not_a_register_meaning
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: 0.3.7
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-002
+    statement: phy_version_str is a 0x28-byte .dram0.bss symbol. get_phy_version_str and phy_get_rf_cal_version are linked from ld/libphy.a. esp_clk_cpu_freq and esp_clk_apb_freq are linked from libesp_hw_support. The esp-iq sketch does not reference these four symbols. Their runtime values were not read.
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-LINK
+    transfer_limits:
+      - not_a_runtime_readout
+    unknown_reason: null
+    scope:
+      firmware: 0.3.7
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-003
+    statement: "libesp_phy.a in Arduino-ESP32 3.3.11 contains six members. The 0.3.7 link includes five. btbb_init.c.obj is not in the map. The closed PHY objects, including phy_rfpll.o, phy_rx_cal.o, and phy_tx_cal.o, come from ld/libphy.a and are linked. Presence of an archive member is not execution."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-LINK
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: 0.3.7
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-004
+    statement: "Product CAP16 on this source prints an RFBASE line after prepare_rx and serves /api/iq/status and /api/status. Those routes expose firmware version, IQ config, last capture error, and Wi-Fi channel only through the serial WIFICH command. They do not expose a PHY version, a calibration mode, CPU hertz, or an NCO word."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-LINK
+    transfer_limits:
+      - source_and_link
+      - http_not_re_read_after_0_3_7_flash
+    unknown_reason: null
+    scope:
+      firmware: 0.3.7
+      project: esp32-esp-iq
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-005
+    statement: CAP20 is not implemented in the esp-iq product sources and is not a command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-LINK
+      - EVID-138-PRIOR-PLL
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      firmware: 0.3.7
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-006
+    statement: "The bytes 0x63:3/4/5, 0x62:1, 0x62:7, 0x62:12, and 0x65:0 are readable after the existing tune commands. Matching a 24-bit word to the truncating formula, or seeing 0x62:1 change across one offset call, does not by itself name the field as an RFPLL frequency word or a VCO capacitor. Absolute hertz stays unknown."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-PRIOR-PLL
+      - EVID-138-PRIOR-HOLD
+    transfer_limits:
+      - classification_boundary
+      - not_a_new_measurement
+    unknown_reason: null
+    scope:
+      project: esp32-esp-iq
+    audit_id: A-2026-138
+    environment: desk
+  -
+    id: C-138-007
+    statement: "Decision is C. Registers in the existing lab set are readable and the tune symbols are linked. PHY version, calibration mode, CPU and APB hertz, NCO state, and the meaning of the regi2c fields are not closed. The next step is not a new product API and not an external analyzer."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-POLICY
+      - EVID-138-LINK
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: esp32-esp-iq
+    audit_id: A-2026-138
+    environment: desk
   -
     id: C-INV-001
     statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."

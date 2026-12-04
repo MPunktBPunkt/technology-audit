@@ -172,6 +172,10 @@ methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
 evidence_ids:
+  - EVID-138-LINK
+  - EVID-138-POLICY
+  - EVID-138-PRIOR-HOLD
+  - EVID-138-PRIOR-PLL
   - EVID-INV-ACM0
   - EVID-INV-ACM1
   - EVID-INV-HASH
