@@ -134,3 +134,11 @@ Product `set_chanfreq(2405)` wrote W=`306666`, the 2412 word, on both I2C hosts.
 The same CW (TX `FREQ 2412` plus a +500 kHz IQ tone) peaked at +508 kHz on the product path and at +7.504 MHz on `set_chanfreq(2412)` + `set_rf_freq_offset(0, 2405, 0)`. Difference 6.996 MHz. After the offset call, blocks `0x63`/`0x62`/`0x65` read as 0 while `0x67` still read `0x20`; that zero image is not a PLL word of zero.
 
 Disassembly of `libphy.a` `phy_rfpll.o` (core 3.3.11) and ROM `rom_chan_to_freq` (`0x40035e3c`): `set_chanfreq` reduces the argument to an int8 channel before the SDM write, and `rom_chan_to_freq` maps an illegal channel to 2412. `set_rf_freq_offset` calls `rfpll_set_freq` with the megahertz value. For crystal selector 0 the word is `trunc(f_Hz * 65536 / 30000000) - 32*65536`. Absolute hertz remains unknown; the TX is the same ROM class.
+
+## Silicon follow-up (held-on air, esp-iq FW 0.3.6)
+
+Evidence: `esp-iq` `docs/evidence/phase18-a134-slzb-iq/rfpll-vco-calibration/AIR-HOLD.md`, run 2026-12-04T06:06:18Z. Receiver `.89` only. A classic-ESP32 softap on channel 1 stayed on for 30 product captures and 30 offset captures. No ON/OFF pairing. `.88` was not opened.
+
+Every valid product capture read W=`306666` and cap code 220 (`0x62:1=dc`). Every valid offset capture read W=`302aaa` and cap code 224 (`0x62:1=e0`), with the edge 220 → 224. Quiet offset captures already had cap 224. Five captures were `ERR incomplete` with W=`000000`. One offset capture timed out with no register line.
+
+The pre-registered question, a reproducible air shift of the offset path relative to the product path, is not met. Of the offset captures above the frozen RMS cut, four of the loudest sit in ±2 MHz (fractions 0.793 to 0.999) and four sit in +4…+8 MHz (fractions 0.487 to 0.527, ±2 fractions 0.033 to 0.085). Both groups have the same W and the same cap code. The median peak of those signal-bearing offset captures is −0.46 MHz. The median centroid is +1 kHz. Absolute hertz remains unknown. `302aaa` is not a measured 2405 MHz. Cap 224 is not shown to be an optimal VCO code.
