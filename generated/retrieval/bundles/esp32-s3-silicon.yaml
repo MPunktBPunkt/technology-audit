@@ -196,10 +196,10 @@ source_of_truth:
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
+  - audits/esp32-s3-rf-adc-capture-2026-12/README.md
   - audits/esp32-s3-rf-adc-phy-path-2026-12/README.md
   - audits/esp32-s3-rf-channel-sweep-2026-12/README.md
   - audits/esp32-s3-rf-observability-2026-12/README.md
-  - audits/esp32-s3-rf-register-decode-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -360,6 +360,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-adc-phy-path-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-151
+    directory: esp32-s3-rf-adc-capture-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-adc-capture-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -425,6 +432,7 @@ evidence_ids:
   - EVID-150-HEADERS
   - EVID-150-HOLDS
   - EVID-150-SYMBOLS
+  - EVID-151-PEEK
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -882,6 +890,23 @@ facts:
     audit_id: A-2026-143
     environment: lab
   -
+    id: C-151-001
+    statement: "On ESP32-S3 MAC 68:b6:b3:29:33:9c, running esp-capability 0.14.0 and associated to FRITZ!Box 7490MA on channel 11, two reads of 0x60033d5c, 0x60033d90, and 0x600c101c returned 0. Four words at 0x3fcd0000 were 44a2eabf, 0dbe49a6, ea78d14c, and 30e1ce1e on both reads. They are not the esp-iq marker 0xa5a0055a. The second read of 0x62:01, 0x62:05, 0x63:03, 0x63:04, and 0x63:05 was be, be, 32, 11, 11. The read before it returned five zeros. This image did not write the three control addresses and did not reserve the dump banks. The four words are not an ADC capture."
+    status: FACT
+    source: audits/esp32-s3-rf-adc-capture-2026-12/claims.yaml
+    supported_by:
+      - EVID-151-PEEK
+    transfer_limits:
+      - no_dump_armed
+      - not_an_adc_capture
+      - one_station
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.14.0
+    audit_id: A-2026-151
+    environment: desk
+  -
     id: C-150-001
     statement: "On ESP32-S3 station MAC 68:b6:b3:29:33:9c, associated at HT20 to SoftAP cap-sweep BSSID 6a:b6:b3:2b:c5:68, with CSI enabled for L-LTF and HT-LTF, ACK dump off, and promiscuous mode not enabled, twelve beacon-only windows of about 2 seconds on channels 1, 6, and 11 produced 0 CSI callbacks. Six windows that overlapped 40 unicast UDP datagrams from that access point to 192.168.4.2 produced 42, 40, 40, 40, 40, and 40 callbacks. Drops, truncation, and first_word_invalid were 0. Five of the windows were 40 HT frames of 256 bytes with cwb 0 and the SoftAP as the source MAC. The signed sums of the CSI bytes were 5058, -17680, 880, -12599, -12117, and 2783, so a repeated channel did not repeat the bytes. A subnet-broadcast burst on the previous image produced 0 callbacks. This is the public CSI buffer. It is not an ADC sample stream and not an RF amplitude."
     status: FACT
@@ -1101,21 +1126,6 @@ facts:
     transfer_limits:
       - four_slots_only
       - one_call
-    unknown_reason: null
-    scope:
-      firmware: 0.3.8
-    audit_id: A-2026-139
-    environment: lab
-  -
-    id: C-139-003
-    statement: "Both CAP16 captures of that hold have CRC-valid 16380 samples at rate code 6. After the PLLHOLD spectrum contract the peak of each is bin -2, -1953.60 Hz at 16000000/16380 Hz per bin. Both put 0.989 of the mean-removed power in -2..+2 MHz and about 0.003 in +4..+8 MHz. The sample CRCs differ. DC magnitude moved from 139.18 to 143.83 and RMS from 156.78 to 159.36. W and cap did not move between the captures."
-    status: FACT
-    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
-    supported_by:
-      - EVID-139-IQ
-    transfer_limits:
-      - one_hold
-      - not_the_old_cw_pair
     unknown_reason: null
     scope:
       firmware: 0.3.8
