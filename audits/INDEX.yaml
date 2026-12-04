@@ -2576,3 +2576,21 @@ audits:
     evidence_count: 5
     claims_count: 8
     path: audits/esp32-s3-phy-runtime-boundary-2026-12
+  -
+    audit_id: A-2026-139
+    directory: esp32-s3-tune-trace-2026-12
+    id: esp32-s3-tune-trace-2026-12
+    display_name: A-2026-139 — Zeitaufgelöster Tune-Trace eines Offset-Aufrufs
+    project_id: esp32-esp-iq
+    status: evidence
+    profile: lab-tool
+    environment: lab
+    started: 2026-12-04
+    ended: 2026-12-04
+    standard_version: 0.7.2
+    technologies:
+      - esp32-undoc-iq-rx
+      - esp32-s3-silicon
+    evidence_count: 4
+    claims_count: 5
+    path: audits/esp32-s3-tune-trace-2026-12
