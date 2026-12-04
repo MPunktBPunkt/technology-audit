@@ -196,10 +196,10 @@ source_of_truth:
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
+  - audits/esp32-s3-rf-adc-phy-path-2026-12/README.md
   - audits/esp32-s3-rf-channel-sweep-2026-12/README.md
   - audits/esp32-s3-rf-observability-2026-12/README.md
   - audits/esp32-s3-rf-register-decode-2026-12/README.md
-  - audits/esp32-s3-rf-softap-channel-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -353,6 +353,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-word-cap-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-150
+    directory: esp32-s3-rf-adc-phy-path-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-adc-phy-path-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -414,6 +421,10 @@ evidence_ids:
   - EVID-149-FORMULA
   - EVID-149-RAMP
   - EVID-149-WORD
+  - EVID-150-BCAST
+  - EVID-150-HEADERS
+  - EVID-150-HOLDS
+  - EVID-150-SYMBOLS
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -871,6 +882,41 @@ facts:
     audit_id: A-2026-143
     environment: lab
   -
+    id: C-150-001
+    statement: "On ESP32-S3 station MAC 68:b6:b3:29:33:9c, associated at HT20 to SoftAP cap-sweep BSSID 6a:b6:b3:2b:c5:68, with CSI enabled for L-LTF and HT-LTF, ACK dump off, and promiscuous mode not enabled, twelve beacon-only windows of about 2 seconds on channels 1, 6, and 11 produced 0 CSI callbacks. Six windows that overlapped 40 unicast UDP datagrams from that access point to 192.168.4.2 produced 42, 40, 40, 40, 40, and 40 callbacks. Drops, truncation, and first_word_invalid were 0. Five of the windows were 40 HT frames of 256 bytes with cwb 0 and the SoftAP as the source MAC. The signed sums of the CSI bytes were 5058, -17680, 880, -12599, -12117, and 2783, so a repeated channel did not repeat the bytes. A subnet-broadcast burst on the previous image produced 0 callbacks. This is the public CSI buffer. It is not an ADC sample stream and not an RF amplitude."
+    status: FACT
+    source: audits/esp32-s3-rf-adc-phy-path-2026-12/claims.yaml
+    supported_by:
+      - EVID-150-HOLDS
+      - EVID-150-BCAST
+    transfer_limits:
+      - sta_not_promiscuous
+      - one_softap
+      - not_adc_samples
+      - not_rf_amplitude
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.13.0
+    audit_id: A-2026-150
+    environment: desk
+  -
+    id: C-150-002
+    statement: "In the Arduino-ESP32 3.3.11 headers for ESP-IDF 5.5.5, no header declares a Wi-Fi receiver ADC sample buffer, a raw I/Q buffer, or the ADC resolution, sample rate, clock, or width. esp_phy_get_rx_result returns packet counts and RSSI. get_iq_value in libphy.a phy_debug.o is 0x45 bytes and stores two signed bytes. phy_get_adc_rand touches RTC_CNTL_ANA_CONF_REG at 0x60008034, which is not the SAR ADC data register at 0x60040000. wdev_csi_rx_process in libpp.a is a CSI handoff. None of those library functions was called. Raw PHY ADC access and raw I/Q access are NOT_AVAILABLE from this tree."
+    status: FACT
+    source: audits/esp32-s3-rf-adc-phy-path-2026-12/claims.yaml
+    supported_by:
+      - EVID-150-HEADERS
+      - EVID-150-SYMBOLS
+    transfer_limits:
+      - symbols_not_called
+      - not_a_hardware_specification
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-150
+    environment: desk
+  -
     id: C-146-001
     statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.11.0 git 59bf7b7e9bfa, IDF v5.5.5, two RF.SNAP holds on one boot stayed associated to BSSID 5c:49:79:d1:8e:a6 on primary channel 11. The STA interface bandwidth was 40 and the AP record bandwidth was 20 on both holds. esp_wifi_set_channel and esp_wifi_set_bandwidth were not called. The first hold stored 74 CSI callbacks and 26624 bytes in 3001935 µs. The second stored 90 callbacks and 31744 bytes in 3000946 µs. Drops were 0. Lengths ran from 128 to 384. Twenty-eight register bytes were read and not written. A 1 ms re-read matched inside each hold, and the two holds matched each other. The nineteen bytes from A-2026-145 were unchanged, including 0x62 host 1 address 0x01 = 0xbe and digital BBPLL 0x66 host 1 address 0x08 = 0xc3. Nine further addresses, already read with rom_chip_i2c_readReg in A-2026-139, read 0x62 host 1: 03=7f, 04=3f, 05=be, 06=08, 08=00, 09=02, 0a=f0; 0x63 host 1: 01=f3, 02=00. Block 0x66 is the digital BBPLL from regi2c_bbpll.h and is not a 2.4 GHz LO measurement. No byte is channel-correlated from this gate, because channels other than 11 were not measured while associated. Field meaning stays UNKNOWN."
     status: FACT
@@ -1074,47 +1120,6 @@ facts:
     scope:
       firmware: 0.3.8
     audit_id: A-2026-139
-    environment: lab
-  -
-    id: C-144-001
-    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.9.0 git 965595c5db48, IDF v5.5.5, the station was associated to BSSID 5c:49:79:d1:8e:a6 on primary channel 11. Four CSI holds on that association stored every callback into PSRAM. The runs were 17 callbacks and 2176 bytes in 5003936 µs, 8 callbacks and 1024 bytes in 5003938 µs, 28 callbacks and 3584 bytes in 10001936 µs, and 32 callbacks and 4096 bytes in 10001937 µs. Drops, gaps, checksum misses, and truncations were 0. Each of those callbacks was 128 bytes. A later hold on the same association, after the channel changes, stored 19 callbacks and 2688 bytes in 5004975 µs, still with no drop and no checksum miss, and len_max was 384. This is CSI metadata and a byte copy. It is not CAP16 and not IQ."
-    status: FACT
-    source: audits/esp32-s3-wifi-csi-psram-2026-12/claims.yaml
-    supported_by:
-      - EVID-144-CSI5
-      - EVID-144-CSI5B
-      - EVID-144-CSI10
-      - EVID-144-CSI10B
-      - EVID-144-AFTER
-    transfer_limits:
-      - one_board
-      - one_ap
-      - associated_sta
-      - csi_not_iq
-      - not_cap16
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.9.0
-    audit_id: A-2026-144
-    environment: lab
-  -
-    id: C-144-002
-    statement: "On the same associated station the public getters reported secondary channel 0 and interface bandwidth HT40. The AP record bandwidth was 20. The 10 s snapshot's 32 CSI callbacks were non-HT (sig_mode 0) with cwb 0, RSSI from -40 to -39 dBm, and noise floor -92 dBm on the last callback. The CSI source MAC was 5c:49:79:d1:8e:a6 and the destination was the broadcast address. Setting bandwidth to HT20, then channel 1, then channel 6, was read back by esp_wifi_get_channel and esp_wifi_get_bandwidth. Those three states were not associated and produced 0 CSI callbacks. The original channel and bandwidth were restored with the same public calls."
-    status: FACT
-    source: audits/esp32-s3-wifi-csi-psram-2026-12/claims.yaml
-    supported_by:
-      - EVID-144-SNAP
-      - EVID-144-MATRIX
-    transfer_limits:
-      - one_ap
-      - public_getters
-      - off_channel_csi_zero
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.9.0
-    audit_id: A-2026-144
     environment: lab
 inferences:
   -
