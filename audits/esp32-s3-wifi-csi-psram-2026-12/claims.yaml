@@ -1,0 +1,88 @@
+schema_version: 1
+audit_id: A-2026-144
+claims:
+  - id: C-144-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.9.0 git
+      965595c5db48, IDF v5.5.5, the station was associated to BSSID
+      5c:49:79:d1:8e:a6 on primary channel 11. Four CSI holds on that
+      association stored every callback into PSRAM. The runs were 17
+      callbacks and 2176 bytes in 5003936 µs, 8 callbacks and 1024 bytes
+      in 5003938 µs, 28 callbacks and 3584 bytes in 10001936 µs, and 32
+      callbacks and 4096 bytes in 10001937 µs. Drops, gaps, checksum
+      misses, and truncations were 0. Each of those callbacks was 128
+      bytes. A later hold on the same association, after the channel
+      changes, stored 19 callbacks and 2688 bytes in 5004975 µs, still
+      with no drop and no checksum miss, and len_max was 384. This is
+      CSI metadata and a byte copy. It is not CAP16 and not IQ.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.9.0
+    supported_by: [EVID-144-CSI5, EVID-144-CSI5B, EVID-144-CSI10, EVID-144-CSI10B, EVID-144-AFTER]
+    transfer_limits: [one_board, one_ap, associated_sta, csi_not_iq, not_cap16]
+
+  - id: C-144-002
+    statement: >
+      On the same associated station the public getters reported
+      secondary channel 0 and interface bandwidth HT40. The AP record
+      bandwidth was 20. The 10 s snapshot's 32 CSI callbacks were
+      non-HT (sig_mode 0) with cwb 0, RSSI from -40 to -39 dBm, and
+      noise floor -92 dBm on the last callback. The CSI source MAC was
+      5c:49:79:d1:8e:a6 and the destination was the broadcast address.
+      Setting bandwidth to HT20, then channel 1, then channel 6, was
+      read back by esp_wifi_get_channel and esp_wifi_get_bandwidth.
+      Those three states were not associated and produced 0 CSI
+      callbacks. The original channel and bandwidth were restored with
+      the same public calls.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.9.0
+    supported_by: [EVID-144-SNAP, EVID-144-MATRIX]
+    transfer_limits: [one_ap, public_getters, off_channel_csi_zero]
+
+  - id: C-144-003
+    statement: >
+      Nineteen register bytes were read and not written. On every
+      associated hold the bytes were 0x62 host 1: 00=a8, 01=be, 02=88,
+      07=03, 0b=48, 0c=00; 0x63 host 1: 00=17, 03=32, 04=11, 05=11;
+      0x65 host 1: 00=63; 0x67 hosts 0 and 1 addresses 04 and 05: 20;
+      0x66 host 1: 02=50, 03=08, 04=6b, 08=c3. A 1 ms re-read matched.
+      Bit 4 of 0x65:00 was 0. 0x62:01 was be, which is neither of the
+      previously published bytes dc and e0. While the station was not
+      associated, 0x62 (except 0c, already 00), 0x63, and 0x65 read 00,
+      0x67 stayed 20, BBPLL 02/03/04 stayed, and 0x66:08 read c2.
+      After the station associated again the nineteen bytes matched the
+      original image. A zero read of 0x62/0x63/0x65 is not a PLL word
+      of zero. Block 0x66 is the digital BBPLL from regi2c_bbpll.h and
+      is not a 2.4 GHz LO measurement. No field meaning is assigned.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.9.0
+    supported_by: [EVID-144-CSI5, EVID-144-MATRIX, EVID-144-AFTER]
+    transfer_limits: [read_only, bytes_not_hertz, zero_image_not_a_pll_word, bbpll_is_not_rf_lo]
+
+  - id: C-144-004
+    statement: >
+      Across the four RF states, eight of the nineteen bytes were
+      unchanged and eleven changed. None of the eleven is a function of
+      channel number alone or of bandwidth alone. They changed when the
+      station left the associated home state, and channel 1 and channel
+      6 then showed the same bytes. This is a correlation with that RF
+      state. It is not a claim about what any register does.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.9.0
+    supported_by: [EVID-144-MATRIX]
+    transfer_limits: [not_a_register_function, not_channel_divider, not_bandwidth_field]
