@@ -198,8 +198,8 @@ source_of_truth:
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
   - audits/esp32-s3-rf-channel-sweep-2026-12/README.md
   - audits/esp32-s3-rf-observability-2026-12/README.md
+  - audits/esp32-s3-rf-softap-channel-2026-12/README.md
   - audits/esp32-s3-tune-trace-2026-12/README.md
-  - audits/esp32-s3-wifi-csi-psram-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -332,6 +332,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-channel-sweep-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-147
+    directory: esp32-s3-rf-softap-channel-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-softap-channel-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -382,6 +389,10 @@ evidence_ids:
   - EVID-145-ROUTE-D
   - EVID-146-CH11A
   - EVID-146-CH11B
+  - EVID-147-CH11
+  - EVID-147-CH12
+  - EVID-147-MATRIX
+  - EVID-147-SWEEP
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -920,6 +931,48 @@ facts:
     audit_id: A-2026-145
     environment: desk
   -
+    id: C-147-001
+    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.12.0 git 8865666ebba0, IDF v5.5.5, the station stayed associated to SoftAP BSSID 6a:b6:b3:2b:c5:68 (SSID cap-sweep, open) while .89, MAC 68:b6:b3:2b:c5:68, changed the AP channel with esp_wifi_set_channel. The station did not call set_channel. Wi-Fi configuration was stored in RAM. esp_wifi_set_country was not called. No register was written. Channels 1, 6, and 11 were measured twice, in that order and then again. Channels 2, 3, 4, 5, 7, 8, 9, and 10 were measured once. Every snapshot reported association 1, the same BSSID, secondary channel 0, STA bandwidth 20, and AP bandwidth 20. Host WIFI polls did not record an association drop. CSI callbacks in each ~3.0 s window numbered 76 to 84, with drops 0, gaps 0, and checksum failures 0. len_max was 256. The last callback had sig_mode 1 and cwb 0. TCP to the AP received a response (traffic_tx 26 or 27, traffic_rx 24 to 27). A 1 ms re-read of the registers differed in 0 bytes, and the two readings of each repeated channel matched for all 28 bytes. Five bytes changed with the channel and the repeats agreed. 0x62 host 1 address 0x01 and address 0x05 were equal at every point: channels 1 through 11 read e3, df, db, d8, d4, d0, cd, c9, c5, c2, be. The step of that byte from one channel to the next is 4, 4, 3, 4, 4, 3, 4, 4, 3, 4. 0x63 host 1 address 0x03 was 30 on channels 1–4, 31 on channels 5–10, and 32 on channel 11. Address 0x04 was 66, 91, bb, e6, 11, 3b, 66, 91, bb, e6, 11. Address 0x05 was 66, 11, bb, repeating, so channel 11 read 11. On channels 1, 6, and 11 the three channels differ and the two readings of each channel match. These five bytes correlate with channel selection while association, BSSID, and bandwidth stay constant. They are not a field function, not a divider, and not a frequency in hertz. Whether 0x62:01 and 0x62:05 are one field is UNKNOWN. The other 23 bytes were constant, including digital BBPLL 0x66 host 1 addresses 02=50, 03=08, 04=6b, and 08=c3. regi2c_bbpll.h names block 0x66. Those bytes did not follow the 2.4 GHz channel. No header in this IDF tree documents a 2.4 GHz RF local-oscillator register. That path stays UNKNOWN. The channel-11 image matches the 28 bytes in A-2026-146. The triples 30 66 66 and 31 3b bb match two triples recorded by A-2026-139 under a write procedure this gate did not run. The triple 30 2a aa from that trace does not appear on channels 1–11. Nominal 802.11 centers are the channel plan, not a measured LO. CSI here is metadata. The IQ stage shown by this gate stays 1."
+    status: FACT
+    source: audits/esp32-s3-rf-softap-channel-2026-12/claims.yaml
+    supported_by:
+      - EVID-147-SWEEP
+      - EVID-147-MATRIX
+      - EVID-147-CH11
+    transfer_limits:
+      - associated_ht20
+      - same_bssid
+      - read_only
+      - channels_1_to_11
+      - repeats_on_1_6_11
+      - correlation_not_function
+      - bytes_not_hertz
+      - bbpll_is_not_rf_lo
+      - csi_not_iq
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.12.0
+    audit_id: A-2026-147
+    environment: lab
+  -
+    id: C-147-002
+    statement: "On the same boot, after channel 10, esp_wifi_set_channel(12) on the SoftAP returned ESP_ERR_INVALID_ARG (258, 0x102). The AP stayed on channel 10, bandwidth 20, with one station still associated. Channel 13 was not sent. esp_wifi_set_country was not called. Channels 12 and 13 are NOT_TESTED."
+    status: FACT
+    source: audits/esp32-s3-rf-softap-channel-2026-12/claims.yaml
+    supported_by:
+      - EVID-147-CH12
+    transfer_limits:
+      - one_rejection
+      - country_not_read
+      - ch13_not_sent
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.12.0
+    audit_id: A-2026-147
+    environment: lab
+  -
     id: C-139-001
     statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
     status: FACT
@@ -1041,40 +1094,6 @@ facts:
       device: esp32-s3
       project: esp32-esp-iq
       firmware: 0.3.4
-    audit_id: A-2026-137
-    environment: lab
-  -
-    id: C-INV-002
-    statement: "esptool v5.6.0 on /dev/ttyACM0 (USB 1a86:55d3 serial 54CE026242) reported ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:29:33:9c, features including embedded PSRAM 2MB (AP_3v3), flash manufacturer 20 device 4017 detected 8MB, secure boot disabled, flash encryption disabled, security flags 0. The same port's app0 validation hash equals iq.0.3.4.esp32s3.bin, and that file contains the ASCII string 0.3.4. ESP-IDF in the app descriptor is v5.5.5. There is no separate numeric chip id; esptool said ESP32-S3 has no chip ID."
-    status: FACT
-    source: audits/esp32-system-inventory-2026-12/claims.yaml
-    supported_by:
-      - EVID-INV-ACM0
-      - EVID-INV-HASH
-    transfer_limits:
-      - one_board
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: 0.3.4
-    audit_id: A-2026-137
-    environment: lab
-  -
-    id: C-INV-003
-    statement: "/dev/ttyACM1 (USB 1a86:55d3 serial 54CE025095) is a second ESP32-S3 (QFN56) revision v0.1, crystal 40 MHz, MAC 68:b6:b3:2b:c5:68, same flash id 20/4017 8MB and the same partition-table MD5 as ACM0. Its app0 validation hash equals iq.0.3.6.esp32s3.bin. After the read-only reset, GET http://192.168.178.89/api/status returned name HuProbe, version 0.3.6, and the same MAC. The two CH343 adapters are not the same SoC."
-    status: FACT
-    source: audits/esp32-system-inventory-2026-12/claims.yaml
-    supported_by:
-      - EVID-INV-ACM1
-      - EVID-INV-HTTP-89
-      - EVID-INV-HASH
-    transfer_limits:
-      - one_board
-      - http_is_post_reset
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: 0.3.6
     audit_id: A-2026-137
     environment: lab
 inferences:
