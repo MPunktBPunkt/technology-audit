@@ -16,10 +16,10 @@ current:
     - EVID-141-ID
     - EVID-141-RATE
     - EVID-141-RATE2
-    - EVID-138-LINK
-    - EVID-138-HOLD2
-    - EVID-138-PRIOR-PLL
-    - EVID-138-PRIOR-HOLD
+    - EVID-142-HOLD
+    - EVID-142-HOLD2
+    - EVID-142-ID
+    - EVID-142-BURST
   confirmed:
     -
       id: C-140-001
@@ -67,21 +67,23 @@ current:
         - EVID-141-RATE
         - EVID-141-RATE2
     -
-      id: C-138-001
-      statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
+      id: C-142-001
+      statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.7.0 git 78555a291280, IDF v5.5.5, a synthetic int8 IQ buffer was copied with memcpy from internal RAM to internal RAM in 64 KiB blocks. Two runs on the same boot moved 1122304000 bytes in 3000027 µs (374.10 MB/s) and 1122238464 bytes in 3000172 µs (374.06 MB/s). Mismatches were 0. The 8-byte sequence header and the IQ pattern were checked. This is a memcpy byte rate. It is not a CAP16 or RF sample rate."
       supported_by:
-        - EVID-138-LINK
+        - EVID-142-HOLD
+        - EVID-142-HOLD2
+        - EVID-142-ID
   open_points:
     - "[C-140-003] An external two-pin I2S cable was not fitted, so a wired TX pin to a different RX pin was not measured. BCLK and WS were not brought out to header pins."
     - "[C-140-004] The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate."
     - "[C-141-006] No rate from 289 kHz through 335 kHz was configured. Whether the driver would accept a rate inside that gap, and whether the pattern would match there, was not measured."
+    - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
     - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
     - "Method Note `host-gold-before-flash` bei zweitem Projekt"
     - "Lab: Light-Sleep aus vs. an unter USB-MSC + WiFi (Coex-Method)."
     - "Feld: Chip-Revision / Date Code der eingesetzten Module dokumentieren."
-    - "PSRAM-Pfad in `esp32.pidrive` (falls Octal): #18806 beobachten."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -191,13 +193,13 @@ source_of_truth:
   - audits/esp32-s3-hw-limits-2026/README.md
   - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
+  - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-tune-trace-2026-12/README.md
   - audits/esp32-system-inventory-2026-12/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/hu-probe-heimfahrt-2026-10-22/README.md
   - audits/hu-probe-media-ladder-2026-10-22/README.md
-  - audits/hu-probe-psram-board-free-2026-10-21/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -295,6 +297,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-i2s-pad-width-rate-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-142
+    directory: esp32-s3-memory-dma-synthetic-iq-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-memory-dma-synthetic-iq-2026-12
+    started: 2026-12-04
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -319,6 +328,13 @@ evidence_ids:
   - EVID-141-RATE2
   - EVID-141-WIDTH
   - EVID-141-WIDTH2
+  - EVID-142-BURST
+  - EVID-142-BURST2
+  - EVID-142-DMA
+  - EVID-142-DMA2
+  - EVID-142-HOLD
+  - EVID-142-HOLD2
+  - EVID-142-ID
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -495,6 +511,105 @@ facts:
       device: esp32-s3
       firmware: esp-capability 0.6.0
     audit_id: A-2026-141
+    environment: lab
+  -
+    id: C-142-001
+    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.7.0 git 78555a291280, IDF v5.5.5, a synthetic int8 IQ buffer was copied with memcpy from internal RAM to internal RAM in 64 KiB blocks. Two runs on the same boot moved 1122304000 bytes in 3000027 µs (374.10 MB/s) and 1122238464 bytes in 3000172 µs (374.06 MB/s). Mismatches were 0. The 8-byte sequence header and the IQ pattern were checked. This is a memcpy byte rate. It is not a CAP16 or RF sample rate."
+    status: FACT
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-HOLD
+      - EVID-142-HOLD2
+      - EVID-142-ID
+    transfer_limits:
+      - one_board
+      - internal_ram_memcpy
+      - block_64kib
+      - about_3s
+      - not_cap16_or_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.7.0
+    audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-142-002
+    statement: "On the same two runs, memcpy of the same pattern from PSRAM to PSRAM held 9.44 MB/s and 9.43 MB/s at 64 KiB, and 9.45 MB/s and 9.44 MB/s at 256 KiB, each for about 3 s, with mismatch 0. Internal RAM to PSRAM at 64 KiB held 14.40 MB/s and 14.36 MB/s. PSRAM to internal RAM at 64 KiB held 26.89 MB/s and 26.87 MB/s. Those rates are below 32 MB/s. They are copy rates, not sample rates."
+    status: FACT
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-HOLD
+      - EVID-142-HOLD2
+    transfer_limits:
+      - psram_memcpy
+      - block_64kib_and_256kib
+      - about_3s
+      - below_32MBps
+      - not_cap16_or_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.7.0
+    audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-142-003
+    statement: "On the same two holds, 16 KiB memcpy stayed near 98 MB/s on internal RAM, PSRAM, RAM to PSRAM, and PSRAM to RAM, with mismatch 0. The 50 ms bursts at 1 KiB and 4 KiB also agreed across those four paths, near 7.5 MB/s and 24.8 MB/s. The paths diverged at 64 KiB. The 16 KiB rate is not the PSRAM rate measured at 64 KiB and 256 KiB."
+    status: FACT
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-HOLD
+      - EVID-142-HOLD2
+      - EVID-142-BURST
+      - EVID-142-BURST2
+    transfer_limits:
+      - block_size_split
+      - sixteen_kib_not_psram_bus_rate
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.7.0
+    audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-142-004
+    statement: "On the same board and image, AHB-GDMA through esp_async_memcpy_install_gdma_ahb copied the pattern from internal RAM to internal RAM. Two 16 KiB holds moved it at 47.87 MB/s for 3000300 µs and 47.83 MB/s for 3000295 µs, mismatch 0. A 64 KiB burst on the same path measured 58.00 MB/s and 58.24 MB/s over about 51 ms. That 64 KiB DMA figure is a burst, not a 3 s hold."
+    status: FACT
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-DMA
+      - EVID-142-DMA2
+      - EVID-142-ID
+    transfer_limits:
+      - ahb_gdma
+      - internal_ram
+      - hold_is_16kib
+      - burst_64kib_is_not_a_3s_hold
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.7.0
+    audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-142-005
+    statement: "The same AHB-GDMA driver copied PSRAM to PSRAM, internal RAM to PSRAM, and PSRAM to internal RAM with mismatch 0. The PSRAM-to-PSRAM 16 KiB hold was 9.23 MB/s for 3000409 µs and 9.22 MB/s for 3001476 µs. The 16 KiB bursts were 17.23 and 17.55 MB/s into PSRAM, and 17.66 and 17.65 MB/s out of PSRAM. 64 KiB and 256 KiB PSRAM-to-PSRAM bursts were 9.48/9.67 MB/s and 9.85/9.81 MB/s over about 53–55 ms. These steps used the PSRAM buffers directly. They were not a CPU copy through internal RAM labeled as PSRAM DMA."
+    status: FACT
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-DMA
+      - EVID-142-DMA2
+    transfer_limits:
+      - direct_psram_dma
+      - cache_maintenance
+      - no_bounce_buffer
+      - not_cap16_or_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.7.0
+    audit_id: A-2026-142
     environment: lab
   -
     id: C-138-001
@@ -828,6 +943,22 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-141
+    environment: lab
+  -
+    id: C-142-006
+    statement: "No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
+    status: UNKNOWN
+    source: audits/esp32-s3-memory-dma-synthetic-iq-2026-12/claims.yaml
+    supported_by:
+      - EVID-142-HOLD
+      - EVID-142-DMA
+    transfer_limits:
+      - tcp_not_opened
+      - cpu_percent_not_sampled
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-142
     environment: lab
   -
     id: C-139-005

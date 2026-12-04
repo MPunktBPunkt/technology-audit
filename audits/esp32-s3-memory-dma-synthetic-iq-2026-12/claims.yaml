@@ -1,0 +1,105 @@
+schema_version: 1
+audit_id: A-2026-142
+claims:
+  - id: C-142-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.7.0 git
+      78555a291280, IDF v5.5.5, a synthetic int8 IQ buffer was copied with
+      memcpy from internal RAM to internal RAM in 64 KiB blocks. Two runs
+      on the same boot moved 1122304000 bytes in 3000027 µs (374.10 MB/s)
+      and 1122238464 bytes in 3000172 µs (374.06 MB/s). Mismatches were 0.
+      The 8-byte sequence header and the IQ pattern were checked. This is
+      a memcpy byte rate. It is not a CAP16 or RF sample rate.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.7.0
+    supported_by: [EVID-142-HOLD, EVID-142-HOLD2, EVID-142-ID]
+    transfer_limits: [one_board, internal_ram_memcpy, block_64kib, about_3s, not_cap16_or_rf]
+
+  - id: C-142-002
+    statement: >
+      On the same two runs, memcpy of the same pattern from PSRAM to PSRAM
+      held 9.44 MB/s and 9.43 MB/s at 64 KiB, and 9.45 MB/s and 9.44 MB/s
+      at 256 KiB, each for about 3 s, with mismatch 0. Internal RAM to
+      PSRAM at 64 KiB held 14.40 MB/s and 14.36 MB/s. PSRAM to internal RAM
+      at 64 KiB held 26.89 MB/s and 26.87 MB/s. Those rates are below
+      32 MB/s. They are copy rates, not sample rates.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.7.0
+    supported_by: [EVID-142-HOLD, EVID-142-HOLD2]
+    transfer_limits: [psram_memcpy, block_64kib_and_256kib, about_3s, below_32MBps, not_cap16_or_rf]
+
+  - id: C-142-003
+    statement: >
+      On the same two holds, 16 KiB memcpy stayed near 98 MB/s on internal
+      RAM, PSRAM, RAM to PSRAM, and PSRAM to RAM, with mismatch 0. The
+      50 ms bursts at 1 KiB and 4 KiB also agreed across those four paths,
+      near 7.5 MB/s and 24.8 MB/s. The paths diverged at 64 KiB. The 16 KiB
+      rate is not the PSRAM rate measured at 64 KiB and 256 KiB.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.7.0
+    supported_by: [EVID-142-HOLD, EVID-142-HOLD2, EVID-142-BURST, EVID-142-BURST2]
+    transfer_limits: [block_size_split, sixteen_kib_not_psram_bus_rate]
+
+  - id: C-142-004
+    statement: >
+      On the same board and image, AHB-GDMA through
+      esp_async_memcpy_install_gdma_ahb copied the pattern from internal
+      RAM to internal RAM. Two 16 KiB holds moved it at 47.87 MB/s for
+      3000300 µs and 47.83 MB/s for 3000295 µs, mismatch 0. A 64 KiB burst
+      on the same path measured 58.00 MB/s and 58.24 MB/s over about 51 ms.
+      That 64 KiB DMA figure is a burst, not a 3 s hold.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.7.0
+    supported_by: [EVID-142-DMA, EVID-142-DMA2, EVID-142-ID]
+    transfer_limits: [ahb_gdma, internal_ram, hold_is_16kib, burst_64kib_is_not_a_3s_hold]
+
+  - id: C-142-005
+    statement: >
+      The same AHB-GDMA driver copied PSRAM to PSRAM, internal RAM to
+      PSRAM, and PSRAM to internal RAM with mismatch 0. The PSRAM-to-PSRAM
+      16 KiB hold was 9.23 MB/s for 3000409 µs and 9.22 MB/s for 3001476 µs.
+      The 16 KiB bursts were 17.23 and 17.55 MB/s into PSRAM, and 17.66 and
+      17.65 MB/s out of PSRAM. 64 KiB and 256 KiB PSRAM-to-PSRAM bursts were
+      9.48/9.67 MB/s and 9.85/9.81 MB/s over about 53–55 ms. These steps used
+      the PSRAM buffers directly. They were not a CPU copy through internal
+      RAM labeled as PSRAM DMA.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.7.0
+    supported_by: [EVID-142-DMA, EVID-142-DMA2]
+    transfer_limits: [direct_psram_dma, cache_maintenance, no_bounce_buffer, not_cap16_or_rf]
+
+  - id: C-142-006
+    statement: >
+      No TCP socket was opened, and no idle-tick CPU percent was sampled.
+      Whether this stream can be carried on TCP, and what fraction of
+      either core the copy leaves idle, was not measured. The runner core
+      recorded in the JSON was core 1.
+    status: UNKNOWN
+    unknown_reason: other
+    reason_note: TCP was not opened and the idle hook was not sampled during the copy
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-142-HOLD, EVID-142-DMA]
+    transfer_limits: [tcp_not_opened, cpu_percent_not_sampled]
