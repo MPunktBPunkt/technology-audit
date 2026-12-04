@@ -1,0 +1,97 @@
+schema_version: 1
+audit_id: A-2026-141
+claims:
+  - id: C-141-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.6.0 git
+      b81156ea1fa8, IDF v5.5.5, I2S0 Philips 24-bit stereo with dout and
+      din both on GPIO4 matched the known pattern at 48 kHz. Two runs
+      each sent 1440 slot-samples, received 1440, compared 1438, and
+      counted 0 mismatches. on_recv fired 3 times, with overflow 0,
+      timeout 0, and error 0. The driver reported bclk_hz 2304000 and
+      mclk multiple 384. There was no external wire.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.6.0
+    supported_by: [EVID-141-WIDTH, EVID-141-WIDTH2, EVID-141-ID]
+    transfer_limits: [one_board, gpio4_pad, no_external_wire, philips_24bit_stereo_48khz, not_iq_or_cap16]
+
+  - id: C-141-002
+    statement: >
+      On the same two runs, 32-bit stereo at 48 kHz on that pad matched
+      the same way: 1440 sent, 1440 received, 1438 compared, 0 mismatches,
+      3 on_recv events. The driver reported bclk_hz 3072000. Init succeeded
+      with mclk multiple 256, so the 512 fallback was not used.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.6.0
+    supported_by: [EVID-141-WIDTH, EVID-141-WIDTH2]
+    transfer_limits: [one_board, gpio4_pad, philips_32bit_stereo_48khz, not_iq_or_cap16]
+
+  - id: C-141-003
+    statement: >
+      On the same two runs, 16-bit mono configured as the left slot at
+      48 kHz returned 720 slot-samples and compared 719 with 0 mismatches.
+      The driver still reported bclk_hz 1536000. The stored samples matched
+      the mono pattern. A second slot was not measured.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.6.0
+    supported_by: [EVID-141-WIDTH, EVID-141-WIDTH2]
+    transfer_limits: [left_slot_config, not_a_second_slot, bclk_not_halved]
+
+  - id: C-141-004
+    statement: >
+      On the same board and image, 16-bit stereo on GPIO4 matched at
+      96 kHz, 192 kHz, and 288 kHz. Two runs each sent 1440, received 1440,
+      compared 1438, and counted 0 mismatches, with 3 on_recv events.
+      Driver bclk_hz was 3072000, 6144000, and 9216000. 288 kHz is the
+      highest rate this ladder matched. It is not a measured silicon maximum.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.6.0
+    supported_by: [EVID-141-RATE, EVID-141-RATE2, EVID-141-ID]
+    transfer_limits: [highest_tested_288khz, not_a_silicon_maximum, not_iq_or_cap16, gpio4_pad]
+
+  - id: C-141-005
+    statement: >
+      336 kHz and 384 kHz were refused by i2s_channel_init_std_mode with
+      ESP_ERR_INVALID_ARG on both rate runs. No sample was sent or received.
+      That is a rejected configuration, not a measured integrity failure,
+      and it is not a silicon maximum. 768 kHz and above were not submitted
+      after 384 kHz was refused.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.6.0
+    supported_by: [EVID-141-RATE, EVID-141-RATE2]
+    transfer_limits: [api_reject, not_an_integrity_fail, not_a_silicon_maximum, rates_above_384khz_not_submitted]
+
+  - id: C-141-006
+    statement: >
+      No rate from 289 kHz through 335 kHz was configured. Whether the
+      driver would accept a rate inside that gap, and whether the pattern
+      would match there, was not measured.
+    status: UNKNOWN
+    unknown_reason: other
+    reason_note: the probe jumped from the 288 kHz match to the 336 kHz reject
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-141-RATE, EVID-141-RATE2]
+    transfer_limits: [gap_not_run]
