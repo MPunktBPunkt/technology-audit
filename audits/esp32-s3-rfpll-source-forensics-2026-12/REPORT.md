@@ -142,3 +142,22 @@ Evidence: `esp-iq` `docs/evidence/phase18-a134-slzb-iq/rfpll-vco-calibration/AIR
 Every valid product capture read W=`306666` and cap code 220 (`0x62:1=dc`). Every valid offset capture read W=`302aaa` and cap code 224 (`0x62:1=e0`), with the edge 220 → 224. Quiet offset captures already had cap 224. Five captures were `ERR incomplete` with W=`000000`. One offset capture timed out with no register line.
 
 The pre-registered question, a reproducible air shift of the offset path relative to the product path, is not met. Of the offset captures above the frozen RMS cut, four of the loudest sit in ±2 MHz (fractions 0.793 to 0.999) and four sit in +4…+8 MHz (fractions 0.487 to 0.527, ±2 fractions 0.033 to 0.085). Both groups have the same W and the same cap code. The median peak of those signal-bearing offset captures is −0.46 MHz. The median centroid is +1 kHz. Absolute hertz remains unknown. `302aaa` is not a measured 2405 MHz. Cap 224 is not shown to be an optimal VCO code.
+
+## Bounds on the long PLL description (2026-12-04)
+
+A description that stops at the FW 0.3.2 CW, or that treats the eSpDR capacitor scan as the observed S3 behavior, is only partly current.
+
+Still FACT:
+
+- The documented system BBPLL (320/480 MHz) is not the 2.4 GHz RFPLL. Espressif does not publish a TRM field map for blocks `0x62`, `0x63`, `0x65`, or `0x67`.
+- The eSpDR normal formula is `30 MHz × (32 + W/65536)`, one step 457.763671875 Hz. Its rounded word for 2405 MHz is `0x302aab`. The ROM truncating formula yields `0x302aaa`. Product `set_chanfreq(2405)` writes `0x306666`.
+- CKGEN `0x65:0` bit 4 is clear on the measured 2.4 GHz rows. The 5/6 mode does not explain that passband.
+- CAP16 is the 8+8 pack. Rate code 6 is 16 MS/s. CAP20 is the 10+10 pack, not 20 MS/s. `N=16380` is the software cap. `16380/16e6 = 1.02375 ms` is arithmetic.
+- At the sampled endpoints, `0x62:12` is `00` (bits 3:2 are 0) and `0x62:7` is `03` (bit 1 set). That matches the eSpDR window test's zero. It is not a lock to a requested hertz.
+- One CW, TX `FREQ 2412` plus a +500 kHz tone, N=4096, bin 3906.25 Hz: peaks +507812.5 Hz and +7503906.25 Hz. The lower peak is that tone, two bins high. The difference is one bin under 7 MHz. The register image after that offset call was blank, not `302aaa`.
+
+Not current:
+
+- That single CW is not a reproducible +7 MHz air shift. The held-on softap series above already falsifies that reading.
+- The 0..511 capacitor walk is eSpDR source, and the PHY blob contains `rfpll_cap_init_cal`. The walk was not sampled. The observed endpoints are cap 220 and cap 224.
+- The next step is not more ROM disassembly, not an eSpDR code sweep, not a Zigbee search, not a 1 MHz `FREQ` map, and not opening `.88` for a board swap.
