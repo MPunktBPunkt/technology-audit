@@ -60,6 +60,23 @@ claims:
     supported_by: [EVID-138-LINK]
     transfer_limits: [source_and_link, http_not_re_read_after_0_3_7_flash]
 
+  - id: C-138-008
+    statement: >
+      A second PLLHOLD offset on .89, firmware 0.3.7, esp-iq 85fe77c,
+      repeated the first held tune. The edge was 306666/cap 220 to
+      302aaa/cap 224. Seven loud dumps were the DC image. None was the
+      upper image. W and the cap byte stayed constant across the eight
+      dumps. .88 was not opened. This is not a claim that every future
+      offset tune selects the DC image, and it is not an LO frequency.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: "0.3.7"
+      board: "68:b6:b3:2b:c5:68"
+    supported_by: [EVID-138-HOLD2]
+    transfer_limits: [two_tunes, not_absolute_hz]
+
   - id: C-138-005
     statement: >
       CAP20 is not implemented in the esp-iq product sources and is not a

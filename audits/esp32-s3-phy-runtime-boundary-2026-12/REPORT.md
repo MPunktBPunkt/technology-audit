@@ -161,20 +161,24 @@ Nicht ausgeführt. `.88` wurde nicht geöffnet. Ein gleicher Capture auf 0.3.4 u
 - NVS-Kalibrierbytes. Keine `phy`-Partition, NVS nicht gelesen.
 - Ob `0x63:3/4/5` der Store von `write_rfpll_sdm` ist.
 - Ob `0x62:1` ein VCO-Code ist, und was `0x62:2[4]`, `0x62:7[1]` und `0x62:12[3:2]` bedeuten.
-- Ob der nächste Offset-Tune das obere Bild oder wieder das DC-Bild hält.
+- Ob ein dritter Offset-Tune das obere Bild wählt. Zwei Tunes auf 0.3.7 haben das DC-Bild gehalten.
 - kHz-Argument von `set_rf_freq_offset` ungleich 0.
 - TX-Zustände auf diesem Image.
 - CAP20.
 - Absolute RF-Frequenz und absolute Leistung.
 - Gleicher Test auf `.88`.
 
+## Nachtrag, zweiter Tune
+
+Ausgeführt am 2026-12-04, esp-iq `85fe77c`, ohne neue Firmware. `.88` blieb zu. Zweiter `PLLHOLD offset` auf `.89`, SoftAP Kanal 1 gehalten. Kante wieder `306666`/Cap 220 nach `302aaa`/Cap 224. Acht Dumps, sieben laut, alle das DC-Bild, keiner das obere Bild. Wort und Cap blieben innerhalb des Tune gleich. Zusammen mit `952ee6b` sind das zwei Tunes und vierzehn laute Dumps auf dem DC-Bild. Das ist kein Beweis, dass jeder weitere Tune das DC-Bild wählt. Eine LO-Frequenz ist es nicht.
+
 ## Next Experiments
 
-1. Auf `.89`, Firmware 0.3.7, ohne neue Firmware: ein weiterer `PLLHOLD offset`. Gleicher SoftAP, Port offen. Frage nur: hält der zweite Tune wieder das DC-Bild, oder das obere. Kein Hertz-Schluss. `.88` bleibt zu.
-2. Erst wenn das geschrieben ist, eine Diagnosezeile nach `state=ready`: `get_phy_version_str()`, `esp_clk_cpu_freq()`, `esp_clk_apb_freq()`. Kein Registerschreiben, kein neuer RF-Befehl, CAP16 unverändert.
+1. Erledigt: der zweite `PLLHOLD` hält ebenfalls das DC-Bild. Bericht `PLLHOLD-2.md`.
+2. Eine Diagnosezeile nach `state=ready`: `get_phy_version_str()`, `esp_clk_cpu_freq()`, `esp_clk_apb_freq()`. Kein Registerschreiben, kein neuer RF-Befehl, CAP16 unverändert.
 3. Nicht als Nächstes: das 13-Punkte-Raster, CAP20, 10000 Rauschblöcke, GPIO-Timing, ein A/B mit `.88`, ein Spektrumanalysator.
 
-Ein externes Messgerät wird fällig, wenn die Frage ausdrücklich die abgestrahlte Frequenz ist. Diese Frage ist offen und mit dem vorhandenen Dump nicht beantwortbar. Sie ist nicht der nächste Schritt, solange 1 und 2 noch nicht stehen.
+Ein externes Messgerät wird fällig, wenn die Frage ausdrücklich die abgestrahlte Frequenz ist. Diese Frage ist offen und mit dem vorhandenen Dump nicht beantwortbar. Sie ist nicht der nächste Schritt. Offen vor ihr ist die Diagnosezeile mit PHY-Version und Takt.
 
 ## Frage, Ergebnis, Evidence, Confidence
 
@@ -189,7 +193,7 @@ Ein externes Messgerät wird fällig, wenn die Frage ausdrücklich die abgestrah
 | NCO identifiziert? | `set_rf_freq_offset` ruft nur `set_rfpll_freq`. Ein NCO-Wort wird nicht gelesen. | call8 | hoch für den einen call8 |
 | Kanal beeinflusst die Bytes? | Ja, in den älteren Punkten 2405, 2412 und 2437. Das Raster ist nicht gemessen. | PLL-Probe | hoch für diese drei Punkte |
 | Offset beeinflusst die Bytes? | Der MHz-Offset-Pfad ja. Ein kHz-Offset ungleich 0 nein, weil nicht gefahren. | `PLLHOLD`, ältere Kante | hoch für die ausgeführte API |
-| CAP16-Peak verschiebt sich reproduzierbar? | Innerhalb eines Tune ja, alle lauten Dumps DC. Über Tunes hinweg ist das der offene zweite Lauf. | `952ee6b` | hoch für diesen einen Tune |
+| CAP16-Peak verschiebt sich reproduzierbar? | Innerhalb eines Tune ja. Zwei Tunes hielten das DC-Bild. Ein Wechsel auf das obere Bild ist in diesen beiden nicht aufgetreten. | `952ee6b`, `85fe77c` | hoch für diese zwei Tunes |
 | CAP20 liefert Zusätzliches? | Auf diesem Image nicht prüfbar. | Quelltext und Link | hoch für „nicht vorhanden“ |
 | Absolute RF-Frequenz bewiesen? | Nein. | keine externe Referenz | hoch |
 

@@ -2573,6 +2573,6 @@ audits:
     technologies:
       - esp32-undoc-iq-rx
       - esp32-s3-silicon
-    evidence_count: 4
-    claims_count: 7
+    evidence_count: 5
+    claims_count: 8
     path: audits/esp32-s3-phy-runtime-boundary-2026-12

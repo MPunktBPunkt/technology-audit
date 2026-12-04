@@ -9,6 +9,7 @@ current:
   evidence_maturity: R0
   strongest_evidence:
     - EVID-138-LINK
+    - EVID-138-HOLD2
     - EVID-138-PRIOR-PLL
     - EVID-138-PRIOR-HOLD
     - EVID-138-POLICY
@@ -19,7 +20,6 @@ current:
     - EVID-INV-HTTP-89
     - EVID-INV-USB0
     - EVID-INV-HTTP-87
-    - EVID-INV-SDK
   confirmed:
     -
       id: C-138-001
@@ -42,6 +42,11 @@ current:
       supported_by:
         - EVID-138-LINK
     -
+      id: C-138-008
+      statement: "A second PLLHOLD offset on .89, firmware 0.3.7, esp-iq 85fe77c, repeated the first held tune. The edge was 306666/cap 220 to 302aaa/cap 224. Seven loud dumps were the DC image. None was the upper image. W and the cap byte stayed constant across the eight dumps. .88 was not opened. This is not a claim that every future offset tune selects the DC image, and it is not an LO frequency."
+      supported_by:
+        - EVID-138-HOLD2
+    -
       id: C-138-005
       statement: CAP20 is not implemented in the esp-iq product sources and is not a command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.
       supported_by:
@@ -59,11 +64,6 @@ current:
       supported_by:
         - EVID-138-POLICY
         - EVID-138-LINK
-    -
-      id: C-INV-001
-      statement: "Before any serial reset on 2026-12-04, GET http://192.168.178.88/api/status returned HTTP 200 with name Esp-iq, version 0.3.4, chip ESP32-S3, Wi-Fi MAC 68B6B329339C, chipRev 1, 2 cores, flashKb 8192, psramSize 2097152, module N8R2, flashVendor XMC/Micron, psram quad AP_3v3, resetReason power_on, uptime 12h 55min, sysState ready."
-      supported_by:
-        - EVID-INV-HTTP-88
   open_points:
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
@@ -253,6 +253,7 @@ methods:
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - EVID-138-HOLD2
   - EVID-138-LINK
   - EVID-138-POLICY
   - EVID-138-PRIOR-HOLD
@@ -363,6 +364,22 @@ facts:
       project: esp32-esp-iq
     audit_id: A-2026-138
     environment: desk
+  -
+    id: C-138-008
+    statement: "A second PLLHOLD offset on .89, firmware 0.3.7, esp-iq 85fe77c, repeated the first held tune. The edge was 306666/cap 220 to 302aaa/cap 224. Seven loud dumps were the DC image. None was the upper image. W and the cap byte stayed constant across the eight dumps. .88 was not opened. This is not a claim that every future offset tune selects the DC image, and it is not an LO frequency."
+    status: FACT
+    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
+    supported_by:
+      - EVID-138-HOLD2
+    transfer_limits:
+      - two_tunes
+      - not_absolute_hz
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: 0.3.7
+    audit_id: A-2026-138
+    environment: lab
   -
     id: C-138-005
     statement: CAP20 is not implemented in the esp-iq product sources and is not a command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.

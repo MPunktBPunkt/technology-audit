@@ -17,9 +17,9 @@ current:
     - EVID-IQ-2026-11-29-IQS
     - EVID-IQ-2026-11-29-TXA
     - EVID-138-LINK
+    - EVID-138-HOLD2
     - EVID-138-PRIOR-PLL
     - EVID-138-PRIOR-HOLD
-    - EVID-138-POLICY
   confirmed:
     -
       id: C-IQMOD-001
@@ -318,6 +318,7 @@ methods:
   - methods/esp32-modem-dump-capture.md
   - methods/hw-path-gate.md
 evidence_ids:
+  - EVID-138-HOLD2
   - EVID-138-LINK
   - EVID-138-POLICY
   - EVID-138-PRIOR-HOLD
