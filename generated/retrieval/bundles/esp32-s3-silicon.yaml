@@ -423,6 +423,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-gain-agc-readonly-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-160
+    directory: esp32-s3-slzb-cap16-lobe-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-slzb-cap16-lobe-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -500,6 +507,7 @@ evidence_ids:
   - EVID-157-RUN
   - EVID-158-RUN
   - EVID-159-RUN
+  - EVID-160-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1310,6 +1318,23 @@ inferences:
       firmware: esp-capability 0.17.1
     audit_id: A-2026-156
     environment: desk
+  -
+    id: C-160-004
+    statement: "The lobe appearing in both flood runs and in no idle run is consistent with energy tied to the coordinator request loop, offset several MHz from the programmed LO label. The captures do not identify O-QPSK, a preamble, a frame, or an absolute LO frequency. They do not show that every request is inside a snapshot."
+    status: INFERENCE
+    source: audits/esp32-s3-slzb-cap16-lobe-2026-12/claims.yaml
+    supported_by:
+      - EVID-160-RUN
+    transfer_limits:
+      - association_with_flood
+      - not_a_decoded_frame
+      - not_a_reliable_trigger
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-160
+    environment: lab
   -
     id: C-144-004
     statement: "Across the four RF states, eight of the nineteen bytes were unchanged and eleven changed. None of the eleven is a function of channel number alone or of bandwidth alone. They changed when the station left the associated home state, and channel 1 and channel 6 then showed the same bytes. This is a correlation with that RF state. It is not a claim about what any register does."

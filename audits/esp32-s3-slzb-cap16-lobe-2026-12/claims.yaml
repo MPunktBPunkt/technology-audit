@@ -1,0 +1,78 @@
+schema_version: 1
+audit_id: A-2026-160
+claims:
+  - id: C-160-001
+    statement: >
+      On 2026-12-05, with zigbee.0 stopped, the SLZB-06 at
+      192.168.178.133:6638 returned NIB channel 11, PAN 5706, and network
+      address 0. The same session then accepted 3663 and, on a second
+      connection, 4571 AF.DataRequest broadcasts, with zero request
+      errors. An accept is not a MAC acknowledgement. ESP32-S3
+      68:b6:b3:29:33:9c stayed on esp-iq 0.3.4 and was not joined by .89.
+      The captures used IQ CFG 16380 6 2405 and CAP16 16380 6. .89 was
+      not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-160-RUN]
+    transfer_limits: [channel_11, pan_5706, request_accept_is_not_rf, lo_label_2405]
+  - id: C-160-002
+    statement: >
+      Of 20 CAP16 snapshots taken while those requests were being
+      accepted, two have analyzer spectral peaks at -7273437.5 Hz and
+      -7289062.5 Hz. A 4096-point transform places the in-band maxima at
+      -6.375 MHz and -6.703 MHz, with half-power widths 1.10 MHz and
+      1.12 MHz. RMS values are 63.7 and 30.6. Of 11 snapshots taken on
+      the same boots with the request loop stopped, none has a peak
+      beyond 0 Hz, and energy in -8 to -6 MHz is negligible beside the
+      DC term. CRC matched on the saved payloads. The snapshot length is
+      1023.75 microseconds. One on-device SENTINEL latch during the first
+      flood returned a DC-centered capture with RMS 165.8, not this lobe.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-160-RUN]
+    transfer_limits: [two_of_twenty, not_every_snapshot, no_pretrigger, sentinel_latched_dc]
+  - id: C-160-003
+    statement: >
+      Stock host POWER at relative RMS threshold 40 returned hits on all
+      11 idle snapshots and all 20 flood snapshots. Stock BAND over -2 to
+      +2 MHz returned hits on all 11 idle snapshots and returned none on
+      the second lobe snapshot. Stock PEAK returned 18 and 30 hits on the
+      two lobe snapshots, hits on 1 of 11 idle snapshots, and a few
+      single hits on flood snapshots that do not contain the lobe.
+      Temperature states of IEEE 00158d0004658ad3 and 00158d0005447a81
+      did not change during the captures.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-160-RUN]
+    transfer_limits: [power_not_selective, band_window_misses_lobe, peak_prefers_lobe, sensors_did_not_report]
+  - id: C-160-004
+    statement: >
+      The lobe appearing in both flood runs and in no idle run is
+      consistent with energy tied to the coordinator request loop, offset
+      several MHz from the programmed LO label. The captures do not
+      identify O-QPSK, a preamble, a frame, or an absolute LO frequency.
+      They do not show that every request is inside a snapshot.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-160-RUN]
+    transfer_limits: [association_with_flood, not_a_decoded_frame, not_a_reliable_trigger]
+    notes: >
+      A prior campaign did not separate TX from idle at LO labels 2403
+      and 2407. This lobe is a different offset at the 2405 label. It
+      does not replace that result and it does not prove a Zigbee frame.
