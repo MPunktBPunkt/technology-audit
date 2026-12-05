@@ -79,11 +79,11 @@ current:
     - "[C-141-006] No rate from 289 kHz through 335 kHz was configured. Whether the driver would accept a rate inside that gap, and whether the pattern would match there, was not measured."
     - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
+    - "[C-164-005] The repeated line has a measured absolute RF frequency and an identified emitter, and the second ESP32-S3 transmitted a known frequency and power in this run."
     - "[C-148-004] 0x62 host 1 addresses 0x01 and 0x05 are a VCO capacitor code, a calibration code, or another named RF-PLL field."
     - "[C-156-006] No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."
     - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
-    - Lab-Remessung Bandwidth/tok/s
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -451,6 +451,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-wlan-rf-label-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-164
+    directory: esp32-s3-rf-offset-rx-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-offset-rx-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -532,6 +539,7 @@ evidence_ids:
   - EVID-161-RUN
   - EVID-162-RUN
   - EVID-163-RUN
+  - EVID-164-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1223,6 +1231,23 @@ facts:
     environment: lab
 inferences:
   -
+    id: C-164-004
+    statement: "The 2405 and 2402 lines are one tone whose baseband frequency follows the requested label with the opposite sign, within one bin. The emitter is not identified. The programmed word is not shown to be the LO frequency."
+    status: INFERENCE
+    source: audits/esp32-s3-rf-offset-rx-2026-12/claims.yaml
+    supported_by:
+      - EVID-164-RUN
+    transfer_limits:
+      - two_labels_only
+      - spur_that_follows_the_word_not_excluded
+      - absolute_lo_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-164
+    environment: lab
+  -
     id: C-148-002
     statement: "The arithmetic match in C-148-001 is the 2.4 GHz fractional-N word, with 65536 the modulus and 30000000 the PFD frequency. IDF 5.5.5 headers do not name block 0x63 or these offsets, so that reading is not a header fact. libphy.a defines set_chanfreq, set_channel_rfpll_freq, and write_rfpll_sdm. libnet80211.a defines esp_wifi_set_channel and references phy_change_channel. None of those symbols' source in this package cites addresses 0x63:03, 0x63:04, or 0x63:05. The truncating expression remains the reverse-engineered form recorded in A-2026-136, not an Espressif specification. This gate did not disassemble phy_rfpll.o."
     status: INFERENCE
@@ -1506,6 +1531,22 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-143
+    environment: lab
+  -
+    id: C-164-005
+    statement: "The repeated line has a measured absolute RF frequency and an identified emitter, and the second ESP32-S3 transmitted a known frequency and power in this run."
+    status: UNKNOWN
+    source: audits/esp32-s3-rf-offset-rx-2026-12/claims.yaml
+    supported_by:
+      - EVID-164-RUN
+    transfer_limits:
+      - no_counter
+      - no_tx
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-164
     environment: lab
   -
     id: C-148-004

@@ -1,0 +1,96 @@
+schema_version: 1
+audit_id: A-2026-164
+claims:
+  - id: C-164-001
+    statement: >
+      On 2026-12-05, PLLPROBE offset on ESP32-S3 68:b6:b3:29:33:9c running
+      esp-iq 0.3.4 reported offset=0 and word 306666 on 8 of 8 probes at
+      label 2412, with the edge unsampled. At labels 2407, 2405, and 2402
+      it reported offset=1, chanfreq=2412, and an edge from 306666 to
+      303bbb, 302aaa, and 301111. Each of those equals
+      trunc(f_MHz*65536/30)-32*65536. Forty-four successful probes left
+      0x63:0 at 0x17, 0x63:3 at 0x30, 0x62:7 at 0x03, 0x62:12 at 0x00,
+      0x65:0 at 0x63, CKGEN bit 4 at 0, and 0x67:4 and 0x67:5 at 0x20 on
+      both hosts. Four probes returned 000000, a failed read. esp-iq
+      0.3.4 was not replaced. .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-164-RUN]
+    transfer_limits: [equality_only, not_a_measured_lo, zero_read_is_not_a_tune]
+  - id: C-164-002
+    statement: >
+      Forty-one CAP16 windows returned DATA and matched their CRC.
+      Thirty returned ERR incomplete and one returned no header; those
+      are not spectra. At label 2402 and 16 MS/s, 4 of 4 spectra peaked
+      at -2000488 Hz, the bin nearest -2 MHz. With the Zigbee coordinator
+      stopped, label 2405 at 16 MS/s peaked at -4999267 Hz on 7 of 8
+      windows and -5000244 Hz on 1 of 8, the two bins that straddle
+      -5 MHz, 114 to 2371 times the median off-DC bin, RMS 9.5 to 31.
+      The step between those bins is +2.998779 MHz where the requested
+      label dropped 3 MHz. The same 2405 line stayed within one bin of
+      -5 MHz on 4 of 5 spectra at 40 MS/s and on 4 of 4 at 80 MS/s.
+      Its fraction of the sample rate was about -0.3125, -0.125, and
+      -0.0625. It is not plus or minus Fs/4 or Fs/2.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-164-RUN]
+    transfer_limits: [one_bin, line_not_an_fs_fraction, obw_is_the_floor]
+  - id: C-164-003
+    statement: >
+      The -5 MHz bin at label 2405 was the argmax on all 8 windows taken
+      while the SLZB-06 coordinator was stopped, and on 2 of 4 spectra
+      taken during a broadcast flood. The flood accept count rose from
+      13 to 6225. An accept is not a MAC ACK. At label 2407, 1 of 4
+      spectra peaked at -6999756 Hz and 3 of 4 peaked within 0.22 MHz
+      of 0. At label 2412 during the flood, offset was not called, the
+      word stayed 306666, and 4 of 4 spectra peaked within 0.23 MHz of
+      0. The coordinator was enabled again and zigbee.0.info.connection
+      was true. The FritzBox 2.4 GHz radio was not turned off.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-164-RUN]
+    transfer_limits: [flood_does_not_create_the_line, nominal_channel_only, fritz_left_on]
+  - id: C-164-004
+    statement: >
+      The 2405 and 2402 lines are one tone whose baseband frequency
+      follows the requested label with the opposite sign, within one
+      bin. The emitter is not identified. The programmed word is not
+      shown to be the LO frequency.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-164-RUN]
+    transfer_limits: [two_labels_only, spur_that_follows_the_word_not_excluded, absolute_lo_unknown]
+  - id: C-164-005
+    statement: >
+      The repeated line has a measured absolute RF frequency and an
+      identified emitter, and the second ESP32-S3 transmitted a known
+      frequency and power in this run.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-164-RUN]
+    unknown_reason: other
+    reason_note: >
+      No frequency counter was used. The FritzBox was not switched off.
+      .89 was not opened. A few centimetres of separation is not a
+      conducted path, so no transmit was run.
+    transfer_limits: [no_counter, no_tx]
