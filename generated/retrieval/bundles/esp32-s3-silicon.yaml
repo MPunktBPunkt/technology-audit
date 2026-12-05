@@ -416,6 +416,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-gain-power-save-long-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-159
+    directory: esp32-s3-rx-gain-agc-readonly-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-gain-agc-readonly-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -492,6 +499,7 @@ evidence_ids:
   - EVID-156-DESK
   - EVID-157-RUN
   - EVID-158-RUN
+  - EVID-159-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1235,6 +1243,23 @@ inferences:
       firmware: esp-capability 0.12.0
     audit_id: A-2026-149
     environment: desk
+  -
+    id: C-159-003
+    statement: "The commanded change of 0x6001c02c between 0x00c052ed and 0x364052ed did not move the three watched words or the getter in these windows. The single 0x32 sample is a change of 0x6001c02c under restored minimum modem sleep, not a change of the three AGC words. The image did not record which function stored 0x32. Bits 31:24, bit 23, and the getter value 82 stay unclassified."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-gain-agc-readonly-2026-12/claims.yaml
+    supported_by:
+      - EVID-159-RUN
+    transfer_limits:
+      - no_correlation_in_these_windows
+      - not_an_agc_bypass
+      - physical_gain_not_measured
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.4
+    audit_id: A-2026-159
+    environment: lab
   -
     id: C-157-003
     statement: "The full-word return occurred in both minimum-modem windows and in neither power-save-off window. That bounds the automatic writer to a path that is active under WIFI_PS_MIN_MODEM and was not active during the 200 ms with WIFI_PS_NONE. It matches the saved-word restore described in A-2026-156. The running image did not record a call of esp_phy_enable, so that function is not shown to be the store. The 28 regi2c bytes read as the earlier zero image while the driver mode was minimum modem, and as the non-zero image while it was off. This command did not store those bytes."
