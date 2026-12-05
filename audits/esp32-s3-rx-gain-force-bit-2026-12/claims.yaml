@@ -1,0 +1,71 @@
+schema_version: 1
+audit_id: A-2026-155
+claims:
+  - id: C-155-001
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, esp-capability 0.17.0 git
+      64d0df3c0c65 and 0.17.1 git 1a6da86b02ac, associated to BSSID
+      5c:49:79:d1:8e:a6 on channel 11, phy_force_rx_gain(1, 0) left
+      0x6001c02c as 0x00c052ed on the immediate read. Bits 31:24 stayed
+      0, bit 23 was 1, and bits 22:0 stayed 0x4052ed. The same immediate
+      result was read on two trials of each image. The bit did not
+      remain 1. On 0.17.0 it read 0 by 60 ms and by 40 ms, with the
+      index still 0. On 0.17.1 one trial still read 1 at 20 ms, and
+      the other read the pre-test word 0x364052ed at 20 ms during a
+      delay that only read the register. Association stayed present.
+      The three AGC words stayed ce200ebf, 900187a4, and 4019d408.
+      .89 was not flashed.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-155-RUN]
+    transfer_limits: [one_station, channel_11_only, bit_does_not_hold, not_an_agc_bypass, not_a_gain_in_db]
+    notes: >
+      Bit 23 is the field rom_rx_gain_force writes from bit 0 of its
+      first argument. The agent that clears it was not identified.
+      One spontaneous clear restored the whole word, the others left
+      the index at 0.
+  - id: C-155-002
+    statement: >
+      On the same 0.17.1 boot, phy_force_rx_gain(0, 0) issued while bit
+      23 still read 1 left 0x004052ed on the immediate next read.
+      phy_force_rx_gain(0, 54) then left 0x364052ed on the immediate
+      read and at 20, 50, and 200 ms, on two edges, and a later read
+      still showed 0x364052ed. The earlier 0.17.0 restore of the same
+      saved pair still read 0x004052ed after 200 ms and again on the
+      following read. The settled 28 regi2c bytes after the 0.17.1
+      restore matched the baseline, including blocks 0x62, 0x63, 0x65,
+      and 0x67. Some earlier replies in the same runs read 0x00 for
+      many 0x62, 0x63, and 0x65 bytes. This command does not store
+      those blocks.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-155-RUN]
+    transfer_limits: [restore_not_unconditional, zero_readback_not_a_commanded_write, not_a_calibration]
+  - id: C-155-003
+    statement: >
+      In IDF v5.5.5 libphy.a, a nonzero first argument of phy_rx_band_set
+      still ends in two calls of the slot at offset 0x190 with
+      (103, 0, 4, value) and (103, 0, 5, value). 103 is 0x67. The value
+      is the low 8 bits returned by the call at table offset 40. The
+      second argument is reduced by minu with 19 and is not that stored
+      byte. The function writes neither host 1 nor addresses 6 or 7.
+      No archive in esp32s3-libs 3.3.11 contains a call relocation to
+      phy_rx_band_set. phy_chan_filt_set does not touch block 0x67. It
+      read-modifies 0x6001cd04, 0x6001cd08, and 0x6001c074, and libpp
+      calls it from ic_csi_set_config. No bandwidth in hertz was read
+      from these instructions.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-155-FILTER]
+    transfer_limits: [not_a_measured_filter, no_static_caller, community_codes_are_not_arguments]
