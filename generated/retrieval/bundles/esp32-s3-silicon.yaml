@@ -82,8 +82,8 @@ current:
     - "[C-167-010] The path has a measured absolute RF frequency, a measured RX LO, a measured TX power and EIRP, and a measured path loss and SNR."
     - "[C-165-004] The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
+    - "[C-169-006] The loud line and the +1.257 MHz line have an identified transmitter, a measured absolute RF frequency, and a measured Bluetooth correspondence."
     - "[C-164-005] The repeated line has a measured absolute RF frequency and an identified emitter, and the second ESP32-S3 transmitted a known frequency and power in this run."
-    - "[C-148-004] 0x62 host 1 addresses 0x01 and 0x05 are a VCO capacitor code, a calibration code, or another named RF-PLL field."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -486,6 +486,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-detection-threshold-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-169
+    directory: esp32-s3-real-rf-phy-fingerprint-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-real-rf-phy-fingerprint-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -572,6 +579,7 @@ evidence_ids:
   - EVID-166-RUN
   - EVID-167-RUN
   - EVID-168-RUN
+  - EVID-169-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1289,6 +1297,22 @@ inferences:
     audit_id: A-2026-165
     environment: lab
   -
+    id: C-169-005
+    statement: "The loud ±450 kHz line and the quiet +1.257 MHz line are separable from each other and from the Fs-fraction bins by RMS, I/Q balance, and sideband count. The loud line does not move across labels 2400, 2405, and 2410. The quiet line's offset does move with the programmed label. Neither separation identifies WLAN, Zigbee, or Bluetooth. A ~2 MHz Zigbee profile and a wide WLAN channel are not in this set."
+    status: INFERENCE
+    source: audits/esp32-s3-real-rf-phy-fingerprint-2026-12/claims.yaml
+    supported_by:
+      - EVID-169-RUN
+    transfer_limits:
+      - no_protocol_name
+      - label_is_not_a_measured_lo
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-169
+    environment: lab
+  -
     id: C-164-004
     statement: "The 2405 and 2402 lines are one tone whose baseband frequency follows the requested label with the opposite sign, within one bin. The emitter is not identified. The programmed word is not shown to be the LO frequency."
     status: INFERENCE
@@ -1651,6 +1675,22 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-143
+    environment: lab
+  -
+    id: C-169-006
+    statement: "The loud line and the +1.257 MHz line have an identified transmitter, a measured absolute RF frequency, and a measured Bluetooth correspondence."
+    status: UNKNOWN
+    source: audits/esp32-s3-real-rf-phy-fingerprint-2026-12/claims.yaml
+    supported_by:
+      - EVID-169-RUN
+    transfer_limits:
+      - no_counter
+      - bluetooth_not_stimulated
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-169
     environment: lab
   -
     id: C-164-005
