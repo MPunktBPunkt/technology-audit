@@ -430,6 +430,20 @@ audits:
     environment: lab
     path: audits/esp32-s3-slzb-cap16-lobe-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-161
+    directory: esp32-s3-zigbee-peak-char-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-zigbee-peak-char-2026-12
+    started: 2026-12-05
+  -
+    audit_id: A-2026-162
+    directory: esp32-s3-rx-freq-label-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-freq-label-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -508,6 +522,8 @@ evidence_ids:
   - EVID-158-RUN
   - EVID-159-RUN
   - EVID-160-RUN
+  - EVID-161-RUN
+  - EVID-162-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1252,6 +1268,22 @@ inferences:
     audit_id: A-2026-149
     environment: desk
   -
+    id: C-162-004
+    statement: "The CAP16 argmax is not a constant -7.3 MHz offset. A 5 MHz step of the repeated bin when the word steps from the 2412 formula word to the 2417 formula word is consistent with mixing that follows the word. The same word at the 2405 label did not show that bin, the external frequency was not measured, and the LO is not thereby known."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-freq-label-2026-12/claims.yaml
+    supported_by:
+      - EVID-162-RUN
+    transfer_limits:
+      - mixer_not_proven
+      - absolute_lo_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-162
+    environment: lab
+  -
     id: C-159-003
     statement: "The commanded change of 0x6001c02c between 0x00c052ed and 0x364052ed did not move the three watched words or the getter in these windows. The single 0x32 sample is a change of 0x6001c02c under restored minimum modem sleep, not a change of the three AGC words. The image did not record which function stored 0x32. Bits 31:24, bit 23, and the getter value 82 stay unclassified."
     status: INFERENCE
@@ -1351,6 +1383,23 @@ inferences:
       device: esp32-s3
       firmware: esp-capability 0.9.0
     audit_id: A-2026-144
+    environment: lab
+  -
+    id: C-161-005
+    statement: "The lobe appearing only while the flood was running is consistent with energy tied to that period. Both temperature devices also updated during the session, so the three windows are not identified as coordinator frames. The peak is not one stable -7.3 MHz tone. The position inside the snapshot is not stable. Absolute LO frequency remains unknown."
+    status: INFERENCE
+    source: audits/esp32-s3-zigbee-peak-char-2026-12/claims.yaml
+    supported_by:
+      - EVID-161-RUN
+    transfer_limits:
+      - not_a_decoded_frame
+      - sensors_also_reported
+      - not_a_reliable_trigger
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-161
     environment: lab
 hypotheses:
   -

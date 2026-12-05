@@ -1,0 +1,75 @@
+schema_version: 1
+audit_id: A-2026-162
+claims:
+  - id: C-162-001
+    statement: >
+      On 2026-12-05, ESP32-S3 68:b6:b3:29:33:9c on esp-iq 0.3.4 was read
+      with PLLPROBE product. After the radio had already produced CAP16
+      payloads, the 24-bit host-1 word was 301111 at label 2400, 306666
+      at labels 2405, 2410, and 2412, 309111 at label 2417, and 30bbbb
+      at label 2422. 0x63:0 was 0x17, 0x62:7 was 0x03, and 0x67:4 and
+      0x67:5 were 0x20 on both hosts, on all six of those reads. The
+      probe immediately after serial open, and the probe after the flood
+      stopped, returned word 000000 with 0x67 still 0x20. The 0.3.4 line
+      does not include 0x62:1 or 0x62:5. The offset path was not called.
+      .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-162-RUN]
+    transfer_limits: [word_is_not_a_measured_lo, zero_read_is_not_a_tune, reg62_01_absent]
+  - id: C-162-002
+    statement: >
+      Against the previously recorded expression
+      trunc(f_MHz*65536/30)-32*65536, 309111 and 30bbbb equal the
+      expression at 2417 and 2422. 306666 equals it at 2412 and not at
+      2405 or 2410. 301111 equals it at 2402 and not at 2400. That is an
+      equality with the recorded expression. It is not a measured LO.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-162-RUN]
+    transfer_limits: [equality_only, not_absolute_hz]
+  - id: C-162-003
+    statement: >
+      During an SLZB-06 flood on NIB channel 11, 19 good CAP16 windows
+      at label 2405 had their strongest off-DC bin inside ±0.53 MHz.
+      None fell in -8 to -6 MHz. At label 2412, with the same word
+      306666, 12 of 19 good windows peaked at +1.160440 MHz and 6 peaked
+      at -7.922 MHz, mostly at RMS 3 to 14. At label 2417, word 309111,
+      5 of 7 peaked at -3.839805 MHz and 2 at +5.535531 MHz. The
+      +1.160440 MHz bin and the -3.839805 MHz bin differ by 5.000244 MHz.
+      The +5.535531 MHz bin and a +0.535287 MHz bin at label 2422 differ
+      by the same 5.000244 MHz. The FFT bin is 977 Hz wide. Sixteen idle
+      windows at label 2405 stayed inside ±0.54 MHz. No external hertz
+      reference was available.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-162-RUN]
+    transfer_limits: [not_the_earlier_lobe, same_word_not_same_peak, no_absolute_hz]
+  - id: C-162-004
+    statement: >
+      The CAP16 argmax is not a constant -7.3 MHz offset. A 5 MHz step
+      of the repeated bin when the word steps from the 2412 formula word
+      to the 2417 formula word is consistent with mixing that follows
+      the word. The same word at the 2405 label did not show that bin,
+      the external frequency was not measured, and the LO is not thereby
+      known.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-162-RUN]
+    transfer_limits: [mixer_not_proven, absolute_lo_unknown]

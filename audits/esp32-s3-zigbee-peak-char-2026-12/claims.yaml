@@ -1,0 +1,88 @@
+schema_version: 1
+audit_id: A-2026-161
+claims:
+  - id: C-161-001
+    statement: >
+      On 2026-12-05, with zigbee.0 stopped, the SLZB-06 again returned NIB
+      channel 11 and PAN 5706. The following flood accepted requests from
+      a counter of 12 through 41963 with zero request errors. One hundred
+      CAP16 snapshots at IQ CFG 16380 6 2405, and twenty snapshots with
+      the flood stopped, all matched their header CRC. ESP32-S3
+      68:b6:b3:29:33:9c stayed on esp-iq 0.3.4. .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-161-RUN]
+    transfer_limits: [channel_11, pan_5706, accept_is_not_rf, lo_label_2405]
+  - id: C-161-002
+    statement: >
+      Three of the one hundred flood snapshots have an analyzer peak in
+      the pre-set band from -8 MHz to -6 MHz, at -6558593.75 Hz,
+      -7447265.625 Hz, and -7380859.375 Hz. A 4096-point transform places
+      the in-band maxima at -6.906 MHz, -6.484 MHz, and -6.637 MHz.
+      Half-power widths are 1.164 MHz, 1.172 MHz, and 1.035 MHz. None of
+      the twenty idle snapshots has an analyzer peak in that band. One
+      lobe occupies the first 512 microseconds of the 1023.75 microsecond
+      snapshot. The other two occupy the whole snapshot. Those edges are
+      eighths of the window, not a measured packet edge.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-161-RUN]
+    transfer_limits: [three_of_one_hundred, baseband_not_absolute_rf, width_is_not_a_phy_id]
+  - id: C-161-003
+    statement: >
+      The existing PEAK trigger at min_rms 15 returned at least one hit
+      on 15 of 100 flood windows and on 1 of 20 idle windows. At min_rms
+      40 the counts are 5 and 1. At min_rms 80 they are 1 and 0, and that
+      single flood hit is not one of the three lobe windows. All three
+      lobe windows were marked at min_rms 15. Twelve further flood hits
+      at that gate are not lobe windows. POWER at threshold 40 and BAND
+      over -2 to +2 MHz hit 97 and 98 of the flood windows and all 20
+      idle windows. The two stronger lobes scored zero BAND hits.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-161-RUN]
+    transfer_limits: [peak_tpr_0_15, peak_not_exclusive, power_and_band_not_selective]
+  - id: C-161-004
+    statement: >
+      Correlating an O-QPSK template of chip string
+      11011001110000110101001000101110 at 2 Mchip/s against the captures
+      does not separate that string from its bit reverse, nor the lobe
+      windows from an idle window. No preamble, SFD, header, or CRC was
+      decoded. The half-power width near 1.1 MHz is not a PHY
+      identification.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-161-RUN]
+    transfer_limits: [no_802154_phy_feature, correlation_not_a_decoder]
+  - id: C-161-005
+    statement: >
+      The lobe appearing only while the flood was running is consistent
+      with energy tied to that period. Both temperature devices also
+      updated during the session, so the three windows are not identified
+      as coordinator frames. The peak is not one stable -7.3 MHz tone.
+      The position inside the snapshot is not stable. Absolute LO
+      frequency remains unknown.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-161-RUN]
+    transfer_limits: [not_a_decoded_frame, sensors_also_reported, not_a_reliable_trigger]
