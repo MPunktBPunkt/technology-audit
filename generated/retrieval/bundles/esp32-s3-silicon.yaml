@@ -381,6 +381,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-phy-call-args-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-154
+    directory: esp32-s3-rx-gain-force-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-gain-force-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -450,6 +457,8 @@ evidence_ids:
   - EVID-152-CAP1
   - EVID-153-ADCTRIG
   - EVID-153-LIBPHY
+  - EVID-154-ROM
+  - EVID-154-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
