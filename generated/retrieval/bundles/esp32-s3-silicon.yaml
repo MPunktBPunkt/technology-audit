@@ -80,10 +80,10 @@ current:
     - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
     - "[C-148-004] 0x62 host 1 addresses 0x01 and 0x05 are a VCO capacitor code, a calibration code, or another named RF-PLL field."
+    - "[C-156-006] No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."
     - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
     - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     - Lab-Remessung Bandwidth/tok/s
-    - "Method Note `host-gold-before-flash` bei zweitem Projekt"
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -395,6 +395,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-gain-force-bit-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-156
+    directory: esp32-s3-rx-gain-word-writer-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-gain-word-writer-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -468,6 +475,7 @@ evidence_ids:
   - EVID-154-RUN
   - EVID-155-FILTER
   - EVID-155-RUN
+  - EVID-156-DESK
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1212,6 +1220,22 @@ inferences:
     audit_id: A-2026-149
     environment: desk
   -
+    id: C-156-005
+    statement: "The only linked software store that can write a previously saved full word 0x364052ed or 0x004052ed without a call from this firmware is the argument-0 path of rom_phy_dig_reg_backup. The RGAIN path does not call esp_wifi_set_ps. Arduino STA begin sets WIFI_PS_MIN_MODEM, and the header says that mode wakes to receive a beacon every DTIM period. The closed Wi-Fi library calls the OSI hooks that lead to esp_phy_enable. This names the software class. It does not show that the hook ran during the measured 20–60 ms."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-gain-word-writer-2026-12/claims.yaml
+    supported_by:
+      - EVID-156-DESK
+    transfer_limits:
+      - not_traced_in_the_window
+      - not_a_proven_40ms_timer
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.1
+    audit_id: A-2026-156
+    environment: desk
+  -
     id: C-144-004
     statement: "Across the four RF states, eight of the nineteen bytes were unchanged and eleven changed. None of the eleven is a function of channel number alone or of bandwidth alone. They changed when the station left the associated home state, and channel 1 and channel 6 then showed the same bytes. This is a correlation with that RF state. It is not a claim about what any register does."
     status: INFERENCE
@@ -1323,6 +1347,22 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-148
+    environment: desk
+  -
+    id: C-156-006
+    statement: "No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."
+    status: UNKNOWN
+    source: audits/esp32-s3-rx-gain-word-writer-2026-12/claims.yaml
+    supported_by:
+      - EVID-156-DESK
+    transfer_limits:
+      - hardware_writer_not_excluded
+      - gate_15b_not_started
+      - gate_15c_not_started
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-156
     environment: desk
   -
     id: C-139-005
