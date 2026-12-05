@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp-wifi-bt-coex
-# generated: 2026-12-04
+# generated: 2026-12-05
 
 topic: esp-wifi-bt-coex
-generated: 2026-12-04
+generated: 2026-12-05
 current:
   family: esp-wifi-bt-coex
   status: partial

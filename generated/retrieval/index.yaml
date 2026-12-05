@@ -1,8 +1,8 @@
 # GENERATED retrieval master index
-# generated: 2026-12-04
+# generated: 2026-12-05
 
 schema: technology-audit.retrieval-index.v1
-generated: 2026-12-04
+generated: 2026-12-05
 model_doc: docs/EVIDENCE-CLAIM-MODEL.md
 audit_index: audits/INDEX.yaml
 bundle_count: 96

@@ -1,10 +1,10 @@
 # GENERATED topic bundle esp32-iq-capture-viz
-# generated: 2026-12-04
+# generated: 2026-12-05
 
 topic: esp32-iq-capture-viz
 title: "ESP32-S3 IQ Capture & RF Visualization Tool"
 question: "Wie wenig Software brauchen wir, um den S3 CAP16-Pfad als eigenes HF-Messfrontend (Spectrum/Waterfall/IQCAP) zu nutzen?"
-generated: 2026-12-04
+generated: 2026-12-05
 current:
   family: esp32-iq-capture-viz
   status: partial

@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-s3-silicon
-# generated: 2026-12-04
+# generated: 2026-12-05
 
 topic: esp32-s3-silicon
-generated: 2026-12-04
+generated: 2026-12-05
 current:
   family: esp32-s3-silicon
   status: partial
@@ -184,7 +184,7 @@ current:
     - methods/usb-bot-command-observation.md
     - methods/usb-otg-loop-baseline.md
     - methods/usb-wifi-coex-discrimination.md
-  last_relevant_change: 2026-12-04
+  last_relevant_change: 2026-12-05
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-s3-silicon/SHEET.md
@@ -197,9 +197,9 @@ source_of_truth:
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
   - audits/esp32-s3-rf-adc-capture-2026-12/README.md
+  - audits/esp32-s3-rf-adc-capture-run-2026-12/README.md
   - audits/esp32-s3-rf-adc-phy-path-2026-12/README.md
   - audits/esp32-s3-rf-channel-sweep-2026-12/README.md
-  - audits/esp32-s3-rf-observability-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -367,6 +367,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-adc-capture-2026-12
     started: 2026-12-04
+  -
+    audit_id: A-2026-152
+    directory: esp32-s3-rf-adc-capture-run-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rf-adc-capture-run-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -433,6 +440,7 @@ evidence_ids:
   - EVID-150-HOLDS
   - EVID-150-SYMBOLS
   - EVID-151-PEEK
+  - EVID-152-CAP1
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -907,6 +915,41 @@ facts:
     audit_id: A-2026-151
     environment: desk
   -
+    id: C-152-001
+    statement: "On ESP32-S3 MAC 68:b6:b3:29:33:9c, running esp-capability 0.15.1 git 4af062ae0a0e and associated to FRITZ!Box 7490MA on channel 11, three runs of the existing prepare_rx path 0 plus dump_once of 256 words at rate code 0 each read 0x60033d5c at completion as 0x80040100. That word has bit 31 set, bit 18 set, and low bits 0x100. Every 0xa5a0055a marker was replaced. All 256 words differed from the SRAM image taken before the cycle. After the rollback, 0x60033d5c, 0x60033d90, and 0x600c101c read 0, matching the pre-cycle read. The time until the done bit was 8, 7, and 7 microseconds, including the control writes. .89 was not opened."
+    status: FACT
+    source: audits/esp32-s3-rf-adc-capture-run-2026-12/claims.yaml
+    supported_by:
+      - EVID-152-CAP1
+    transfer_limits:
+      - one_station
+      - channel_11_only
+      - rate_code_0
+      - not_a_sample_rate
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.15.1
+    audit_id: A-2026-152
+    environment: desk
+  -
+    id: C-152-002
+    statement: "The three 256-word buffers from C-152-001 are not one repeated texture. The first is the word 0x046fcbcc in every slot. The third is the word 0x04680600 in every slot. The second has 230 distinct words, and bits 31:16 of that buffer are 0x2460 in 216 words and 0x246f in 40 words. These words are not established as RF ADC samples, as 10-bit I/Q, or as a measured sample rate."
+    status: FACT
+    source: audits/esp32-s3-rf-adc-capture-run-2026-12/claims.yaml
+    supported_by:
+      - EVID-152-CAP1
+    transfer_limits:
+      - not_an_adc_capture
+      - packing_unknown
+      - rf_sensitivity_not_tested
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.15.1
+    audit_id: A-2026-152
+    environment: desk
+  -
     id: C-150-001
     statement: "On ESP32-S3 station MAC 68:b6:b3:29:33:9c, associated at HT20 to SoftAP cap-sweep BSSID 6a:b6:b3:2b:c5:68, with CSI enabled for L-LTF and HT-LTF, ACK dump off, and promiscuous mode not enabled, twelve beacon-only windows of about 2 seconds on channels 1, 6, and 11 produced 0 CSI callbacks. Six windows that overlapped 40 unicast UDP datagrams from that access point to 192.168.4.2 produced 42, 40, 40, 40, 40, and 40 callbacks. Drops, truncation, and first_word_invalid were 0. Five of the windows were 40 HT frames of 256 bytes with cwb 0 and the SoftAP as the source MAC. The signed sums of the CSI bytes were 5058, -17680, 880, -12599, -12117, and 2783, so a repeated channel did not repeat the bytes. A subnet-broadcast burst on the previous image produced 0 callbacks. This is the public CSI buffer. It is not an ADC sample stream and not an RF amplitude."
     status: FACT
@@ -1100,37 +1143,6 @@ facts:
       device: esp32-s3
     audit_id: A-2026-149
     environment: desk
-  -
-    id: C-139-001
-    statement: "On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8, one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0) once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq snapshot to W=302aaa cap=224 at the first snapshot after the offset call, and those two values stayed through the snapshot 180285 us after the run's time origin. .88 was not opened."
-    status: FACT
-    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
-    supported_by:
-      - EVID-139-RUN
-    transfer_limits:
-      - one_run
-      - not_a_measured_frequency
-    unknown_reason: null
-    scope:
-      device: esp32-s3 .89
-      firmware: 0.3.8
-    audit_id: A-2026-139
-    environment: lab
-  -
-    id: C-139-002
-    statement: "During that set_rf_freq_offset call the four hooked PHY-table slots logged 290 calls, all stored, only blocks 0x62 and 0x63. Slot 0x190 wrote 0x62:1 thirteen times, in order 220, 219, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 224. The same slot wrote 0x63:3/4/5 once as 0x30, 0x2a, 0xaa. 0x62:12 was read twelve times and was not written. Its read values were 0x00 ten times, 0x04 once, and 0x08 once. Every snapshot of 0x62:12, including the one 6 us after the call returned, was 0x00."
-    status: FACT
-    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
-    supported_by:
-      - EVID-139-RUN
-    transfer_limits:
-      - four_slots_only
-      - one_call
-    unknown_reason: null
-    scope:
-      firmware: 0.3.8
-    audit_id: A-2026-139
-    environment: lab
 inferences:
   -
     id: C-148-002
