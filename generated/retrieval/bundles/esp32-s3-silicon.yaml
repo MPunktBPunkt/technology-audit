@@ -444,6 +444,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-freq-label-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-163
+    directory: esp32-s3-wlan-rf-label-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-wlan-rf-label-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -524,6 +531,7 @@ evidence_ids:
   - EVID-160-RUN
   - EVID-161-RUN
   - EVID-162-RUN
+  - EVID-163-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1383,6 +1391,22 @@ inferences:
       device: esp32-s3
       firmware: esp-capability 0.9.0
     audit_id: A-2026-144
+    environment: lab
+  -
+    id: C-163-004
+    statement: "The full-band span and the near-zero center are what a quiet window produces, so they do not show the access-point energy sliding through baseband. The repeated lines are in the captures. They are not identified as the FritzBox, and they do not calibrate the LO."
+    status: INFERENCE
+    source: audits/esp32-s3-wlan-rf-label-2026-12/claims.yaml
+    supported_by:
+      - EVID-163-RUN
+    transfer_limits:
+      - mixer_not_established
+      - absolute_lo_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-163
     environment: lab
   -
     id: C-161-005
