@@ -194,12 +194,12 @@ source_of_truth:
   - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
+  - audits/esp32-s3-phy-call-args-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
   - audits/esp32-s3-rf-adc-capture-2026-12/README.md
   - audits/esp32-s3-rf-adc-capture-run-2026-12/README.md
   - audits/esp32-s3-rf-adc-phy-path-2026-12/README.md
-  - audits/esp32-s3-rf-channel-sweep-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -374,6 +374,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-adc-capture-run-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-153
+    directory: esp32-s3-phy-call-args-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-phy-call-args-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -441,6 +448,8 @@ evidence_ids:
   - EVID-150-SYMBOLS
   - EVID-151-PEEK
   - EVID-152-CAP1
+  - EVID-153-ADCTRIG
+  - EVID-153-LIBPHY
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -717,6 +726,87 @@ facts:
       firmware: esp-capability 0.7.0
     audit_id: A-2026-142
     environment: lab
+  -
+    id: C-153-001
+    statement: "In Arduino-ESP32 3.3.11 libphy.a for ESP32-S3, which is the IDF v5.5.5 archive, phy_rfpll.o function write_rfpll_sdm calls the pointer at g_phyFuns+0x190 five times. The argument tuples are (99, 1, 0, 7), (99, 1, 3, first byte of the pointer argument), (99, 1, 4, second byte), (99, 1, 5, third byte), and (99, 1, 0, 23). 99 is 0x63 and 23 is 0x17. set_rfpll_freq calls write_rfpll_sdm directly. set_rf_freq_offset's only call is set_rfpll_freq. One branch of set_channel_rfpll_freq calls set_rf_freq_offset; the other calls set_chan_freq_sw_start. The slot +0x190 has no relocation name."
+    status: FACT
+    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
+    supported_by:
+      - EVID-153-LIBPHY
+    transfer_limits:
+      - closed_blob
+      - slot_unnamed
+      - not_a_specification
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    audit_id: A-2026-153
+    environment: desk
+  -
+    id: C-153-002
+    statement: "In the same libphy.a, ram_write_pll_cap calls g_phyFuns+0x190 with (98, 1, 1, low 8 bits of its argument) and calls g_phyFuns+0x198 with block 98, host 1, and address 2. read_pll_cap reads block 98, host 1, address 5, then address 7, and combines them as a 16-bit value. wait_rfpll_cal_end polls block 98, host 1, address 7. rfpll_cap_init_cal calls read_pll_cap. No direct relocation from set_rfpll_freq or rfpll_cap_init_cal to ram_write_pll_cap was found. 98 is 0x62. The symbol name is ram_write_pll_cap. No capacitance was measured, and 0x62:01 is not thereby a VCO capacitor code."
+    status: FACT
+    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
+    supported_by:
+      - EVID-153-LIBPHY
+    transfer_limits:
+      - symbol_name_is_not_a_measurement
+      - caller_of_writer_not_located
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    audit_id: A-2026-153
+    environment: desk
+  -
+    id: C-153-003
+    statement: "In the same libphy.a, ram_disable_wifi_agc writes 0x6001c01c with bits 23:16 equal to 0x7f, sets bit 7 of 0x6001c034, and sets bit 0 of 0x6001c080. ram_enable_wifi_agc clears bit 0 of 0x6001c080, writes bits 23:16 of 0x6001c01c as 0x20, and sets bit 7 of 0x6001c034. Neither function contains a literal for block 0x62, 0x63, 0x65, or 0x67. phy_force_rx_gain only calls rom_rx_gain_force. The bits were not measured on a board."
+    status: FACT
+    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
+    supported_by:
+      - EVID-153-LIBPHY
+    transfer_limits:
+      - effect_not_measured
+      - not_an_agc_register_assignment
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    audit_id: A-2026-153
+    environment: desk
+  -
+    id: C-153-004
+    statement: "IDF v5.3.2 librftest.a for ESP32-S3 defines adctrig in mac_common.o. Its literals include 0x60033d5c, 0x600c101c, 0x60033d60, bit 31, bit 19, and bit 18. They do not include 0x60033d90. On the path that sees bit 18 set, 0x3fcd0000 is passed to phy_printf. The function contains no store of 0x3fcd0000. The Arduino-ESP32 3.3.11 archives do not define adctrig. This does not confirm 0x3fcd0000 as a programmed dump pointer."
+    status: FACT
+    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
+    supported_by:
+      - EVID-153-ADCTRIG
+    transfer_limits:
+      - idf_5_3_2_not_the_linked_5_5_5_image
+      - printf_argument
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: IDF v5.3.2 librftest.a
+    audit_id: A-2026-153
+    environment: desk
+  -
+    id: C-153-005
+    statement: "In the same IDF v5.5.5 libphy.a, phy_rx_band_set with a zero first argument calls g_phyFuns+0x190 twice, with (103, 0, 4, a table byte) and (103, 0, 5, a table byte). 103 is 0x67. A nonzero first argument takes a different call. No bandwidth in hertz was measured."
+    status: FACT
+    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
+    supported_by:
+      - EVID-153-LIBPHY
+    transfer_limits:
+      - not_a_measured_filter
+      - slot_unnamed
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    audit_id: A-2026-153
+    environment: desk
   -
     id: C-138-001
     statement: "The esp-iq 0.3.7 ELF at sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9 links ld/libphy.a(phy_rfpll.o). set_chanfreq calls chip_v7_set_chan. set_channel_rfpll_freq calls set_rf_freq_offset. set_rf_freq_offset's only call8 is set_rfpll_freq. set_rfpll_freq calls rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, and rfpll_cap_init_cal."
@@ -1049,100 +1139,6 @@ facts:
       firmware: esp-capability 0.10.0
     audit_id: A-2026-145
     environment: lab
-  -
-    id: C-145-003
-    statement: "In the ESP-IDF headers shipped with Arduino-ESP32 3.3.11 for ESP32-S3, which report IDF v5.5.5, BB_DIAG0 through BB_DIAG18 occur only as GPIO-matrix indices in gpio_sig_map.h. No header in that tree selects the node that drives those indices. No CSI or Wi-Fi PHY DMA API is declared in the esp_wifi headers. The public SAR ADC DMA path is a different peripheral and was not started. This is an absence in that header tree. It is not a proof that the silicon has no internal test mux."
-    status: FACT
-    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
-    supported_by:
-      - EVID-145-HEADERS
-    transfer_limits:
-      - idf_5_5_5_headers_only
-      - not_a_silicon_impossibility
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.10.0
-    audit_id: A-2026-145
-    environment: desk
-  -
-    id: C-148-001
-    statement: "The A-2026-147 associated HT20 series on .88, MAC 68:b6:b3:29:33:9c, packs 0x63 host 1 addresses 0x03, 0x04, and 0x05 as a big-endian 24-bit value. For nominal centers 2412, 2417, 2422, 2427, 2432, 2437, 2442, 2447, 2452, 2457, and 2462 MHz that value equals trunc(f_Hz * 65536 / 30000000) - 32 * 65536. Residual is 0 on all 11 channels. The same expression with round-half-up is one count higher on channels 3, 6, and 9 (2422, 2437, and 2452 MHz). Channels 1, 6, and 11 reproduce words already listed in A-2026-136. Channels 2, 3, 4, 5, 7, 8, 9, and 10 were not in that table. Digital BBPLL 0x66 host 1 addresses 0x02, 0x03, 0x04, and 0x08 stayed 50, 08, 6b, and c3 on every channel of the same series. The nominal centers are the 802.11 plan. No LO was measured for this claim."
-    status: FACT
-    source: audits/esp32-s3-rf-register-decode-2026-12/claims.yaml
-    supported_by:
-      - EVID-148-TABLE
-      - EVID-148-147
-    transfer_limits:
-      - nominal_channel_plan
-      - not_a_measured_lo
-      - associated_ht20
-      - read_only
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.12.0
-    audit_id: A-2026-148
-    environment: desk
-  -
-    id: C-147-001
-    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.12.0 git 8865666ebba0, IDF v5.5.5, the station stayed associated to SoftAP BSSID 6a:b6:b3:2b:c5:68 (SSID cap-sweep, open) while .89, MAC 68:b6:b3:2b:c5:68, changed the AP channel with esp_wifi_set_channel. The station did not call set_channel. Wi-Fi configuration was stored in RAM. esp_wifi_set_country was not called. No register was written. Channels 1, 6, and 11 were measured twice, in that order and then again. Channels 2, 3, 4, 5, 7, 8, 9, and 10 were measured once. Every snapshot reported association 1, the same BSSID, secondary channel 0, STA bandwidth 20, and AP bandwidth 20. Host WIFI polls did not record an association drop. CSI callbacks in each ~3.0 s window numbered 76 to 84, with drops 0, gaps 0, and checksum failures 0. len_max was 256. The last callback had sig_mode 1 and cwb 0. TCP to the AP received a response (traffic_tx 26 or 27, traffic_rx 24 to 27). A 1 ms re-read of the registers differed in 0 bytes, and the two readings of each repeated channel matched for all 28 bytes. Five bytes changed with the channel and the repeats agreed. 0x62 host 1 address 0x01 and address 0x05 were equal at every point: channels 1 through 11 read e3, df, db, d8, d4, d0, cd, c9, c5, c2, be. The step of that byte from one channel to the next is 4, 4, 3, 4, 4, 3, 4, 4, 3, 4. 0x63 host 1 address 0x03 was 30 on channels 1–4, 31 on channels 5–10, and 32 on channel 11. Address 0x04 was 66, 91, bb, e6, 11, 3b, 66, 91, bb, e6, 11. Address 0x05 was 66, 11, bb, repeating, so channel 11 read 11. On channels 1, 6, and 11 the three channels differ and the two readings of each channel match. These five bytes correlate with channel selection while association, BSSID, and bandwidth stay constant. They are not a field function, not a divider, and not a frequency in hertz. Whether 0x62:01 and 0x62:05 are one field is UNKNOWN. The other 23 bytes were constant, including digital BBPLL 0x66 host 1 addresses 02=50, 03=08, 04=6b, and 08=c3. regi2c_bbpll.h names block 0x66. Those bytes did not follow the 2.4 GHz channel. No header in this IDF tree documents a 2.4 GHz RF local-oscillator register. That path stays UNKNOWN. The channel-11 image matches the 28 bytes in A-2026-146. The triples 30 66 66 and 31 3b bb match two triples recorded by A-2026-139 under a write procedure this gate did not run. The triple 30 2a aa from that trace does not appear on channels 1–11. Nominal 802.11 centers are the channel plan, not a measured LO. CSI here is metadata. The IQ stage shown by this gate stays 1."
-    status: FACT
-    source: audits/esp32-s3-rf-softap-channel-2026-12/claims.yaml
-    supported_by:
-      - EVID-147-SWEEP
-      - EVID-147-MATRIX
-      - EVID-147-CH11
-    transfer_limits:
-      - associated_ht20
-      - same_bssid
-      - read_only
-      - channels_1_to_11
-      - repeats_on_1_6_11
-      - correlation_not_function
-      - bytes_not_hertz
-      - bbpll_is_not_rf_lo
-      - csi_not_iq
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.12.0
-    audit_id: A-2026-147
-    environment: lab
-  -
-    id: C-147-002
-    statement: "On the same boot, after channel 10, esp_wifi_set_channel(12) on the SoftAP returned ESP_ERR_INVALID_ARG (258, 0x102). The AP stayed on channel 10, bandwidth 20, with one station still associated. Channel 13 was not sent. esp_wifi_set_country was not called. Channels 12 and 13 are NOT_TESTED."
-    status: FACT
-    source: audits/esp32-s3-rf-softap-channel-2026-12/claims.yaml
-    supported_by:
-      - EVID-147-CH12
-    transfer_limits:
-      - one_rejection
-      - country_not_read
-      - ch13_not_sent
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.12.0
-    audit_id: A-2026-147
-    environment: lab
-  -
-    id: C-149-002
-    statement: "On the same series, 0x62 host 1 address 0x01 and address 0x05 are equal at every channel. The shared byte is e3, df, db, d8, d4, d0, cd, c9, c5, c2, be from channel 1 through 11. It is strictly decreasing. The two readings of channels 1, 6, and 11 match. The first differences are 4, 4, 3, 4, 4, 3, 4, 4, 3, 4. This is a channel-dependent code ramp on this station. It does not by itself name a VCO capacitor. At the nominal 2412 MHz label, this station read 227 and the A-2026-139 snapshot on .89, MAC 68:b6:b3:2b:c5:68, after set_chanfreq(2412, 0), read 220, with 0x62:5 equal to 0x62:1 in that snapshot. The .89 offset snapshot at the 2405 request read 224. That audit does not treat the 2405 request as a measured frequency. A same slope across the two boards is INSUFFICIENT DATA."
-    status: FACT
-    source: audits/esp32-s3-rf-word-cap-2026-12/claims.yaml
-    supported_by:
-      - EVID-149-RAMP
-      - EVID-149-CROSS
-    transfer_limits:
-      - one_station_series
-      - cap_name_not_adopted
-      - slope_insufficient
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-    audit_id: A-2026-149
-    environment: desk
 inferences:
   -
     id: C-148-002

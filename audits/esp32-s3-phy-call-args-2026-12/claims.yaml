@@ -1,0 +1,89 @@
+schema_version: 1
+audit_id: A-2026-153
+claims:
+  - id: C-153-001
+    statement: >
+      In Arduino-ESP32 3.3.11 libphy.a for ESP32-S3, which is the IDF
+      v5.5.5 archive, phy_rfpll.o function write_rfpll_sdm calls the
+      pointer at g_phyFuns+0x190 five times. The argument tuples are
+      (99, 1, 0, 7), (99, 1, 3, first byte of the pointer argument),
+      (99, 1, 4, second byte), (99, 1, 5, third byte), and (99, 1, 0, 23).
+      99 is 0x63 and 23 is 0x17. set_rfpll_freq calls write_rfpll_sdm
+      directly. set_rf_freq_offset's only call is set_rfpll_freq. One
+      branch of set_channel_rfpll_freq calls set_rf_freq_offset; the
+      other calls set_chan_freq_sw_start. The slot +0x190 has no
+      relocation name.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-153-LIBPHY]
+    transfer_limits: [closed_blob, slot_unnamed, not_a_specification]
+    notes: >
+      The same 7-then-three-bytes-then-23 order was measured on 0x63 in
+      A-2026-139. Identifying the unnamed slot as rom_chip_i2c_writeReg
+      is that match, not a header.
+  - id: C-153-002
+    statement: >
+      In the same libphy.a, ram_write_pll_cap calls g_phyFuns+0x190 with
+      (98, 1, 1, low 8 bits of its argument) and calls g_phyFuns+0x198
+      with block 98, host 1, and address 2. read_pll_cap reads block 98,
+      host 1, address 5, then address 7, and combines them as a 16-bit
+      value. wait_rfpll_cal_end polls block 98, host 1, address 7.
+      rfpll_cap_init_cal calls read_pll_cap. No direct relocation from
+      set_rfpll_freq or rfpll_cap_init_cal to ram_write_pll_cap was found.
+      98 is 0x62. The symbol name is ram_write_pll_cap. No capacitance
+      was measured, and 0x62:01 is not thereby a VCO capacitor code.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-153-LIBPHY]
+    transfer_limits: [symbol_name_is_not_a_measurement, caller_of_writer_not_located]
+  - id: C-153-003
+    statement: >
+      In the same libphy.a, ram_disable_wifi_agc writes 0x6001c01c with
+      bits 23:16 equal to 0x7f, sets bit 7 of 0x6001c034, and sets bit 0
+      of 0x6001c080. ram_enable_wifi_agc clears bit 0 of 0x6001c080,
+      writes bits 23:16 of 0x6001c01c as 0x20, and sets bit 7 of
+      0x6001c034. Neither function contains a literal for block 0x62,
+      0x63, 0x65, or 0x67. phy_force_rx_gain only calls rom_rx_gain_force.
+      The bits were not measured on a board.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-153-LIBPHY]
+    transfer_limits: [effect_not_measured, not_an_agc_register_assignment]
+  - id: C-153-004
+    statement: >
+      IDF v5.3.2 librftest.a for ESP32-S3 defines adctrig in mac_common.o.
+      Its literals include 0x60033d5c, 0x600c101c, 0x60033d60, bit 31,
+      bit 19, and bit 18. They do not include 0x60033d90. On the path
+      that sees bit 18 set, 0x3fcd0000 is passed to phy_printf. The
+      function contains no store of 0x3fcd0000. The Arduino-ESP32 3.3.11
+      archives do not define adctrig. This does not confirm 0x3fcd0000
+      as a programmed dump pointer.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: IDF v5.3.2 librftest.a
+    supported_by: [EVID-153-ADCTRIG]
+    transfer_limits: [idf_5_3_2_not_the_linked_5_5_5_image, printf_argument]
+  - id: C-153-005
+    statement: >
+      In the same IDF v5.5.5 libphy.a, phy_rx_band_set with a zero first
+      argument calls g_phyFuns+0x190 twice, with (103, 0, 4, a table byte)
+      and (103, 0, 5, a table byte). 103 is 0x67. A nonzero first
+      argument takes a different call. No bandwidth in hertz was measured.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-153-LIBPHY]
+    transfer_limits: [not_a_measured_filter, slot_unnamed]
