@@ -402,6 +402,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-gain-word-writer-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-157
+    directory: esp32-s3-rx-gain-power-save-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-gain-power-save-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -476,6 +483,7 @@ evidence_ids:
   - EVID-155-FILTER
   - EVID-155-RUN
   - EVID-156-DESK
+  - EVID-157-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1219,6 +1227,23 @@ inferences:
       firmware: esp-capability 0.12.0
     audit_id: A-2026-149
     environment: desk
+  -
+    id: C-157-003
+    statement: "The full-word return occurred in both minimum-modem windows and in neither power-save-off window. That bounds the automatic writer to a path that is active under WIFI_PS_MIN_MODEM and was not active during the 200 ms with WIFI_PS_NONE. It matches the saved-word restore described in A-2026-156. The running image did not record a call of esp_phy_enable, so that function is not shown to be the store. The 28 regi2c bytes read as the earlier zero image while the driver mode was minimum modem, and as the non-zero image while it was off. This command did not store those bytes."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-gain-power-save-2026-12/claims.yaml
+    supported_by:
+      - EVID-157-RUN
+    transfer_limits:
+      - power_save_correlation_strongly_supported
+      - writer_call_not_traced
+      - zero_readback_not_a_commanded_write
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.2
+    audit_id: A-2026-157
+    environment: lab
   -
     id: C-156-005
     statement: "The only linked software store that can write a previously saved full word 0x364052ed or 0x004052ed without a call from this firmware is the argument-0 path of rom_phy_dig_reg_backup. The RGAIN path does not call esp_wifi_set_ps. Arduino STA begin sets WIFI_PS_MIN_MODEM, and the header says that mode wakes to receive a beacon every DTIM period. The closed Wi-Fi library calls the OSI hooks that lead to esp_phy_enable. This names the software class. It does not show that the hook ran during the measured 20–60 ms."
