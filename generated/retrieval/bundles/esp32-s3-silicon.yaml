@@ -78,12 +78,12 @@ current:
     - "[C-140-004] The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate."
     - "[C-141-006] No rate from 289 kHz through 335 kHz was configured. Whether the driver would accept a rate inside that gap, and whether the pattern would match there, was not measured."
     - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
+    - "[C-165-004] The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
     - "[C-164-005] The repeated line has a measured absolute RF frequency and an identified emitter, and the second ESP32-S3 transmitted a known frequency and power in this run."
     - "[C-148-004] 0x62 host 1 addresses 0x01 and 0x05 are a VCO capacitor code, a calibration code, or another named RF-PLL field."
     - "[C-156-006] No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."
     - "[C-139-005] NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
-    - "[C-INV-008] Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -194,12 +194,12 @@ source_of_truth:
   - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
+  - audits/esp32-s3-ota-nco-txrx-2026-12/README.md
   - audits/esp32-s3-phy-call-args-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
   - audits/esp32-s3-rf-adc-capture-2026-12/README.md
   - audits/esp32-s3-rf-adc-capture-run-2026-12/README.md
-  - audits/esp32-s3-rf-adc-phy-path-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -458,6 +458,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rf-offset-rx-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-165
+    directory: esp32-s3-ota-nco-txrx-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-ota-nco-txrx-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -540,6 +547,7 @@ evidence_ids:
   - EVID-162-RUN
   - EVID-163-RUN
   - EVID-164-RUN
+  - EVID-165-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -815,6 +823,40 @@ facts:
       device: esp32-s3
       firmware: esp-capability 0.7.0
     audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-165-001
+    statement: "On 2026-12-05 the STA on ESP32-S3 68:b6:b3:29:33:9c reported WIFICH channel 11, 2462 MHz, second channel 0. The SLZB-06 NIB was channel 11, PAN 5706, nominal center 2405 MHz. The coordinator was enabled again and zigbee.0.info.connection was true. .89, MAC 68:b6:b3:2b:c5:68, was flashed app-only at 0x10000 with the existing nco_iq_tx image, answered NCO-IQ-TX at channel 1, 40000000 samples/s, NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0."
+    status: FACT
+    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
+    supported_by:
+      - EVID-165-RUN
+    transfer_limits:
+      - channel_label_not_a_measured_carrier
+      - app_only_flash
+      - restored
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: "nco_iq_tx image, then esp-iq 0.3.8"
+    audit_id: A-2026-165
+    environment: lab
+  -
+    id: C-165-002
+    statement: "Product CAP16 on .88, IQ CFG 16380 6 2412, 16 MS/s, 16380 samples. In the counted retry, 33 of 36 windows matched their CRC. With the IQ buffer at 1 MHz, 4 of 4 ON spectra peaked at +996337, +1001221, +997314, and +999267 Hz, RMS 91.9 to 96.3. At 2 MHz, 4 of 4 peaked at +1998535, +2000488, +1998535, and +1997558 Hz, RMS 81.9 to 84.7. At 3 MHz, 1 of 4 peaked at +2999756 Hz, RMS 79.4, and three returned ERR incomplete. The bracketing OFF spectra, 8 per tone, peaked elsewhere and their RMS stayed at or below 40.2. The median ON step from 1 to 2 MHz is +1000244 Hz. From that 2 MHz median to the single 3 MHz hit is +1001221 Hz. An earlier pass with one ON spectrum per tone peaked at +995360, +2001465, and +2998779 Hz."
+    status: FACT
+    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
+    supported_by:
+      - EVID-165-RUN
+    transfer_limits:
+      - baseband_bin
+      - three_megahertz_has_one_spectrum
+      - not_sample_synchronous
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-165
     environment: lab
   -
     id: C-153-001
@@ -1186,50 +1228,24 @@ facts:
       firmware: esp-capability 0.11.0
     audit_id: A-2026-146
     environment: lab
-  -
-    id: C-145-001
-    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.10.0, IDF v5.5.5, two boots associated to BSSID 5c:49:79:d1:8e:a6 on primary channel 11. Four RF.CSI.5 holds stored every callback. Boot fa153763e369 stored 21 callbacks and 2688 bytes in 5003934 µs, then 19 callbacks and 2432 bytes in 5003933 µs. Boot 8314f937b880 stored 17 callbacks and 2432 bytes in 5004935 µs, with len_max 384, then 19 callbacks and 2432 bytes in 5003936 µs, with every callback 128 bytes. Drops, gaps, and checksum misses were 0. On all four holds the nineteen read-only bytes matched the associated image in A-2026-144, including 0x62 host 1 address 0x01 = 0xbe and digital BBPLL 0x66 host 1 address 0x08 = 0xc3. A 1 ms re-read matched. No register was written. The bytes are not a PLL word in hertz, and block 0x66 is not a 2.4 GHz LO measurement."
-    status: FACT
-    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
-    supported_by:
-      - EVID-145-CSI-A
-      - EVID-145-CSI-B
-      - EVID-145-CSI-C
-      - EVID-145-CSI-D
-    transfer_limits:
-      - one_board
-      - one_ap
-      - associated_sta
-      - csi_not_iq
-      - read_only
-      - bytes_not_hertz
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.10.0
-    audit_id: A-2026-145
-    environment: lab
-  -
-    id: C-145-002
-    statement: "On the same board, image 8314f937b880, GPIO4 was sampled for 200 ms per connection and then released with SIG_GPIO_OUT_IDX. With the input buffer enabled, a driven low read 0 on all 38912 samples and a driven high read 1 on all 38912 samples, on both windows. Index 34 (GPIO_WLAN_ACTIVE) and index 250 (NBT_BLE) held the pad high for both windows, with 0 edges. Indices 245 (CH_IDX), 246 (RX_WINDOW), and 248 (RX_STATUS) held the pad low for both windows, with 0 edges. Index 35 (BB_DIAG0) had 38 edges and 109 high samples in the first window and 0 edges in the second. A floating input changed once in each window. These are pad levels of named matrix indices. They are not an identified baseband node, not a PHY ADC stream, and not IQ. The BLE host was not started, so the high level on index 250 is not evidence that BLE was active."
-    status: FACT
-    source: audits/esp32-s3-rf-observability-2026-12/claims.yaml
-    supported_by:
-      - EVID-145-ROUTE-C
-      - EVID-145-ROUTE-D
-    transfer_limits:
-      - one_pin
-      - pad_level_not_a_sample
-      - not_phy_adc
-      - not_iq
-      - ble_host_not_started
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.10.0
-    audit_id: A-2026-145
-    environment: lab
 inferences:
+  -
+    id: C-165-003
+    statement: "The ON peak is the loaded IQ tone, coupled over the air into the product CAP16 path. Its baseband frequency follows the buffer frequency with a slope of about +1, and the OFF windows do not carry that tone."
+    status: INFERENCE
+    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
+    supported_by:
+      - EVID-165-RUN
+    transfer_limits:
+      - relative_only
+      - sign_is_the_observed_one
+      - not_a_mixer_identification
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-165
+    environment: lab
   -
     id: C-164-004
     statement: "The 2405 and 2402 lines are one tone whose baseband frequency follows the requested label with the opposite sign, within one bin. The emitter is not identified. The programmed word is not shown to be the LO frequency."
@@ -1516,6 +1532,21 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-142
+    environment: lab
+  -
+    id: C-165-004
+    statement: "The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
+    status: UNKNOWN
+    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
+    supported_by:
+      - EVID-165-RUN
+    transfer_limits:
+      - no_counter
+      - no_power_meter
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-165
     environment: lab
   -
     id: C-143-004

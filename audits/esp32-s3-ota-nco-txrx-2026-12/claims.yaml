@@ -1,0 +1,74 @@
+schema_version: 1
+audit_id: A-2026-165
+claims:
+  - id: C-165-001
+    statement: >
+      On 2026-12-05 the STA on ESP32-S3 68:b6:b3:29:33:9c reported WIFICH
+      channel 11, 2462 MHz, second channel 0. The SLZB-06 NIB was channel
+      11, PAN 5706, nominal center 2405 MHz. The coordinator was enabled
+      again and zigbee.0.info.connection was true. .89, MAC
+      68:b6:b3:2b:c5:68, was flashed app-only at 0x10000 with the existing
+      nco_iq_tx image, answered NCO-IQ-TX at channel 1, 40000000 samples/s,
+      NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed
+      sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq
+      0.3.4, sketch 1286064. The last TX INFO reported run=0.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco_iq_tx image, then esp-iq 0.3.8
+    supported_by: [EVID-165-RUN]
+    transfer_limits: [channel_label_not_a_measured_carrier, app_only_flash, restored]
+  - id: C-165-002
+    statement: >
+      Product CAP16 on .88, IQ CFG 16380 6 2412, 16 MS/s, 16380 samples.
+      In the counted retry, 33 of 36 windows matched their CRC. With the
+      IQ buffer at 1 MHz, 4 of 4 ON spectra peaked at +996337, +1001221,
+      +997314, and +999267 Hz, RMS 91.9 to 96.3. At 2 MHz, 4 of 4 peaked
+      at +1998535, +2000488, +1998535, and +1997558 Hz, RMS 81.9 to 84.7.
+      At 3 MHz, 1 of 4 peaked at +2999756 Hz, RMS 79.4, and three returned
+      ERR incomplete. The bracketing OFF spectra, 8 per tone, peaked
+      elsewhere and their RMS stayed at or below 40.2. The median ON step
+      from 1 to 2 MHz is +1000244 Hz. From that 2 MHz median to the single
+      3 MHz hit is +1001221 Hz. An earlier pass with one ON spectrum per
+      tone peaked at +995360, +2001465, and +2998779 Hz.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-165-RUN]
+    transfer_limits: [baseband_bin, three_megahertz_has_one_spectrum, not_sample_synchronous]
+  - id: C-165-003
+    statement: >
+      The ON peak is the loaded IQ tone, coupled over the air into the
+      product CAP16 path. Its baseband frequency follows the buffer
+      frequency with a slope of about +1, and the OFF windows do not
+      carry that tone.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-165-RUN]
+    transfer_limits: [relative_only, sign_is_the_observed_one, not_a_mixer_identification]
+  - id: C-165-004
+    statement: >
+      The tone has a measured absolute RF frequency and a measured
+      absolute power, and a second PHY tone at the channel-1 label was
+      separated from the IQ tone.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+    supported_by: [EVID-165-RUN]
+    unknown_reason: other
+    reason_note: >
+      No frequency counter and no calibrated power meter were used.
+      esp_phy_wifi_tx_tone is a symbol in the image. TXTONE was not
+      commanded and a second fixed line was not separated.
+    transfer_limits: [no_counter, no_power_meter]
