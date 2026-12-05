@@ -1,0 +1,57 @@
+schema_version: 1
+audit_id: A-2026-158
+claims:
+  - id: C-158-001
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, esp-capability 0.17.3 git
+      3c5fc48ab58f, associated to BSSID 5c:49:79:d1:8e:a6 on channel 11,
+      the baseline of 0x6001c02c was 0x364052ed. After esp_wifi_set_ps
+      reported WIFI_PS_NONE, one phy_force_rx_gain(1, 0) left 0x00c052ed.
+      That word was read at 20, 1001, 2001, 5001, 10001, 20001, 50002,
+      100002, 200002, 500001, 1000001, 1500001, and 2000001 microseconds.
+      A peek about every 5 ms stored no differing value. Association
+      stayed. RSSI was -39 before the settle and -35 on the reply.
+      Bits 22:0 stayed 0x4052ed. No AGC function and no capture ran.
+      .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.3
+    supported_by: [EVID-158-RUN]
+    transfer_limits: [one_station, channel_11_only, held_for_2s, peek_spacing_5ms, not_a_gain_in_db]
+  - id: C-158-002
+    statement: >
+      After that window the same command called phy_force_rx_gain(0, 54).
+      The next read of 0x6001c02c was 0x364052ed, and the driver
+      power-save value was 1. A later query on the same boot read
+      0x364052ed again, still associated on channel 11, RSSI -39.
+      .88 was then restored to esp-iq 0.3.4, sketch size 1286064.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.3
+    supported_by: [EVID-158-RUN]
+    transfer_limits: [restore_was_commanded, full_word_matched_baseline]
+  - id: C-158-003
+    statement: >
+      No automatic change of 0x6001c02c was observed during 2 s with
+      WIFI_PS_NONE. That extends the 200 ms bound from A-2026-157. The
+      image did not record a call of esp_phy_enable, so that function is
+      not shown to be absent or present. A pulse shorter than the 5 ms
+      peek spacing is not excluded. Bits 31:24 and bit 23 remain
+      unclassified.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.3
+    supported_by: [EVID-158-RUN]
+    transfer_limits: [no_second_writer_inside_2s, writer_call_not_traced, field_meaning_unknown]
+    notes: >
+      The power-save correlation stays strongly supported. Two seconds
+      without a rewrite is not a proof that esp_phy_enable is the writer.

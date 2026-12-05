@@ -409,6 +409,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-gain-power-save-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-158
+    directory: esp32-s3-rx-gain-power-save-long-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-gain-power-save-long-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -484,6 +491,7 @@ evidence_ids:
   - EVID-155-RUN
   - EVID-156-DESK
   - EVID-157-RUN
+  - EVID-158-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1243,6 +1251,23 @@ inferences:
       device: esp32-s3
       firmware: esp-capability 0.17.2
     audit_id: A-2026-157
+    environment: lab
+  -
+    id: C-158-003
+    statement: "No automatic change of 0x6001c02c was observed during 2 s with WIFI_PS_NONE. That extends the 200 ms bound from A-2026-157. The image did not record a call of esp_phy_enable, so that function is not shown to be absent or present. A pulse shorter than the 5 ms peek spacing is not excluded. Bits 31:24 and bit 23 remain unclassified."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-gain-power-save-long-2026-12/claims.yaml
+    supported_by:
+      - EVID-158-RUN
+    transfer_limits:
+      - no_second_writer_inside_2s
+      - writer_call_not_traced
+      - field_meaning_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.3
+    audit_id: A-2026-158
     environment: lab
   -
     id: C-156-005
