@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-s3-silicon
-# generated: 2026-12-05
+# generated: 2026-12-06
 
 topic: esp32-s3-silicon
-generated: 2026-12-05
+generated: 2026-12-06
 current:
   family: esp32-s3-silicon
   status: partial
@@ -479,6 +479,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-ota-iq-phy-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-168
+    directory: esp32-s3-rx-detection-threshold-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-detection-threshold-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -564,6 +571,7 @@ evidence_ids:
   - EVID-165-RUN
   - EVID-166-RUN
   - EVID-167-RUN
+  - EVID-168-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1351,6 +1359,22 @@ inferences:
     audit_id: A-2026-149
     environment: desk
   -
+    id: C-168-006
+    statement: "The TX IQ amplitude does not order the CAP16 level, so this run does not establish one relative detection threshold. POWER is the best of the four existing detectors because it is the only one whose swept score reaches a pooled false-alarm rate of 3/400 while still detecting the upper amplitudes. The tone remains far above the OFF median down to amplitude 1. The false-alarm limit is the loud laboratory tail, not a loss of the tone in the capture."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-detection-threshold-2026-12/claims.yaml
+    supported_by:
+      - EVID-168-RUN
+    transfer_limits:
+      - not_a_sensitivity_cliff
+      - environment_tail
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-168
+    environment: lab
+  -
     id: C-162-004
     statement: "The CAP16 argmax is not a constant -7.3 MHz offset. A 5 MHz step of the repeated bin when the word steps from the 2412 formula word to the 2417 formula word is consistent with mixing that follows the word. The same word at the 2405 label did not show that bin, the external frequency was not measured, and the LO is not thereby known."
     status: INFERENCE
@@ -1658,6 +1682,21 @@ unknowns:
       device: esp32-s3
     audit_id: A-2026-148
     environment: desk
+  -
+    id: C-168-007
+    statement: "The path has a measured absolute RF frequency, a measured RX LO, a measured TX power, and a measured level at the RX port."
+    status: UNKNOWN
+    source: audits/esp32-s3-rx-detection-threshold-2026-12/claims.yaml
+    supported_by:
+      - EVID-168-RUN
+    transfer_limits:
+      - no_counter
+      - no_power_meter
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-168
+    environment: lab
   -
     id: C-156-006
     statement: "No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."

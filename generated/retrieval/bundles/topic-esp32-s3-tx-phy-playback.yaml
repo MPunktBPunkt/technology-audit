@@ -1,10 +1,10 @@
 # GENERATED topic bundle esp32-s3-tx-phy-playback
-# generated: 2026-12-05
+# generated: 2026-12-06
 
 topic: esp32-s3-tx-phy-playback
 title: "ESP32-S3 TX PHY & Raw-I/Q Playback"
 question: Welche S3-TX-Contracts sind lab-reproduzierbar — und widerlegt research/iq-tx das bisherige Raw-I/Q-DAC REJECTED?
-generated: 2026-12-05
+generated: 2026-12-06
 current:
   family: esp32-s3-tx-phy-playback
   status: partial

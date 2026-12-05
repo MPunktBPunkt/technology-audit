@@ -1,10 +1,10 @@
 # GENERATED topic bundle esp-wireguard-transport-dod
-# generated: 2026-12-05
+# generated: 2026-12-06
 
 topic: esp-wireguard-transport-dod
 title: ESP WireGuard Transport DoD (v0.4.9)
 question: Was ist Lab-geschlossen für esp32.wireguard 0.4.9 und welche Consumer sind validiert?
-generated: 2026-12-05
+generated: 2026-12-06
 current:
   family: esp-wireguard-transport-dod
   status: UNKNOWN

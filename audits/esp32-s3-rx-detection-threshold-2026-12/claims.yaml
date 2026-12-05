@@ -1,0 +1,120 @@
+schema_version: 1
+audit_id: A-2026-168
+claims:
+  - id: C-168-001
+    statement: >
+      On 2026-12-05 WLAN on .88 was channel 11 at 2462 MHz and the SLZB-06
+      NIB was channel 11, PAN 5706. .89, MAC 68:b6:b3:2b:c5:68, was flashed
+      app-only with the existing nco_iq_tx image, sent a 1 MHz IQ tone on
+      CH 1 at 40 MS/s, and was restored to esp-iq 0.3.8. HTTP afterwards
+      showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed
+      esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0.
+      zigbee.0.info.connection was true before the flash and after the
+      restore. The ON/OFF sequence was written before the first START.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco_iq_tx image, then esp-iq 0.3.8
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [channel_label_not_a_measured_carrier, app_only_flash, restored]
+  - id: C-168-002
+    statement: >
+      Run 1 has 800 counted CAP16 windows, 25 ON and 25 OFF at each of
+      the TX amplitudes 400, 300, 200, 150, 100, 75, 50, 30, 20, 15, 10,
+      7, 5, 3, 2, and 1. Eighteen invalid payloads were excluded. Stock
+      POWER at RMS 40 detects 400/400 ON windows and 62/400 OFF windows.
+      PEAK at RMS 15 detects 376/400 and 76/400. BAND at fraction 0.15
+      detects 400/400 and 397/400. IQ at magnitude 60 detects 400/400
+      and 109/400. The class decision matched the saved score on every
+      counted window.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [host_detectors, stock_thresholds, off_includes_the_lab]
+  - id: C-168-003
+    statement: >
+      ON median RMS is 87.3 at TX amplitude 400, 64.5 at 30, 55.4 at 5,
+      and 78.6 at 1. OFF median RMS stays between 6.8 and 9.5. The
+      strongest ON bin is within about 3 kHz of 1 MHz at amplitudes 400,
+      300, 200, 150, and again at 7 through 1. At amplitudes 100 through
+      10 it sits between 727 kHz and 1074 kHz. No counted OFF window has
+      its strongest bin within 20 kHz of 1 MHz. The OFF RMS ratio of the
+      last quarter to the first quarter is 1.04.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [relative_rms, not_a_monotonic_amplitude_curve]
+  - id: C-168-004
+    statement: >
+      Three OFF windows have POWER score 180.3 and RMS 151 to 155, with
+      peaks at about −205 kHz or +205 kHz. A POWER score of 80 has 3/400
+      false alarms and, in run 1, 25/25 detections from amplitude 400
+      through 30, 0/25 from 20 through 3, 10/25 at 2, and 22/25 at 1.
+      The repeat at the frozen score, seed 2026169, is 24/25 ON and 0/25
+      OFF at amplitude 30, and 0/25 ON and 2/25 OFF at amplitude 20.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [pooled_pfa, repeat_is_24_of_25, amplitude_1_also_crosses_80]
+  - id: C-168-005
+    statement: >
+      The correlation reference, limited to 1 MHz ± 5 kHz, has 0/400
+      false alarms at score 5. Its detection count is 25/25 except 10/25
+      at amplitude 100. A causal threshold of k times the previous OFF
+      median does not produce a better operating point than the fixed
+      POWER score of 80. QPSK and a distance sweep were not run.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [reference_not_a_product_detector, search_is_5_khz, qpsk_not_run]
+  - id: C-168-006
+    statement: >
+      The TX IQ amplitude does not order the CAP16 level, so this run
+      does not establish one relative detection threshold. POWER is the
+      best of the four existing detectors because it is the only one
+      whose swept score reaches a pooled false-alarm rate of 3/400 while
+      still detecting the upper amplitudes. The tone remains far above
+      the OFF median down to amplitude 1. The false-alarm limit is the
+      loud laboratory tail, not a loss of the tone in the capture.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-168-RUN]
+    transfer_limits: [not_a_sensitivity_cliff, environment_tail]
+  - id: C-168-007
+    statement: >
+      The path has a measured absolute RF frequency, a measured RX LO,
+      a measured TX power, and a measured level at the RX port.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+    supported_by: [EVID-168-RUN]
+    unknown_reason: other
+    reason_note: >
+      No frequency counter and no power meter were used. The amplitude
+      number and the CAP16 RMS are relative. Detection counts do not
+      assign them.
+    transfer_limits: [no_counter, no_power_meter]
