@@ -1,0 +1,171 @@
+schema_version: 1
+audit_id: A-2026-167
+claims:
+  - id: C-167-001
+    statement: >
+      On 2026-12-05 WLAN on .88 was channel 11 at 2462 MHz and the SLZB-06
+      NIB was channel 11, PAN 5706. .89, MAC 68:b6:b3:2b:c5:68, was flashed
+      app-only with the existing nco_iq_tx image, ran CH 1 at 40 MS/s with
+      NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed
+      sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq
+      0.3.4, sketch 1286064. The last TX INFO reported run=0.
+      zigbee.0.info.connection was true before the flash and after the
+      restore. The IQ waveform matched the A-2026-166 QPSK bytes at
+      100 kSym/s, amplitude 400, and 1 MHz.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco_iq_tx image, then esp-iq 0.3.8
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [channel_label_not_a_measured_carrier, app_only_flash, restored]
+  - id: C-167-002
+    statement: >
+      Rectangular QPSK at amplitude 400, product CAP16 16380 samples at
+      16 MS/s. At 50, 100, 250, and 500 kSym/s every ON spectrum decided
+      with SER at or under 6/480 and four occupied clusters, and the OFF
+      energy rule held. At 1 MSym/s two spectra had EVM 0.055 and 0.072
+      and SER 0/960. The OFF windows and one ON window at 1 MSym/s
+      returned ERR incomplete, so the full stability rule stops at
+      500 kSym/s. The 90 percent lobe is about 0.38 MHz at 250 kSym/s,
+      0.86 to 0.92 MHz at 500 kSym/s, and 1.56 to 1.59 MHz at 1 MSym/s.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [evm_after_the_40khz_search, one_megasymbol_has_no_off_spectrum]
+  - id: C-167-003
+    statement: >
+      16-QAM at amplitude 400 met the stability rule at none of 50, 100,
+      250, 500, or 1000 kSym/s. At 100 kSym/s the two spectra had EVM
+      0.223 and 0.235 and SER 9/96, with all 16 points occupied. The same
+      bytes, demodulated from a 1 MHz reference and from the A-2026-166
+      CW bin, give the same EVM and the same SER. The carrier correction
+      on those two windows is within 1.5 kHz of 1 MHz. One 1 MSym/s
+      window had EVM 0.084 and SER 0/960. The other 16-QAM windows were
+      worse.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [not_the_a166_error_rate, cause_of_the_nine_errors_not_proven]
+  - id: C-167-004
+    statement: >
+      8-PSK at 50 kSym/s had EVM 0.005 and 0.004 with SER 0/48. At 250
+      kSym/s three windows had EVM 0.008 to 0.016 and SER 0/240. At 100
+      kSym/s one window had EVM 0.007 and SER 0/96, and two had SER 75/96
+      and 79/96 with the carrier search 36 to 38 kHz off 1 MHz. At 500
+      kSym/s one window had EVM 0.032 and SER 0, and two missed the same
+      way. On the failed windows 31 to 56 percent of the symbol errors
+      are a one-bin neighbor.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [bad_windows_track_the_search, not_a_rate_curve]
+  - id: C-167-005
+    statement: >
+      At QPSK 100 kSym/s, RRC scaled to a peak sample of 400 had buffer
+      RMS 286 at alpha 0.35 and 294 at alpha 0.50, against 400 for the
+      rectangular buffer. Alpha 0.35 had EVM about 1.33 and SER 66/96 to
+      71/96, with the carrier search near +23 kHz. Alpha 0.50 had EVM
+      0.328 to 0.344 and SER 0/96, on the 1 MHz line. Both alphas had
+      90 percent lobes of 0.79 to 0.81 MHz. The three rectangular
+      baseline lobes were 0.49, 0.18, and 0.19 MHz.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [alpha_0_35_did_not_lock, not_a_bandwidth_calibration]
+  - id: C-167-006
+    statement: >
+      A 12800-word 1 MHz-class tone steps in 3125 Hz, so +10 kHz was not
+      sent. Commanded QPSK steps of +12.5, +25, and +50 kHz were removed
+      by the ±40 kHz corrector and had SER 0/96. Steps of -25 and -50 kHz
+      left a 4th-power line near -54 and -79 kHz in the ±80 kHz
+      measurement. The ±40 kHz corrector did not remove those lines, and
+      SER was 56/96 to 69/96. Open-loop EVM, with no residual removed, is
+      about 1.2 to 1.3 on these windows.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [buffer_frequency_not_rf_cfo, corrector_span_is_40khz]
+  - id: C-167-007
+    statement: >
+      QPSK buffer RMS followed the amplitude number 400, 300, 200, 100,
+      and 50. On windows whose carrier line was found, SER stayed 0 down
+      to amplitude 50, with EVM from 0.006 to 0.38. Amplitude 100 failed
+      the energy rule because the median ON RMS was 13.9 and the median
+      OFF RMS was 18.8. 16-QAM at 300, 200, 100, and 50 did not clip and
+      did not reach SER 0.02. At amplitude 300 the SER values were 13/96,
+      6/96, and 10/96.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [relative_amplitude, not_snr, clip_is_not_the_16qam_cause]
+  - id: C-167-008
+    statement: >
+      64-QAM at 100 kSym/s was not transmitted. Sixty-four symbols need
+      25600 IQ words and the loader accepts at most 16128. 16-QAM was
+      also not stable at 250 kSym/s, which was the other gate for that
+      test.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco_iq_tx image
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [not_executed, loader_limit]
+  - id: C-167-009
+    statement: >
+      The bad 8-PSK windows and the negative tone steps are misses of
+      the ±40 kHz M-power search. The 9/96 16-QAM errors at 100 kSym/s
+      are not that kind of miss, because the same search already sat
+      within 1.5 kHz of 1 MHz and a second reference frequency does not
+      change the SER.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-167-RUN]
+    transfer_limits: [evaluator_versus_path, 16qam_cause_open]
+  - id: C-167-010
+    statement: >
+      The path has a measured absolute RF frequency, a measured RX LO,
+      a measured TX power and EIRP, and a measured path loss and SNR.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+    supported_by: [EVID-167-RUN]
+    unknown_reason: other
+    reason_note: >
+      No frequency counter and no power meter were used. The amplitude
+      curve and the CAP16 RMS are relative. A good constellation does
+      not assign them.
+    transfer_limits: [no_counter, no_power_meter]

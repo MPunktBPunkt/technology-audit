@@ -79,11 +79,11 @@ current:
     - "[C-141-006] No rate from 289 kHz through 335 kHz was configured. Whether the driver would accept a rate inside that gap, and whether the pattern would match there, was not measured."
     - "[C-142-006] No TCP socket was opened, and no idle-tick CPU percent was sampled. Whether this stream can be carried on TCP, and what fraction of either core the copy leaves idle, was not measured. The runner core recorded in the JSON was core 1."
     - "[C-166-008] The bursts have a measured absolute RF frequency, a measured TX power and EIRP, and form a standards WLAN, Zigbee, BLE, or complete SDR link."
+    - "[C-167-010] The path has a measured absolute RF frequency, a measured RX LO, a measured TX power and EIRP, and a measured path loss and SNR."
     - "[C-165-004] The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
     - "[C-164-005] The repeated line has a measured absolute RF frequency and an identified emitter, and the second ESP32-S3 transmitted a known frequency and power in this run."
     - "[C-148-004] 0x62 host 1 addresses 0x01 and 0x05 are a VCO capacitor code, a calibration code, or another named RF-PLL field."
-    - "[C-156-006] No instruction in the linked image was shown to clear only bit 23 on a 10–100 ms timer. A baseband store with no CPU instruction is not excluded. Bits 31:24 are not shown to be a gain index. Bit 23 is not shown to be a force or manual enable beyond the ROM store from argument 0 bit 0. A held state with bit 23 equal to 1 was not found in the code, and the earlier measurement did not hold. Gate 15B and Gate 15C were not started."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -195,11 +195,11 @@ source_of_truth:
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-ota-iq-mod-2026-12/README.md
+  - audits/esp32-s3-ota-iq-phy-2026-12/README.md
   - audits/esp32-s3-ota-nco-txrx-2026-12/README.md
   - audits/esp32-s3-phy-call-args-2026-12/README.md
   - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
   - audits/esp32-s3-psram-dma-stream-2026-12/README.md
-  - audits/esp32-s3-rf-adc-capture-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -472,6 +472,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-ota-iq-mod-2026-12
     started: 2026-12-05
+  -
+    audit_id: A-2026-167
+    directory: esp32-s3-ota-iq-phy-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-ota-iq-phy-2026-12
+    started: 2026-12-05
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -556,6 +563,7 @@ evidence_ids:
   - EVID-164-RUN
   - EVID-165-RUN
   - EVID-166-RUN
+  - EVID-167-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -934,6 +942,136 @@ facts:
     audit_id: A-2026-166
     environment: lab
   -
+    id: C-167-001
+    statement: "On 2026-12-05 WLAN on .88 was channel 11 at 2462 MHz and the SLZB-06 NIB was channel 11, PAN 5706. .89, MAC 68:b6:b3:2b:c5:68, was flashed app-only with the existing nco_iq_tx image, ran CH 1 at 40 MS/s with NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0. zigbee.0.info.connection was true before the flash and after the restore. The IQ waveform matched the A-2026-166 QPSK bytes at 100 kSym/s, amplitude 400, and 1 MHz."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - channel_label_not_a_measured_carrier
+      - app_only_flash
+      - restored
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: "nco_iq_tx image, then esp-iq 0.3.8"
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-002
+    statement: "Rectangular QPSK at amplitude 400, product CAP16 16380 samples at 16 MS/s. At 50, 100, 250, and 500 kSym/s every ON spectrum decided with SER at or under 6/480 and four occupied clusters, and the OFF energy rule held. At 1 MSym/s two spectra had EVM 0.055 and 0.072 and SER 0/960. The OFF windows and one ON window at 1 MSym/s returned ERR incomplete, so the full stability rule stops at 500 kSym/s. The 90 percent lobe is about 0.38 MHz at 250 kSym/s, 0.86 to 0.92 MHz at 500 kSym/s, and 1.56 to 1.59 MHz at 1 MSym/s."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - evm_after_the_40khz_search
+      - one_megasymbol_has_no_off_spectrum
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-003
+    statement: "16-QAM at amplitude 400 met the stability rule at none of 50, 100, 250, 500, or 1000 kSym/s. At 100 kSym/s the two spectra had EVM 0.223 and 0.235 and SER 9/96, with all 16 points occupied. The same bytes, demodulated from a 1 MHz reference and from the A-2026-166 CW bin, give the same EVM and the same SER. The carrier correction on those two windows is within 1.5 kHz of 1 MHz. One 1 MSym/s window had EVM 0.084 and SER 0/960. The other 16-QAM windows were worse."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - not_the_a166_error_rate
+      - cause_of_the_nine_errors_not_proven
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-004
+    statement: "8-PSK at 50 kSym/s had EVM 0.005 and 0.004 with SER 0/48. At 250 kSym/s three windows had EVM 0.008 to 0.016 and SER 0/240. At 100 kSym/s one window had EVM 0.007 and SER 0/96, and two had SER 75/96 and 79/96 with the carrier search 36 to 38 kHz off 1 MHz. At 500 kSym/s one window had EVM 0.032 and SER 0, and two missed the same way. On the failed windows 31 to 56 percent of the symbol errors are a one-bin neighbor."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - bad_windows_track_the_search
+      - not_a_rate_curve
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-005
+    statement: "At QPSK 100 kSym/s, RRC scaled to a peak sample of 400 had buffer RMS 286 at alpha 0.35 and 294 at alpha 0.50, against 400 for the rectangular buffer. Alpha 0.35 had EVM about 1.33 and SER 66/96 to 71/96, with the carrier search near +23 kHz. Alpha 0.50 had EVM 0.328 to 0.344 and SER 0/96, on the 1 MHz line. Both alphas had 90 percent lobes of 0.79 to 0.81 MHz. The three rectangular baseline lobes were 0.49, 0.18, and 0.19 MHz."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - alpha_0_35_did_not_lock
+      - not_a_bandwidth_calibration
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-006
+    statement: "A 12800-word 1 MHz-class tone steps in 3125 Hz, so +10 kHz was not sent. Commanded QPSK steps of +12.5, +25, and +50 kHz were removed by the ±40 kHz corrector and had SER 0/96. Steps of -25 and -50 kHz left a 4th-power line near -54 and -79 kHz in the ±80 kHz measurement. The ±40 kHz corrector did not remove those lines, and SER was 56/96 to 69/96. Open-loop EVM, with no residual removed, is about 1.2 to 1.3 on these windows."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - buffer_frequency_not_rf_cfo
+      - corrector_span_is_40khz
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-007
+    statement: "QPSK buffer RMS followed the amplitude number 400, 300, 200, 100, and 50. On windows whose carrier line was found, SER stayed 0 down to amplitude 50, with EVM from 0.006 to 0.38. Amplitude 100 failed the energy rule because the median ON RMS was 13.9 and the median OFF RMS was 18.8. 16-QAM at 300, 200, 100, and 50 did not clip and did not reach SER 0.02. At amplitude 300 the SER values were 13/96, 6/96, and 10/96."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - relative_amplitude
+      - not_snr
+      - clip_is_not_the_16qam_cause
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
+    environment: lab
+  -
+    id: C-167-008
+    statement: "64-QAM at 100 kSym/s was not transmitted. Sixty-four symbols need 25600 IQ words and the loader accepts at most 16128. 16-QAM was also not stable at 250 kSym/s, which was the other gate for that test."
+    status: FACT
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - not_executed
+      - loader_limit
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: nco_iq_tx image
+    audit_id: A-2026-167
+    environment: lab
+  -
     id: C-165-001
     statement: "On 2026-12-05 the STA on ESP32-S3 68:b6:b3:29:33:9c reported WIFICH channel 11, 2462 MHz, second channel 0. The SLZB-06 NIB was channel 11, PAN 5706, nominal center 2405 MHz. The coordinator was enabled again and zigbee.0.info.connection was true. .89, MAC 68:b6:b3:2b:c5:68, was flashed app-only at 0x10000 with the existing nco_iq_tx image, answered NCO-IQ-TX at channel 1, 40000000 samples/s, NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0."
     status: FACT
@@ -1092,142 +1230,6 @@ facts:
       firmware: 0.3.7
     audit_id: A-2026-138
     environment: desk
-  -
-    id: C-138-004
-    statement: "Product CAP16 on this source prints an RFBASE line after prepare_rx and serves /api/iq/status and /api/status. Those routes expose firmware version, IQ config, last capture error, and Wi-Fi channel only through the serial WIFICH command. They do not expose a PHY version, a calibration mode, CPU hertz, or an NCO word."
-    status: FACT
-    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
-    supported_by:
-      - EVID-138-LINK
-    transfer_limits:
-      - source_and_link
-      - http_not_re_read_after_0_3_7_flash
-    unknown_reason: null
-    scope:
-      firmware: 0.3.7
-      project: esp32-esp-iq
-    audit_id: A-2026-138
-    environment: desk
-  -
-    id: C-138-008
-    statement: "A second PLLHOLD offset on .89, firmware 0.3.7, esp-iq 85fe77c, repeated the first held tune. The edge was 306666/cap 220 to 302aaa/cap 224. Seven loud dumps were the DC image. None was the upper image. W and the cap byte stayed constant across the eight dumps. .88 was not opened. This is not a claim that every future offset tune selects the DC image, and it is not an LO frequency."
-    status: FACT
-    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
-    supported_by:
-      - EVID-138-HOLD2
-    transfer_limits:
-      - two_tunes
-      - not_absolute_hz
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: 0.3.7
-    audit_id: A-2026-138
-    environment: lab
-  -
-    id: C-138-005
-    statement: CAP20 is not implemented in the esp-iq product sources and is not a command of the 0.3.7 image. A CAP16-versus-CAP20 comparison was not run.
-    status: FACT
-    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
-    supported_by:
-      - EVID-138-LINK
-      - EVID-138-PRIOR-PLL
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      firmware: 0.3.7
-    audit_id: A-2026-138
-    environment: desk
-  -
-    id: C-138-006
-    statement: "The bytes 0x63:3/4/5, 0x62:1, 0x62:7, 0x62:12, and 0x65:0 are readable after the existing tune commands. Matching a 24-bit word to the truncating formula, or seeing 0x62:1 change across one offset call, does not by itself name the field as an RFPLL frequency word or a VCO capacitor. Absolute hertz stays unknown."
-    status: FACT
-    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
-    supported_by:
-      - EVID-138-PRIOR-PLL
-      - EVID-138-PRIOR-HOLD
-    transfer_limits:
-      - classification_boundary
-      - not_a_new_measurement
-    unknown_reason: null
-    scope:
-      project: esp32-esp-iq
-    audit_id: A-2026-138
-    environment: desk
-  -
-    id: C-138-007
-    statement: "Decision is C. Registers in the existing lab set are readable and the tune symbols are linked. PHY version, calibration mode, CPU and APB hertz, NCO state, and the meaning of the regi2c fields are not closed. The next step is not a new product API and not an external analyzer."
-    status: FACT
-    source: audits/esp32-s3-phy-runtime-boundary-2026-12/claims.yaml
-    supported_by:
-      - EVID-138-POLICY
-      - EVID-138-LINK
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      project: esp32-esp-iq
-    audit_id: A-2026-138
-    environment: desk
-  -
-    id: C-143-001
-    statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.8.0 git 30cdfa6e08fc, IDF v5.5.5, a synthetic int8 IQ ping-pong was copied by AHB-GDMA from internal RAM directly into two PSRAM buffers. The 64 KiB full-check stream moved 58916864 bytes in 5004971 µs (11.77 MB/s) and 58916864 bytes in 5004146 µs (11.77 MB/s). Mismatches were 0. After the warmup intervals, 895 blocks in each run were slower than a 32 MB/s slot. 32 MB/s, 80 MB/s, and 160 MB/s were not held. This is a copy rate. It is not a CAP16 or RF sample rate and it is not a PSRAM maximum."
-    status: FACT
-    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
-    supported_by:
-      - EVID-143-STREAM
-      - EVID-143-STREAM2
-      - EVID-143-ID
-    transfer_limits:
-      - one_board
-      - direct_psram_dma
-      - full_check_every_block
-      - about_5s
-      - below_32MBps
-      - not_cap16_or_rf
-      - not_a_psram_maximum
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.8.0
-    audit_id: A-2026-143
-    environment: lab
-  -
-    id: C-143-002
-    statement: "On the same two runs, the same DMA path with a sequence and end check on every block and a full compare on every 8th block moved 64 KiB blocks at 18.06 MB/s (90374144 bytes in 5003696 µs) and 18.10 MB/s (90636288 bytes in 5008712 µs). Mismatches were 0. DMA wait was 4132913 µs and 4140725 µs of those windows. The checker was 670626 µs and 668998 µs. This transport rate is also below 32 MB/s."
-    status: FACT
-    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
-    supported_by:
-      - EVID-143-STREAM
-      - EVID-143-STREAM2
-    transfer_limits:
-      - transport_check
-      - dma_wait_dominates
-      - below_32MBps
-      - not_cap16_or_rf
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.8.0
-    audit_id: A-2026-143
-    environment: lab
-  -
-    id: C-143-003
-    statement: "Full-check 5 s rates on the same runs were about 9.00 MB/s at 4 KiB, 11.01 and 11.02 MB/s at 16 KiB, 11.51 MB/s at 32 KiB, and 11.77 MB/s at 64 KiB, each with mismatch 0. The full-check ladder passes 8 MB/s and fails 12 MB/s. Eight-block series at 64 KiB were 11.23 and 11.33 MB/s. The two PSRAM destinations at 64 KiB are 131072 bytes together."
-    status: FACT
-    source: audits/esp32-s3-psram-dma-stream-2026-12/claims.yaml
-    supported_by:
-      - EVID-143-STREAM
-      - EVID-143-STREAM2
-    transfer_limits:
-      - block_4_16_32_64kib
-      - psram_pair_131072_at_64kib
-      - ladder_fails_12MBps
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-capability 0.8.0
-    audit_id: A-2026-143
-    environment: lab
 inferences:
   -
     id: C-166-007
@@ -1244,6 +1246,22 @@ inferences:
       device: esp32-s3
       firmware: esp-iq 0.3.4
     audit_id: A-2026-166
+    environment: lab
+  -
+    id: C-167-009
+    statement: "The bad 8-PSK windows and the negative tone steps are misses of the ±40 kHz M-power search. The 9/96 16-QAM errors at 100 kSym/s are not that kind of miss, because the same search already sat within 1.5 kHz of 1 MHz and a second reference frequency does not change the SER."
+    status: INFERENCE
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - evaluator_versus_path
+      - 16qam_cause_open
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-167
     environment: lab
   -
     id: C-165-003
@@ -1564,6 +1582,21 @@ unknowns:
     scope:
       device: esp32-s3
     audit_id: A-2026-166
+    environment: lab
+  -
+    id: C-167-010
+    statement: "The path has a measured absolute RF frequency, a measured RX LO, a measured TX power and EIRP, and a measured path loss and SNR."
+    status: UNKNOWN
+    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
+    supported_by:
+      - EVID-167-RUN
+    transfer_limits:
+      - no_counter
+      - no_power_meter
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-167
     environment: lab
   -
     id: C-165-004
