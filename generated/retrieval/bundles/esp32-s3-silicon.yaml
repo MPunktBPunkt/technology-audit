@@ -103,8 +103,8 @@ current:
       statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
       status: REJECTED
     -
-      id: C-INV-009
-      statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
+      id: C-175-004
+      statement: "16-QAM, RRC, a buffer-frequency step, an IQ amplitude number, absolute hertz, absolute power, EIRP, and an 802.15.4, BLE, WLAN, or Zigbee transmitter are eligible features of that first contract."
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -520,6 +520,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-rx-product-surface-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-175
+    directory: esp32-s3-tx-product-gate-2026-12
+    status: evidence
+    environment: desk
+    path: audits/esp32-s3-tx-product-gate-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -613,6 +620,7 @@ evidence_ids:
   - EVID-173-TREE
   - EVID-174-88
   - EVID-174-89
+  - EVID-175-TREE
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1586,6 +1594,23 @@ inferences:
     audit_id: A-2026-160
     environment: lab
   -
+    id: C-175-003
+    statement: "The eligible first TX contract in esp-iq is host-buffer IQ10 playback on the existing serial dispatcher: status, channel label, configured 40 MS/s, load with the existing CRC, start loop, and stop. NCO clear stays forced on. set_rf_mhz stays uncalled. Playback starts only after the hub radio user has released the radio. Verification remains two boards running that same binary, one playing and one capturing. This is a product boundary drawn from the existing claims, not a new measurement."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-product-gate-2026-12/claims.yaml
+    supported_by:
+      - EVID-175-TREE
+    transfer_limits:
+      - does_not_authorize_flash
+      - does_not_add_rf
+      - not_a_phy
+    unknown_reason: null
+    scope:
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    audit_id: A-2026-175
+    environment: desk
+  -
     id: C-144-004
     statement: "Across the four RF states, eight of the nineteen bytes were unchanged and eleven changed. None of the eleven is a function of channel number alone or of bandwidth alone. They changed when the station left the associated home state, and channel 1 and channel 6 then showed the same bytes. This is a correlation with that RF state. It is not a claim about what any register does."
     status: INFERENCE
@@ -1601,22 +1626,6 @@ inferences:
       device: esp32-s3
       firmware: esp-capability 0.9.0
     audit_id: A-2026-144
-    environment: lab
-  -
-    id: C-163-004
-    statement: "The full-band span and the near-zero center are what a quiet window produces, so they do not show the access-point energy sliding through baseband. The repeated lines are in the captures. They are not identified as the FritzBox, and they do not calibrate the LO."
-    status: INFERENCE
-    source: audits/esp32-s3-wlan-rf-label-2026-12/claims.yaml
-    supported_by:
-      - EVID-163-RUN
-    transfer_limits:
-      - mixer_not_established
-      - absolute_lo_unknown
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-163
     environment: lab
 hypotheses:
   -
@@ -1888,6 +1897,23 @@ unknowns:
     audit_id: A-2026-139
     environment: lab
   -
+    id: C-175-005
+    statement: "The same playback works while the esp-iq hub STA stays associated, and it works on the same chip at the same time as CAP16."
+    status: UNKNOWN
+    source: audits/esp32-s3-tx-product-gate-2026-12/claims.yaml
+    supported_by:
+      - EVID-175-TREE
+    transfer_limits:
+      - two_board_path_only
+      - dedicated_image_only
+    unknown_reason: scope_not_transferable
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    audit_id: A-2026-175
+    environment: desk
+  -
     id: C-INV-008
     statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     status: UNKNOWN
@@ -1952,6 +1978,21 @@ rejected:
       firmware: 0.3.8
     audit_id: A-2026-139
     environment: lab
+  -
+    id: C-175-004
+    statement: "16-QAM, RRC, a buffer-frequency step, an IQ amplitude number, absolute hertz, absolute power, EIRP, and an 802.15.4, BLE, WLAN, or Zigbee transmitter are eligible features of that first contract."
+    status: REJECTED
+    source: audits/esp32-s3-tx-product-gate-2026-12/claims.yaml
+    supported_by:
+      - EVID-175-TREE
+    transfer_limits:
+      - not_a_new_measurement
+      - does_not_reopen_the_source_audits
+    unknown_reason: null
+    scope:
+      project: esp32-esp-iq
+    audit_id: A-2026-175
+    environment: desk
   -
     id: C-INV-009
     statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."

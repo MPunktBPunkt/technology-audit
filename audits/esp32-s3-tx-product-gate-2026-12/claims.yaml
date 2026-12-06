@@ -1,0 +1,86 @@
+schema_version: 1
+audit_id: A-2026-175
+claims:
+  - id: C-175-001
+    statement: >
+      At esp-iq ce7c225, firmware 0.3.9, the sources under esp-iq/src
+      contain no iq_tx call, no TXTONE, no TXLOAD, and no NCO playback.
+      IQTX is the CAP16 TCP server on port 8745. The serial dispatcher
+      answers the RX and IQ status, config, capture, dump, and trigger
+      commands. An unrecognized line returns ERR unknown. The sources
+      name neither lab MAC. This is a reading of that tree, not a new
+      RF measurement.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    supported_by: [EVID-175-TREE]
+    transfer_limits: [desk_read_not_a_new_measurement, does_not_authorize_flash]
+  - id: C-175-002
+    statement: >
+      The playback image named by A-2026-165 through A-2026-172 is
+      esp-iq/lab/nco_iq_tx_idf, linked to the desk library
+      audits/esp32-s3-tx-phy-2026-11/desk/esp32-iq-tx. That library's
+      S3 target advertises 40000000 and 80000000 Hz, a maximum of 16128
+      words, and an alignment of 256. iq_tx_load copies packed IQ10
+      words. The start path calls set_chanfreq with 2412 + 5 * (channel - 1)
+      unless rf_mhz_override is set. The harness accepts FREQ as that
+      override and accepts PEEKNCO. The December run notes record CH 1,
+      RATE 40, NCO 1, LOAD, START, and STOP. Neither the library nor the
+      harness contains a lab MAC. esp-capability 0.17.4 does not implement
+      this path.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: nco_iq_tx image, not esp-iq 0.3.9
+      project: esp32-esp-iq
+    supported_by: [EVID-175-TREE]
+    transfer_limits: [desk_read_not_a_new_measurement, channel_label_not_a_measured_carrier, rate_80_not_in_the_december_runs]
+  - id: C-175-003
+    statement: >
+      The eligible first TX contract in esp-iq is host-buffer IQ10
+      playback on the existing serial dispatcher: status, channel label,
+      configured 40 MS/s, load with the existing CRC, start loop, and
+      stop. NCO clear stays forced on. set_rf_mhz stays uncalled.
+      Playback starts only after the hub radio user has released the
+      radio. Verification remains two boards running that same binary,
+      one playing and one capturing. This is a product boundary drawn
+      from the existing claims, not a new measurement.
+    status: INFERENCE
+    environment: desk
+    scope:
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    supported_by: [EVID-175-TREE]
+    transfer_limits: [does_not_authorize_flash, does_not_add_rf, not_a_phy]
+  - id: C-175-004
+    statement: >
+      16-QAM, RRC, a buffer-frequency step, an IQ amplitude number,
+      absolute hertz, absolute power, EIRP, and an 802.15.4, BLE, WLAN,
+      or Zigbee transmitter are eligible features of that first contract.
+    status: REJECTED
+    environment: desk
+    scope:
+      project: esp32-esp-iq
+    supported_by: [EVID-175-TREE]
+    transfer_limits: [not_a_new_measurement, does_not_reopen_the_source_audits]
+  - id: C-175-005
+    statement: >
+      The same playback works while the esp-iq hub STA stays associated,
+      and it works on the same chip at the same time as CAP16.
+    status: UNKNOWN
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    supported_by: [EVID-175-TREE]
+    unknown_reason: scope_not_transferable
+    reason_note: >
+      The December path was a dedicated playback image on one board and
+      product CAP16 on the other. The library comment assigns the radio
+      to one caller. This desk read did not run either coexistence case.
+    transfer_limits: [two_board_path_only, dedicated_image_only]
