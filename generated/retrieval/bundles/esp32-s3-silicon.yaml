@@ -513,6 +513,13 @@ audits:
     environment: desk
     path: audits/esp32-s3-rx-product-gate-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-174
+    directory: esp32-s3-rx-product-surface-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rx-product-surface-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -604,6 +611,8 @@ evidence_ids:
   - EVID-171-RUN
   - EVID-172-RUN
   - EVID-173-TREE
+  - EVID-174-88
+  - EVID-174-89
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1847,6 +1856,22 @@ unknowns:
       device: esp32-s3
     audit_id: A-2026-156
     environment: desk
+  -
+    id: C-174-003
+    statement: "Both status and config replies reported freq_abs=UNKNOWN and hardware_pretrigger=NOT_PROVEN. This run does not measure an absolute carrier, an absolute power, an ADC raw dump, a ring buffer, or a continuous IQ stream."
+    status: UNKNOWN
+    source: audits/esp32-s3-rx-product-surface-2026-12/claims.yaml
+    supported_by:
+      - EVID-174-88
+      - EVID-174-89
+    transfer_limits:
+      - unchanged_from_prior_audits
+    unknown_reason: scope_not_transferable
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+    audit_id: A-2026-174
+    environment: lab
   -
     id: C-139-005
     statement: "NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
