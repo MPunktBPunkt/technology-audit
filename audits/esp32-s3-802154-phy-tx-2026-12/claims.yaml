@@ -1,0 +1,119 @@
+schema_version: 1
+audit_id: A-2026-170
+claims:
+  - id: C-170-001
+    statement: >
+      On 2026-12-06 the host program built one 2450 MHz O-QPSK ACK.
+      The PSDU is 02 00 7e plus FCS 0x2F41 stored little-endian, so the
+      PPDU is 00000000a70502007e412f. That is 11 PHY bytes, 22 symbols,
+      and 704 chips. At 40 MS/s and 20 samples per chip the Q-pulse tail
+      makes 14100 samples, padded to 14336 IQ10 words. Both peaks are
+      400, inside the −512..511 rails. The IQ10 SHA-256 is
+      9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871.
+      A second build of the same input matches those bytes. A 9-byte
+      PSDU does not fit the 16128-word loader. Symbol 0 is transmitted
+      as 11011001110000110101001000101110. The two FCS implementations
+      agree, and flipping the low bit fails the check. No external FCS
+      vector was executed.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco-iq-tx image 5d464da7fca68994
+    supported_by: [EVID-170-RUN]
+    transfer_limits: [script_encoding, no_external_golden_vector, ack_only]
+  - id: C-170-002
+    statement: >
+      .89, MAC 68:b6:b3:2b:c5:68, was app-flashed with nco_iq_tx.bin
+      SHA-256 5d464da7fca68994b751dfd8ca4a2b8420f03714f0d0df40d74d8c8ca1e0dca7
+      and restored to esp-iq 0.3.8, sketch 1294304. .88, MAC
+      68:b6:b3:29:33:9c, stayed esp-iq 0.3.4, sketch 1286064, and
+      commanded 11 product CAP16 windows of 16380 samples at 16 MS/s.
+      Six payloads passed CRC. The other five are ERR incomplete and
+      are not spectra: both non-override captures at label 2425, the
+      second OFF, the reversed-chip waveform, and the bad-FCS waveform.
+      WLAN stayed channel 11 at 2462 MHz. The live NIB channel was 11.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-170-RUN]
+    transfer_limits: [product_cap16, five_incomplete_not_spectra]
+  - id: C-170-003
+    statement: >
+      At label 2427 the OFF window has RMS 52.2 and its strongest bin
+      outside 200 kHz at −6.701 MHz. Two amp-400 ON windows have RMS
+      62.0 and 58.2, strongest bins +437.6 kHz and +435.7 kHz, and
+      10 dB widths 2.9 kHz and 1.0 kHz. Their good-to-reversed chip
+      correlation ratios are 3.19 and 1.68. Amp 100 repeats +437.6 kHz
+      at RMS 43.8, width 1.0 kHz, ratio 3.16. Amp 20 has its strongest
+      bin at +241.3 kHz, RMS 42.0, width 3.9 kHz, ratio 2.85. The FREQ
+      2425 reply was OK freq=2425 ch=4. That window, at label 2425,
+      peaks at +5.065 MHz with width 3.9 kHz and ratio 1.16. None of
+      these peaks is ±Fs/4, ±Fs/2, or the folded 2400 MHz bin.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-170-RUN]
+    transfer_limits: [relative_baseband, peak_search_ignores_below_200khz, ratio_threshold_was_1_5]
+  - id: C-170-004
+    statement: >
+      The SLZB-06 NIB read channel 11 before and after the listen.
+      AF.InterPanCtl Set of channel 15 and Clr both returned
+      Status.SUCCESS. Three 200 ms holds then ran on Wi-Fi channel 4
+      at IQ peak 400: two valid ACKs and one with the FCS low bit
+      flipped. The host frames recorded in that window are SYS and AF
+      synchronous responses. No MAC data indication, FCS result, or
+      PSDU was recorded. zigbee.0.info.connection was true after the
+      coordinator was enabled again.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco-iq-tx image 5d464da7fca68994
+    supported_by: [EVID-170-RUN]
+    transfer_limits: [interpan_not_nib_write, ack_may_not_surface_as_data_ind, tx_label_2427]
+  - id: C-170-005
+    statement: >
+      The narrow line that appears when the TX is on is not a
+      2 Mchip/s O-QPSK lobe. A correlation ratio above 1.5 shows that
+      the capture matches the true chip sequence better than the
+      reversed sequence inside the ±500 kHz search. It does not show
+      that the radiated spectrum is the computed waveform, and it does
+      not name the signal as a received 802.15.4 frame.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-170-RUN]
+    transfer_limits: [width_is_kilohertz, no_protocol_name]
+  - id: C-170-006
+    statement: >
+      The SLZB-06 reported a decoded 802.15.4 frame with a correct FCS
+      and PSDU 02007e412f, and the absolute RF frequency and radiated
+      power of the IQ TX were measured.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco-iq-tx image 5d464da7fca68994
+    supported_by: [EVID-170-RUN]
+    unknown_reason: other
+    reason_note: >
+      The host log has no MAC data indication. The only chip-correlated
+      placement was label 2427, while the Inter-PAN listen was Zigbee
+      channel 15. An ACK is not known to surface on MAC.DataInd. No
+      frequency counter and no power meter were used. The amplitude
+      sweep against the SLZB was not run because no frame was reported
+      at IQ peak 400.
+    transfer_limits: [no_counter, no_slzb_frame, pass_f_not_run]
