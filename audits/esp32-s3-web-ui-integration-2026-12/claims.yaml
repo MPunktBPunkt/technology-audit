@@ -1,0 +1,93 @@
+schema_version: 1
+audit_id: A-2026-177
+claims:
+  - id: C-177-001
+    statement: >
+      On 2026-12-06, host/analyzer-web at esp-iq 0941caa drove the
+      firmware 0.4.0 product serial surface through its HTTP routes
+      on both lab boards. .88 is USB serial 54CE026242. .89 is USB
+      serial 54CE025095. Each board booted with the line ESP-Hub
+      v0.4.0. .88 completed TX STATUS, TX CONFIG 1 80 as ERR bad_rate,
+      TX CONFIG 1 40, TX LOAD of the host 1 MHz IQ10 tone n=2560 CRC
+      96d8d611, TX START before release as ERR radio_busy, TX RADIO
+      release, TX START, and TX STOP. While playing, status was
+      state=playing radio_owner=tx. After stop, state=stopped and
+      radio_owner=tx. .89 completed the same order with an IQ10 file
+      of 512 words, CRC 2b4d0da3. Success lines keep freq_abs=UNKNOWN
+      and power_dbm=UNKNOWN. The boot line also printed an IP and an
+      mDNS name. Image SHA and MAC were not in the product status and
+      were not filled in from an earlier audit.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-177-WEB]
+    transfer_limits: [http_chain_not_a_browser_click, command_surface_not_absolute_rf, one_session]
+  - id: C-177-002
+    statement: >
+      The web host keeps one serial session. A second TX STATUS on
+      .88 returned in 0.03 s and did not open the port again. Closing
+      the session and then capturing reopened it. Switching from .88
+      to .89 opened the other port. Switching back opened .88 again.
+      Each new open rebooted that board, and the following TX STATUS
+      was idle with radio_owner=hub. After close, each board returned
+      one CAP16 window of 16380 samples at 16 MS/s with RF label 2412.
+      The .88 window CRC was e8223dfd and the analyzer BB trust label
+      was TRUSTED. The .89 window id was b92a03b6-899f-428a-9a31-c3ad48896010,
+      CRC dbf30849, and the BB trust label was VISIBLE_NOT_TRUSTED.
+      Those trust labels are the existing host baseband judgment.
+      The absolute peak knowledge on both windows was unknown.
+      A quiet follow-up command stayed on the open session. No
+      deadlock between RX and TX was observed.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-177-WEB]
+    transfer_limits: [bb_trust_is_not_absolute_rf, latest_capture_only, one_session]
+  - id: C-177-003
+    statement: >
+      The same host rejected a missing device, a tone shorter than
+      256 samples, an amplitude count of 800, a non-IQ10 file, and a
+      word with a bit above the IQ10 field, all before opening a
+      port. On .88, TX START before a load returned ERR load, and
+      TX STOP before any playback returned STOPPED running=0
+      radio_owner=hub state=idle. TX CONFIG rate 80 returned ERR
+      bad_rate on .88. These are the product rejections. They are
+      not a measurement of rate 80.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-177-WEB]
+    transfer_limits: [rejection_is_not_a_rate_measurement, host_checks_before_open]
+  - id: C-177-004
+    statement: >
+      The product web view reports a measured absolute RF frequency,
+      a measured TX power in dBm, an EIRP, or a PHY classification.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-177-WEB]
+    transfer_limits: [labels_say_unknown, no_phy_control]
+  - id: C-177-005
+    statement: >
+      The Loopback page runs a two-board test, and a browser click
+      on the product page was part of this gate.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-177-WEB]
+    transfer_limits: [loopback_not_wired, browser_click_not_tested]

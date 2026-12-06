@@ -534,6 +534,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-tx-product-surface-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-177
+    directory: esp32-s3-web-ui-integration-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-web-ui-integration-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -629,6 +636,7 @@ evidence_ids:
   - EVID-174-89
   - EVID-175-TREE
   - EVID-176-OTA
+  - EVID-177-WEB
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1940,6 +1948,23 @@ unknowns:
     audit_id: A-2026-176
     environment: lab
   -
+    id: C-177-005
+    statement: "The Loopback page runs a two-board test, and a browser click on the product page was part of this gate."
+    status: UNKNOWN
+    source: audits/esp32-s3-web-ui-integration-2026-12/claims.yaml
+    supported_by:
+      - EVID-177-WEB
+    transfer_limits:
+      - loopback_not_wired
+      - browser_click_not_tested
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-177
+    environment: lab
+  -
     id: C-INV-008
     statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     status: UNKNOWN
@@ -2035,6 +2060,23 @@ rejected:
       firmware: esp-iq 0.4.0
       project: esp32-esp-iq
     audit_id: A-2026-176
+    environment: lab
+  -
+    id: C-177-004
+    statement: "The product web view reports a measured absolute RF frequency, a measured TX power in dBm, an EIRP, or a PHY classification."
+    status: REJECTED
+    source: audits/esp32-s3-web-ui-integration-2026-12/claims.yaml
+    supported_by:
+      - EVID-177-WEB
+    transfer_limits:
+      - labels_say_unknown
+      - no_phy_control
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-177
     environment: lab
   -
     id: C-INV-009
