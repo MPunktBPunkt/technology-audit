@@ -1,0 +1,72 @@
+schema_version: 1
+audit_id: A-2026-173
+claims:
+  - id: C-173-001
+    statement: >
+      At esp-iq dddd7aa the product capture path is prepare_rx, which calls
+      tune_rx path 0 and set_chanfreq. set_rf_freq_offset is reached from
+      PLLPROBE, PLLCAP, PLLHOLD, and PLLTRACE. Serial CAP16, IQ CAP, and
+      POST /api/iq/capture use path 0. This is a reading of that tree, not
+      a new RF measurement.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.8
+      project: esp32-esp-iq
+    supported_by: [EVID-173-TREE]
+    transfer_limits: [desk_read_not_a_new_measurement, does_not_authorize_flash]
+  - id: C-173-002
+    statement: >
+      At the same commit the device capture button forces 4096 samples and
+      rate code 0 and returns metadata only. RMS, FFT, peak, spectrum,
+      burst waterfall, constellation plots, and the POWER, PEAK, BAND, and
+      IQ evaluators live in host/analyzer. The code defaults are POWER
+      threshold 40, IQ threshold 60, and PEAK min_rms 15. They are not the
+      held-out POWER 70, PEAK 60, and IQ 180 scores in A-2026-172.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.8
+      project: esp32-esp-iq
+    supported_by: [EVID-173-TREE]
+    transfer_limits: [desk_read_not_a_new_measurement, thresholds_are_not_a_specification]
+  - id: C-173-003
+    statement: >
+      The firmware sources under esp-iq/src name neither lab MAC and neither
+      address 192.168.178.88 nor 192.168.178.89. The compile-time HUB_HOST
+      default is 192.168.178.113 for hub heartbeat. Board port rules live in
+      host/analyzer/tests, not in the capture path.
+    status: FACT
+    environment: desk
+    scope:
+      firmware: esp-iq 0.3.8
+      project: esp32-esp-iq
+    supported_by: [EVID-173-TREE]
+    transfer_limits: [desk_read_not_a_new_measurement]
+  - id: C-173-004
+    statement: >
+      No RX function established by A-2026-121, A-2026-125, A-2026-126, and
+      A-2026-127 is missing from esp-iq dddd7aa. esp-capability ae7d2cb does
+      not hold a second CAP16 product path to copy. The gap that keeps 0.3.8
+      from being a clean product image is the lab serial surface compiled
+      into the same firmware as CAP16.
+    status: INFERENCE
+    environment: desk
+    scope:
+      firmware: esp-iq 0.3.8
+      project: esp32-esp-iq
+    supported_by: [EVID-173-TREE]
+    transfer_limits: [does_not_authorize_flash, does_not_add_rf]
+  - id: C-173-005
+    statement: >
+      POWER 70, PEAK 60, and IQ 180 are a general detector specification.
+      They are the held-out scores on one loud QPSK half in A-2026-172, and
+      this desk review does not promote them.
+    status: REJECTED
+    environment: desk
+    scope:
+      project: esp32-esp-iq
+    supported_by: [EVID-173-TREE]
+    transfer_limits: [one_held_out_half, not_a_new_measurement]

@@ -95,6 +95,10 @@ current:
       statement: Issue-Tracker-Titel = Root-Cause Projekt X
       status: REJECTED
     -
+      id: C-173-005
+      statement: "POWER 70, PEAK 60, and IQ 180 are a general detector specification. They are the held-out scores on one loud QPSK half in A-2026-172, and this desk review does not promote them."
+      status: REJECTED
+    -
       id: C-139-004
       statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
       status: REJECTED
@@ -502,6 +506,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-trigger-qam-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-173
+    directory: esp32-s3-rx-product-gate-2026-12
+    status: evidence
+    environment: desk
+    path: audits/esp32-s3-rx-product-gate-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -592,6 +603,7 @@ evidence_ids:
   - EVID-170-RUN
   - EVID-171-RUN
   - EVID-172-RUN
+  - EVID-173-TREE
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1532,6 +1544,22 @@ inferences:
     audit_id: A-2026-156
     environment: desk
   -
+    id: C-173-004
+    statement: "No RX function established by A-2026-121, A-2026-125, A-2026-126, and A-2026-127 is missing from esp-iq dddd7aa. esp-capability ae7d2cb does not hold a second CAP16 product path to copy. The gap that keeps 0.3.8 from being a clean product image is the lab serial surface compiled into the same firmware as CAP16."
+    status: INFERENCE
+    source: audits/esp32-s3-rx-product-gate-2026-12/claims.yaml
+    supported_by:
+      - EVID-173-TREE
+    transfer_limits:
+      - does_not_authorize_flash
+      - does_not_add_rf
+    unknown_reason: null
+    scope:
+      firmware: esp-iq 0.3.8
+      project: esp32-esp-iq
+    audit_id: A-2026-173
+    environment: desk
+  -
     id: C-160-004
     statement: "The lobe appearing in both flood runs and in no idle run is consistent with energy tied to the coordinator request loop, offset several MHz from the programmed LO label. The captures do not identify O-QPSK, a preamble, a frame, or an absolute LO frequency. They do not show that every request is inside a snapshot."
     status: INFERENCE
@@ -1580,23 +1608,6 @@ inferences:
       device: esp32-s3
       firmware: esp-iq 0.3.4
     audit_id: A-2026-163
-    environment: lab
-  -
-    id: C-161-005
-    statement: "The lobe appearing only while the flood was running is consistent with energy tied to that period. Both temperature devices also updated during the session, so the three windows are not identified as coordinator frames. The peak is not one stable -7.3 MHz tone. The position inside the snapshot is not stable. Absolute LO frequency remains unknown."
-    status: INFERENCE
-    source: audits/esp32-s3-zigbee-peak-char-2026-12/claims.yaml
-    supported_by:
-      - EVID-161-RUN
-    transfer_limits:
-      - not_a_decoded_frame
-      - sensors_also_reported
-      - not_a_reliable_trigger
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-161
     environment: lab
 hypotheses:
   -
@@ -1886,6 +1897,21 @@ rejected:
     statement: Issue-Tracker-Titel = Root-Cause Projekt X
     status: REJECTED
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-173-005
+    statement: "POWER 70, PEAK 60, and IQ 180 are a general detector specification. They are the held-out scores on one loud QPSK half in A-2026-172, and this desk review does not promote them."
+    status: REJECTED
+    source: audits/esp32-s3-rx-product-gate-2026-12/claims.yaml
+    supported_by:
+      - EVID-173-TREE
+    transfer_limits:
+      - one_held_out_half
+      - not_a_new_measurement
+    unknown_reason: null
+    scope:
+      project: esp32-esp-iq
+    audit_id: A-2026-173
+    environment: desk
   -
     id: C-139-004
     statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
