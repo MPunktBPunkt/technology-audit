@@ -495,6 +495,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-802154-phy-debug-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-172
+    directory: esp32-s3-trigger-qam-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-trigger-qam-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -584,6 +591,7 @@ evidence_ids:
   - EVID-169-RUN
   - EVID-170-RUN
   - EVID-171-RUN
+  - EVID-172-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
