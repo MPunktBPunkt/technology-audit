@@ -541,6 +541,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-web-ui-integration-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-178
+    directory: esp32-s3-product-loopback-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-product-loopback-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
