@@ -8,6 +8,7 @@ current:
   status: partial
   evidence_maturity: R0
   strongest_evidence:
+    - EVID-171-RUN
     - EVID-170-RUN
     - EVID-140-LOOP
     - EVID-140-REPEAT
@@ -19,8 +20,27 @@ current:
     - EVID-141-RATE2
     - EVID-142-HOLD
     - EVID-142-HOLD2
-    - EVID-142-ID
   confirmed:
+    -
+      id: C-171-001
+      statement: "An independent reading of IEEE 802.15 document 15-05-0101-00-004b Table 21 produces the same 16 chip rows as the A-2026-170 generator, with c0 transmitted first. The Microchip/AT86RF231 ACK example, MHR bits 01000000 00000000 01010110 with leftmost bit first, has remainder bits 00100111 10011110, and the reflected CRC-16 used by both programs produces those bits. The PSDU is 02 00 6a e4 79. For sequence 0x7E the IQ10 SHA-256 matches the A-2026-170 file 9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871. The sample difference on the 14100 active samples is 0. A Q delay of half a chip differs from that waveform by 306 counts."
+      supported_by:
+        - EVID-171-RUN
+    -
+      id: C-171-002
+      statement: "Recomputing the six valid A-2026-170 CAP16 windows without the 200 kHz exclusion gives ON power fractions inside ±1.5 MHz of 0.937, 0.955, 0.942, and 0.932. The OFF window at label 2427 has 0.002. The fraction inside 20 kHz of each ON peak is 0.055 to 0.066. Baseline chip correlation beats swap, inversion, and reversal by 3.89, 1.35, 3.74, and 2.44 on those four ON windows. The OFF window has no winner above a ratio of 1."
+      supported_by:
+        - EVID-171-RUN
+    -
+      id: C-171-003
+      statement: "On 2026-12-06 .89 was app-flashed with the existing nco_iq_tx image, tuned to Wi-Fi channel 4, and restored to esp-iq 0.3.8, sketch 1294304. .88 stayed esp-iq 0.3.4. A 1 MHz tone peaked at +1.015 MHz with 0.556 of its power inside 20 kHz. An asymmetric probe band-limited to 2 MHz scored 3.82e6 for the true sequence, 9.67e5 for time reversal, and 8.28e5 for swap and for both inversions. The fresh ACK at label 2427 and both -2 MHz captures at label 2425 returned ERR incomplete. The unshifted ACK at label 2425 has its strongest bin at +5.120 MHz, 0.004 of its power inside ±1.5 MHz, and a ±400 kHz chip ratio of 1.02. WLAN stayed channel 11. The SLZB-06 was not placed in Inter-PAN. zigbee.0.info.connection was true afterwards."
+      supported_by:
+        - EVID-171-RUN
+    -
+      id: C-171-004
+      statement: "In the label-2425 ACK window, 0.676 of the power is in the 1 MHz band centered at +5 MHz, 0.142 at +4 MHz, and 0.164 at +6 MHz. The bands centered at 0 and at ±2 MHz each hold at most 0.003. A search across ±8 MHz in 50 kHz steps, made after the peak was known, reaches a baseline score of 71342 at +5.000 MHz against 40739 for the reversed chips."
+      supported_by:
+        - EVID-171-RUN
     -
       id: C-170-001
       statement: "On 2026-12-06 the host program built one 2450 MHz O-QPSK ACK. The PSDU is 02 00 7e plus FCS 0x2F41 stored little-endian, so the PPDU is 00000000a70502007e412f. That is 11 PHY bytes, 22 symbols, and 704 chips. At 40 MS/s and 20 samples per chip the Q-pulse tail makes 14100 samples, padded to 14336 IQ10 words. Both peaks are 400, inside the −512..511 rails. The IQ10 SHA-256 is 9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871. A second build of the same input matches those bytes. A 9-byte PSDU does not fit the 16128-word loader. Symbol 0 is transmitted as 11011001110000110101001000101110. The two FCS implementations agree, and flipping the low bit fails the check. No external FCS vector was executed."
@@ -41,33 +61,8 @@ current:
       statement: "The SLZB-06 NIB read channel 11 before and after the listen. AF.InterPanCtl Set of channel 15 and Clr both returned Status.SUCCESS. Three 200 ms holds then ran on Wi-Fi channel 4 at IQ peak 400: two valid ACKs and one with the FCS low bit flipped. The host frames recorded in that window are SYS and AF synchronous responses. No MAC data indication, FCS result, or PSDU was recorded. zigbee.0.info.connection was true after the coordinator was enabled again."
       supported_by:
         - EVID-170-RUN
-    -
-      id: C-140-001
-      statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability firmware 0.5.0 git bbc4849a7233, IDF v5.5.5, I2S0 full duplex Philips 16-bit stereo with dout and din both on GPIO4 and BCLK and WS not pinned returned a known pattern at 8 kHz, 16 kHz, and 48 kHz. Slot 0 is the frame counter as a little-endian uint16. Slot 1 cycles 0x0000, 0xFFFF, 0xAAAA, 0x5555. Two runs on the same boot each sent 1440 samples, received 1440, compared 1438 starting at byte 4, and counted 0 mismatches. on_recv fired 3 times per step, with overflow 0 and error 0. There was no external wire."
-      supported_by:
-        - EVID-140-LOOP
-        - EVID-140-REPEAT
-        - EVID-140-ID
-    -
-      id: C-140-002
-      statement: On those same six steps the received slot order matched the transmitted order. The evidence field swap is 0. A swapped-slot match would have been recorded as a failure and was not.
-      supported_by:
-        - EVID-140-LOOP
-        - EVID-140-REPEAT
-    -
-      id: C-141-001
-      statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.6.0 git b81156ea1fa8, IDF v5.5.5, I2S0 Philips 24-bit stereo with dout and din both on GPIO4 matched the known pattern at 48 kHz. Two runs each sent 1440 slot-samples, received 1440, compared 1438, and counted 0 mismatches. on_recv fired 3 times, with overflow 0, timeout 0, and error 0. The driver reported bclk_hz 2304000 and mclk multiple 384. There was no external wire."
-      supported_by:
-        - EVID-141-WIDTH
-        - EVID-141-WIDTH2
-        - EVID-141-ID
-    -
-      id: C-141-002
-      statement: "On the same two runs, 32-bit stereo at 48 kHz on that pad matched the same way: 1440 sent, 1440 received, 1438 compared, 0 mismatches, 3 on_recv events. The driver reported bclk_hz 3072000. Init succeeded with mclk multiple 256, so the 512 fallback was not used."
-      supported_by:
-        - EVID-141-WIDTH
-        - EVID-141-WIDTH2
   open_points:
+    - "[C-171-006] The SLZB-06 reported a decoded 802.15.4 frame with a correct FCS, and the absolute RF frequency of the channel-4 transmission was measured."
     - "[C-170-006] The SLZB-06 reported a decoded 802.15.4 frame with a correct FCS and PSDU 02007e412f, and the absolute RF frequency and radiated power of the IQ TX were measured."
     - "[C-140-003] An external two-pin I2S cable was not fitted, so a wired TX pin to a different RX pin was not measured. BCLK and WS were not brought out to header pins."
     - "[C-140-004] The highest rate this loopback ladder ran is 48 kHz. That is the top of the planned ladder. It is not a measured maximum of the I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a different test and is also not a silicon maximum. Neither rate is an IQ or CAP16 sample rate."
@@ -77,7 +72,6 @@ current:
     - "[C-167-010] The path has a measured absolute RF frequency, a measured RX LO, a measured TX power and EIRP, and a measured path loss and SNR."
     - "[C-165-004] The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
     - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
-    - "[C-169-006] The loud line and the +1.257 MHz line have an identified transmitter, a measured absolute RF frequency, and a measured Bluetooth correspondence."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -184,6 +178,7 @@ source_of_truth:
   - technologies/esp32-s3-silicon/SHEET.md
   - audits/esp32-ai-2026-foreign/README.md
   - audits/esp32-doom-2026-foreign/README.md
+  - audits/esp32-s3-802154-phy-debug-2026-12/README.md
   - audits/esp32-s3-802154-phy-tx-2026-12/README.md
   - audits/esp32-s3-hw-limits-2026/README.md
   - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
@@ -193,7 +188,6 @@ source_of_truth:
   - audits/esp32-s3-ota-iq-phy-2026-12/README.md
   - audits/esp32-s3-ota-nco-txrx-2026-12/README.md
   - audits/esp32-s3-phy-call-args-2026-12/README.md
-  - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -494,6 +488,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-802154-phy-tx-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-171
+    directory: esp32-s3-802154-phy-debug-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-802154-phy-debug-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -582,6 +583,7 @@ evidence_ids:
   - EVID-168-RUN
   - EVID-169-RUN
   - EVID-170-RUN
+  - EVID-171-RUN
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -628,6 +630,70 @@ facts:
     statement: "USBOTG-4289: alte Batches ohne OTG Download"
     status: FACT
     source: technologies/esp32-s3-silicon/SHEET.md
+  -
+    id: C-171-001
+    statement: "An independent reading of IEEE 802.15 document 15-05-0101-00-004b Table 21 produces the same 16 chip rows as the A-2026-170 generator, with c0 transmitted first. The Microchip/AT86RF231 ACK example, MHR bits 01000000 00000000 01010110 with leftmost bit first, has remainder bits 00100111 10011110, and the reflected CRC-16 used by both programs produces those bits. The PSDU is 02 00 6a e4 79. For sequence 0x7E the IQ10 SHA-256 matches the A-2026-170 file 9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871. The sample difference on the 14100 active samples is 0. A Q delay of half a chip differs from that waveform by 306 counts."
+    status: FACT
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - table_from_15_05_0101
+      - no_new_firmware
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: nco-iq-tx image 5d464da7fca68994
+    audit_id: A-2026-171
+    environment: lab
+  -
+    id: C-171-002
+    statement: "Recomputing the six valid A-2026-170 CAP16 windows without the 200 kHz exclusion gives ON power fractions inside ±1.5 MHz of 0.937, 0.955, 0.942, and 0.932. The OFF window at label 2427 has 0.002. The fraction inside 20 kHz of each ON peak is 0.055 to 0.066. Baseline chip correlation beats swap, inversion, and reversal by 3.89, 1.35, 3.74, and 2.44 on those four ON windows. The OFF window has no winner above a ratio of 1."
+    status: FACT
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - reanalysis_of_a170_files
+      - second_window_ratio_1_35
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-171
+    environment: lab
+  -
+    id: C-171-003
+    statement: "On 2026-12-06 .89 was app-flashed with the existing nco_iq_tx image, tuned to Wi-Fi channel 4, and restored to esp-iq 0.3.8, sketch 1294304. .88 stayed esp-iq 0.3.4. A 1 MHz tone peaked at +1.015 MHz with 0.556 of its power inside 20 kHz. An asymmetric probe band-limited to 2 MHz scored 3.82e6 for the true sequence, 9.67e5 for time reversal, and 8.28e5 for swap and for both inversions. The fresh ACK at label 2427 and both -2 MHz captures at label 2425 returned ERR incomplete. The unshifted ACK at label 2425 has its strongest bin at +5.120 MHz, 0.004 of its power inside ±1.5 MHz, and a ±400 kHz chip ratio of 1.02. WLAN stayed channel 11. The SLZB-06 was not placed in Inter-PAN. zigbee.0.info.connection was true afterwards."
+    status: FACT
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - three_incomplete_not_spectra
+      - slzb_not_started
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-171
+    environment: lab
+  -
+    id: C-171-004
+    statement: "In the label-2425 ACK window, 0.676 of the power is in the 1 MHz band centered at +5 MHz, 0.142 at +4 MHz, and 0.164 at +6 MHz. The bands centered at 0 and at ±2 MHz each hold at most 0.003. A search across ±8 MHz in 50 kHz steps, made after the peak was known, reaches a baseline score of 71342 at +5.000 MHz against 40739 for the reversed chips."
+    status: FACT
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - chip_search_was_after_the_peak
+      - not_a_precommitted_gate
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-171
+    environment: lab
   -
     id: C-170-001
     statement: "On 2026-12-06 the host program built one 2450 MHz O-QPSK ACK. The PSDU is 02 00 7e plus FCS 0x2F41 stored little-endian, so the PPDU is 00000000a70502007e412f. That is 11 PHY bytes, 22 symbols, and 704 chips. At 40 MS/s and 20 samples per chip the Q-pulse tail makes 14100 samples, padded to 14336 IQ10 words. Both peaks are 400, inside the −512..511 rails. The IQ10 SHA-256 is 9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871. A second build of the same input matches those bytes. A 9-byte PSDU does not fit the 16128-word loader. Symbol 0 is transmitted as 11011001110000110101001000101110. The two FCS implementations agree, and flipping the low bit fails the check. No external FCS vector was executed."
@@ -1190,72 +1256,23 @@ facts:
       firmware: esp-iq 0.3.4
     audit_id: A-2026-165
     environment: lab
-  -
-    id: C-153-001
-    statement: "In Arduino-ESP32 3.3.11 libphy.a for ESP32-S3, which is the IDF v5.5.5 archive, phy_rfpll.o function write_rfpll_sdm calls the pointer at g_phyFuns+0x190 five times. The argument tuples are (99, 1, 0, 7), (99, 1, 3, first byte of the pointer argument), (99, 1, 4, second byte), (99, 1, 5, third byte), and (99, 1, 0, 23). 99 is 0x63 and 23 is 0x17. set_rfpll_freq calls write_rfpll_sdm directly. set_rf_freq_offset's only call is set_rfpll_freq. One branch of set_channel_rfpll_freq calls set_rf_freq_offset; the other calls set_chan_freq_sw_start. The slot +0x190 has no relocation name."
-    status: FACT
-    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
-    supported_by:
-      - EVID-153-LIBPHY
-    transfer_limits:
-      - closed_blob
-      - slot_unnamed
-      - not_a_specification
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: Arduino-ESP32 3.3.11 libphy.a
-    audit_id: A-2026-153
-    environment: desk
-  -
-    id: C-153-002
-    statement: "In the same libphy.a, ram_write_pll_cap calls g_phyFuns+0x190 with (98, 1, 1, low 8 bits of its argument) and calls g_phyFuns+0x198 with block 98, host 1, and address 2. read_pll_cap reads block 98, host 1, address 5, then address 7, and combines them as a 16-bit value. wait_rfpll_cal_end polls block 98, host 1, address 7. rfpll_cap_init_cal calls read_pll_cap. No direct relocation from set_rfpll_freq or rfpll_cap_init_cal to ram_write_pll_cap was found. 98 is 0x62. The symbol name is ram_write_pll_cap. No capacitance was measured, and 0x62:01 is not thereby a VCO capacitor code."
-    status: FACT
-    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
-    supported_by:
-      - EVID-153-LIBPHY
-    transfer_limits:
-      - symbol_name_is_not_a_measurement
-      - caller_of_writer_not_located
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: Arduino-ESP32 3.3.11 libphy.a
-    audit_id: A-2026-153
-    environment: desk
-  -
-    id: C-153-003
-    statement: "In the same libphy.a, ram_disable_wifi_agc writes 0x6001c01c with bits 23:16 equal to 0x7f, sets bit 7 of 0x6001c034, and sets bit 0 of 0x6001c080. ram_enable_wifi_agc clears bit 0 of 0x6001c080, writes bits 23:16 of 0x6001c01c as 0x20, and sets bit 7 of 0x6001c034. Neither function contains a literal for block 0x62, 0x63, 0x65, or 0x67. phy_force_rx_gain only calls rom_rx_gain_force. The bits were not measured on a board."
-    status: FACT
-    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
-    supported_by:
-      - EVID-153-LIBPHY
-    transfer_limits:
-      - effect_not_measured
-      - not_an_agc_register_assignment
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: Arduino-ESP32 3.3.11 libphy.a
-    audit_id: A-2026-153
-    environment: desk
-  -
-    id: C-153-004
-    statement: "IDF v5.3.2 librftest.a for ESP32-S3 defines adctrig in mac_common.o. Its literals include 0x60033d5c, 0x600c101c, 0x60033d60, bit 31, bit 19, and bit 18. They do not include 0x60033d90. On the path that sees bit 18 set, 0x3fcd0000 is passed to phy_printf. The function contains no store of 0x3fcd0000. The Arduino-ESP32 3.3.11 archives do not define adctrig. This does not confirm 0x3fcd0000 as a programmed dump pointer."
-    status: FACT
-    source: audits/esp32-s3-phy-call-args-2026-12/claims.yaml
-    supported_by:
-      - EVID-153-ADCTRIG
-    transfer_limits:
-      - idf_5_3_2_not_the_linked_5_5_5_image
-      - printf_argument
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: IDF v5.3.2 librftest.a
-    audit_id: A-2026-153
-    environment: desk
 inferences:
+  -
+    id: C-171-005
+    statement: "The +5 MHz lobe is the channel-4 ACK seen through an RX label that did not move by the programmed 2 MHz, and the SLZB-06 would have rejected the unshifted waveform for that reason."
+    status: INFERENCE
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - label_is_not_a_measured_lo
+      - slzb_not_started
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.4
+    audit_id: A-2026-171
+    environment: lab
   -
     id: C-170-005
     statement: "The narrow line that appears when the TX is on is not a 2 Mchip/s O-QPSK lobe. A correlation ratio above 1.5 shows that the capture matches the true chip sequence better than the reversed sequence inside the ±500 kHz search. It does not show that the radiated spectrum is the computed waveform, and it does not name the signal as a received 802.15.4 frame."
@@ -1579,6 +1596,22 @@ hypotheses:
     status: HYPOTHESIS
     source: technologies/esp32-s3-silicon/SHEET.md
 unknowns:
+  -
+    id: C-171-006
+    statement: "The SLZB-06 reported a decoded 802.15.4 frame with a correct FCS, and the absolute RF frequency of the channel-4 transmission was measured."
+    status: UNKNOWN
+    source: audits/esp32-s3-802154-phy-debug-2026-12/claims.yaml
+    supported_by:
+      - EVID-171-RUN
+    transfer_limits:
+      - ack_may_not_surface_as_data_ind
+      - no_counter
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+      firmware: nco-iq-tx image 5d464da7fca68994
+    audit_id: A-2026-171
+    environment: lab
   -
     id: C-170-006
     statement: "The SLZB-06 reported a decoded 802.15.4 frame with a correct FCS and PSDU 02007e412f, and the absolute RF frequency and radiated power of the IQ TX were measured."
