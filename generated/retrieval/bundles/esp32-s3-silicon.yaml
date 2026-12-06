@@ -527,6 +527,13 @@ audits:
     environment: desk
     path: audits/esp32-s3-tx-product-gate-2026-12
     started: 2026-12-06
+  -
+    audit_id: A-2026-176
+    directory: esp32-s3-tx-product-surface-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-tx-product-surface-2026-12
+    started: 2026-12-06
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
@@ -621,6 +628,7 @@ evidence_ids:
   - EVID-174-88
   - EVID-174-89
   - EVID-175-TREE
+  - EVID-176-OTA
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -1914,6 +1922,24 @@ unknowns:
     audit_id: A-2026-175
     environment: desk
   -
+    id: C-176-005
+    statement: "The same playback works while the hub STA stays associated, and CAP16 works on the same chip while playback is running. Rate 80 and an IQ amplitude number are also a measured carrier rate and a measured power on this image."
+    status: UNKNOWN
+    source: audits/esp32-s3-tx-product-surface-2026-12/claims.yaml
+    supported_by:
+      - EVID-176-OTA
+    transfer_limits:
+      - released_radio_only
+      - other_board_capture_only
+      - rate_40_only
+    unknown_reason: scope_not_transferable
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-176
+    environment: lab
+  -
     id: C-INV-008
     statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
     status: UNKNOWN
@@ -1993,6 +2019,23 @@ rejected:
       project: esp32-esp-iq
     audit_id: A-2026-175
     environment: desk
+  -
+    id: C-176-004
+    statement: "Firmware 0.4.0 is an 802.15.4, BLE, WLAN, or Zigbee transmitter, and its status reports an absolute TX frequency, an absolute TX power, or an EIRP."
+    status: REJECTED
+    source: audits/esp32-s3-tx-product-surface-2026-12/claims.yaml
+    supported_by:
+      - EVID-176-OTA
+    transfer_limits:
+      - replies_say_unknown
+      - no_phy_name_in_the_contract
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-176
+    environment: lab
   -
     id: C-INV-009
     statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
