@@ -1,0 +1,77 @@
+schema_version: 1
+audit_id: A-2026-179
+claims:
+  - id: C-179-001
+    statement: >
+      On 2026-12-07 the product HTTP route POST /api/loopback/run at
+      esp-iq a139b8a returned the full shifted FFT of each passing
+      CAP16 capture. Firmware stayed 0.4.0 from 333e114 and was not
+      flashed. The FFT is iqviz.spectrum, 8192 points, Hann window,
+      16 MS/s, resolution 1953.125 Hz, from -8000000 Hz to 7998046.875 Hz.
+      The page fills that series on a baseband MHz axis and prints the
+      peak frequency and the FFT bin beside it. The peak is the
+      strongest bin with absolute frequency at least 200 kHz. A
+      browser was not opened. That click is NOT_TESTED.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-179-SPECTRUM]
+    transfer_limits: [browser_click_not_tested, one_direction_per_request, label_2412_is_not_absolute_rf]
+  - id: C-179-002
+    statement: >
+      .89 TX to .88 RX, capture 4fa54cb4-6231-4ac2-9a91-601a5882aa32
+      at 2026-12-07T06:08:49Z, 16380 samples, 16000000 Hz, payload CRC
+      b6fce15f. The strongest FFT bin with absolute frequency at least
+      200 kHz was 1000000 Hz, unshifted bin 512, shifted index 4608.
+      That bin is 0 dB on the normalized FFT. The plotted neighbors are
+      about -1.56 dB and -10.85 dB. The value is the frequency stored
+      at that bin. It is not dBm. USB serials are 54CE025095 and
+      54CE026242. TX was the existing IQ10 tone, 2560 words, amplitude
+      400 counts, 40 MS/s, channel label 1, tone CRC 96d8d611, NCO
+      clear forced.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-179-SPECTRUM]
+    transfer_limits: [baseband_bin_not_absolute_rf, normalized_db_not_dbm, bin_can_land_on_the_tone_frequency]
+  - id: C-179-003
+    statement: >
+      .88 TX to .89 RX at 2026-12-07T06:09:12Z returned no product
+      reply after TX START. That attempt has no capture and no
+      spectrum. The repeat at 2026-12-07T06:10:02Z, capture
+      c0daf147-79ba-498c-b9a6-aeb2f8e760c8, has 16380 samples,
+      16000000 Hz, payload CRC 04688c4a. The strongest FFT bin with
+      absolute frequency at least 200 kHz was 1003906.25 Hz, unshifted
+      bin 514, shifted index 4610, 0 dB, neighbors about -2.27 dB and
+      -10.33 dB. That is two bins above 1000000 Hz and is not the
+      transmitter tone constant. The same host function, reapplied to
+      the A-2026-178 bytes for .89 TX to .88 RX, still returns
+      998046.875 Hz at bin 511. A synthetic 2 MHz tone returns
+      2000000 Hz. An all-zero buffer is rejected and is not plotted.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-179-SPECTRUM]
+    transfer_limits: [first_attempt_had_no_capture, baseband_bin_not_absolute_rf, normalized_db_not_dbm, host_reprocess_is_not_a_new_capture]
+  - id: C-179-004
+    statement: >
+      This spectrum reports a measured absolute RF frequency, a
+      measured TX power in dBm, an EIRP, or a PHY classification.
+      The CAP16 label 2412 is the frequency scale.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-179-SPECTRUM]
+    transfer_limits: [labels_say_unknown, axis_is_baseband]
