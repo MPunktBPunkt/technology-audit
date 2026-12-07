@@ -1,0 +1,48 @@
+schema_version: 1
+audit_id: A-2026-181
+claims:
+  - id: C-181-001
+    statement: >
+      At esp-iq 660f6d49ec632a654c296ea87171210a3f7fae86 the spectrum
+      canvas draws numeric ticks for the normalized FFT in relative dB.
+      0 dB is the strongest bin. The scale is not dBm. Center 0 is
+      baseband. ACQUIRE sends the existing CAP16 command label 2412 MHz,
+      and the page shows that label as Wi-Fi channel 1. The device list
+      is the USB serial and does not open the port. READ opens the
+      selected port and compares the boot banner with ProjectConfig.h.
+      A browser was not clicked. That click is NOT_TESTED. Firmware
+      stayed 0.4.0.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-181-AXES]
+    transfer_limits: [browser_click_not_tested, relative_db_not_dbm, command_label_not_measured_rf]
+  - id: C-181-002
+    statement: >
+      On 2026-12-07, POST /api/device/check opened each USB serial once.
+      54CE026242 reported firmware 0.4.0 and matched the product tree.
+      54CE025095 reported firmware 0.4.0 and matched the product tree.
+      The expected version was read from ProjectConfig.h.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-181-AXES]
+    transfer_limits: [banner_version_not_image_sha, open_restarts_the_board]
+  - id: C-181-003
+    statement: >
+      The spectrum Y axis is calibrated in dBm. The 2412 MHz CAP16
+      label is a measured carrier. Center 0 MHz on the plot is 2412 MHz.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-181-AXES]
+    transfer_limits: [relative_db_not_dbm, command_label_not_measured_rf, center_is_baseband]
