@@ -569,6 +569,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-spectrum-axes-2026-12
     started: 2026-12-07
+  -
+    audit_id: A-2026-182
+    directory: esp32-s3-analysis-views-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-analysis-views-2026-12
+    started: 2026-12-07
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md
