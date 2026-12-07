@@ -1,0 +1,119 @@
+schema_version: 1
+audit_id: A-2026-184
+claims:
+  - id: C-184-001
+    statement: >
+      At esp-iq 48e033f8cedd20d305e66211dd1eeaf7a74d0fa6 the product page
+      offers Wi-Fi channel labels CH1 through CH13, the nominal labels
+      2412 MHz through 2472 MHz. The acquire request sends that label to
+      IQ CFG and then CAP16. Any other label is rejected and is not
+      clamped. BLE and Zigbee presets are absent because the product
+      serial path does not expose set_rf_freq_offset, and set_chanfreq
+      of an off-grid value is not a separate tune. VBW is a moving
+      average of the displayed relative-dB bins, with widths 1, 3, 7,
+      and 15. Off leaves the trace unchanged. The capture, I/Q,
+      constellation, sample count, and CRC are not inputs to VBW. The
+      peak marker is taken from the drawn curve. The I/Q filter remains
+      NOT_IMPLEMENTED. Firmware stayed 0.4.0 and was not flashed.
+      esp-capability stayed ae7d2cb. Absolute RF, TX carrier, TX power,
+      and EIRP stay UNKNOWN. PHY stays NOT_PROVEN.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-TUNE, EVID-184-BROWSER, EVID-184-TX]
+    transfer_limits: [channel_label_not_measured_rf, vbw_is_display_only, ble_zigbee_not_implemented, iq_filter_not_implemented]
+  - id: C-184-002
+    statement: >
+      On 2026-12-07 USB 54CE026242, firmware 0.4.0, accepted CH1 label
+      2412 on capture 4459babb-ae5a-4f88-888a-467e487c4f89, CRC d76e9f79,
+      and CH6 label 2437 on capture aec59446-3d31-4729-9492-2d5a405ad5a1,
+      CRC 82b91ebe, with axis_reset true. A request for 2402 MHz returned
+      HTTP 400 channel. The first CH11 attempt returned ERR incomplete
+      and pushed no trace. The repeat, capture
+      459e2aa5-2393-4728-810f-36967dcb29a6, CRC 6aef4073, used label 2462.
+      The next Average capture at label 2412,
+      20884e82-88d0-4a05-9767-99672e1a524e, CRC 99b17995, reported
+      axis_reset true and count 1. A later Normal capture at label 2462,
+      0797710b-eb03-48bf-9e0b-298c02cccb02, CRC 7e724d7a, also reported
+      axis_reset true after a CH1 capture. Passing captures are 16380
+      samples at 16 MS/s. Absolute RF stays UNKNOWN.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-TUNE]
+    transfer_limits: [one_rx_usb_serial, first_ch11_attempt_incomplete, channel_label_not_measured_rf]
+  - id: C-184-003
+    statement: >
+      On 2026-12-07 a headless Chromium session read firmware 0.4.0 on
+      USB 54CE026242. Selecting CH6 showed Wi-Fi CH6, 2437 MHz label,
+      Absolute RF UNKNOWN, posted /api/trace/clear, and posted no
+      acquire. The following ACQUIRE was capture
+      40164f34-e5ab-45dc-a7ce-9adccb25e605, CRC ed61da2c. VBW Off marked
+      -5968750 Hz, bin 5136, the capture peak. VBW Medium marked
+      1937500 Hz, bin 992, and posted no acquire. The capture id stayed.
+      Constellation and I/Q showed that capture and said the spectrum
+      trace does not change the view. No /api/session/close was posted.
+      At 390 by 844 the settings stayed under the plot.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-BROWSER]
+    transfer_limits: [vbw_changes_the_marker_not_the_capture, one_rx_usb_serial]
+  - id: C-184-004
+    statement: >
+      On 2026-12-07 USB 54CE025095, firmware 0.4.0, TX CONFIG 6 40
+      returned channel=6, rate_msps=40, and freq_abs=UNKNOWN. Channel 37
+      was rejected with HTTP 400. TX LOAD stored 2560 IQ10 words, CRC
+      96d8d611. TX START returned STARTED n=2560 channel=6 and
+      freq_abs=UNKNOWN. TX STOP returned stopped. A later idle TX STATUS
+      reported channel=0 and freq_abs=UNKNOWN. The page does not treat
+      channel 0 as a carrier. Single burst was not offered.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-TX]
+    transfer_limits: [tx_channel_is_a_label, idle_status_channel_zero, single_burst_not_implemented]
+  - id: C-184-005
+    statement: >
+      After the channel change both loopback directions passed on the
+      first attempt. 54CE025095 TX to 54CE026242 RX was capture
+      ca779191-eb33-468d-97ba-8bdb5176fb93, CRC b79f30ed, peak
+      1003906.25 Hz, bin 514, verdict PASS. 54CE026242 TX to 54CE025095
+      RX was capture e4bb8e59-0b45-43b2-b716-2da5717cd802, CRC 7d650603,
+      peak 998046.875 Hz, bin 511, verdict PASS. Both are 16380 samples
+      at 16 MS/s with an 8192-bin Hann FFT. Absolute RF, dBm, and EIRP
+      stay UNKNOWN. PHY stays NOT_PROVEN.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-LOOP]
+    transfer_limits: [peak_is_baseband_bin, absolute_rf_unknown]
+  - id: C-184-006
+    statement: >
+      The page tunes an arbitrary center frequency in MHz. BLE and
+      Zigbee presets set those RF frequencies. VBW is an I/Q filter or
+      an RF filter. The Wi-Fi channel label is the measured carrier.
+      TX START proves the carrier is 2412 MHz or 2437 MHz.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-184-TUNE, EVID-184-BROWSER, EVID-184-TX]
+    transfer_limits: [no_free_mhz_entry, ble_zigbee_not_implemented, vbw_is_display_only, channel_label_not_measured_rf]
