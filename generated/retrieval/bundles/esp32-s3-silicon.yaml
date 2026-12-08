@@ -590,6 +590,13 @@ audits:
     environment: lab
     path: audits/esp32-s3-channel-vbw-2026-12
     started: 2026-12-07
+  -
+    audit_id: A-2026-185
+    directory: esp32-s3-plltrace-abi-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-plltrace-abi-2026-12
+    started: 2026-12-08
 methods:
   - methods/hw-path-gate.md
   - methods/msc-host-read-semantics.md

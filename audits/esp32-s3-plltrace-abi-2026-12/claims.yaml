@@ -1,0 +1,116 @@
+schema_version: 1
+audit_id: A-2026-185
+claims:
+  - id: C-185-001
+    statement: >
+      At esp-iq 0d18db8506c56e5d225ef26d6958bf1ea935e52b the lab image
+      forwards rom_i2c_readReg_Mask as five arguments and
+      rom_i2c_writeReg_Mask as six, then logs msb, lsb, data, and the
+      original return. On USB 54CE025095 the PHY table pointers were
+      400357f8, 40035880, 4003589c, and 400358d8, with abi_match=1.
+      A mask write of 0x62:00 bit 6 with data 1 changed the full byte
+      from a8 to e8, and clearing the bit restored a8. The firmware
+      0.3.8 plltrace.json remains a four-argument log and is not
+      primary evidence. The product image of this commit does not
+      advertise PLLSTATE. Absolute RF stays UNKNOWN.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-ABI, EVID-185-OFFSET]
+    transfer_limits: [one_lab_usb_serial, old_plltrace_method_limited]
+  - id: C-185-002
+    statement: >
+      On 2026-12-08, set_chanfreq of an already associated radio logged
+      seven regi2c calls and no capacitor walk. 0x62:07 was read once
+      as 03, then bit 2 returned 0. There was no bit-1 poll and no
+      3 ms loop in that call. The 275 µs duration is this run, not a
+      silicon constant. set_rf_freq_offset(0, 2405, 0) polled bit 1
+      twice, 31 µs apart, and the second read returned 1. That call
+      lasted 968 µs. The old 100-poll timeout is not the RF behavior
+      of these two calls.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-ABI, EVID-185-OFFSET]
+    transfer_limits: [one_boot_family, no_absolute_lo]
+  - id: C-185-003
+    statement: >
+      One offset call wrote 0x62:01 as e0, df, de, dd, dc, db, e1
+      through e6, then e0. 0x62:12 read 04 after db and 08 after e6.
+      The final snap was word 302aaa and cap e0. read_pll_cap had
+      already returned e0 from 0x62:05 before those writes, while the
+      snapshot before the call still showed dc, and no hooked write
+      of 0x62:01 sits between them. The earlier walk that started at
+      220 is not this record. Boundaries 219 and 230 and the final
+      code 224 do recur. One walk is not a VCO curve.
+    status: OBSERVED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-OFFSET]
+    transfer_limits: [single_offset_call, old_start_at_220_not_this_run]
+  - id: C-185-004
+    statement: >
+      With the radio up, labels 2405 and 2410 left 0x62, 0x63, 0x65:00,
+      0x66, 0x67:04/05, block 0x6b, and MMIO 6000e0c4, 6000e150,
+      6000e170, and 6001c130 equal to label 2412, including word 306666
+      and cap dc. CAP16 RMS was about 72 to 97 against about 9 to 12
+      for 2412, at 16380 samples, with no softap. The I/Q variance
+      ratio was not stably near 23, and the loud energy was broad near
+      520 to 540 kHz rather than a one-bin tone at 445 kHz. The
+      difference is not in the snapped set. The working idea that it
+      sits elsewhere in the PHY or RF state is a hypothesis.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-CHAN]
+    transfer_limits: [no_external_cw, delta_outside_snapped_set_unknown, hypothesis_only]
+  - id: C-185-005
+    statement: >
+      On labels whose word changed, 0x6000e0c4, 0x6000e150, and
+      0x6000e170 changed with f_label minus 2400. Label 2400 instead
+      produced delta 2 and word 301111. The new cap byte was already
+      the first hooked read of 0x62:05. No hooked write to 0x62 or
+      0x63 occurred during those set_chanfreq calls. 0x65:00 stayed
+      63, so bit 4 stayed 0, on every radio-up snapshot, and 0x66 did
+      not change. Nothing was written to 0x65. That is not evidence
+      for a 5/6 divider. These captures, without a softap or an
+      external carrier, do not show a narrow bin at -5 MHz or
+      -7.922 MHz, so they do not add support for a 40 MHz or 480 MHz
+      spur. They also do not rewrite earlier captures that used a
+      different stimulus.
+    status: OBSERVED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-CHAN, EVID-185-OFFSET]
+    transfer_limits: [mmio_encoding_not_a_divider, no_causal_spur, bit4_not_toggled]
+  - id: C-185-006
+    statement: >
+      Absolute LO frequency, mixer injection side, a 5/6 divider, the
+      hertz width of one capacitor code, and the unread state that
+      separates 2405 and 2410 from 2412 stay UNKNOWN. Commands that
+      began with 0x66:08 equal to c2 and zero 0x62, 0x63, and 0x65
+      reads are a down radio, not a channel result. Absolute RF, dBm,
+      and EIRP stay UNKNOWN. PHY stays NOT_PROVEN.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    supported_by: [EVID-185-CHAN, EVID-185-DOWN, EVID-185-OFFSET]
+    transfer_limits: [no_absolute_lo, no_divider_claim, no_injection_model]
