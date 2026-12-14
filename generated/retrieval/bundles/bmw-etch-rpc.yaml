@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-06
+# generated: 2026-12-14
 
 topic: bmw-etch-rpc
-generated: 2026-12-06
+generated: 2026-12-14
 current:
   family: bmw-etch-rpc
   status: partial
@@ -11,9 +11,15 @@ current:
     - EVID-B3-AM-FIVE-APPS
     - EVID-B3-AV-CONTROL-PATH
     - EVID-B3-AV-PLAY-315A6
+    - EVID-AA-FRAMEUPDATER
+    - EVID-KIT-RHMI-IMAGE
+    - EVID-BTAN-FORENSIC-1117
+    - EVID-F20-14-AA-NO-MIRROR
+    - EVID-AA-MAP-FLAVOR
+    - EVID-F20-14-AA-SAS-150421
+    - EVID-IL-FIELD-REPORT
     - EVID-B3-SAS-CRYPTO-18-18
     - EVID-B3-SAS-LEAF-TOUCHCOMMAND
-    - EVID-B3-SAS-MULTICHANNEL
   confirmed:
     -
       id: C-AM-001
@@ -27,32 +33,49 @@ current:
         - EVID-B3-AV-CONTROL-PATH
         - EVID-B3-AV-PLAY-315A6
     -
+      id: C-RHMI-IMG-001
+      statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
+      supported_by:
+        - EVID-AA-FRAMEUPDATER
+        - EVID-KIT-RHMI-IMAGE
+    -
+      id: C-RHMI-IMG-002
+      statement: F20 field capture 2026-11 showed screen-mirror add-on app id io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts (~324x666) during YouTube playback after rhmi_onActionEvent.
+      supported_by:
+        - EVID-BTAN-FORENSIC-1117
+    -
+      id: C-RHMI-IMG-003
+      statement: AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no screen-mirror-journal.jsonl and no screen_mirror journal events.
+      supported_by:
+        - EVID-F20-14-AA-NO-MIRROR
+    -
+      id: C-RHMI-IMG-004
+      statement: "LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox product flavors, not nomapNonalyticsFullDebug."
+      supported_by:
+        - EVID-AA-MAP-FLAVOR
+    -
+      id: C-RHMI-IMG-005
+      statement: "rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type, not JPEG screen mirroring."
+      supported_by:
+        - EVID-F20-14-AA-SAS-150421
+        - EVID-IL-FIELD-REPORT
+    -
       id: C-SAS-001
       statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
       supported_by:
         - EVID-B3-SAS-CRYPTO-18-18
         - EVID-B3-SAS-LEAF-TOUCHCOMMAND
-    -
-      id: C-SAS-002
-      statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
-      supported_by:
-        - EVID-B3-SAS-CRYPTO-18-18
-    -
-      id: C-SAS-003
-      statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
-      supported_by:
-        - EVID-B3-SAS-MULTICHANNEL
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
+    - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+    - "[C-SAS-008-B] lab.idrive.console kit_merge_external_app_p7b (smartthings deploy) yields F20 16-byte challenge on vehicle."
     - "[NOT_PROVEN] CDS = Track-Metadaten-Bus"
     - "Welche `BMWRemoting`-Methoden sind auf NBT Evo vs ID6 tatsächlich exponiert? (B3 deckt SAS/AM/RHMI/CDS/AV auf F20)"
     - "map_* in Feld jemals genutzt?"
     - "Payload-Felder `ver_getVersion` / `info_getSystemInfo`"
     - weight/category Semantik für eigene AM-Registrierung
-    - PNG 48×48 Icon-Format-Kontrakt
-    - Audio-Transport-Identifikation (P0 Dual-Plane)
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -152,7 +175,7 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-11-21
+  last_relevant_change: 2026-12-14
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
@@ -163,11 +186,11 @@ source_of_truth:
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
+  - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
-  - audits/idriveconnectkit-securityaccess-2026-11-19/README.md
-  - audits/nbt-evo-oss-runtime-hmi-bt-2026-11-19/README.md
+  - audits/f20-sas-wire-dec-2026-idrivelab-gap/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -271,9 +294,32 @@ audits:
     environment: mixed
     path: audits/bmw-sas-auth-field-crypto-2026-11-21
     started: 2026-11-21
+  -
+    audit_id: A-2026-186
+    directory: f20-sas-wire-dec-2026-idrivelab-gap
+    status: closed
+    environment: mixed
+    path: audits/f20-sas-wire-dec-2026-idrivelab-gap
+    started: 2026-12-14
+  -
+    audit_id: A-2026-187
+    directory: mybmw-tunnel-sas-transport-2026-12
+    status: closed
+    environment: mixed
+    path: audits/mybmw-tunnel-sas-transport-2026-12
+    started: 2026-12-14
+  -
+    audit_id: A-2026-188
+    directory: bmw-rhmi-imagedata-wire-2026-12
+    status: closed
+    environment: mixed
+    path: audits/bmw-rhmi-imagedata-wire-2026-12
+    started: 2026-12-14
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
+  - EVID-AA-FRAMEUPDATER
+  - EVID-AA-MAP-FLAVOR
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
   - EVID-B3-AM-FIVE-APPS
@@ -291,6 +337,15 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
+  - EVID-BTAN-FORENSIC-1117
+  - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-14-DESK-SMARTTHINGS
+  - EVID-F20-14-IL-150721
+  - EVID-F20-14-IL-151452
+  - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-FIELD-REPORT
+  - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
@@ -334,6 +389,77 @@ facts:
       protocol: AV
       project: esp32-bt-analyzer
     audit_id: A-2026-110
+    environment: field
+  -
+    id: C-RHMI-IMG-001
+    statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-AA-FRAMEUPDATER
+      - EVID-KIT-RHMI-IMAGE
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      project: AAIdrive
+    audit_id: A-2026-188
+    environment: desk
+  -
+    id: C-RHMI-IMG-002
+    statement: F20 field capture 2026-11 showed screen-mirror add-on app id io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts (~324x666) during YouTube playback after rhmi_onActionEvent.
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-BTAN-FORENSIC-1117
+    transfer_limits:
+      - nov_2026_log_not_dec_inbox
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-003
+    statement: AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no screen-mirror-journal.jsonl and no screen_mirror journal events.
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-NO-MIRROR
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-004
+    statement: "LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox product flavors, not nomapNonalyticsFullDebug."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-AA-MAP-FLAVOR
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+    audit_id: A-2026-188
+    environment: desk
+  -
+    id: C-RHMI-IMG-005
+    statement: "rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type, not JPEG screen mirroring."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+      - EVID-IL-FIELD-REPORT
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-188
     environment: field
   -
     id: C-SAS-001
@@ -388,6 +514,155 @@ facts:
       protocol: SAS
     audit_id: A-2026-115
     environment: field
+  -
+    id: C-SAS-008-A
+    statement: "On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes and received a valid 16-byte challenge followed by sas_login with 512-byte response."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits:
+      - single_drive_single_phone_oneplus12
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo BMW 38304
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-009
+    statement: The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP asset class); merged wire was 6774 bytes before sas_certificate.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits:
+      - byte_counts_journal_only_no_p7b_in_repo
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: SAS
+      project: AAIdrive
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-010
+    statement: iDriveLab session 20261214-150721 on the same vehicle day did not send sas_certificate; SAS_AUTH failed with missing_sas_app_p7b over direct RFCOMM.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-150721
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: rfcomm_bcl
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-011
+    statement: iDriveLab session 20261214-151452 opened myBMW tunnel 4007 and issued rhmi_getCapabilities without prior sas_login; HU returned param handle is invalid.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - does_not_prove_wire_rejection
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: RHMI
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-007-ST
+    statement: Smartthings APP SPKI matches the APP leaf SPKI in AAIdrive field wire inventory for Dec 2026 (desk tools + inbox metadata).
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-DESK-SMARTTHINGS
+    transfer_limits:
+      - spki_prefix_not_full_chain_audit
+    unknown_reason: null
+    scope:
+      protocol: SAS
+      project: idrivelab
+    audit_id: A-2026-186
+    environment: desk
+  -
+    id: C-TUN-SAS-001
+    statement: "On 2026-12-14 F20 drive, AAIdrive labdbg performed sas_certificate and sas_login exclusively over TCP localhost port 4007 (myBMW proxy), not over a separate phone-initiated RFCOMM SAS socket."
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-002
+    statement: iDriveLab direct RFCOMM to the HU can complete BCL through Etch port OPEN 4004 while emitting zero sas_certificate frames if SAS material/preconditions fail.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-150721
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: rfcomm_bcl
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-003
+    statement: rhmi_getCapabilities immediately after TCP tunnel open without sas_login may return param handle is invalid; that does not disprove tunnel reachability.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - single_session_partial
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-004
+    statement: "For F20 vehicle-bmw profile, iDriveLab intentionally rejects SAS over non-TCP_ETCH when external kit APP p7b is required (operator-facing guard)."
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-CODE-TUNNEL-GUARD
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: idrivelab
+    audit_id: A-2026-187
+    environment: desk
+  -
+    id: C-TUN-SAS-005
+    statement: myBMW exposes at least one open port in 4004-4008 when proxying a connected vehicle.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - port_4007_observed_not_full_scan_logged
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-187
+    environment: field
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
@@ -431,6 +706,18 @@ unknowns:
     audit_id: A-2026-110
     environment: field
   -
+    id: C-RHMI-IMG-006
+    statement: F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl.
+    status: OPEN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: maps_api_key_and_field_run_pending
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
     id: C-SAS-004
     statement: Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN.
     status: OPEN
@@ -444,6 +731,18 @@ unknowns:
       hu: NBT Evo
       protocol: SAS
     audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-008-B
+    statement: lab.idrive.console kit_merge_external_app_p7b (smartthings deploy) yields F20 16-byte challenge on vehicle.
+    status: OPEN
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: not_executed_on_field_day
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-186
     environment: field
 rejected:
   -

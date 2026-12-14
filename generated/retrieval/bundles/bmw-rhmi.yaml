@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-rhmi
-# generated: 2026-12-06
+# generated: 2026-12-14
 
 topic: bmw-rhmi
-generated: 2026-12-06
+generated: 2026-12-14
 current:
   family: bmw-rhmi
   status: partial
@@ -11,9 +11,15 @@ current:
     - EVID-B3-AM-FIVE-APPS
     - EVID-B3-AV-CONTROL-PATH
     - EVID-B3-AV-PLAY-315A6
+    - EVID-AA-FRAMEUPDATER
+    - EVID-KIT-RHMI-IMAGE
+    - EVID-BTAN-FORENSIC-1117
+    - EVID-F20-14-AA-NO-MIRROR
+    - EVID-AA-MAP-FLAVOR
+    - EVID-F20-14-AA-SAS-150421
+    - EVID-IL-FIELD-REPORT
     - EVID-B3-RHMI-H23-MAP
     - EVID-B3-RHMI-NP-SPINE
-    - EVID-B3-RHMI-DESC-E9E31C31
   confirmed:
     -
       id: C-AM-001
@@ -27,23 +33,41 @@ current:
         - EVID-B3-AV-CONTROL-PATH
         - EVID-B3-AV-PLAY-315A6
     -
+      id: C-RHMI-IMG-001
+      statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
+      supported_by:
+        - EVID-AA-FRAMEUPDATER
+        - EVID-KIT-RHMI-IMAGE
+    -
+      id: C-RHMI-IMG-002
+      statement: F20 field capture 2026-11 showed screen-mirror add-on app id io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts (~324x666) during YouTube playback after rhmi_onActionEvent.
+      supported_by:
+        - EVID-BTAN-FORENSIC-1117
+    -
+      id: C-RHMI-IMG-003
+      statement: AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no screen-mirror-journal.jsonl and no screen_mirror journal events.
+      supported_by:
+        - EVID-F20-14-AA-NO-MIRROR
+    -
+      id: C-RHMI-IMG-004
+      statement: "LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox product flavors, not nomapNonalyticsFullDebug."
+      supported_by:
+        - EVID-AA-MAP-FLAVOR
+    -
+      id: C-RHMI-IMG-005
+      statement: "rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type, not JPEG screen mirroring."
+      supported_by:
+        - EVID-F20-14-AA-SAS-150421
+        - EVID-IL-FIELD-REPORT
+    -
       id: C-RHMI-001
       statement: RHMI Handle 23 maps to me.hufman.androidautoidrive.music on F20 B3.
       supported_by:
         - EVID-B3-RHMI-H23-MAP
-    -
-      id: C-RHMI-002
-      statement: "Music NP spine uses models 444/655 Spotify, 445 artist, 446/447 title, actions 336/248, events 660/661."
-      supported_by:
-        - EVID-B3-RHMI-NP-SPINE
-    -
-      id: C-RHMI-004
-      statement: Music DESCRIPTION MD5 e9e31c31110680e13b7a112a7d77eb55 size 92085 B (extract CLOSED).
-      supported_by:
-        - EVID-B3-RHMI-DESC-E9E31C31
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
+    - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
     - "[UNKNOWN] Alle Generationen gleiche Widgets"
     - "F20: exakte SHA-256-Digest-Liste der akzeptierten Resources (Whitelist-Korrelation)."
     - Eigener RHMI-Client PoC mit Field-IDs 444/445/446·447/660/661/336/248.
@@ -51,7 +75,6 @@ current:
     - "Richtext-List-Model: HU-seitig bestätigt?"
     - "Home/Launcher Entry Object-ID (**NOT OBSERVED** in B3)."
     - weight/category Semantik für eigene AM-Registrierung
-    - PNG 48×48 Icon-Format-Kontrakt
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -144,9 +167,14 @@ current:
       directory: nbt-evo-bt-control-plane-closure-2026-11-21
       status: closed
       environment: mixed
+    -
+      audit_id: A-2026-188
+      directory: bmw-rhmi-imagedata-wire-2026-12
+      status: closed
+      environment: mixed
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-11-21
+  last_relevant_change: 2026-12-14
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-rhmi/SHEET.md
@@ -156,6 +184,7 @@ source_of_truth:
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
+  - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-music-handle23-field-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
@@ -250,9 +279,18 @@ audits:
     environment: mixed
     path: audits/nbt-evo-bt-control-plane-closure-2026-11-21
     started: ""
+  -
+    audit_id: A-2026-188
+    directory: bmw-rhmi-imagedata-wire-2026-12
+    status: closed
+    environment: mixed
+    path: audits/bmw-rhmi-imagedata-wire-2026-12
+    started: 2026-12-14
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
+  - EVID-AA-FRAMEUPDATER
+  - EVID-AA-MAP-FLAVOR
   - EVID-B3-AM-FIVE-APPS
   - EVID-B3-AM-SPOTIFY-REJECTED
   - EVID-B3-AUDIO-BOUNDARY-OPEN
@@ -264,6 +302,11 @@ evidence_ids:
   - EVID-B3-RHMI-DESC-E9E31C31
   - EVID-B3-RHMI-H23-MAP
   - EVID-B3-RHMI-NP-SPINE
+  - EVID-BTAN-FORENSIC-1117
+  - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-IL-FIELD-REPORT
+  - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
@@ -302,6 +345,77 @@ facts:
       protocol: AV
       project: esp32-bt-analyzer
     audit_id: A-2026-110
+    environment: field
+  -
+    id: C-RHMI-IMG-001
+    statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-AA-FRAMEUPDATER
+      - EVID-KIT-RHMI-IMAGE
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      project: AAIdrive
+    audit_id: A-2026-188
+    environment: desk
+  -
+    id: C-RHMI-IMG-002
+    statement: F20 field capture 2026-11 showed screen-mirror add-on app id io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts (~324x666) during YouTube playback after rhmi_onActionEvent.
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-BTAN-FORENSIC-1117
+    transfer_limits:
+      - nov_2026_log_not_dec_inbox
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-003
+    statement: AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no screen-mirror-journal.jsonl and no screen_mirror journal events.
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-NO-MIRROR
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-004
+    statement: "LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox product flavors, not nomapNonalyticsFullDebug."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-AA-MAP-FLAVOR
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+    audit_id: A-2026-188
+    environment: desk
+  -
+    id: C-RHMI-IMG-005
+    statement: "rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type, not JPEG screen mirroring."
+    status: FACT
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+      - EVID-IL-FIELD-REPORT
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-188
     environment: field
   -
     id: C-RHMI-001
@@ -392,6 +506,18 @@ unknowns:
       vehicle: BMW F20
       hu: NBT Evo
     audit_id: A-2026-110
+    environment: field
+  -
+    id: C-RHMI-IMG-006
+    statement: F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl.
+    status: OPEN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: maps_api_key_and_field_run_pending
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
     environment: field
 rejected:
   -

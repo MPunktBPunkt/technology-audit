@@ -1,0 +1,76 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-rhmi-imagedata-wire-2026-12
+
+claims:
+  - id: C-RHMI-IMG-001
+    statement: >
+      AAIdrive delivers live map frames to the HU by setting RaImageModel values
+      as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the
+      Etch connection.
+    status: STRONG
+    environment: desk
+    scope:
+      protocol: RHMI
+      project: AAIdrive
+    supported_by: [EVID-AA-FRAMEUPDATER, EVID-KIT-RHMI-IMAGE]
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-002
+    statement: >
+      F20 field capture 2026-11 showed screen-mirror add-on app id
+      io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts
+      (~324x666) during YouTube playback after rhmi_onActionEvent.
+    status: STRONG
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    supported_by: [EVID-BTAN-FORENSIC-1117]
+    transfer_limits: [nov_2026_log_not_dec_inbox]
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-003
+    statement: >
+      AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no
+      screen-mirror-journal.jsonl and no screen_mirror journal events.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: me.hufman.androidautoidrive.labdbg
+      build: nomapNonalyticsFullDebug
+    supported_by: [EVID-F20-14-AA-NO-MIRROR]
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-004
+    statement: >
+      LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox
+      product flavors, not nomapNonalyticsFullDebug.
+    status: STRONG
+    environment: desk
+    scope:
+      project: AAIdrive
+    supported_by: [EVID-AA-MAP-FLAVOR]
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-005
+    statement: >
+      rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type,
+      not JPEG screen mirroring.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    supported_by: [EVID-F20-14-AA-SAS-150421, EVID-IL-FIELD-REPORT]
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-006
+    statement: >
+      F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl.
+    status: OPEN
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by: []
+    unknown_reason: maps_api_key_and_field_run_pending

@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp32-s3-silicon
-# generated: 2026-12-06
+# generated: 2026-12-14
 
 topic: esp32-s3-silicon
-generated: 2026-12-06
+generated: 2026-12-14
 current:
   family: esp32-s3-silicon
   status: partial
@@ -10,16 +10,16 @@ current:
   strongest_evidence:
     - EVID-171-RUN
     - EVID-170-RUN
+    - EVID-182-VIEWS
+    - EVID-182-LOOP
+    - EVID-184-TUNE
+    - EVID-184-BROWSER
+    - EVID-184-TX
+    - EVID-184-LOOP
     - EVID-140-LOOP
     - EVID-140-REPEAT
     - EVID-140-ID
     - EVID-141-WIDTH
-    - EVID-141-WIDTH2
-    - EVID-141-ID
-    - EVID-141-RATE
-    - EVID-141-RATE2
-    - EVID-142-HOLD
-    - EVID-142-HOLD2
   confirmed:
     -
       id: C-171-001
@@ -71,7 +71,7 @@ current:
     - "[C-166-008] The bursts have a measured absolute RF frequency, a measured TX power and EIRP, and form a standards WLAN, Zigbee, BLE, or complete SDR link."
     - "[C-167-010] The path has a measured absolute RF frequency, a measured RX LO, a measured TX power and EIRP, and a measured path loss and SNR."
     - "[C-165-004] The tone has a measured absolute RF frequency and a measured absolute power, and a second PHY tone at the channel-1 label was separated from the IQ tone."
-    - "[C-143-004] The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
+    - "[C-185-006] Absolute LO frequency, mixer injection side, a 5/6 divider, the hertz width of one capacitor code, and the unread state that separates 2405 and 2410 from 2412 stay UNKNOWN. Commands that began with 0x66:08 equal to c2 and zero 0x62, 0x63, and 0x65 reads are a down radio, not a channel result. Absolute RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN."
   next_evidence: "P0: audible-Tap → GATE-01 / Read↔Play-Intent"
   rejected_highlights:
     -
@@ -95,16 +95,16 @@ current:
       statement: Issue-Tracker-Titel = Root-Cause Projekt X
       status: REJECTED
     -
-      id: C-173-005
-      statement: "POWER 70, PEAK 60, and IQ 180 are a general detector specification. They are the held-out scores on one loud QPSK half in A-2026-172, and this desk review does not promote them."
+      id: C-182-004
+      statement: "The constellation view identifies a modulation. The result summary shows a measured EVM, MER, or dBm figure. The 2412 MHz CAP16 label is the measured carrier. Changing the analysis view starts a new CAP16 capture."
       status: REJECTED
     -
-      id: C-139-004
-      statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
+      id: C-184-006
+      statement: The page tunes an arbitrary center frequency in MHz. BLE and Zigbee presets set those RF frequencies. VBW is an I/Q filter or an RF filter. The Wi-Fi channel label is the measured carrier. TX START proves the carrier is 2412 MHz or 2437 MHz.
       status: REJECTED
     -
-      id: C-175-004
-      statement: "16-QAM, RRC, a buffer-frequency step, an IQ amplitude number, absolute hertz, absolute power, EIRP, and an 802.15.4, BLE, WLAN, or Zigbee transmitter are eligible features of that first contract."
+      id: C-180-005
+      statement: "This page measures absolute RF, TX power in dBm, EIRP, or a PHY. Center and span retune the radio. The CAP16 label 2412 is the frequency scale."
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -176,7 +176,7 @@ current:
     - methods/usb-bot-command-observation.md
     - methods/usb-otg-loop-baseline.md
     - methods/usb-wifi-coex-discrimination.md
-  last_relevant_change: 2026-12-06
+  last_relevant_change: 2026-12-08
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/esp32-s3-silicon/SHEET.md
@@ -184,14 +184,14 @@ source_of_truth:
   - audits/esp32-doom-2026-foreign/README.md
   - audits/esp32-s3-802154-phy-debug-2026-12/README.md
   - audits/esp32-s3-802154-phy-tx-2026-12/README.md
+  - audits/esp32-s3-analysis-views-2026-12/README.md
+  - audits/esp32-s3-channel-vbw-2026-12/README.md
   - audits/esp32-s3-hw-limits-2026/README.md
   - audits/esp32-s3-i2s-pad-loopback-2026-12/README.md
   - audits/esp32-s3-i2s-pad-width-rate-2026-12/README.md
+  - audits/esp32-s3-instrument-ui-2026-12/README.md
   - audits/esp32-s3-memory-dma-synthetic-iq-2026-12/README.md
   - audits/esp32-s3-ota-iq-mod-2026-12/README.md
-  - audits/esp32-s3-ota-iq-phy-2026-12/README.md
-  - audits/esp32-s3-ota-nco-txrx-2026-12/README.md
-  - audits/esp32-s3-phy-call-args-2026-12/README.md
 primary:
   - esp32-s3-silicon
 maturity:
@@ -693,6 +693,23 @@ evidence_ids:
   - EVID-175-TREE
   - EVID-176-OTA
   - EVID-177-WEB
+  - EVID-178-LOOP
+  - EVID-179-SPECTRUM
+  - EVID-180-UI
+  - EVID-181-AXES
+  - EVID-182-LOOP
+  - EVID-182-VIEWS
+  - EVID-183-BROWSER
+  - EVID-183-LOOP
+  - EVID-183-TRACE
+  - EVID-184-BROWSER
+  - EVID-184-LOOP
+  - EVID-184-TUNE
+  - EVID-184-TX
+  - EVID-185-ABI
+  - EVID-185-CHAN
+  - EVID-185-DOWN
+  - EVID-185-OFFSET
   - EVID-DOOM-2026-10-25-001
   - EVID-DOOM-2026-10-25-002
   - EVID-DOOM-2026-10-25-003
@@ -871,6 +888,152 @@ facts:
     audit_id: A-2026-170
     environment: lab
   -
+    id: C-182-001
+    statement: "At esp-iq 4a0b93f85d6372886bb22fc58c12ce64e09f87b9 one product ACQUIRE builds one AnalysisResult from that CAP16. Spectrum, constellation, and the I/Q view read those samples. I Spectrum and Q Spectrum are FFTs of one component with the other held at 0. Symbols are NOT_IMPLEMENTED and have no rows. The result summary stores a null value for EVM, MER, phase error, magnitude error, carrier frequency error, I/Q offset, I/Q imbalance, gain imbalance, quadrature error, and power. View center is the baseband window. The CAP16 label 2412 MHz is the mix-down command. Absolute RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN. Firmware stayed 0.4.0 and was not flashed. esp-capability stayed ae7d2cb."
+    status: FACT
+    source: audits/esp32-s3-analysis-views-2026-12/claims.yaml
+    supported_by:
+      - EVID-182-VIEWS
+    transfer_limits:
+      - symbols_not_implemented
+      - vsa_values_null
+      - command_label_not_measured_rf
+      - relative_db_not_dbm
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-182
+    environment: lab
+  -
+    id: C-182-002
+    statement: "On 2026-12-07 a headless Chromium session at 1280 by 900 and at 390 by 844 opened the product page. READ on USB 54CE026242 reported firmware 0.4.0. The first ACQUIRE was capture 004862ca-353b-43ff-bcf3-7998b6734285. Switching Spectrum, Constellation, I/Q, I Spectrum, Q Spectrum, and the result summary kept that capture and did not POST another acquire. The second ACQUIRE was capture e30633d4-bce1-48b8-8e29-21ab19603ae6, 16380 samples at 16 MS/s, CRC d78fb3d2, FFT 8192 Hann, resolution 1953.125 Hz, peak -7921875 Hz, bin 4136. Constellation and I/Q then showed that capture. The constellation samples are the I/Q samples. No modulation was named. At 390 px the settings stayed under the plot and a view change did not acquire."
+    status: FACT
+    source: audits/esp32-s3-analysis-views-2026-12/claims.yaml
+    supported_by:
+      - EVID-182-VIEWS
+    transfer_limits:
+      - one_rx_usb_serial
+      - relative_db_not_dbm
+      - command_label_not_measured_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-182
+    environment: lab
+  -
+    id: C-182-003
+    statement: "After that view change the product loopback was run again. The first 54CE025095 TX to 54CE026242 RX returned ERR incomplete and verdict FAIL, with no capture. The repeat was capture 5eb2f0bf-b8f5-4f16-baa9-50a86e4050cc, CRC e872bbdd, peak 998046.875 Hz, bin 511, verdict PASS. 54CE026242 TX to 54CE025095 RX was capture dc34bdcb-0506-493c-82cf-d981b47f35ad, CRC 7661c24c, peak 1003906.25 Hz, bin 514, verdict PASS. Both passing captures are 16380 samples at 16 MS/s with an 8192-bin Hann FFT. Absolute RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN."
+    status: FACT
+    source: audits/esp32-s3-analysis-views-2026-12/claims.yaml
+    supported_by:
+      - EVID-182-LOOP
+    transfer_limits:
+      - first_direction_needed_a_repeat
+      - peak_is_baseband_bin
+      - absolute_rf_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-182
+    environment: lab
+  -
+    id: C-184-001
+    statement: "At esp-iq 48e033f8cedd20d305e66211dd1eeaf7a74d0fa6 the product page offers Wi-Fi channel labels CH1 through CH13, the nominal labels 2412 MHz through 2472 MHz. The acquire request sends that label to IQ CFG and then CAP16. Any other label is rejected and is not clamped. BLE and Zigbee presets are absent because the product serial path does not expose set_rf_freq_offset, and set_chanfreq of an off-grid value is not a separate tune. VBW is a moving average of the displayed relative-dB bins, with widths 1, 3, 7, and 15. Off leaves the trace unchanged. The capture, I/Q, constellation, sample count, and CRC are not inputs to VBW. The peak marker is taken from the drawn curve. The I/Q filter remains NOT_IMPLEMENTED. Firmware stayed 0.4.0 and was not flashed. esp-capability stayed ae7d2cb. Absolute RF, TX carrier, TX power, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN."
+    status: FACT
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-TUNE
+      - EVID-184-BROWSER
+      - EVID-184-TX
+    transfer_limits:
+      - channel_label_not_measured_rf
+      - vbw_is_display_only
+      - ble_zigbee_not_implemented
+      - iq_filter_not_implemented
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
+    id: C-184-002
+    statement: "On 2026-12-07 USB 54CE026242, firmware 0.4.0, accepted CH1 label 2412 on capture 4459babb-ae5a-4f88-888a-467e487c4f89, CRC d76e9f79, and CH6 label 2437 on capture aec59446-3d31-4729-9492-2d5a405ad5a1, CRC 82b91ebe, with axis_reset true. A request for 2402 MHz returned HTTP 400 channel. The first CH11 attempt returned ERR incomplete and pushed no trace. The repeat, capture 459e2aa5-2393-4728-810f-36967dcb29a6, CRC 6aef4073, used label 2462. The next Average capture at label 2412, 20884e82-88d0-4a05-9767-99672e1a524e, CRC 99b17995, reported axis_reset true and count 1. A later Normal capture at label 2462, 0797710b-eb03-48bf-9e0b-298c02cccb02, CRC 7e724d7a, also reported axis_reset true after a CH1 capture. Passing captures are 16380 samples at 16 MS/s. Absolute RF stays UNKNOWN."
+    status: FACT
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-TUNE
+    transfer_limits:
+      - one_rx_usb_serial
+      - first_ch11_attempt_incomplete
+      - channel_label_not_measured_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
+    id: C-184-003
+    statement: "On 2026-12-07 a headless Chromium session read firmware 0.4.0 on USB 54CE026242. Selecting CH6 showed Wi-Fi CH6, 2437 MHz label, Absolute RF UNKNOWN, posted /api/trace/clear, and posted no acquire. The following ACQUIRE was capture 40164f34-e5ab-45dc-a7ce-9adccb25e605, CRC ed61da2c. VBW Off marked -5968750 Hz, bin 5136, the capture peak. VBW Medium marked 1937500 Hz, bin 992, and posted no acquire. The capture id stayed. Constellation and I/Q showed that capture and said the spectrum trace does not change the view. No /api/session/close was posted. At 390 by 844 the settings stayed under the plot."
+    status: FACT
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-BROWSER
+    transfer_limits:
+      - vbw_changes_the_marker_not_the_capture
+      - one_rx_usb_serial
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
+    id: C-184-004
+    statement: "On 2026-12-07 USB 54CE025095, firmware 0.4.0, TX CONFIG 6 40 returned channel=6, rate_msps=40, and freq_abs=UNKNOWN. Channel 37 was rejected with HTTP 400. TX LOAD stored 2560 IQ10 words, CRC 96d8d611. TX START returned STARTED n=2560 channel=6 and freq_abs=UNKNOWN. TX STOP returned stopped. A later idle TX STATUS reported channel=0 and freq_abs=UNKNOWN. The page does not treat channel 0 as a carrier. Single burst was not offered."
+    status: FACT
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-TX
+    transfer_limits:
+      - tx_channel_is_a_label
+      - idle_status_channel_zero
+      - single_burst_not_implemented
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
+    id: C-184-005
+    statement: "After the channel change both loopback directions passed on the first attempt. 54CE025095 TX to 54CE026242 RX was capture ca779191-eb33-468d-97ba-8bdb5176fb93, CRC b79f30ed, peak 1003906.25 Hz, bin 514, verdict PASS. 54CE026242 TX to 54CE025095 RX was capture e4bb8e59-0b45-43b2-b716-2da5717cd802, CRC 7d650603, peak 998046.875 Hz, bin 511, verdict PASS. Both are 16380 samples at 16 MS/s with an 8192-bin Hann FFT. Absolute RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN."
+    status: FACT
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-LOOP
+    transfer_limits:
+      - peak_is_baseband_bin
+      - absolute_rf_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
     id: C-140-001
     statement: "On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability firmware 0.5.0 git bbc4849a7233, IDF v5.5.5, I2S0 full duplex Philips 16-bit stereo with dout and din both on GPIO4 and BCLK and WS not pinned returned a known pattern at 8 kHz, 16 kHz, and 48 kHz. Slot 0 is the frame counter as a little-endian uint16. Slot 1 cycles 0x0000, 0xFFFF, 0xAAAA, 0x5555. Two runs on the same boot each sent 1440 samples, received 1440, compared 1438 starting at byte 4, and counted 0 mismatches. on_recv fired 3 times per step, with overflow 0 and error 0. There was no external wire."
     status: FACT
@@ -1000,6 +1163,80 @@ facts:
       device: esp32-s3
       firmware: esp-capability 0.6.0
     audit_id: A-2026-141
+    environment: lab
+  -
+    id: C-180-001
+    statement: "The product page at the host under test has three modes: Spectrum, Signal generator, and Loopback. Diagnostics is a second panel. ACQUIRE calls POST /api/spectrum/acquire, one CAP16 at the selected rate and point count, then the FFT of those samples. Center and span crop the drawing and are not sent as a tune. Continuous repeats that request until the page clears its flag. Free run is the only trigger. Power and hardware trigger are NOT_IMPLEMENTED. Single burst is NOT_IMPLEMENTED because TX START repeats until TX STOP. A browser was not opened. That click and a resized viewport are NOT_TESTED. Firmware stayed 0.4.0."
+    status: FACT
+    source: audits/esp32-s3-instrument-ui-2026-12/claims.yaml
+    supported_by:
+      - EVID-180-UI
+    transfer_limits:
+      - browser_click_not_tested
+      - viewport_not_tested
+      - single_burst_not_implemented
+      - hardware_trigger_not_implemented
+      - center_span_is_a_view
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-180
+    environment: lab
+  -
+    id: C-180-002
+    statement: "On .88, USB 54CE026242, two acquires at 16380 samples and 16000000 Hz. Capture 1dcc99c7-b38a-47a4-9ab8-932b1c7c0884, CRC e1aaded2, strongest bin at or above 200 kHz was -7337890.625 Hz, FFT bin 4435. Capture 4704ac51-0079-4f81-908a-7cd301caa9d3, CRC fe672114, strongest such bin 1158203.125 Hz, FFT bin 593. Both series have 8192 Hann bins from -8000000 Hz to 7998046.875 Hz. No transmitter was running. The command label was 2412. The plotted span is not 2412 MHz."
+    status: FACT
+    source: audits/esp32-s3-instrument-ui-2026-12/claims.yaml
+    supported_by:
+      - EVID-180-UI
+    transfer_limits:
+      - idle_peak_is_the_window
+      - baseband_bin_not_absolute_rf
+      - normalized_db_not_dbm
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-180
+    environment: lab
+  -
+    id: C-180-003
+    statement: "On .89, USB 54CE025095, TX CONFIG channel label 1 at 40 MS/s, load of the host IQ10 tone at 1000000 Hz inside the words, 2560 words, amplitude 400, CRC 96d8d611, radio release, then TX START. Status while running was state=playing running=1 radio_owner=tx. TX STOP then reported running=0 state=stopped. A one-buffer burst was not commanded."
+    status: FACT
+    source: audits/esp32-s3-instrument-ui-2026-12/claims.yaml
+    supported_by:
+      - EVID-180-UI
+    transfer_limits:
+      - start_repeats_until_stop
+      - tone_hz_is_inside_the_words
+      - freq_abs_unknown
+      - power_dbm_unknown
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-180
+    environment: lab
+  -
+    id: C-180-004
+    statement: "POST /api/loopback/run passed both ways on the same host. .89 TX to .88 RX, capture 23e227bc-1444-44a0-9c81-2b9804117fed, 16380 samples, CRC 9e83b79c, peak 1000000 Hz, bin 512. .88 TX to .89 RX, capture 273afad4-ec3d-409b-b36b-e7ac227f0ef1, 16380 samples, CRC ecea4c4d, peak 1000000 Hz, bin 512. Each peak is the frequency at that FFT bin. Both stops reported running=0."
+    status: FACT
+    source: audits/esp32-s3-instrument-ui-2026-12/claims.yaml
+    supported_by:
+      - EVID-180-UI
+    transfer_limits:
+      - baseband_bin_not_absolute_rf
+      - one_direction_per_request
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-180
     environment: lab
   -
     id: C-142-001
@@ -1166,204 +1403,6 @@ facts:
       device: esp32-s3
       firmware: esp-iq 0.3.4
     audit_id: A-2026-166
-    environment: lab
-  -
-    id: C-166-005
-    statement: "The 8-PSK buffer used symbol k as exp(j*2*pi*k/8) for k in 0..7, natural binary. Three ON windows had RMS 84.01, 79.43, and 75.71. Median OFF RMS was 6.96. EVM was 0.3183, 0.1257, and 0.3266. SER was 0/96, 0/96, and 14/96. BER on the natural-binary index was 0/288, 0/288, and 25/288. All eight phase bins were occupied. Blind angular RMS reached 12.6 degrees on the worst window. The next inequivalent shift had EVM 0.95 to 0.96."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-mod-2026-12/claims.yaml
-    supported_by:
-      - EVID-166-RUN
-    transfer_limits:
-      - evm_after_recovery
-      - known_sequence
-      - loosest_stage
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-166
-    environment: lab
-  -
-    id: C-166-006
-    statement: "The 16-QAM buffer used I and Q in {-3,-1,+1,+3}/3 with Gray coding -3=00, -1=01, +1=11, +3=10 on each axis. 1600 of 12800 IQ words sit on the IQ10 rail because the outer corner has magnitude sqrt(2) at amplitude 400. Two of three ON windows returned a spectrum, RMS 48.82 and 50.44. Median OFF RMS was 6.89. EVM against the unclipped symbols was 0.07610 and 0.1020. SER was 0/96 and 1/96. Gray BER was 0/384 and 1/384. All 16 grid points were occupied in both windows. A sequence-free phase fit had EVM 0.0774 and 0.0991. The next inequivalent alignment had EVM 0.620 and 0.623."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-mod-2026-12/claims.yaml
-    supported_by:
-      - EVID-166-RUN
-    transfer_limits:
-      - evm_against_unclipped_symbols
-      - outer_samples_hit_the_rail
-      - two_spectra
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-166
-    environment: lab
-  -
-    id: C-167-001
-    statement: "On 2026-12-05 WLAN on .88 was channel 11 at 2462 MHz and the SLZB-06 NIB was channel 11, PAN 5706. .89, MAC 68:b6:b3:2b:c5:68, was flashed app-only with the existing nco_iq_tx image, ran CH 1 at 40 MS/s with NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0. zigbee.0.info.connection was true before the flash and after the restore. The IQ waveform matched the A-2026-166 QPSK bytes at 100 kSym/s, amplitude 400, and 1 MHz."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - channel_label_not_a_measured_carrier
-      - app_only_flash
-      - restored
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: "nco_iq_tx image, then esp-iq 0.3.8"
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-002
-    statement: "Rectangular QPSK at amplitude 400, product CAP16 16380 samples at 16 MS/s. At 50, 100, 250, and 500 kSym/s every ON spectrum decided with SER at or under 6/480 and four occupied clusters, and the OFF energy rule held. At 1 MSym/s two spectra had EVM 0.055 and 0.072 and SER 0/960. The OFF windows and one ON window at 1 MSym/s returned ERR incomplete, so the full stability rule stops at 500 kSym/s. The 90 percent lobe is about 0.38 MHz at 250 kSym/s, 0.86 to 0.92 MHz at 500 kSym/s, and 1.56 to 1.59 MHz at 1 MSym/s."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - evm_after_the_40khz_search
-      - one_megasymbol_has_no_off_spectrum
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-003
-    statement: "16-QAM at amplitude 400 met the stability rule at none of 50, 100, 250, 500, or 1000 kSym/s. At 100 kSym/s the two spectra had EVM 0.223 and 0.235 and SER 9/96, with all 16 points occupied. The same bytes, demodulated from a 1 MHz reference and from the A-2026-166 CW bin, give the same EVM and the same SER. The carrier correction on those two windows is within 1.5 kHz of 1 MHz. One 1 MSym/s window had EVM 0.084 and SER 0/960. The other 16-QAM windows were worse."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - not_the_a166_error_rate
-      - cause_of_the_nine_errors_not_proven
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-004
-    statement: "8-PSK at 50 kSym/s had EVM 0.005 and 0.004 with SER 0/48. At 250 kSym/s three windows had EVM 0.008 to 0.016 and SER 0/240. At 100 kSym/s one window had EVM 0.007 and SER 0/96, and two had SER 75/96 and 79/96 with the carrier search 36 to 38 kHz off 1 MHz. At 500 kSym/s one window had EVM 0.032 and SER 0, and two missed the same way. On the failed windows 31 to 56 percent of the symbol errors are a one-bin neighbor."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - bad_windows_track_the_search
-      - not_a_rate_curve
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-005
-    statement: "At QPSK 100 kSym/s, RRC scaled to a peak sample of 400 had buffer RMS 286 at alpha 0.35 and 294 at alpha 0.50, against 400 for the rectangular buffer. Alpha 0.35 had EVM about 1.33 and SER 66/96 to 71/96, with the carrier search near +23 kHz. Alpha 0.50 had EVM 0.328 to 0.344 and SER 0/96, on the 1 MHz line. Both alphas had 90 percent lobes of 0.79 to 0.81 MHz. The three rectangular baseline lobes were 0.49, 0.18, and 0.19 MHz."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - alpha_0_35_did_not_lock
-      - not_a_bandwidth_calibration
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-006
-    statement: "A 12800-word 1 MHz-class tone steps in 3125 Hz, so +10 kHz was not sent. Commanded QPSK steps of +12.5, +25, and +50 kHz were removed by the ±40 kHz corrector and had SER 0/96. Steps of -25 and -50 kHz left a 4th-power line near -54 and -79 kHz in the ±80 kHz measurement. The ±40 kHz corrector did not remove those lines, and SER was 56/96 to 69/96. Open-loop EVM, with no residual removed, is about 1.2 to 1.3 on these windows."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - buffer_frequency_not_rf_cfo
-      - corrector_span_is_40khz
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-007
-    statement: "QPSK buffer RMS followed the amplitude number 400, 300, 200, 100, and 50. On windows whose carrier line was found, SER stayed 0 down to amplitude 50, with EVM from 0.006 to 0.38. Amplitude 100 failed the energy rule because the median ON RMS was 13.9 and the median OFF RMS was 18.8. 16-QAM at 300, 200, 100, and 50 did not clip and did not reach SER 0.02. At amplitude 300 the SER values were 13/96, 6/96, and 10/96."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - relative_amplitude
-      - not_snr
-      - clip_is_not_the_16qam_cause
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-167-008
-    statement: "64-QAM at 100 kSym/s was not transmitted. Sixty-four symbols need 25600 IQ words and the loader accepts at most 16128. 16-QAM was also not stable at 250 kSym/s, which was the other gate for that test."
-    status: FACT
-    source: audits/esp32-s3-ota-iq-phy-2026-12/claims.yaml
-    supported_by:
-      - EVID-167-RUN
-    transfer_limits:
-      - not_executed
-      - loader_limit
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: nco_iq_tx image
-    audit_id: A-2026-167
-    environment: lab
-  -
-    id: C-165-001
-    statement: "On 2026-12-05 the STA on ESP32-S3 68:b6:b3:29:33:9c reported WIFICH channel 11, 2462 MHz, second channel 0. The SLZB-06 NIB was channel 11, PAN 5706, nominal center 2405 MHz. The coordinator was enabled again and zigbee.0.info.connection was true. .89, MAC 68:b6:b3:2b:c5:68, was flashed app-only at 0x10000 with the existing nco_iq_tx image, answered NCO-IQ-TX at channel 1, 40000000 samples/s, NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed sketch 1294304, name HuProbe, Wi-Fi connected. .88 stayed esp-iq 0.3.4, sketch 1286064. The last TX INFO reported run=0."
-    status: FACT
-    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
-    supported_by:
-      - EVID-165-RUN
-    transfer_limits:
-      - channel_label_not_a_measured_carrier
-      - app_only_flash
-      - restored
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: "nco_iq_tx image, then esp-iq 0.3.8"
-    audit_id: A-2026-165
-    environment: lab
-  -
-    id: C-165-002
-    statement: "Product CAP16 on .88, IQ CFG 16380 6 2412, 16 MS/s, 16380 samples. In the counted retry, 33 of 36 windows matched their CRC. With the IQ buffer at 1 MHz, 4 of 4 ON spectra peaked at +996337, +1001221, +997314, and +999267 Hz, RMS 91.9 to 96.3. At 2 MHz, 4 of 4 peaked at +1998535, +2000488, +1998535, and +1997558 Hz, RMS 81.9 to 84.7. At 3 MHz, 1 of 4 peaked at +2999756 Hz, RMS 79.4, and three returned ERR incomplete. The bracketing OFF spectra, 8 per tone, peaked elsewhere and their RMS stayed at or below 40.2. The median ON step from 1 to 2 MHz is +1000244 Hz. From that 2 MHz median to the single 3 MHz hit is +1001221 Hz. An earlier pass with one ON spectrum per tone peaked at +995360, +2001465, and +2998779 Hz."
-    status: FACT
-    source: audits/esp32-s3-ota-nco-txrx-2026-12/claims.yaml
-    supported_by:
-      - EVID-165-RUN
-    transfer_limits:
-      - baseband_bin
-      - three_megahertz_has_one_spectrum
-      - not_sample_synchronous
-    unknown_reason: null
-    scope:
-      device: esp32-s3
-      firmware: esp-iq 0.3.4
-    audit_id: A-2026-165
     environment: lab
 inferences:
   -
@@ -1846,6 +1885,62 @@ unknowns:
     audit_id: A-2026-165
     environment: lab
   -
+    id: C-185-003
+    statement: "One offset call wrote 0x62:01 as e0, df, de, dd, dc, db, e1 through e6, then e0. 0x62:12 read 04 after db and 08 after e6. The final snap was word 302aaa and cap e0. read_pll_cap had already returned e0 from 0x62:05 before those writes, while the snapshot before the call still showed dc, and no hooked write of 0x62:01 sits between them. The earlier walk that started at 220 is not this record. Boundaries 219 and 230 and the final code 224 do recur. One walk is not a VCO curve."
+    status: OBSERVED
+    source: audits/esp32-s3-plltrace-abi-2026-12/claims.yaml
+    supported_by:
+      - EVID-185-OFFSET
+    transfer_limits:
+      - single_offset_call
+      - old_start_at_220_not_this_run
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    audit_id: A-2026-185
+    environment: lab
+  -
+    id: C-185-005
+    statement: "On labels whose word changed, 0x6000e0c4, 0x6000e150, and 0x6000e170 changed with f_label minus 2400. Label 2400 instead produced delta 2 and word 301111. The new cap byte was already the first hooked read of 0x62:05. No hooked write to 0x62 or 0x63 occurred during those set_chanfreq calls. 0x65:00 stayed 63, so bit 4 stayed 0, on every radio-up snapshot, and 0x66 did not change. Nothing was written to 0x65. That is not evidence for a 5/6 divider. These captures, without a softap or an external carrier, do not show a narrow bin at -5 MHz or -7.922 MHz, so they do not add support for a 40 MHz or 480 MHz spur. They also do not rewrite earlier captures that used a different stimulus."
+    status: OBSERVED
+    source: audits/esp32-s3-plltrace-abi-2026-12/claims.yaml
+    supported_by:
+      - EVID-185-CHAN
+      - EVID-185-OFFSET
+    transfer_limits:
+      - mmio_encoding_not_a_divider
+      - no_causal_spur
+      - bit4_not_toggled
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    audit_id: A-2026-185
+    environment: lab
+  -
+    id: C-185-006
+    statement: "Absolute LO frequency, mixer injection side, a 5/6 divider, the hertz width of one capacitor code, and the unread state that separates 2405 and 2410 from 2412 stay UNKNOWN. Commands that began with 0x66:08 equal to c2 and zero 0x62, 0x63, and 0x65 reads are a down radio, not a channel result. Absolute RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN."
+    status: UNKNOWN
+    source: audits/esp32-s3-plltrace-abi-2026-12/claims.yaml
+    supported_by:
+      - EVID-185-CHAN
+      - EVID-185-DOWN
+      - EVID-185-OFFSET
+    transfer_limits:
+      - no_absolute_lo
+      - no_divider_claim
+      - no_injection_model
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.2 lab image
+      project: esp32-esp-iq
+    audit_id: A-2026-185
+    environment: lab
+  -
     id: C-143-004
     statement: "The 4 KiB transport line was not stored in the measurement object. Whether that single line was a few MB/s below the 64 KiB transport rate was not recorded as its own number. The stored transport peak remains the 64 KiB result, so that missing line did not exceed it."
     status: UNKNOWN
@@ -2056,6 +2151,98 @@ rejected:
     status: REJECTED
     source: technologies/esp32-s3-silicon/SHEET.md
   -
+    id: C-182-004
+    statement: "The constellation view identifies a modulation. The result summary shows a measured EVM, MER, or dBm figure. The 2412 MHz CAP16 label is the measured carrier. Changing the analysis view starts a new CAP16 capture."
+    status: REJECTED
+    source: audits/esp32-s3-analysis-views-2026-12/claims.yaml
+    supported_by:
+      - EVID-182-VIEWS
+    transfer_limits:
+      - no_modulation_classifier
+      - vsa_values_null
+      - command_label_not_measured_rf
+      - tab_switch_does_not_capture
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-182
+    environment: lab
+  -
+    id: C-184-006
+    statement: The page tunes an arbitrary center frequency in MHz. BLE and Zigbee presets set those RF frequencies. VBW is an I/Q filter or an RF filter. The Wi-Fi channel label is the measured carrier. TX START proves the carrier is 2412 MHz or 2437 MHz.
+    status: REJECTED
+    source: audits/esp32-s3-channel-vbw-2026-12/claims.yaml
+    supported_by:
+      - EVID-184-TUNE
+      - EVID-184-BROWSER
+      - EVID-184-TX
+    transfer_limits:
+      - no_free_mhz_entry
+      - ble_zigbee_not_implemented
+      - vbw_is_display_only
+      - channel_label_not_measured_rf
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-184
+    environment: lab
+  -
+    id: C-180-005
+    statement: "This page measures absolute RF, TX power in dBm, EIRP, or a PHY. Center and span retune the radio. The CAP16 label 2412 is the frequency scale."
+    status: REJECTED
+    source: audits/esp32-s3-instrument-ui-2026-12/claims.yaml
+    supported_by:
+      - EVID-180-UI
+    transfer_limits:
+      - labels_say_unknown
+      - axis_is_baseband
+      - view_does_not_tune
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-180
+    environment: lab
+  -
+    id: C-178-005
+    statement: "This loopback reports a measured absolute RF frequency, a measured TX power in dBm, an EIRP, or a PHY classification."
+    status: REJECTED
+    source: audits/esp32-s3-product-loopback-2026-12/claims.yaml
+    supported_by:
+      - EVID-178-LOOP
+    transfer_limits:
+      - labels_say_unknown
+      - peak_is_baseband
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-178
+    environment: lab
+  -
+    id: C-179-004
+    statement: "This spectrum reports a measured absolute RF frequency, a measured TX power in dBm, an EIRP, or a PHY classification. The CAP16 label 2412 is the frequency scale."
+    status: REJECTED
+    source: audits/esp32-s3-product-spectrum-2026-12/claims.yaml
+    supported_by:
+      - EVID-179-SPECTRUM
+    transfer_limits:
+      - labels_say_unknown
+      - axis_is_baseband
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-179
+    environment: lab
+  -
     id: C-173-005
     statement: "POWER 70, PEAK 60, and IQ 180 are a general detector specification. They are the held-out scores on one loud QPSK half in A-2026-172, and this desk review does not promote them."
     status: REJECTED
@@ -2070,6 +2257,43 @@ rejected:
       project: esp32-esp-iq
     audit_id: A-2026-173
     environment: desk
+  -
+    id: C-181-003
+    statement: The spectrum Y axis is calibrated in dBm. The 2412 MHz CAP16 label is a measured carrier. Center 0 MHz on the plot is 2412 MHz.
+    status: REJECTED
+    source: audits/esp32-s3-spectrum-axes-2026-12/claims.yaml
+    supported_by:
+      - EVID-181-AXES
+    transfer_limits:
+      - relative_db_not_dbm
+      - command_label_not_measured_rf
+      - center_is_baseband
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-181
+    environment: lab
+  -
+    id: C-183-005
+    statement: "Average filters the RF noise. The displayed peak is the last capture while the curve is an average, max hold, or min hold. The trace averages dB values. A digital I/Q filter is implemented."
+    status: REJECTED
+    source: audits/esp32-s3-spectrum-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-183-TRACE
+      - EVID-183-BROWSER
+    transfer_limits:
+      - average_is_linear_fft_power
+      - peak_follows_the_visible_trace
+      - iq_filter_not_implemented
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    audit_id: A-2026-183
+    environment: lab
   -
     id: C-139-004
     statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."

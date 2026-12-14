@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-bcl-etch-transport
-# generated: 2026-12-06
+# generated: 2026-12-14
 
 topic: bmw-bcl-etch-transport
 title: BCL + Etch Wire Transport
 question: "Wie framen BCL und Etch auf dem F20 (Fragmentierung, dest 4004, Offsets)?"
-generated: 2026-12-06
+generated: 2026-12-14
 current:
   family: bmw-bcl-etch-transport
   status: partial
@@ -138,6 +138,8 @@ methods:
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - EVID-AA-FRAMEUPDATER
+  - EVID-AA-MAP-FLAVOR
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
   - EVID-B3-AM-FIVE-APPS
@@ -159,6 +161,15 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
+  - EVID-BTAN-FORENSIC-1117
+  - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-14-DESK-SMARTTHINGS
+  - EVID-F20-14-IL-150721
+  - EVID-F20-14-IL-151452
+  - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-FIELD-REPORT
+  - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030

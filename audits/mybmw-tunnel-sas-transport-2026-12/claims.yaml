@@ -1,0 +1,66 @@
+schema: technology-audit.claims.v1
+audit_directory: mybmw-tunnel-sas-transport-2026-12
+
+claims:
+  - id: C-TUN-SAS-001
+    statement: >
+      On 2026-12-14 F20 drive, AAIdrive labdbg performed sas_certificate and sas_login
+      exclusively over TCP localhost port 4007 (myBMW proxy), not over a separate
+      phone-initiated RFCOMM SAS socket.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: me.hufman.androidautoidrive.labdbg
+      transport: mybmw_tcp_localhost
+    supported_by: [EVID-F20-14-AA-SAS-150421]
+    unknown_reason: null
+
+  - id: C-TUN-SAS-002
+    statement: >
+      iDriveLab direct RFCOMM to the HU can complete BCL through Etch port OPEN 4004
+      while emitting zero sas_certificate frames if SAS material/preconditions fail.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: rfcomm_bcl
+    supported_by: [EVID-F20-14-IL-150721]
+    unknown_reason: null
+
+  - id: C-TUN-SAS-003
+    statement: >
+      rhmi_getCapabilities immediately after TCP tunnel open without sas_login
+      may return param handle is invalid; that does not disprove tunnel reachability.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    supported_by: [EVID-F20-14-IL-151452]
+    transfer_limits: [single_session_partial]
+    unknown_reason: null
+
+  - id: C-TUN-SAS-004
+    statement: >
+      For F20 vehicle-bmw profile, iDriveLab intentionally rejects SAS over non-TCP_ETCH
+      when external kit APP p7b is required (operator-facing guard).
+    status: STRONG
+    environment: desk
+    scope:
+      project: idrivelab
+      app_version: "0.3.35+"
+    supported_by: [EVID-IL-CODE-TUNNEL-GUARD]
+    unknown_reason: null
+
+  - id: C-TUN-SAS-005
+    statement: >
+      myBMW exposes at least one open port in 4004-4008 when proxying a connected vehicle.
+    status: STRONG
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by: [EVID-F20-14-AA-SAS-150421, EVID-F20-14-IL-151452]
+    transfer_limits: [port_4007_observed_not_full_scan_logged]
+    unknown_reason: null
