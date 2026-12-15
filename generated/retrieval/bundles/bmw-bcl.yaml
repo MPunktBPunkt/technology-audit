@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-bcl
-# generated: 2026-12-14
+# generated: 2026-12-15
 
 topic: bmw-bcl
-generated: 2026-12-14
+generated: 2026-12-15
 current:
   family: bmw-bcl
   status: partial
@@ -63,7 +63,6 @@ current:
         - EVID-F20-14-AA-SAS-150421
   open_points:
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
-    - "[C-SAS-008-B] lab.idrive.console kit_merge_external_app_p7b (smartthings deploy) yields F20 16-byte challenge on vehicle."
     - "[UNKNOWN] BCL-Akronym offiziell ausgeschrieben"
     - "[UNKNOWN] Gleiches Framing auf allen HU-Generationen"
     - "[UNKNOWN] HU Watchdog-Pong = exakt `13371337`"
@@ -72,6 +71,7 @@ current:
     - "USB Accessory / ENET: gleiches Handshake?"
     - BCL v4 „unknown watchdog“ — HU-seitig bestätigt?
     - USB/ENET gleiches Framing?
+    - REGISTER/BROADCAST in anderen Captures?
   next_evidence: "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
   rejected_highlights:
     -
@@ -533,6 +533,36 @@ facts:
     audit_id: A-2026-186
     environment: field
   -
+    id: C-SAS-008-B
+    statement: "lab.idrive.console kit_merge_external_app_p7b on myBMW TCP tunnel yields F20 16-byte SAS challenge after sas_certificate (6774-byte wire class, SHA256 prefix b512116d5a65f0fc, appNameUsed a4a_app_BMWTouchCommand_Connection_00.00.10)."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - multiple_drives_dec_2026_oneplus12
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-008-C
+    statement: "After kit-merge challenge on F20, iDriveLab sas_login is accepted (authOutcome accepted / AUTHENTICATED) on 2026-12-15 field sessions."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - login_bytes_not_stored_in_git
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
     id: C-SAS-007-ST
     statement: Smartthings APP SPKI matches the APP leaf SPKI in AAIdrive field wire inventory for Dec 2026 (desk tools + inbox metadata).
     status: FACT
@@ -663,18 +693,6 @@ unknowns:
       hu: NBT Evo
       protocol: SAS
     audit_id: A-2026-115
-    environment: field
-  -
-    id: C-SAS-008-B
-    statement: lab.idrive.console kit_merge_external_app_p7b (smartthings deploy) yields F20 16-byte challenge on vehicle.
-    status: OPEN
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: not_executed_on_field_day
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-186
     environment: field
 rejected:
   -

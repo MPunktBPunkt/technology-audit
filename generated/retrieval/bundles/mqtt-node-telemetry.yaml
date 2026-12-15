@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for mqtt-node-telemetry
-# generated: 2026-12-14
+# generated: 2026-12-15
 
 topic: mqtt-node-telemetry
-generated: 2026-12-14
+generated: 2026-12-15
 current:
   family: mqtt-node-telemetry
   status: UNKNOWN

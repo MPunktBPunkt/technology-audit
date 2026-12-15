@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-rhmi
-# generated: 2026-12-14
+# generated: 2026-12-15
 
 topic: bmw-rhmi
-generated: 2026-12-14
+generated: 2026-12-15
 current:
   family: bmw-rhmi
   status: partial
@@ -68,13 +68,13 @@ current:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
     - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
+    - "[C-POST-RHMI-002] iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens the HU lab submenu on F20 after AUTHENTICATED."
     - "[UNKNOWN] Alle Generationen gleiche Widgets"
     - "F20: exakte SHA-256-Digest-Liste der akzeptierten Resources (Whitelist-Korrelation)."
     - Eigener RHMI-Client PoC mit Field-IDs 444/445/446·447/660/661/336/248.
     - TEXTDB/IMAGEDB Extract (DESCRIPTION CLOSED).
     - "Richtext-List-Model: HU-seitig bestätigt?"
     - "Home/Launcher Entry Object-ID (**NOT OBSERVED** in B3)."
-    - weight/category Semantik für eigene AM-Registrierung
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -174,7 +174,7 @@ current:
       environment: mixed
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-14
+  last_relevant_change: 2026-12-15
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-rhmi/SHEET.md
@@ -188,8 +188,8 @@ source_of_truth:
   - audits/bmw-rhmi-music-handle23-field-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
+  - audits/f20-idfrivelab-post-sas-cds-2026-12/README.md
   - audits/nbt-evo-bt-control-plane-closure-2026-11-21/README.md
-  - audits/nbt-evo-oss-runtime-hmi-bt-2026-11-19/README.md
 primary:
   - bmw-rhmi
 maturity:
@@ -286,6 +286,13 @@ audits:
     environment: mixed
     path: audits/bmw-rhmi-imagedata-wire-2026-12
     started: 2026-12-14
+  -
+    audit_id: A-2026-189
+    directory: f20-idfrivelab-post-sas-cds-2026-12
+    status: closed
+    environment: mixed
+    path: audits/f20-idfrivelab-post-sas-cds-2026-12
+    started: 2026-12-15
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -305,6 +312,11 @@ evidence_ids:
   - EVID-BTAN-FORENSIC-1117
   - EVID-F20-14-AA-NO-MIRROR
   - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-15-AA-134300
+  - EVID-F20-15-IL-134131
+  - EVID-F20-15-IL-153319
+  - EVID-F20-15-IL-174135
+  - EVID-F20-15-STATUS-153338
   - EVID-IL-FIELD-REPORT
   - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
@@ -465,6 +477,112 @@ facts:
       protocol: RHMI
     audit_id: A-2026-114
     environment: field
+  -
+    id: C-POST-CDS-001
+    statement: "After AUTHENTICATED on F20 myBMW tunnel, iDriveLab cds_create plus cds_addPropertyChangedEventHandler produces recurring cds_onPropertyChangedEvent traffic at approximately the probe subscribe interval (1000 ms)."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-IL-174135
+    transfer_limits:
+      - observed_push_not_guaranteed_all_properties
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: CDS
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-CDS-002
+    statement: "On F20 lab probe-f20-lab.json (31 property names), exactly four properties classify as CDS outcome RESPONSE with stable JSON when correct ident is used: vehicle.language, vehicle.country, driving.speedActual, sensors.temperatureExterior."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-STATUS-153338
+      - EVID-F20-15-IL-153319
+    transfer_limits:
+      - ident_map_partial_in_probe
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: CDS
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-CDS-003
+    statement: Remaining F20-lab probe properties predominantly return PLACEHOLDER (often ident 0); some carry JSON or error 401 without RESPONSE classification.
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-STATUS-153338
+    transfer_limits:
+      - does_not_enumerate_every_property_name_in_catalog
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: CDS
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-AM-001
+    statement: "After AUTHENTICATED, iDriveLab am_registerApp on F20 tunnel completes without Etch failure; Connected Drive shows an iDriveLab multimedia entry."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-174135
+    transfer_limits:
+      - menu_visible_does_not_imply_rhmi_open
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: AM
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-001
+    statement: "On F20 with iDriveLab 0.4.1 auto HU menu, rhmi_setResource DESCRIPTION is rejected (HU text setResource failed) and rhmi_initialize returns Could not initialize application Error 204 in the same session."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-174135
+    transfer_limits:
+      - single_short_session
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-003
+    statement: AAIdrive on the same F20 tunnel after SAS yields rhmi_getCapabilities with 176 entries including vehicle.type F20.
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-AA-134300
+    transfer_limits:
+      - reference_app_not_idrivelab
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-004
+    statement: iDriveLab post-SAS auto-data path in Dec 2026 field sessions often leaves capabilities.json empty (no decoded _result_rhmi_getCapabilities in capture).
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-134131
+      - EVID-F20-15-IL-174135
+    transfer_limits:
+      - absence_in_artifact_not_proof_hu_denied
+    unknown_reason: null
+    audit_id: A-2026-189
+    environment: field
 inferences:
   -
     statement: SmartThings-Assets = offizielle Spec
@@ -518,6 +636,19 @@ unknowns:
     scope:
       vehicle: BMW F20
     audit_id: A-2026-188
+    environment: field
+  -
+    id: C-POST-RHMI-002
+    statement: iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens the HU lab submenu on F20 after AUTHENTICATED.
+    status: OPEN
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: awaiting_field_session_with_clean_rhmi_events
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-189
     environment: field
 rejected:
   -

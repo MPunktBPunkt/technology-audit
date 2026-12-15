@@ -8,6 +8,11 @@ Research host paths (not in git). PKCS#7 bodies stay on host only.
 | EVID-F20-14-IL-150721 | Inbox `~/idrive-lab/inbox/session-20261214-150721/` | pass |
 | EVID-F20-14-IL-151452 | Inbox `~/idrive-lab/inbox/session-20261214-151452/` | pass |
 | EVID-F20-14-DESK-SMARTTHINGS | `~/idrive-lab/dist/sas-app-smartthings.p7b` (6177 B), extract from AAIdrive labdbg APK | pass |
+| EVID-F20-15-IL-134131 | Inbox `~/idrive-lab/inbox/session-20261215-134131/` (0.3.46, first IL SAS success) | pass |
+| EVID-F20-15-IL-153319 | Inbox `~/idrive-lab/inbox/session-20261215-153319/` (0.3.48, repeat SAS) | pass |
+| EVID-F20-15-IL-174135 | Inbox `~/idrive-lab/inbox/session-20261215-174135/` (0.4.1) | pass |
+| EVID-F20-15-AA-134300 | Inbox `~/idrive-lab/inbox/aaidrive-lab-20261215-134300/` (paired AAIdrive) | pass |
+| EVID-F20-15-STATUS-134223 | Inbox `~/idrive-lab/inbox/status/status-20261215-134223Z.json` | pass |
 
 ## EVID-F20-14-AA-SAS-150421
 
@@ -50,3 +55,23 @@ HU semantic: **`param handle is invalid`** (expected without SAS on fresh Etch h
 `assets/carapplications/smartthings/smartthings.p7b` in `AAIdrive-labdbg-debug.apk`.
 
 Matches inbox `appRaw_bmw` byte count on F20 drive (CN smartthings APP class per openssl subject in deploy docs).
+
+## EVID-F20-15-IL-134131
+
+**App:** iDriveLab **0.3.46**. **Tunnel:** `127.0.0.1:4007`.
+
+`events.jsonl`: `cert_wire_selection` **REQUIRED_MATCH** / `kit_merge_external_app_p7b`, `challenge_received` hex `10c3a8cd8e359dd0da4f00e94bfa630c`, `_result_sas_login` **accepted**.
+
+Cross-write: [lab-results-20261215-f20-idrivelab-046-authenticated.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/lab-results/lab-results-20261215-f20-idrivelab-046-authenticated.md).
+
+## EVID-F20-15-IL-153319 / EVID-F20-15-IL-174135
+
+Repeat SAS success **0.3.48** / **0.4.1**; same **6774 B** wire class and distinct per-run challenge bytes. Post-SAS CDS/RHMI: audit **A-2026-189**.
+
+## EVID-F20-15-AA-134300
+
+AAIdrive reference same afternoon: **6774 B** cert, **512 B** login, **176** RHMI capabilities (`vehicle.type=F20`).
+
+## EVID-F20-15-STATUS-134223
+
+`authPhase` **AUTHENTICATED** snapshot for session **134131** drive.

@@ -64,16 +64,45 @@ claims:
 
   - id: C-SAS-008-B
     statement: >
-      lab.idrive.console kit_merge_external_app_p7b (smartthings deploy) yields
-      F20 16-byte challenge on vehicle.
-    status: OPEN
+      lab.idrive.console kit_merge_external_app_p7b on myBMW TCP tunnel yields
+      F20 16-byte SAS challenge after sas_certificate (6774-byte wire class,
+      SHA256 prefix b512116d5a65f0fc, appNameUsed a4a_app_BMWTouchCommand_Connection_00.00.10).
+    status: FACT
     environment: field
     scope:
       vehicle: BMW F20
       phone_app: lab.idrive.console
-    supported_by: []
-    unknown_reason: not_executed_on_field_day
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    supported_by:
+      - EVID-F20-15-IL-134131
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-IL-174135
+    contradicted_by: []
+    transfer_limits: [multiple_drives_dec_2026_oneplus12]
+    unknown_reason: null
     related_claims: [C-SAS-008]
+
+  - id: C-SAS-008-C
+    statement: >
+      After kit-merge challenge on F20, iDriveLab sas_login is accepted
+      (authOutcome accepted / AUTHENTICATED) on 2026-12-15 field sessions.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    supported_by:
+      - EVID-F20-15-IL-134131
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-IL-174135
+      - EVID-F20-15-STATUS-134223
+    contradicted_by: []
+    transfer_limits: [login_bytes_not_stored_in_git]
+    unknown_reason: null
+    related_claims: [C-SAS-008-B]
 
   - id: C-SAS-007-ST
     statement: >

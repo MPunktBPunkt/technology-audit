@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-connected-music
-# generated: 2026-12-14
+# generated: 2026-12-15
 
 topic: bmw-connected-music
 title: BMW Connected Music (SAS → RHMI → AV)
 question: "Was wissen wir über Connected Music auf NBT Evo (Auth, UI, AV, Audio-Grenze)?"
-generated: 2026-12-14
+generated: 2026-12-15
 current:
   family: bmw-connected-music
   status: partial
@@ -290,6 +290,11 @@ evidence_ids:
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
   - EVID-F20-14-IL-151452
+  - EVID-F20-15-AA-134300
+  - EVID-F20-15-IL-134131
+  - EVID-F20-15-IL-153319
+  - EVID-F20-15-IL-174135
+  - EVID-F20-15-STATUS-153338
   - EVID-HUPROBE-2026-10-15
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-FIELD-REPORT
