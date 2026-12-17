@@ -35,6 +35,23 @@ claims:
     transfer_limits: [ident_map_partial_in_probe]
     unknown_reason: null
 
+  - id: C-POST-CDS-004
+    statement: >
+      On F20 with iDriveLab 0.4.10, sequential one-shot cds_getPropertyAsync over
+      the expanded F20-lab catalog (264 names) yields 167 distinct properties with
+      CDS outcome RESPONSE in one session without bulk subscribe handlers.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: CDS
+    supported_by: [EVID-F20-17-IL-074424]
+    transfer_limits: [97_catalog_slots_no_first_response_in_session]
+    unknown_reason: null
+    related_claims: [C-POST-CDS-001]
+
   - id: C-POST-CDS-003
     statement: >
       Remaining F20-lab probe properties predominantly return PLACEHOLDER
@@ -111,6 +128,23 @@ claims:
     transfer_limits: [does_not_test_rhmi_authorized_bundle_0_4_9]
     unknown_reason: null
     related_claims: [C-POST-RHMI-001, C-POST-RHMI-002]
+
+  - id: C-POST-RHMI-006
+    statement: >
+      iDriveLab 0.4.10 on F20 can abort RHMI bootstrap locally with LAB_DIAG
+      rhmi_blocked before any rhmi_create wire traffic when the authorized asset
+      bundle is not present in the APK.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: RHMI
+    supported_by: [EVID-F20-17-IL-075232]
+    transfer_limits: [does_not_disprove_minimal_xml_wire_reject]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-002, C-POST-RHMI-005]
 
   - id: C-POST-RHMI-003
     statement: >

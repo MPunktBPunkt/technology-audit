@@ -39,6 +39,12 @@ Once **iDriveLab** reaches **AUTHENTICATED** on F20 via **kit_merge** + tunnel, 
 - Desk: iDriveLab [DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md) (AAIdrive `carapplications`, digest binding).
 - **C-POST-RHMI-002** remains **OPEN** until an authorized `rhmi-authorized/` bundle is field-proven.
 
+## Update 2026-12-17 (field upload)
+
+- **C-POST-CDS-004** (FACT): **0.4.10** session **074424** — **167** RESPONSE via sequential one-shot reads (**264** catalog names).
+- **C-POST-RHMI-006** (FACT): **075232** — RHMI tab **`rhmi_blocked`** locally, no `rhmi_create` wire (authorized bundle missing in APK).
+- Operator: [lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/lab-results/lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md).
+
 ## Verdict (short)
 
 | Area | Outcome |

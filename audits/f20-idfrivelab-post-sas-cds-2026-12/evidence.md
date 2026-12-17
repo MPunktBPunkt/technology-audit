@@ -13,6 +13,10 @@ Research host paths (not in git). No PKCS#7 bodies in git.
 | EVID-F20-16-IL-075256 | Inbox `~/idrive-lab/inbox/session-20261216-075256/` (0.4.4, RHMI reject, hu_menu_blocked) | pass |
 | EVID-F20-16-IL-080626 | Inbox `~/idrive-lab/inbox/session-20261216-080626/` (0.4.5, lab+minimal RHMI reject, 179 CDS RESPONSE) | pass |
 | EVID-IL-RHMI-AAIDRIVE-ANALYSIS | iDriveLab `docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md` (desk, pins AAIdrive 18a19de) | pass |
+| EVID-F20-17-IL-074424 | Inbox `~/idrive-lab/inbox/session-20261217-074424/` (0.4.10, CDS one-shot 167 RESPONSE) | pass |
+| EVID-F20-17-IL-075232 | Inbox `~/idrive-lab/inbox/session-20261217-075232/` (0.4.10, RHMI tab rhmi_blocked ×4) | pass |
+| EVID-F20-17-STATUS | Inbox `~/idrive-lab/inbox/status/status-20261217-075{230,246,418}Z.json` | pass |
+| EVID-IL-LAB-17 | iDriveLab `docs/lab-results/lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md` | pass |
 
 ## EVID-F20-15-IL-134131
 
@@ -75,3 +79,25 @@ Repo mirror: `iDriveLab/docs/examples/reference-sessions/session-20261216-080626
 Desk analysis of public AAIdrive/IDriveConnectKit sources: RHMI resource slots (`carapplications/`), `rhmi_setResourceCached`, MD5 cache vs SHA-256 cert digests, and iDriveLab `rhmi-authorized/` policy. No PKCS#7 in git.
 
 Git: `iDriveLab/docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md`.
+
+## EVID-F20-17-IL-074424
+
+**App:** **0.4.10**. **07:44–07:49 UTC**. SAS accepted (**6774 B**, `b512116d5a65f0fc`).
+
+`LAB_DIAG`: `cds_probe_sequential_start` with **264** properties (`staggerMs=150`, `waitMs=2500`).
+
+`cds.jsonl`: **167** `cds_onPropertyChangedEvent` with semantic outcome **RESPONSE** (167 distinct property names). No `rhmi_*` wire; `rhmi/events.jsonl` empty.
+
+Operator narrative: `iDriveLab/docs/lab-results/lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md`.
+
+## EVID-F20-17-IL-075232
+
+**App:** **0.4.10**. Short session after SAS: **4×** `LAB_DIAG` `rhmi_blocked` (`Ressourcen oder Statusbild ungültig`). No Etch RHMI methods in `events.jsonl`.
+
+## EVID-F20-17-STATUS
+
+Three app-status uploads during/after the runs; **075418Z** `liveTail` includes the four `rhmi_blocked` lines. `registerSummary` mostly **UNKNOWN** during CDS (UI not refreshed); session `cds.jsonl` is authoritative for CDS counts.
+
+## EVID-IL-LAB-17
+
+Git operator report summarizing CDS one-shot vs 16.12 subscribe and RHMI-tab local block.
