@@ -44,6 +44,7 @@ Once **iDriveLab** reaches **AUTHENTICATED** on F20 via **kit_merge** + tunnel, 
 - **C-POST-CDS-004** (FACT): **0.4.10** session **074424** — **167** RESPONSE via sequential one-shot reads (**264** catalog names).
 - **C-POST-RHMI-006** (FACT): **075232** — RHMI tab **`rhmi_blocked`** locally, no `rhmi_create` wire (authorized bundle missing in APK).
 - Operator: [lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/lab-results/lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md).
+- **C-POST-RHMI-007** (FACT): **080345** — RHMI tab **Minimal**, `checkResource` miss, **`setResource failed.`** (W1-B).
 
 ## Verdict (short)
 

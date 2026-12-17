@@ -15,6 +15,7 @@ Research host paths (not in git). No PKCS#7 bodies in git.
 | EVID-IL-RHMI-AAIDRIVE-ANALYSIS | iDriveLab `docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md` (desk, pins AAIdrive 18a19de) | pass |
 | EVID-F20-17-IL-074424 | Inbox `~/idrive-lab/inbox/session-20261217-074424/` (0.4.10, CDS one-shot 167 RESPONSE) | pass |
 | EVID-F20-17-IL-075232 | Inbox `~/idrive-lab/inbox/session-20261217-075232/` (0.4.10, RHMI tab rhmi_blocked ×4) | pass |
+| EVID-F20-17-IL-080345 | Inbox `~/idrive-lab/inbox/session-20261217-080345/` (0.4.10, LAB_MINIMAL check miss + setResource failed) | pass |
 | EVID-F20-17-STATUS | Inbox `~/idrive-lab/inbox/status/status-20261217-075{230,246,418}Z.json` | pass |
 | EVID-IL-LAB-17 | iDriveLab `docs/lab-results/lab-results-20261217-f20-idrivelab-0410-cds-rhmi-tab.md` | pass |
 
@@ -93,6 +94,14 @@ Operator narrative: `iDriveLab/docs/lab-results/lab-results-20261217-f20-idrivel
 ## EVID-F20-17-IL-075232
 
 **App:** **0.4.10**. Short session after SAS: **4×** `LAB_DIAG` `rhmi_blocked` (`Ressourcen oder Statusbild ungültig`). No Etch RHMI methods in `events.jsonl`.
+
+## EVID-F20-17-IL-080345
+
+**App:** **0.4.10**. RHMI tab **LAB_MINIMAL** (`rhmi_experiment_bundle`: **930 B**, sha256 `b7224f4f962565b9143eeed19cd56183bad7fb5f212fb717dcbd91536bf6c5a0`).
+
+Wire (`rhmi/events.jsonl`): `rhmi_create` → handle **21**; `rhmi_checkResource` then `rhmi_setResource` → **`setResource failed.`** `LAB_DIAG`: `rhmi_check_result` `cached=false`.
+
+Follow-up `rhmi_create` attempts: HU text **RHMI application was already connected** (no second bootstrap without reconnect).
 
 ## EVID-F20-17-STATUS
 

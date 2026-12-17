@@ -124,10 +124,27 @@ claims:
       phone_app: lab.idrive.console
       app_version: "0.4.4-0.4.5"
       protocol: RHMI
-    supported_by: [EVID-F20-16-IL-075256, EVID-F20-16-IL-080626]
+    supported_by: [EVID-F20-16-IL-075256, EVID-F20-16-IL-080626, EVID-F20-17-IL-080345]
     transfer_limits: [does_not_test_rhmi_authorized_bundle_0_4_9]
     unknown_reason: null
     related_claims: [C-POST-RHMI-001, C-POST-RHMI-002]
+
+  - id: C-POST-RHMI-007
+    statement: >
+      On F20 with iDriveLab 0.4.10 RHMI tab LAB_MINIMAL bundle, rhmi_checkResource
+      for DESCRIPTION is a cache miss and rhmi_setResource returns HU text
+      setResource failed for the same minimal XML bytes (930 B, sha256 b7224f4f…).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: RHMI
+    supported_by: [EVID-F20-17-IL-080345]
+    transfer_limits: [lab_sas_not_multimedia_slot; digest_membership_not_extracted_in_session]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-005, C-POST-RHMI-002]
 
   - id: C-POST-RHMI-006
     statement: >
