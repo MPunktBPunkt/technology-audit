@@ -33,6 +33,12 @@ Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).
 
 Once **iDriveLab** reaches **AUTHENTICATED** on F20 via **kit_merge** + tunnel, what **CDS** data is reliably read, and how far does **AM/RHMI** registration get?
 
+## Update 2026-12-17
+
+- **C-POST-RHMI-005** (FACT): Dec 16 field sessions **075256** / **080626** — lab and minimal DESCRIPTION rejected (`setResource failed.`).
+- Desk: iDriveLab [DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md) (AAIdrive `carapplications`, digest binding).
+- **C-POST-RHMI-002** remains **OPEN** until an authorized `rhmi-authorized/` bundle is field-proven.
+
 ## Verdict (short)
 
 | Area | Outcome |

@@ -10,6 +10,9 @@ Research host paths (not in git). No PKCS#7 bodies in git.
 | EVID-F20-15-AA-134300 | Inbox `~/idrive-lab/inbox/aaidrive-lab-20261215-134300/` | pass |
 | EVID-F20-15-STATUS-153338 | Inbox `~/idrive-lab/inbox/status/status-20261215-153338Z.json` | pass |
 | EVID-IL-PROBE-F20 | iDriveLab `docs/examples/probe-f20-lab.json` (31 registers, 4 idents) | pass |
+| EVID-F20-16-IL-075256 | Inbox `~/idrive-lab/inbox/session-20261216-075256/` (0.4.4, RHMI reject, hu_menu_blocked) | pass |
+| EVID-F20-16-IL-080626 | Inbox `~/idrive-lab/inbox/session-20261216-080626/` (0.4.5, lab+minimal RHMI reject, 179 CDS RESPONSE) | pass |
+| EVID-IL-RHMI-AAIDRIVE-ANALYSIS | iDriveLab `docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md` (desk, pins AAIdrive 18a19de) | pass |
 
 ## EVID-F20-15-IL-134131
 
@@ -54,3 +57,21 @@ RESPONSE names: `vehicle.language`, `vehicle.country`, `driving.speedActual`, `s
 ## EVID-IL-PROBE-F20
 
 Git: `iDriveLab/docs/examples/probe-f20-lab.json` — explicit `registerIdents` only for the four RESPONSE properties above.
+
+## EVID-F20-16-IL-075256
+
+**App:** **0.4.4**. SAS AUTHENTICATED. `rhmi_setResource` DESCRIPTION → **`setResource failed.`** Tap path: `LAB_DIAG` **`hu_menu_blocked`** (`lab_rhmi_not_ready`).
+
+Repo mirror: `iDriveLab/docs/examples/reference-sessions/session-20261216-075256/`.
+
+## EVID-F20-16-IL-080626
+
+**App:** **0.4.5**. **264** CDS subscribe, **179** RESPONSE outcomes. RHMI: Lab DESCRIPTION then **`rhmi_description_fallback`** minimal DESCRIPTION — **both** `setResource failed.` No `rhmi_initialize` success.
+
+Repo mirror: `iDriveLab/docs/examples/reference-sessions/session-20261216-080626/`. Operator narrative: `iDriveLab/docs/lab-results/lab-results-20261216-f20-idrivelab-044-hu-menu-cds.md`.
+
+## EVID-IL-RHMI-AAIDRIVE-ANALYSIS
+
+Desk analysis of public AAIdrive/IDriveConnectKit sources: RHMI resource slots (`carapplications/`), `rhmi_setResourceCached`, MD5 cache vs SHA-256 cert digests, and iDriveLab `rhmi-authorized/` policy. No PKCS#7 in git.
+
+Git: `iDriveLab/docs/DEVELOPER-RHMI-AAIDRIVE-AUTHORIZATION.md`.

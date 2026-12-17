@@ -91,8 +91,26 @@ claims:
       app_version: "0.4.2+"
       protocol: RHMI
     supported_by: []
-    unknown_reason: awaiting_field_session_with_clean_rhmi_events
-    related_claims: [C-POST-RHMI-001]
+    contradicted_by: [C-POST-RHMI-005]
+    unknown_reason: awaiting_authorized_rhmi_asset_bundle_for_lab_idrive_console
+    related_claims: [C-POST-RHMI-001, C-POST-RHMI-005]
+
+  - id: C-POST-RHMI-005
+    statement: >
+      On F20 after AUTHENTICATED, iDriveLab lab RHMI DESCRIPTION (~4 KiB) and
+      minimal DESCRIPTION (~1 KiB) both fail rhmi_setResource with HU text
+      setResource failed through app versions 0.4.4 and 0.4.5 in Dec 2026 sessions.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.4-0.4.5"
+      protocol: RHMI
+    supported_by: [EVID-F20-16-IL-075256, EVID-F20-16-IL-080626]
+    transfer_limits: [does_not_test_rhmi_authorized_bundle_0_4_9]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-001, C-POST-RHMI-002]
 
   - id: C-POST-RHMI-003
     statement: >
