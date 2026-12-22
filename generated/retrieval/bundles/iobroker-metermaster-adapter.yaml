@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for iobroker-metermaster-adapter
-# generated: 2026-12-15
+# generated: 2026-12-22
 
 topic: iobroker-metermaster-adapter
-generated: 2026-12-15
+generated: 2026-12-22
 current:
   family: iobroker-metermaster-adapter
   status: UNKNOWN

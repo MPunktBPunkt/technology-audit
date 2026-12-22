@@ -75,11 +75,12 @@ Beide Prüfungen nicht vermischen.
 |------|------|
 | App-ID | `me.hufman.androidautoidrive.music` |
 | Handles (create) | 21 calendar · 22 readout · **23 music** · 24 mapview · 25 screenmirror |
-| DESCRIPTION | MD5 `e9e31c31110680e13b7a112a7d77eb55`, 92085 B — extract CLOSED |
+| DESCRIPTION | MD5 `e9e31c31110680e13b7a112a7d77eb55`, 92085 B — Spotify-Layout (`carapplications/spotify/`); extract CLOSED |
+| TEXTDB / IMAGEDB (Music BMW) | 393 B / 162483 B — fingerprints CLOSED (B3 cache + AAIdrive assets; audit A-2026-190) |
 | NP models | **444**/655 `"Spotify"` · **445** artist · **446/447** title · **456** cover · **458** playlist |
 | Actions | **336**, **248** |
 | Events | **660** multimediaInfo · **661** statusbar |
-| Cache | 11× `checkResource` True · 0× `setResource` · then `initialize` |
+| Cache | Session **11×** `checkResource` True (Music H23: **3×** DESC/TEXT/IMAGE) · 0× `setResource` on H23 · then `initialize` |
 
 Audit: [`bmw-rhmi-music-handle23-field-2026-11-21`](../../audits/bmw-rhmi-music-handle23-field-2026-11-21/).  
 CDS menu path (Media/Radio → visCtx **50034**) ist separat — Track-Bus bleibt RHMI, nicht CDS.
@@ -118,7 +119,7 @@ Engineering.
 
 - F20: exakte SHA-256-Digest-Liste der akzeptierten Resources (Whitelist-Korrelation).
 - Eigener RHMI-Client PoC mit Field-IDs 444/445/446·447/660/661/336/248.
-- TEXTDB/IMAGEDB Extract (DESCRIPTION CLOSED).
+- ~~TEXTDB/IMAGEDB Extract~~ — **geschlossen** (Sizes/SHA desk + B3/Dec field); siehe [`bmw-rhmi-resource-package-differential-2026-12`](../../audits/bmw-rhmi-resource-package-differential-2026-12/).
 - Richtext-List-Model: HU-seitig bestätigt?
 - Home/Launcher Entry Object-ID (**NOT OBSERVED** in B3).
 

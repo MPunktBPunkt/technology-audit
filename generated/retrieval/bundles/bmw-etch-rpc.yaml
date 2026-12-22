@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-15
+# generated: 2026-12-22
 
 topic: bmw-etch-rpc
-generated: 2026-12-15
+generated: 2026-12-22
 current:
   family: bmw-etch-rpc
   status: partial
@@ -18,8 +18,8 @@ current:
     - EVID-AA-MAP-FLAVOR
     - EVID-F20-14-AA-SAS-150421
     - EVID-IL-FIELD-REPORT
-    - EVID-B3-SAS-CRYPTO-18-18
-    - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    - EVID-B3-CHECKRESOURCE-11
+    - EVID-F20-14-AA-JOURNAL
   confirmed:
     -
       id: C-AM-001
@@ -60,11 +60,9 @@ current:
         - EVID-F20-14-AA-SAS-150421
         - EVID-IL-FIELD-REPORT
     -
-      id: C-SAS-001
-      statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
-      supported_by:
-        - EVID-B3-SAS-CRYPTO-18-18
-        - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+      id: C-RPKG-001
+      statement: "B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B, MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout (86307 B), on wire and in AAIdrive assets."
+      supported_by: []
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
@@ -175,7 +173,7 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-15
+  last_relevant_change: 2026-12-22
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
@@ -187,10 +185,10 @@ source_of_truth:
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
+  - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
-  - audits/f20-idfrivelab-post-sas-cds-2026-12/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -322,6 +320,13 @@ audits:
     environment: mixed
     path: audits/f20-idfrivelab-post-sas-cds-2026-12
     started: 2026-12-15
+  -
+    audit_id: A-2026-190
+    directory: bmw-rhmi-resource-package-differential-2026-12
+    status: closed
+    environment: mixed
+    path: audits/bmw-rhmi-resource-package-differential-2026-12
+    started: 2026-12-22
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -337,6 +342,7 @@ evidence_ids:
   - EVID-B3-CDS-API
   - EVID-B3-CDS-NOT-TRACK-BUS
   - EVID-B3-CDS-VISCTX-50034
+  - EVID-B3-CHECKRESOURCE-11
   - EVID-B3-ETCH-ENVELOPE
   - EVID-B3-ETCH-OFFSET-CONV
   - EVID-B3-ETCH-REASSEMBLY
@@ -344,8 +350,14 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
+  - EVID-BG-RHMI-CHECKRESOURCE
   - EVID-BTAN-FORENSIC-1117
+  - EVID-DESK-AA-CARAPPS
+  - EVID-DESK-BASIC-DESC
+  - EVID-DESK-RHMI-DIGEST-MATRIX
+  - EVID-F20-14-AA-JOURNAL
   - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-RESIDX
   - EVID-F20-14-AA-SAS-150421
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
@@ -355,6 +367,13 @@ evidence_ids:
   - EVID-F20-15-IL-153319
   - EVID-F20-15-IL-174135
   - EVID-F20-15-STATUS-153338
+  - EVID-F20-16-IL-075256
+  - EVID-F20-16-IL-080626
+  - EVID-F20-17-IL-074424
+  - EVID-F20-17-IL-075232
+  - EVID-F20-17-IL-080345
+  - EVID-F20-22-BASIC-024
+  - EVID-F20-22-BASIC-7T
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-FIELD-REPORT
   - EVID-KIT-RHMI-IMAGE
@@ -474,6 +493,122 @@ facts:
     audit_id: A-2026-188
     environment: field
   -
+    id: C-RPKG-001
+    statement: "B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B, MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout (86307 B), on wire and in AAIdrive assets."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - aaidrive_layout_selection_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: mixed
+  -
+    id: C-RPKG-002
+    statement: "AAIdrive Music reference package on disk (spotify/bmw) includes DESCRIPTION, TEXTDB (393 B), and IMAGEDB (162483 B) with fingerprints matching B3 Music checkResource metadata and Dec 2026 lab resources-index."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - desk_assets_not_proof_vehicle_freigabe
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: mixed
+  -
+    id: C-RPKG-003
+    statement: "B3 session aggregate shows 11 rhmi_checkResource calls across RHMI handles 21–25; Music handle 23 accounts for exactly three (DESCRIPTION, TEXTDB, IMAGEDB)."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-B3-CHECKRESOURCE-11
+    transfer_limits:
+      - do_not_attribute_session_totals_to_music_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-004
+    statement: "On F20 Dec 2026, AAIdrive labdbg music bootstrap after SAS uses rhmi_setResourceCached for DESCRIPTION/TEXTDB/IMAGEDB with byte sizes matching the spotify/bmw asset triplet; rhmi_initialize succeeds in journal captures without setResource failure."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-JOURNAL
+      - EVID-F20-14-AA-RESIDX
+      - EVID-DESK-AA-CARAPPS
+    transfer_limits:
+      - journal_logs_client_helper_not_raw_checkResource
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-005
+    statement: iDrive Basic basic-minimal on F20 (0.2.4) performs checkResource miss then setResource reject on DESCRIPTION only; IMAGEDB and TEXTDB are not part of the profile and are not attempted before the failure.
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-22-BASIC-024
+      - EVID-DESK-BASIC-DESC
+    transfer_limits:
+      - single_profile_basic_minimal
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-006
+    statement: iDriveLab and iDrive Basic minimal DESCRIPTIONs (930 B / 933 B) are not present in F20 HU resource cache (checkResource miss) in Dec 2026 field sessions; setResource then fails with HU text setResource failed.
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - cache_miss_not_proof_digest_list
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-007
+    statement: "On iDriveSim lab profile, Basic basic-minimal reaches rhmi/ready without F20 upload authorization (simulator accepts client DESCRIPTION)."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-22-BASIC-7T
+    transfer_limits:
+      - sim_not_f20_whitelist
+    unknown_reason: null
+    scope:
+      project: idrivesim
+    audit_id: A-2026-190
+    environment: lab
+  -
+    id: C-RPKG-008
+    statement: "Missing IMAGEDB or TEXTDB is not the immediate cause of Basic F20 DESCRIPTION setResource failure, because the client stops after DESCRIPTION reject and never queues later resource types in basic-minimal."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-22-BASIC-024
+      - EVID-DESK-BASIC-DESC
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
     id: C-SAS-001
     statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
     status: FACT
@@ -560,6 +695,21 @@ facts:
     audit_id: A-2026-189
     environment: field
   -
+    id: C-POST-CDS-004
+    statement: "On F20 with iDriveLab 0.4.10, sequential one-shot cds_getPropertyAsync over the expanded F20-lab catalog (264 names) yields 167 distinct properties with CDS outcome RESPONSE in one session without bulk subscribe handlers."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-17-IL-074424
+    transfer_limits:
+      - 97_catalog_slots_no_first_response_in_session
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: CDS
+    audit_id: A-2026-189
+    environment: field
+  -
     id: C-POST-CDS-003
     statement: Remaining F20-lab probe properties predominantly return PLACEHOLDER (often ident 0); some carry JSON or error 401 without RESPONSE classification.
     status: FACT
@@ -599,6 +749,53 @@ facts:
       - EVID-F20-15-IL-174135
     transfer_limits:
       - single_short_session
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-005
+    statement: "On F20 after AUTHENTICATED, iDriveLab lab RHMI DESCRIPTION (~4 KiB) and minimal DESCRIPTION (~1 KiB) both fail rhmi_setResource with HU text setResource failed through app versions 0.4.4 and 0.4.5 in Dec 2026 sessions."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-16-IL-075256
+      - EVID-F20-16-IL-080626
+      - EVID-F20-17-IL-080345
+    transfer_limits:
+      - does_not_test_rhmi_authorized_bundle_0_4_9
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-007
+    statement: "On F20 with iDriveLab 0.4.10 RHMI tab LAB_MINIMAL bundle, rhmi_checkResource for DESCRIPTION is a cache miss and rhmi_setResource returns HU text setResource failed for the same minimal XML bytes (930 B, sha256 b7224f4f…)."
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-17-IL-080345
+    transfer_limits:
+      - lab_sas_not_multimedia_slot; digest_membership_not_extracted_in_session
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-189
+    environment: field
+  -
+    id: C-POST-RHMI-006
+    statement: iDriveLab 0.4.10 on F20 can abort RHMI bootstrap locally with LAB_DIAG rhmi_blocked before any rhmi_create wire traffic when the authorized asset bundle is not present in the APK.
+    status: FACT
+    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-17-IL-075232
+    transfer_limits:
+      - does_not_disprove_minimal_xml_wire_reject
     unknown_reason: null
     scope:
       vehicle: BMW F20
@@ -783,40 +980,28 @@ facts:
       protocol: RHMI
     audit_id: A-2026-187
     environment: field
-  -
-    id: C-TUN-SAS-004
-    statement: "For F20 vehicle-bmw profile, iDriveLab intentionally rejects SAS over non-TCP_ETCH when external kit APP p7b is required (operator-facing guard)."
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-IL-CODE-TUNNEL-GUARD
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      project: idrivelab
-    audit_id: A-2026-187
-    environment: desk
-  -
-    id: C-TUN-SAS-005
-    statement: myBMW exposes at least one open port in 4004-4008 when proxying a connected vehicle.
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-      - EVID-F20-14-IL-151452
-    transfer_limits:
-      - port_4007_observed_not_full_scan_logged
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-187
-    environment: field
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
     status: INFERENCE
     source: technologies/bmw-etch-rpc/SHEET.md
-hypotheses: []
+hypotheses:
+  -
+    id: C-RPKG-H01
+    statement: "HU setResource failed for unauthorized DESCRIPTIONs correlates with documented SAS.Digests.* whitelist enforcement; exact digest membership for Basic SHA-256 was not extracted from local p7b files in this audit (rhmi-digest-matrix UNREADABLE)."
+    status: HYPOTHESIS
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-DESK-RHMI-DIGEST-MATRIX
+      - EVID-BG-RHMI-CHECKRESOURCE
+    transfer_limits:
+      - no_pkcs7_lists_in_git
+    unknown_reason: digest_list_not_readable_locally
+    scope:
+      protocol: RHMI
+      project: idrivelab
+    audit_id: A-2026-190
+    environment: desk
 unknowns:
   -
     statement: CDS = Track-Metadaten-Bus
@@ -887,7 +1072,7 @@ unknowns:
     source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
     supported_by: []
     transfer_limits: []
-    unknown_reason: awaiting_field_session_with_clean_rhmi_events
+    unknown_reason: awaiting_authorized_rhmi_asset_bundle_for_lab_idrive_console
     scope:
       vehicle: BMW F20
       protocol: RHMI
@@ -947,6 +1132,30 @@ rejected:
       hu: NBT Evo
       protocol: AV
     audit_id: A-2026-110
+    environment: field
+  -
+    id: C-RPKG-R01
+    statement: "November 2026 control-plane text “Music DESCRIPTION blob ABSENT in repo” is superseded: full Spotify-layout DESCRIPTION and zip siblings exist in AAIdrive carapplications assets at desk inventory time."
+    status: SUPERSEDED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-DESK-AA-CARAPPS
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+    audit_id: A-2026-190
+    environment: desk
+  -
+    id: C-RPKG-R02
+    statement: Attributing all 11 B3 rhmi_checkResource calls or 5 rhmi_initialize calls to Music handle 23 alone is rejected; session served multiple RHMI apps.
+    status: REJECTED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-B3-CHECKRESOURCE-11
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-190
     environment: field
   -
     id: C-SAS-005

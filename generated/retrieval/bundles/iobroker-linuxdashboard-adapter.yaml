@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for iobroker-linuxdashboard-adapter
-# generated: 2026-12-15
+# generated: 2026-12-22
 
 topic: iobroker-linuxdashboard-adapter
-generated: 2026-12-15
+generated: 2026-12-22
 current:
   family: iobroker-linuxdashboard-adapter
   status: UNKNOWN

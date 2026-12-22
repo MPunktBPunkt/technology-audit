@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp-hci-uart-controller
-# generated: 2026-12-15
+# generated: 2026-12-22
 
 topic: esp-hci-uart-controller
-generated: 2026-12-15
+generated: 2026-12-22
 current:
   family: esp-hci-uart-controller
   status: partial

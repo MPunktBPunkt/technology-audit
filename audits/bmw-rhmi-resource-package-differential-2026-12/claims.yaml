@@ -1,0 +1,166 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-rhmi-resource-package-differential-2026-12
+
+claims:
+  - id: C-RPKG-001
+    statement: >
+      B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B,
+      MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout
+      (86307 B), on wire and in AAIdrive assets.
+    status: FACT
+    environment: mixed
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+      app: me.hufman.androidautoidrive.music
+    supported_by:
+      - EVID-B3-RHMI-DESC-E9E31C31
+      - EVID-B3-CHECKRESOURCE-11
+      - EVID-DESK-AA-CARAPPS
+    transfer_limits: [aaidrive_layout_selection_host_specific]
+    unknown_reason: null
+
+  - id: C-RPKG-002
+    statement: >
+      AAIdrive Music reference package on disk (spotify/bmw) includes
+      DESCRIPTION, TEXTDB (393 B), and IMAGEDB (162483 B) with fingerprints
+      matching B3 Music checkResource metadata and Dec 2026 lab resources-index.
+    status: FACT
+    environment: mixed
+    scope:
+      project: AAIdrive
+      protocol: RHMI
+    supported_by:
+      - EVID-DESK-AA-CARAPPS
+      - EVID-B3-MUSIC-RES-3
+      - EVID-F20-14-AA-RESIDX
+    transfer_limits: [desk_assets_not_proof_vehicle_freigabe]
+    unknown_reason: null
+
+  - id: C-RPKG-003
+    statement: >
+      B3 session aggregate shows 11 rhmi_checkResource calls across RHMI
+      handles 21–25; Music handle 23 accounts for exactly three
+      (DESCRIPTION, TEXTDB, IMAGEDB).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      session: FIELD_B3_GATEB_20261121T112446Z
+      protocol: RHMI
+    supported_by: [EVID-B3-CHECKRESOURCE-11]
+    transfer_limits: [do_not_attribute_session_totals_to_music_only]
+    unknown_reason: null
+
+  - id: C-RPKG-004
+    statement: >
+      On F20 Dec 2026, AAIdrive labdbg music bootstrap after SAS uses
+      rhmi_setResourceCached for DESCRIPTION/TEXTDB/IMAGEDB with byte sizes
+      matching the spotify/bmw asset triplet; rhmi_initialize succeeds in
+      journal captures without setResource failure.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: me.hufman.androidautoidrive.labdbg
+    supported_by: [EVID-F20-14-AA-JOURNAL, EVID-F20-14-AA-RESIDX, EVID-DESK-AA-CARAPPS]
+    transfer_limits: [journal_logs_client_helper_not_raw_checkResource]
+    unknown_reason: null
+
+  - id: C-RPKG-005
+    statement: >
+      iDrive Basic basic-minimal on F20 (0.2.4) performs checkResource miss
+      then setResource reject on DESCRIPTION only; IMAGEDB and TEXTDB are
+      not part of the profile and are not attempted before the failure.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      protocol: RHMI
+    supported_by: [EVID-F20-22-BASIC-024, EVID-DESK-BASIC-DESC]
+    transfer_limits: [single_profile_basic_minimal]
+    unknown_reason: null
+
+  - id: C-RPKG-006
+    statement: >
+      iDriveLab and iDrive Basic minimal DESCRIPTIONs (930 B / 933 B) are
+      not present in F20 HU resource cache (checkResource miss) in Dec 2026
+      field sessions; setResource then fails with HU text setResource failed.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by:
+      - EVID-F20-22-BASIC-024
+      - EVID-F20-17-IL-080345
+      - EVID-F20-15-IL-174135
+    transfer_limits: [cache_miss_not_proof_digest_list]
+    unknown_reason: null
+
+  - id: C-RPKG-007
+    statement: >
+      On iDriveSim lab profile, Basic basic-minimal reaches rhmi/ready without
+      F20 upload authorization (simulator accepts client DESCRIPTION).
+    status: FACT
+    environment: lab
+    scope:
+      project: idrivesim
+    supported_by: [EVID-F20-22-BASIC-7T]
+    transfer_limits: [sim_not_f20_whitelist]
+    unknown_reason: null
+
+  - id: C-RPKG-008
+    statement: >
+      Missing IMAGEDB or TEXTDB is not the immediate cause of Basic F20
+      DESCRIPTION setResource failure, because the client stops after
+      DESCRIPTION reject and never queues later resource types in basic-minimal.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-22-BASIC-024, EVID-DESK-BASIC-DESC]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-RPKG-H01
+    statement: >
+      HU setResource failed for unauthorized DESCRIPTIONs correlates with
+      documented SAS.Digests.* whitelist enforcement; exact digest membership
+      for Basic SHA-256 was not extracted from local p7b files in this audit
+      (rhmi-digest-matrix UNREADABLE).
+    status: HYPOTHESIS
+    environment: desk
+    scope:
+      protocol: RHMI
+      project: idrivelab
+    supported_by: [EVID-DESK-RHMI-DIGEST-MATRIX, EVID-BG-RHMI-CHECKRESOURCE]
+    transfer_limits: [no_pkcs7_lists_in_git]
+    unknown_reason: digest_list_not_readable_locally
+
+  - id: C-RPKG-R01
+    statement: >
+      November 2026 control-plane text “Music DESCRIPTION blob ABSENT in repo”
+      is superseded: full Spotify-layout DESCRIPTION and zip siblings exist in
+      AAIdrive carapplications assets at desk inventory time.
+    status: SUPERSEDED
+    environment: desk
+    scope:
+      project: AAIdrive
+    supported_by: [EVID-DESK-AA-CARAPPS]
+    contradicted_by: []
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-RPKG-R02
+    statement: >
+      Attributing all 11 B3 rhmi_checkResource calls or 5 rhmi_initialize
+      calls to Music handle 23 alone is rejected; session served multiple RHMI apps.
+    status: REJECTED
+    environment: field
+    scope:
+      session: FIELD_B3_GATEB_20261121T112446Z
+    supported_by: [EVID-B3-CHECKRESOURCE-11]
+    transfer_limits: []
+    unknown_reason: null

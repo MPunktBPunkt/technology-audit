@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-sas-crypto
-# generated: 2026-12-15
+# generated: 2026-12-22
 
 topic: bmw-sas-crypto
 title: BMW SAS / APP_AUTH Crypto
 question: "Wie ist SAS Auth kryptographisch geschlossen (Pad, Digest, RSA-Verify)?"
-generated: 2026-12-15
+generated: 2026-12-22
 current:
   family: bmw-sas-crypto
   status: partial
@@ -156,6 +156,7 @@ evidence_ids:
   - EVID-B3-CDS-API
   - EVID-B3-CDS-NOT-TRACK-BUS
   - EVID-B3-CDS-VISCTX-50034
+  - EVID-B3-CHECKRESOURCE-11
   - EVID-B3-ETCH-ENVELOPE
   - EVID-B3-ETCH-OFFSET-CONV
   - EVID-B3-ETCH-REASSEMBLY
@@ -163,8 +164,14 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
+  - EVID-BG-RHMI-CHECKRESOURCE
   - EVID-BTAN-FORENSIC-1117
+  - EVID-DESK-AA-CARAPPS
+  - EVID-DESK-BASIC-DESC
+  - EVID-DESK-RHMI-DIGEST-MATRIX
+  - EVID-F20-14-AA-JOURNAL
   - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-RESIDX
   - EVID-F20-14-AA-SAS-150421
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
@@ -174,6 +181,13 @@ evidence_ids:
   - EVID-F20-15-IL-153319
   - EVID-F20-15-IL-174135
   - EVID-F20-15-STATUS-153338
+  - EVID-F20-16-IL-075256
+  - EVID-F20-16-IL-080626
+  - EVID-F20-17-IL-074424
+  - EVID-F20-17-IL-075232
+  - EVID-F20-17-IL-080345
+  - EVID-F20-22-BASIC-024
+  - EVID-F20-22-BASIC-7T
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-FIELD-REPORT
   - EVID-KIT-RHMI-IMAGE
@@ -302,6 +316,19 @@ rejected:
     statement: RSA-VERIFY dieses B3-Captures pending
     status: SUPERSEDED
     source: technologies/bmw-sas-auth/SHEET.md
+  -
+    id: C-RPKG-R01
+    statement: "November 2026 control-plane text “Music DESCRIPTION blob ABSENT in repo” is superseded: full Spotify-layout DESCRIPTION and zip siblings exist in AAIdrive carapplications assets at desk inventory time."
+    status: SUPERSEDED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-DESK-AA-CARAPPS
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+    audit_id: A-2026-190
+    environment: desk
   -
     statement: IDL = vollständige OEM-Spec
     status: REJECTED
