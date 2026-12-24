@@ -1,0 +1,190 @@
+schema: technology-audit.claims.v1
+audit_directory: f20-idfrivelab-post-sas-cds-2026-12
+
+claims:
+  - id: C-POST-CDS-001
+    statement: >
+      After AUTHENTICATED on F20 myBMW tunnel, iDriveLab cds_create plus
+      cds_addPropertyChangedEventHandler produces recurring cds_onPropertyChangedEvent
+      traffic at approximately the probe subscribe interval (1000 ms).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: mybmw_tcp_localhost
+      protocol: CDS
+    supported_by: [EVID-F20-15-IL-153319, EVID-F20-15-IL-174135]
+    contradicted_by: []
+    transfer_limits: [observed_push_not_guaranteed_all_properties]
+    unknown_reason: null
+
+  - id: C-POST-CDS-002
+    statement: >
+      On F20 lab probe-f20-lab.json (31 property names), exactly four properties
+      classify as CDS outcome RESPONSE with stable JSON when correct ident is used:
+      vehicle.language, vehicle.country, driving.speedActual,
+      sensors.temperatureExterior.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      protocol: CDS
+    supported_by: [EVID-F20-15-STATUS-153338, EVID-F20-15-IL-153319]
+    transfer_limits: [ident_map_partial_in_probe]
+    unknown_reason: null
+
+  - id: C-POST-CDS-004
+    statement: >
+      On F20 with iDriveLab 0.4.10, sequential one-shot cds_getPropertyAsync over
+      the expanded F20-lab catalog (264 names) yields 167 distinct properties with
+      CDS outcome RESPONSE in one session without bulk subscribe handlers.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: CDS
+    supported_by: [EVID-F20-17-IL-074424]
+    transfer_limits: [97_catalog_slots_no_first_response_in_session]
+    unknown_reason: null
+    related_claims: [C-POST-CDS-001]
+
+  - id: C-POST-CDS-003
+    statement: >
+      Remaining F20-lab probe properties predominantly return PLACEHOLDER
+      (often ident 0); some carry JSON or error 401 without RESPONSE classification.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: CDS
+    supported_by: [EVID-F20-15-IL-153319, EVID-F20-15-STATUS-153338]
+    transfer_limits: [does_not_enumerate_every_property_name_in_catalog]
+    unknown_reason: null
+
+  - id: C-POST-AM-001
+    statement: >
+      After AUTHENTICATED, iDriveLab am_registerApp on F20 tunnel completes without
+      Etch failure; Connected Drive shows an iDriveLab multimedia entry.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      protocol: AM
+    supported_by: [EVID-F20-15-IL-174135]
+    transfer_limits: [menu_visible_does_not_imply_rhmi_open]
+    unknown_reason: null
+
+  - id: C-POST-RHMI-001
+    statement: >
+      On F20 with iDriveLab 0.4.1 auto HU menu, rhmi_setResource DESCRIPTION is
+      rejected (HU text setResource failed) and rhmi_initialize returns
+      Could not initialize application Error 204 in the same session.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.1"
+      protocol: RHMI
+    supported_by: [EVID-F20-15-IL-174135]
+    contradicted_by: []
+    transfer_limits: [single_short_session]
+    unknown_reason: null
+
+  - id: C-POST-RHMI-002
+    statement: >
+      iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens
+      the HU lab submenu on F20 after AUTHENTICATED.
+    status: OPEN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.2+"
+      protocol: RHMI
+    supported_by: []
+    contradicted_by: [C-POST-RHMI-005]
+    unknown_reason: awaiting_authorized_rhmi_asset_bundle_for_lab_idrive_console
+    related_claims: [C-POST-RHMI-001, C-POST-RHMI-005]
+
+  - id: C-POST-RHMI-005
+    statement: >
+      On F20 after AUTHENTICATED, iDriveLab lab RHMI DESCRIPTION (~4 KiB) and
+      minimal DESCRIPTION (~1 KiB) both fail rhmi_setResource with HU text
+      setResource failed through app versions 0.4.4 and 0.4.5 in Dec 2026 sessions.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.4-0.4.5"
+      protocol: RHMI
+    supported_by: [EVID-F20-16-IL-075256, EVID-F20-16-IL-080626, EVID-F20-17-IL-080345]
+    transfer_limits: [does_not_test_rhmi_authorized_bundle_0_4_9]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-001, C-POST-RHMI-002]
+
+  - id: C-POST-RHMI-007
+    statement: >
+      On F20 with iDriveLab 0.4.10 RHMI tab LAB_MINIMAL bundle, rhmi_checkResource
+      for DESCRIPTION is a cache miss and rhmi_setResource returns HU text
+      setResource failed for the same minimal XML bytes (930 B, sha256 b7224f4f…).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: RHMI
+    supported_by: [EVID-F20-17-IL-080345]
+    transfer_limits: [lab_sas_not_multimedia_slot; digest_membership_not_extracted_in_session]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-005, C-POST-RHMI-002]
+
+  - id: C-POST-RHMI-006
+    statement: >
+      iDriveLab 0.4.10 on F20 can abort RHMI bootstrap locally with LAB_DIAG
+      rhmi_blocked before any rhmi_create wire traffic when the authorized asset
+      bundle is not present in the APK.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      app_version: "0.4.10"
+      protocol: RHMI
+    supported_by: [EVID-F20-17-IL-075232]
+    transfer_limits: [does_not_disprove_minimal_xml_wire_reject]
+    unknown_reason: null
+    related_claims: [C-POST-RHMI-002, C-POST-RHMI-005]
+
+  - id: C-POST-RHMI-003
+    statement: >
+      AAIdrive on the same F20 tunnel after SAS yields rhmi_getCapabilities with
+      176 entries including vehicle.type F20.
+    status: FACT
+    environment: field
+    scope:
+      phone_app: me.hufman.androidautoidrive.labdbg
+      protocol: RHMI
+    supported_by: [EVID-F20-15-AA-134300]
+    transfer_limits: [reference_app_not_idrivelab]
+    unknown_reason: null
+
+  - id: C-POST-RHMI-004
+    statement: >
+      iDriveLab post-SAS auto-data path in Dec 2026 field sessions often leaves
+      capabilities.json empty (no decoded _result_rhmi_getCapabilities in capture).
+    status: FACT
+    environment: field
+    scope:
+      phone_app: lab.idrive.console
+      app_version: "0.3.46-0.4.1"
+    supported_by: [EVID-F20-15-IL-134131, EVID-F20-15-IL-174135]
+    transfer_limits: [absence_in_artifact_not_proof_hu_denied]
+    unknown_reason: null

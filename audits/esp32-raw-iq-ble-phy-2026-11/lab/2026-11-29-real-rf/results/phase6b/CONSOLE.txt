@@ -1,0 +1,27 @@
+---
+pid: 1282597
+cwd: "/home/martin/projects/technology-audit"
+command: "cd /home/martin/projects/technology-audit && work/venv-phy122/bin/python audits/esp32-raw-iq-ble-phy-2026-11/lab/2026-11-29-real-rf/tools/phase6b_post_aa.py 2>&1 | tee audits/esp32-raw-iq-ble-phy-2026-11/lab/2026-11-29-real-rf/results/phase6b/CONSOLE.txt\n"
+title: "Run Phase 6B post-AA timing/CFO forensics"
+status: failed   
+started_at: 2026-11-29T01:24:00.304Z
+running_for_ms: 107812   
+---
+tee: audits/esp32-raw-iq-ble-phy-2026-11/lab/2026-11-29-real-rf/results/phase6b/CONSOLE.txt: No such file or directory
+=== R1b_f2402_i159 ===
+  aa0=314 ham=0 phase_hits=13 crc_ok=0 bits_after=677
+=== R1b_f2402_i241 ===
+  aa0=364 ham=0 phase_hits=13 crc_ok=0 bits_after=627
+=== R1c_f2402_i085 ===
+  aa0=-1 ham=None phase_hits=12 crc_ok=0 bits_after=None
+=== R1c_f2402_i114 ===
+  aa0=870 ham=0 phase_hits=13 crc_ok=0 bits_after=121
+=== R1_f2402_i024 ===
+  aa0=969 ham=0 phase_hits=14 crc_ok=0 bits_after=22
+any_crc_valid False
+
+---
+exit_code: 1
+elapsed_ms: 107798
+ended_at: 2026-11-29T01:25:48.101Z
+---

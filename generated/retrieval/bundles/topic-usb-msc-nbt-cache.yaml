@@ -1,0 +1,323 @@
+# GENERATED topic bundle usb-msc-nbt-cache
+# generated: 2026-12-24
+
+topic: usb-msc-nbt-cache
+title: USB-MSC Host Caching (NBT Evo)
+question: Welche USB-MSC-Caching-/Prefetch-Erkenntnisse gelten — und welche nur für BMW NBT Evo?
+generated: 2026-12-24
+current:
+  family: usb-msc-nbt-cache
+  status: UNKNOWN
+  evidence_maturity: R3
+  strongest_evidence:
+    - EVID-AOA-030
+    - EVID-AOA-2026-10-28-020
+    - EVID-BG-020
+    - EVID-BMWHU-2026-10-05-001
+    - EVID-BMWHU-2026-10-12
+    - EVID-BMWHU-2026-10-12-001
+    - EVID-BMWHU-2026-10-12-002
+    - EVID-BMWHU-2026-10-12-005
+  confirmed: []
+  open_points:
+    - "~~Feld Transport S0/S2~~ → erledigt in [`hu-probe-bmw-s0s2-field-2026`](../hu-probe-bmw-s0s2-field-2026/) (`EVID-HUPROBE-2026-10-15-*`); Semantik Prefetch/Eager/Cache weiter offen"
+    - "~~hu-probe-Profil P1c~~ **done 2026-10-17**: `origin: hu_probe_field` + Epistemik (Upstream schema 3)"
+    - HU-A1 Startgate bleibt Voraussetzung für kausale Prefetch/Cache-Claims
+    - "Exit #6 Feld-Ohr PASS upstream (Menü/Sender-Gate) — nicht durch Busy-Pacing-Session erfüllt"
+    - "Mechanismus Menü-~20 s unter Stall: Phänomen `MEASURED` (`006`); Ursache weiter `INFERRED`/`UNKNOWN`"
+    - "Rock 8 MiB oft stumm: Session-`MEASURED` (`007`); Ursache offen."
+    - "Nächster Gate-Lauf: Reihenfolge und Kill-Regeln aus"
+    - "Nach Exit #6 PASS: Maturity (`field_evidence` R4+) prüfen; AV-Follow-on nach"
+    - "Pilot 3 `avrcp` — BT-Host-Profil in [`pidrive-2026-radio-bt`](../pidrive-2026-radio-bt/) / Gateway, nicht USB-C duplizieren"
+    - "Feld-AV schließen (Ursprungsrepo) → Evidence/Maturity in `bmw-nbt-evo` + `usb-msc` nachziehen"
+  next_evidence: "~~Feld Transport S0/S2~~ → erledigt in [`hu-probe-bmw-s0s2-field-2026`](../hu-probe-bmw-s0s2-field-2026/) (`EVID-HUPROBE-2026-10-15-*`); Semantik Prefetch/Eager/Cache weiter offen"
+  rejected_highlights:
+    -
+      id: null
+      statement: MSC „streamt Audio“
+      status: REJECTED
+    -
+      id: null
+      statement: Ein READ-Muster gilt für alle Hosts
+      status: REJECTED
+    -
+      id: null
+      statement: Callback darf beliebig lange blockieren
+      status: REJECTED
+    -
+      id: null
+      statement: "`bufsize` immer 512"
+      status: REJECTED
+    -
+      id: null
+      statement: USB FS Average ≫ 1 MB/s auf ESP MSC
+      status: REJECTED
+    -
+      id: null
+      statement: 320 kb/s MP3 sprengt USB FS
+      status: REJECTED
+    -
+      id: null
+      statement: App und Host gleichzeitig dieselbe Partition
+      status: REJECTED
+    -
+      id: null
+      statement: Single-sector SD API = Multi-sector Perf
+      status: REJECTED
+  transfer_limits:
+    - bmw_host_specific
+    - desk_fact_ne_field_fact
+    - host_specific
+    - not_general_usb_behavior
+    - see_rejected_claims
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-001
+      directory: pidrive-2026-msc
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-002
+      directory: pidrive-2026-bmw-hu
+      status: active
+      environment: mixed
+    -
+      audit_id: A-2026-061
+      directory: msc-host-read-semantics-s1s2s3-2026
+      status: closed
+      environment: lab
+  methods:
+    - methods/callback-reentry-state-lifetime.md
+    - methods/field-av-offset-correlation.md
+    - methods/hu-media-lifecycle.md
+    - methods/hw-path-gate.md
+    - methods/msc-busy-retry-semantics.md
+    - methods/msc-host-read-semantics.md
+    - methods/msc-lba-timing-instrument.md
+    - methods/msc-trace-correlation.md
+  last_relevant_change: 2026-10-15
+  note: GENERATED snapshot from SoT — not a second truth
+primary:
+  - usb-msc
+  - usb-msc-host-behaviour
+  - bmw-nbt-evo
+applications:
+  - projects/bmw-nbt-media-index/applications/bmw-nbt-evo.md
+  - projects/esp32-bt-analyzer/applications/bmw-nbt-evo.md
+  - projects/esp32-bt-gateway/applications/bmw-nbt-evo.md
+  - projects/esp32-msc-gadget-refs/applications/usb-msc.md
+  - projects/esp32-pidrive/applications/usb-msc.md
+  - projects/esp32-usb-analyzer/applications/bmw-nbt-evo.md
+  - projects/esp32-usb-analyzer/applications/usb-msc-host-behaviour.md
+  - projects/esp32-usb-analyzer/applications/usb-msc.md
+  - projects/hu-probe/applications/bmw-nbt-evo.md
+  - projects/hu-probe/applications/usb-msc.md
+  - projects/pidrive/applications/bmw-nbt-evo.md
+  - projects/pidrive/applications/usb-msc.md
+  - projects/usb-bot-observation/applications/usb-msc.md
+audits:
+  -
+    audit_id: A-2026-001
+    directory: pidrive-2026-msc
+    status: closed
+    environment: mixed
+    path: audits/pidrive-2026-msc
+    started: 2026-10-04
+  -
+    audit_id: A-2026-002
+    directory: pidrive-2026-bmw-hu
+    status: active
+    environment: mixed
+    path: audits/pidrive-2026-bmw-hu
+    started: 2026-10-05
+  -
+    audit_id: A-2026-061
+    directory: msc-host-read-semantics-s1s2s3-2026
+    status: closed
+    environment: lab
+    path: audits/msc-host-read-semantics-s1s2s3-2026
+    started: 2026-10-15
+methods:
+  - methods/callback-reentry-state-lifetime.md
+  - methods/field-av-offset-correlation.md
+  - methods/hu-media-lifecycle.md
+  - methods/hw-path-gate.md
+  - methods/msc-busy-retry-semantics.md
+  - methods/msc-host-read-semantics.md
+  - methods/msc-lba-timing-instrument.md
+  - methods/msc-trace-correlation.md
+  - methods/nbt-cache-eviction-play-intent.md
+  - methods/nbt-medium-identity-resume.md
+  - methods/plug-power-reset-isolation.md
+  - methods/usb-bot-command-observation.md
+  - methods/usb-msc-host-fingerprint.md
+  - methods/usb-otg-loop-baseline.md
+  - methods/usb-wifi-coex-discrimination.md
+evidence_ids:
+  - EVID-AOA-030
+  - EVID-AOA-2026-10-28-020
+  - EVID-BG-020
+  - EVID-BMWHU-2026-10-05-001
+  - EVID-BMWHU-2026-10-12
+  - EVID-BMWHU-2026-10-12-001
+  - EVID-BMWHU-2026-10-12-002
+  - EVID-BMWHU-2026-10-12-005
+  - EVID-BMWHU-2026-10-12-006
+  - EVID-BMWHU-2026-10-12-007
+  - EVID-BMWHU-2026-10-17-001
+  - EVID-BMWMEDIA-2026-10-13-001
+  - EVID-BMWMEDIA-2026-10-13-003
+  - EVID-BMWMEDIA-2026-10-13-006
+  - EVID-BMWMEDIA-2026-10-13-007
+  - EVID-BMWMEDIA-2026-10-13-009
+  - EVID-BMWMEDIA-2026-10-13-010
+  - EVID-BMWMEDIA-2026-10-13-011
+  - EVID-BMWMEDIA-2026-10-13-015
+  - EVID-HUPROBE-2026-10-15
+  - EVID-IOTSOL-UAC-2026-10-13-001
+  - EVID-IOTSOL-UAC-2026-10-13-003
+  - EVID-IOTSOL-USBH-2026-10-13-001
+  - EVID-MSCRHS-2026-10-15
+  - EVID-MSCRHS-2026-10-15-001
+  - EVID-NBTOSS-001
+  - EVID-NBTOSS-010
+  - EVID-NBTOSS-030
+  - EVID-PREFGAP-2026-10-18
+  - EVID-S3HW-2026-10-18
+  - EVID-STORMTOOL-2026-10-18
+  - EVID-TINYUSB-MSC-2026-10-12
+  - EVID-TINYUSB-MSC-2026-10-12-001
+  - EVID-TINYUSB-MSC-2026-10-12-002
+  - EVID-TINYUSB-MSC-2026-10-12-003
+  - EVID-TINYUSB-MSC-2026-10-12-006
+  - EVID-USBA-2026-10-31-001
+  - EVID-USBA-2026-10-31-004
+  - EVID-USBA-2026-10-31-006
+  - EVID-USBA-2026-10-31-009
+  - EVID-USBA-2026-10-31-012
+  - EVID-USBA-2026-10-31-013
+  - EVID-USBA-2026-11-02-001
+  - EVID-USBA-2026-11-02-003
+  - EVID-USBA-2026-11-02-005
+  - EVID-USBA-2026-11-02-006
+  - EVID-USBA-2026-11-02-007
+  - EVID-USBA-2026-11-02-008
+  - EVID-USBA-2026-11-06-008
+  - EVID-USBBOT-2026-10-13
+  - EVID-USBBOT-2026-10-13-001
+  - EVID-USBBOT-2026-10-13-002
+  - EVID-USBBOT-2026-10-13-003
+  - EVID-USBBOT-2026-10-13-004
+  - EVID-USBBOT-2026-10-13-005
+  - EVID-USBBOT-2026-10-13-007
+  - EVID-USBBOT-2026-10-13-012
+  - EVID-USBBOT-2026-10-13-013
+  - EVID-USBBOT-INST
+  - EVID-USBBOT-INST-2026-10-14
+  - EVID-USBBOT-INST-2026-10-14-001
+  - EVID-USBBOT-INST-2026-10-14-005
+  - EVID-USBCTRL-2026-10-14
+  - EVID-USBCTRL-2026-10-14-001
+  - EVID-USBCTRL-2026-10-14-004
+  - EVID-USBCTRL-2026-10-14-007
+  - EVID-USBCTRL-2026-10-14-009
+  - EVID-USBMSC-2026-10-04-001
+  - EVID-USBMSC-2026-10-04-004
+  - EVID-USBWIFI-2026-10-14
+facts: []
+inferences: []
+unknowns: []
+rejected:
+  -
+    statement: MSC „streamt Audio“
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: Ein READ-Muster gilt für alle Hosts
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: Callback darf beliebig lange blockieren
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: "`bufsize` immer 512"
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: USB FS Average ≫ 1 MB/s auf ESP MSC
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: 320 kb/s MP3 sprengt USB FS
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: App und Host gleichzeitig dieselbe Partition
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: Single-sector SD API = Multi-sector Perf
+    status: REJECTED
+    source: technologies/usb-msc/SHEET.md
+  -
+    statement: Ein Host-Muster gilt für alle Hosts
+    status: REJECTED
+    source: technologies/usb-msc-host-behaviour/SHEET.md
+  -
+    statement: n=1 Gerät ⇒ Host-Klasse („TVs…“)
+    status: REJECTED
+    source: technologies/usb-msc-host-behaviour/SHEET.md
+  -
+    statement: AOA=0 an MSC-Identity ⇒ Host kann kein AOA
+    status: REJECTED
+    source: technologies/usb-msc-host-behaviour/SHEET.md
+  -
+    statement: UI-Stille ⇒ kein USB-Mount
+    status: REJECTED
+    source: technologies/usb-msc-host-behaviour/SHEET.md
+  -
+    statement: Capture-Ring-Overflow = vollständige Opcode-Historie
+    status: REJECTED
+    source: technologies/usb-msc-host-behaviour/SHEET.md
+  -
+    statement: „NBT liest wie jeder PC-Stick“
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: "„NBT scannt nur Ordnerstruktur, nie Dateiinhalt“"
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: „Remount = Cold Start / Cache-Flush“
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: „Prefetch-Lead = 8 s“ / „globaler Elevator“
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: Lab-Host-Replay ersetzt HU-Beweis
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: Erfolg = nur SCSI-konforme Antworten
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: NBT-Evo-Timing gilt für alle BMW-HU
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+  -
+    statement: Lab-Menü-PASS = Feld-Ohr-PASS
+    status: REJECTED
+    source: technologies/bmw-nbt-evo/SHEET.md
+transfer_limits:
+  - bmw_host_specific
+  - desk_fact_ne_field_fact
+  - host_specific
+  - not_general_usb_behavior
+  - see_rejected_claims
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED from docs/retrieval-topics.yaml + SoT — do not hand-edit

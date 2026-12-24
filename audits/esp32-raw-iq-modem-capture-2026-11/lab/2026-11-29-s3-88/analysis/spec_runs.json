@@ -1,0 +1,30 @@
+{
+  "A": {
+    "label": "A_2442",
+    "freq": 2442,
+    "start": "ERR transport",
+    "end": null,
+    "n_frames": 0,
+    "frames_crc_ok": 0,
+    "frame_summary": [],
+    "all_frame_stats": {
+      "pwr_mean_avg": null,
+      "pwr_max_max": null,
+      "dc_mean": null
+    }
+  },
+  "B": {
+    "label": "B_2412",
+    "freq": 2412,
+    "start": "ERR transport",
+    "end": null,
+    "n_frames": 0,
+    "frames_crc_ok": 0,
+    "frame_summary": [],
+    "all_frame_stats": {
+      "pwr_mean_avg": null,
+      "pwr_max_max": null,
+      "dc_mean": null
+    }
+  }
+}

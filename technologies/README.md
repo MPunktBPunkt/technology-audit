@@ -4,7 +4,7 @@ Wiederverwendbare Technology Sheets.
 
 **Reuse:** [`docs/REUSE.md`](../docs/REUSE.md) · **Neustart:** [`docs/PROJECT-START.md`](../docs/PROJECT-START.md) · **Familien:** [`docs/FAMILIES.md`](../docs/FAMILIES.md) · **Standard:** [`VERSION`](../VERSION) · **Maturity:** [`docs/KNOWLEDGE-MATURITY.md`](../docs/KNOWLEDGE-MATURITY.md)
 
-**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-11-16`, 87 Sheets). Neu generieren: `python3 tools/ta-assist index`
+**Maschinenindex:** [`index.yaml`](index.yaml) (generiert — `2026-12-24`, 88 Sheets). Neu generieren: `python3 tools/ta-assist index`
 
 Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Belege aus Sheet∪Applications) · nicht verwechseln mit Projekt-Status (Prototype/Pilot).
 
@@ -16,7 +16,7 @@ Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Be
 |------|-------|---|------|-------|------------|
 | [`airband-am`](airband-am/SHEET.md) | VHF Airband AM Reception | W2 | R2 | — | `pidrive` |
 | [`dab-plus`](dab-plus/SHEET.md) | DAB+ Digital Audio Broadcasting | W3 | R2 | — | `pidrive`, `welle-io` |
-| [`esp32-undoc-iq-rx`](esp32-undoc-iq-rx/SHEET.md) | ESP32 Undocumented I/Q RX Dump | W2 | R0 | — | `espargos-espsdr`, `c5vrx`, `esp32-sdr-trx`, `esp32sdr`, `esp-sdr-bridge` |
+| [`esp32-undoc-iq-rx`](esp32-undoc-iq-rx/SHEET.md) | ESP32 Undocumented I/Q RX Dump | W2 | R1 | — | `espargos-espsdr`, `c5vrx`, `esp32-sdr-trx`, `esp32sdr`, `esp-sdr-bridge`, `esp32-iq-capture` |
 | [`pmr446`](pmr446/SHEET.md) | PMR446 (EU License-Free UHF) | W2 | R2 | — | `pidrive` |
 | [`rtl-sdr`](rtl-sdr/SHEET.md) | RTL-SDR (RTL2832U Host Stack) | W3 | R2 | — | `pidrive`, `welle-io` |
 | [`sstv-martin-m1`](sstv-martin-m1/SHEET.md) | Martin M1 SSTV Tone Transmit (AF) | W1 | R0 | — | `tinysstv` |
@@ -69,7 +69,7 @@ Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Be
 | [`esp-tailscale-client`](esp-tailscale-client/SHEET.md) | ESP Tailscale-Compatible Client (WG + DERP + STUN) | W3 | R0 | — | `esp32-car-network-refs` |
 | [`esp-wifi-bt-coex`](esp-wifi-bt-coex/SHEET.md) | ESP32 WiFi ↔ Classic Bluetooth RF Coexistence (esp_coex_*) | W2 | R2 | — | `esp32-wifi-bt-coex-refs`, `esp32-bt-analyzer` |
 | [`esp-wifi-nat-router`](esp-wifi-nat-router/SHEET.md) | ESP WiFi NAT Router (SoftAP+STA) | W2 | R0 | — | `esp32-car-network-refs` |
-| [`esp-wireguard`](esp-wireguard/SHEET.md) | ESP WireGuard (IDF Component) | W3 | R0 | — | `esp32-car-network-refs` |
+| [`esp-wireguard`](esp-wireguard/SHEET.md) | ESP WireGuard (IDF Component) | W3 | R2 | LAB, GENERAL | `esp32-car-network-refs`, `esp32-wireguard`, `hu-probe`, `esp32-bt-analyzer` |
 | [`esp32-apll-fm-tx`](esp32-apll-fm-tx/SHEET.md) | ESP32 APLL / MCLK FM Transmit | W2 | R0 | — | `esp-fm-tx` |
 | [`esp32-polar-phy-tx`](esp32-polar-phy-tx/SHEET.md) | ESP32-S3 Polar PHY Test-Tone TX | W2 | R0 | — | `esp32-sdr-trx` |
 | [`esp32-s3-silicon`](esp32-s3-silicon/SHEET.md) | ESP32-S3 Silicon Errata & Hardware Limits | W2 | R1 | — | `esp32-pidrive`, `hu-probe`, `pidrive`, `esp32-ai`, `esp32-usb-analyzer` |
@@ -119,10 +119,11 @@ Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Be
 |------|-------|---|------|-------|------------|
 | [`ble-http-gatt-probe`](ble-http-gatt-probe/SHEET.md) | HTTP-gesteuerte BLE-GATT-Sonde | W2 | R3 | LAB | `esp32-ftmsprobe` |
 | [`ble-rssi-proximity`](ble-rssi-proximity/SHEET.md) | BLE RSSI Proximity Hunt | W1 | R0 | — | `esp-ble-finder` |
-| [`bmw-bcl`](bmw-bcl/SHEET.md) | BMW BCL — Connected-App Multiplex Tunnel | W2 | R2 | LAB | `bimmergestalt-idrive-refs`, `esp32-usb-analyzer`, `hu-probe`, `esp32-bt-analyzer` |
-| [`bmw-etch-rpc`](bmw-etch-rpc/SHEET.md) | BMW Etch RPC — BMWRemoting Connected-App API | W2 | R0 | — | `bimmergestalt-idrive-refs`, `hu-probe` |
-| [`bmw-rhmi`](bmw-rhmi/SHEET.md) | BMW RHMI — Remote HMI for Connected Apps | W2 | R0 | — | `bimmergestalt-idrive-refs` |
-| [`bmw-sas-auth`](bmw-sas-auth/SHEET.md) | BMW SAS — Connected Apps Security Authentication | W2 | R2 | — | `bimmergestalt-idrive-refs`, `hu-probe` |
+| [`bmw-av`](bmw-av/SHEET.md) | BMW AV — Connected Entertainment Session Control | W2 | R3 | FIELD | `esp32-bt-analyzer` |
+| [`bmw-bcl`](bmw-bcl/SHEET.md) | BMW BCL — Connected-App Multiplex Tunnel | W2 | R3 | LAB, FIELD | `bimmergestalt-idrive-refs`, `esp32-usb-analyzer`, `hu-probe`, `esp32-bt-analyzer` |
+| [`bmw-etch-rpc`](bmw-etch-rpc/SHEET.md) | BMW Etch RPC — BMWRemoting Connected-App API | W2 | R3 | LAB, FIELD | `bimmergestalt-idrive-refs`, `hu-probe`, `esp32-bt-analyzer` |
+| [`bmw-rhmi`](bmw-rhmi/SHEET.md) | BMW RHMI — Remote HMI for Connected Apps | W2 | R3 | LAB, FIELD | `bimmergestalt-idrive-refs`, `esp32-bt-analyzer`, `idrivelab` |
+| [`bmw-sas-auth`](bmw-sas-auth/SHEET.md) | BMW SAS — Connected Apps Security Authentication | W2 | R3 | LAB, FIELD | `bimmergestalt-idrive-refs`, `hu-probe`, `esp32-bt-analyzer` |
 | [`bt-endpoint-event-stream`](bt-endpoint-event-stream/SHEET.md) | BT Endpoint Event Stream (ESP → Host Export) | W3 | R2 | — | `bt-sniffing-capture-refs` |
 | [`esp-lab-bus-tools`](esp-lab-bus-tools/SHEET.md) | ESP Lab Bus / GPIO Tools | W3 | R1 | — | `esp32-io-control`, `esp32-toolnode` |
 | [`esp-wifi-promiscuous-pcap`](esp-wifi-promiscuous-pcap/SHEET.md) | ESP WiFi Promiscuous Sniff + PCAP Capture | W1 | R0 | — | `esp32-marauder` |
@@ -143,8 +144,8 @@ Spalten: **W** = Reusability · **Evid** = `evidence_max` (stärkste Lab/Feld-Be
 
 | Slug | Title | W | Evid | Scope | Gesehen in |
 |------|-------|---|------|-------|------------|
-| [`esp-hub-base-template`](esp-hub-base-template/SHEET.md) | ESP-Hub Base Firmware Template | W4 | R3 | LAB, GENERAL | `esp32-esp-hub` |
-| [`esp-module-host`](esp-module-host/SHEET.md) | ESP Modular Tool Firmware | W2 | R1 | — | `esp32-toolnode` |
+| [`esp-hub-base-template`](esp-hub-base-template/SHEET.md) | ESP-Hub Base Firmware Template | W4 | R3 | LAB, GENERAL | `esp32-esp-hub`, `esp32-wireguard` |
+| [`esp-module-host`](esp-module-host/SHEET.md) | ESP Modular Tool Firmware | W3 | R1 | — | `esp32-toolnode`, `esp32-esp-hub`, `esp32-wireguard` |
 | [`pdap`](pdap/SHEET.md) | PDAP (PCM + Control over WiFi) | W1 | R0 | — | `esp32-bt-gateway`, `esp-network-pcm-clock` |
 
 ## Geplant (ohne Sheet)

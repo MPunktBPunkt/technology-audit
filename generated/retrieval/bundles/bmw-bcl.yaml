@@ -1,0 +1,743 @@
+# GENERATED retrieval bundle for bmw-bcl
+# generated: 2026-12-24
+
+topic: bmw-bcl
+generated: 2026-12-24
+current:
+  family: bmw-bcl
+  status: partial
+  evidence_maturity: R3
+  strongest_evidence:
+    - EVID-B3-BCL-GRAMMAR
+    - EVID-B3-BCL-FRAG-4000-5306
+    - EVID-B3-BCL-COVERAGE
+    - EVID-B3-SAS-CRYPTO-18-18
+    - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    - EVID-B3-SAS-MULTICHANNEL
+    - EVID-F20-14-AA-SAS-150421
+    - EVID-F20-14-IL-150721
+    - EVID-F20-14-IL-151452
+    - EVID-F20-14-DESK-SMARTTHINGS
+    - EVID-IL-CODE-TUNNEL-GUARD
+  confirmed:
+    -
+      id: C-BCL-001
+      statement: "BCL frame is u16BE cmd|src|dest|len + payload; dest 4004=Etch, 5001=Watchdog."
+      supported_by:
+        - EVID-B3-BCL-GRAMMAR
+    -
+      id: C-BCL-002
+      statement: Phone fragments Etch at 4000 B BCL-DATA; HU may send up to 5306 B in one frame.
+      supported_by:
+        - EVID-B3-BCL-FRAG-4000-5306
+    -
+      id: C-BCL-003
+      statement: "hu_to_phone BCL coverage 100%; phone_to_hu ~99.76% with classified desync gaps."
+      supported_by:
+        - EVID-B3-BCL-COVERAGE
+    -
+      id: C-SAS-001
+      statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
+      supported_by:
+        - EVID-B3-SAS-CRYPTO-18-18
+        - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    -
+      id: C-SAS-002
+      statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
+      supported_by:
+        - EVID-B3-SAS-CRYPTO-18-18
+    -
+      id: C-SAS-003
+      statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
+      supported_by:
+        - EVID-B3-SAS-MULTICHANNEL
+    -
+      id: C-SAS-008-A
+      statement: "On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes and received a valid 16-byte challenge followed by sas_login with 512-byte response."
+      supported_by:
+        - EVID-F20-14-AA-SAS-150421
+    -
+      id: C-SAS-009
+      statement: The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP asset class); merged wire was 6774 bytes before sas_certificate.
+      supported_by:
+        - EVID-F20-14-AA-SAS-150421
+  open_points:
+    - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+    - "[UNKNOWN] BCL-Akronym offiziell ausgeschrieben"
+    - "[UNKNOWN] Gleiches Framing auf allen HU-Generationen"
+    - "[UNKNOWN] HU Watchdog-Pong = exakt `13371337`"
+    - "[UNKNOWN] HU = RFCOMM/SPP-Server immer / Phone immer Client"
+    - Exakte Semantik aller Knock-Felder / AppTypes jenseits Dissector-Namen?
+    - "USB Accessory / ENET: gleiches Handshake?"
+    - BCL v4 „unknown watchdog“ — HU-seitig bestätigt?
+    - USB/ENET gleiches Framing?
+    - REGISTER/BROADCAST in anderen Captures?
+  next_evidence: "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+  rejected_highlights:
+    -
+      id: null
+      statement: BCL = Etch
+      status: REJECTED
+    -
+      id: null
+      statement: "Phone-App ist RFCOMM **Server**"
+      status: REJECTED
+    -
+      id: null
+      statement: "`SDP_BCL` = BMW-proprietäre UUID"
+      status: REJECTED
+    -
+      id: null
+      statement: Watchdog nur „alive“ ohne Timing
+      status: REJECTED
+    -
+      id: null
+      statement: "OPEN dest **4004** folgt deterministisch auf HANDSHAKE"
+      status: REJECTED
+    -
+      id: null
+      statement: A2DP = BCL-Transport
+      status: REJECTED
+    -
+      id: null
+      statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
+      status: REJECTED
+    -
+      id: C-SAS-005
+      statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-082
+      directory: bimmergestalt-idrive-2026-foreign
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-088
+      directory: usb-aoa-bmw-connected-2026-desk
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-089
+      directory: esp32-usb-analyzer-2026-pilot
+      status: closed
+      environment: lab
+    -
+      audit_id: A-2026-092
+      directory: bmw-connected-sas-auth-2026-11-06
+      status: closed
+      environment: desk
+    -
+      audit_id: A-2026-095
+      directory: bmw-bcl-rfcomm-role-2026-desk
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-100
+      directory: supra-idrive6-android-auto-2026-secondary
+      status: closed
+      environment: lab
+    -
+      audit_id: A-2026-101
+      directory: bimmergestalt-rhmi-checkresource-2026-11-17
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-102
+      directory: esp32-bt-analyzer-f20-connected-2026-11-17
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-103
+      directory: esp32-bt-analyzer-lab-field-transfer-2026-11-17
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-104
+      directory: f20-sdp-vs-nbt-aad-2026-11-19
+      status: closed
+      environment: field
+    -
+      audit_id: A-2026-105
+      directory: idriveconnectkit-securityaccess-2026-11-19
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-106
+      directory: nbt-evo-oss-runtime-hmi-bt-2026-11-19
+      status: closed
+      environment: lab
+  methods:
+    - methods/raw-bcl-etch-forensic.md
+    - methods/usb-bot-command-observation.md
+    - methods/usb-otg-loop-baseline.md
+    - methods/usb-wifi-coex-discrimination.md
+  last_relevant_change: 2026-12-14
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/bmw-bcl/SHEET.md
+  - audits/bimmergestalt-idrive-2026-foreign/README.md
+  - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
+  - audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/README.md
+  - audits/bmw-bcl-rfcomm-role-2026-desk/README.md
+  - audits/bmw-connected-sas-auth-2026-11-06/README.md
+  - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
+  - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
+  - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
+  - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
+  - audits/esp32-usb-analyzer-2026-pilot/README.md
+  - audits/f20-sas-wire-dec-2026-idrivelab-gap/README.md
+  - audits/f20-sdp-vs-nbt-aad-2026-11-19/README.md
+primary:
+  - bmw-bcl
+maturity:
+  technology: R2
+  field_evidence: R3
+  reusability: W2
+  evidence_scope:
+    - LAB
+    - FIELD
+applications:
+  - projects/bimmergestalt-idrive-refs/applications/bmw-bcl.md
+  - projects/esp32-bt-analyzer/applications/bmw-bcl.md
+  - projects/esp32-usb-analyzer/applications/bmw-bcl.md
+audits:
+  -
+    audit_id: A-2026-082
+    directory: bimmergestalt-idrive-2026-foreign
+    status: closed
+    environment: mixed
+    path: audits/bimmergestalt-idrive-2026-foreign
+    started: 2026-10-28
+  -
+    audit_id: A-2026-088
+    directory: usb-aoa-bmw-connected-2026-desk
+    status: closed
+    environment: mixed
+    path: audits/usb-aoa-bmw-connected-2026-desk
+    started: 2026-10-28
+  -
+    audit_id: A-2026-089
+    directory: esp32-usb-analyzer-2026-pilot
+    status: closed
+    environment: lab
+    path: audits/esp32-usb-analyzer-2026-pilot
+    started: 2026-10-31
+  -
+    audit_id: A-2026-092
+    directory: bmw-connected-sas-auth-2026-11-06
+    status: closed
+    environment: desk
+    path: audits/bmw-connected-sas-auth-2026-11-06
+    started: 2026-11-06
+  -
+    audit_id: A-2026-095
+    directory: bmw-bcl-rfcomm-role-2026-desk
+    status: closed
+    environment: mixed
+    path: audits/bmw-bcl-rfcomm-role-2026-desk
+    started: 2026-11-12
+  -
+    audit_id: A-2026-100
+    directory: supra-idrive6-android-auto-2026-secondary
+    status: closed
+    environment: lab
+    path: audits/supra-idrive6-android-auto-2026-secondary
+    started: 2026-11-13
+  -
+    audit_id: A-2026-101
+    directory: bimmergestalt-rhmi-checkresource-2026-11-17
+    status: closed
+    environment: mixed
+    path: audits/bimmergestalt-rhmi-checkresource-2026-11-17
+    started: 2026-11-17
+  -
+    audit_id: A-2026-102
+    directory: esp32-bt-analyzer-f20-connected-2026-11-17
+    status: closed
+    environment: mixed
+    path: audits/esp32-bt-analyzer-f20-connected-2026-11-17
+    started: 2026-11-17
+  -
+    audit_id: A-2026-103
+    directory: esp32-bt-analyzer-lab-field-transfer-2026-11-17
+    status: closed
+    environment: mixed
+    path: audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17
+    started: 2026-11-17
+  -
+    audit_id: A-2026-104
+    directory: f20-sdp-vs-nbt-aad-2026-11-19
+    status: closed
+    environment: field
+    path: audits/f20-sdp-vs-nbt-aad-2026-11-19
+    started: 2026-11-19
+  -
+    audit_id: A-2026-105
+    directory: idriveconnectkit-securityaccess-2026-11-19
+    status: closed
+    environment: mixed
+    path: audits/idriveconnectkit-securityaccess-2026-11-19
+    started: 2026-11-19
+  -
+    audit_id: A-2026-106
+    directory: nbt-evo-oss-runtime-hmi-bt-2026-11-19
+    status: closed
+    environment: lab
+    path: audits/nbt-evo-oss-runtime-hmi-bt-2026-11-19
+    started: 2026-11-19
+  -
+    audit_id: A-2026-111
+    directory: bmw-bcl-bt-rfcomm-framing-2026-11-21
+    status: closed
+    environment: mixed
+    path: audits/bmw-bcl-bt-rfcomm-framing-2026-11-21
+    started: 2026-11-21
+  -
+    audit_id: A-2026-113
+    directory: bmw-etch-rpc-binary-reassembly-2026-11-21
+    status: closed
+    environment: field
+    path: audits/bmw-etch-rpc-binary-reassembly-2026-11-21
+    started: 2026-11-21
+  -
+    audit_id: A-2026-115
+    directory: bmw-sas-auth-field-crypto-2026-11-21
+    status: closed
+    environment: mixed
+    path: audits/bmw-sas-auth-field-crypto-2026-11-21
+    started: 2026-11-21
+  -
+    audit_id: A-2026-120
+    directory: nbt-evo-bt-control-plane-closure-2026-11-21
+    status: closed
+    environment: mixed
+    path: audits/nbt-evo-bt-control-plane-closure-2026-11-21
+    started: ""
+  -
+    audit_id: A-2026-186
+    directory: f20-sas-wire-dec-2026-idrivelab-gap
+    status: closed
+    environment: mixed
+    path: audits/f20-sas-wire-dec-2026-idrivelab-gap
+    started: 2026-12-14
+  -
+    audit_id: A-2026-187
+    directory: mybmw-tunnel-sas-transport-2026-12
+    status: closed
+    environment: mixed
+    path: audits/mybmw-tunnel-sas-transport-2026-12
+    started: 2026-12-14
+methods:
+  - methods/raw-bcl-etch-forensic.md
+  - methods/usb-bot-command-observation.md
+  - methods/usb-otg-loop-baseline.md
+  - methods/usb-wifi-coex-discrimination.md
+evidence_ids:
+  - EVID-AOA-030
+  - EVID-AOA-2026-10-28-020
+  - EVID-B3-BCL-COVERAGE
+  - EVID-B3-BCL-FRAG-4000-5306
+  - EVID-B3-BCL-GRAMMAR
+  - EVID-B3-ETCH-ENVELOPE
+  - EVID-B3-ETCH-OFFSET-CONV
+  - EVID-B3-ETCH-REASSEMBLY
+  - EVID-B3-SAS-CRYPTO-18-18
+  - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+  - EVID-B3-SAS-MULTICHANNEL
+  - EVID-BG-020
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-14-DESK-SMARTTHINGS
+  - EVID-F20-14-IL-150721
+  - EVID-F20-14-IL-151452
+  - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-NBTOSS-001
+  - EVID-NBTOSS-010
+  - EVID-NBTOSS-030
+  - EVID-USBA-2026-10-31-001
+  - EVID-USBA-2026-10-31-004
+  - EVID-USBA-2026-10-31-006
+  - EVID-USBA-2026-10-31-009
+  - EVID-USBA-2026-10-31-012
+  - EVID-USBA-2026-10-31-013
+  - EVID-USBA-2026-11-06-008
+facts:
+  -
+    statement: MyBMW belegt HU-SPP; parallel AAIdrive/nbt-aad stört
+    status: FACT
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-BCL-001
+    statement: "BCL frame is u16BE cmd|src|dest|len + payload; dest 4004=Etch, 5001=Watchdog."
+    status: FACT
+    source: audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-BCL-GRAMMAR
+    transfer_limits:
+      - usb_enet_bcl_unknown
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: RFCOMM/BCL
+    audit_id: A-2026-111
+    environment: field
+  -
+    id: C-BCL-002
+    statement: Phone fragments Etch at 4000 B BCL-DATA; HU may send up to 5306 B in one frame.
+    status: FACT
+    source: audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-BCL-FRAG-4000-5306
+    transfer_limits:
+      - parser_max_payload_4000_insufficient
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL
+    audit_id: A-2026-111
+    environment: field
+  -
+    id: C-BCL-003
+    statement: "hu_to_phone BCL coverage 100%; phone_to_hu ~99.76% with classified desync gaps."
+    status: FACT
+    source: audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-BCL-COVERAGE
+    transfer_limits:
+      - relay_capture_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: BCL
+      project: esp32-bt-analyzer
+    audit_id: A-2026-111
+    environment: field
+  -
+    id: C-SAS-001
+    statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-CRYPTO-18-18
+      - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    transfer_limits:
+      - f20_capture_specific_counts
+      - leaf_pubkey_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL/RFCOMM
+      protocol: SAS/APP_AUTH
+      project: esp32-bt-analyzer
+    audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-002
+    statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-CRYPTO-18-18
+    transfer_limits:
+      - formula_wire_closed_signer_path_separate
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS/APP_AUTH
+    audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-003
+    statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-MULTICHANNEL
+    transfer_limits:
+      - single_channel_sufficiency_unknown
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-008-A
+    statement: "On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes and received a valid 16-byte challenge followed by sas_login with 512-byte response."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits:
+      - single_drive_single_phone_oneplus12
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo BMW 38304
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-009
+    statement: The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP asset class); merged wire was 6774 bytes before sas_certificate.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits:
+      - byte_counts_journal_only_no_p7b_in_repo
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: SAS
+      project: AAIdrive
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-010
+    statement: iDriveLab session 20261214-150721 on the same vehicle day did not send sas_certificate; SAS_AUTH failed with missing_sas_app_p7b over direct RFCOMM.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-150721
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: rfcomm_bcl
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-011
+    statement: iDriveLab session 20261214-151452 opened myBMW tunnel 4007 and issued rhmi_getCapabilities without prior sas_login; HU returned param handle is invalid.
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - does_not_prove_wire_rejection
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: RHMI
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-008-B
+    statement: "lab.idrive.console kit_merge_external_app_p7b on myBMW TCP tunnel yields F20 16-byte SAS challenge after sas_certificate (6774-byte wire class, SHA256 prefix b512116d5a65f0fc, appNameUsed a4a_app_BMWTouchCommand_Connection_00.00.10)."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - multiple_drives_dec_2026_oneplus12
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-008-C
+    statement: "After kit-merge challenge on F20, iDriveLab sas_login is accepted (authOutcome accepted / AUTHENTICATED) on 2026-12-15 field sessions."
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - login_bytes_not_stored_in_git
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    audit_id: A-2026-186
+    environment: field
+  -
+    id: C-SAS-007-ST
+    statement: Smartthings APP SPKI matches the APP leaf SPKI in AAIdrive field wire inventory for Dec 2026 (desk tools + inbox metadata).
+    status: FACT
+    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
+    supported_by:
+      - EVID-F20-14-DESK-SMARTTHINGS
+    transfer_limits:
+      - spki_prefix_not_full_chain_audit
+    unknown_reason: null
+    scope:
+      protocol: SAS
+      project: idrivelab
+    audit_id: A-2026-186
+    environment: desk
+  -
+    id: C-TUN-SAS-001
+    statement: "On 2026-12-14 F20 drive, AAIdrive labdbg performed sas_certificate and sas_login exclusively over TCP localhost port 4007 (myBMW proxy), not over a separate phone-initiated RFCOMM SAS socket."
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: mybmw_tcp_localhost
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-002
+    statement: iDriveLab direct RFCOMM to the HU can complete BCL through Etch port OPEN 4004 while emitting zero sas_certificate frames if SAS material/preconditions fail.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-150721
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      transport: rfcomm_bcl
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-003
+    statement: rhmi_getCapabilities immediately after TCP tunnel open without sas_login may return param handle is invalid; that does not disprove tunnel reachability.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - single_session_partial
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-187
+    environment: field
+  -
+    id: C-TUN-SAS-004
+    statement: "For F20 vehicle-bmw profile, iDriveLab intentionally rejects SAS over non-TCP_ETCH when external kit APP p7b is required (operator-facing guard)."
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-CODE-TUNNEL-GUARD
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: idrivelab
+    audit_id: A-2026-187
+    environment: desk
+  -
+    id: C-TUN-SAS-005
+    statement: myBMW exposes at least one open port in 4004-4008 when proxying a connected vehicle.
+    status: FACT
+    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-14-AA-SAS-150421
+      - EVID-F20-14-IL-151452
+    transfer_limits:
+      - port_4007_observed_not_full_scan_logged
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-187
+    environment: field
+inferences:
+  -
+    statement: Dest-Port-Namen aus Lua = BMW-Spec
+    status: INFERENCE
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: HU = SDP provider / RFCOMM server
+    status: INFERENCE
+    source: technologies/bmw-bcl/SHEET.md
+hypotheses:
+  -
+    statement: USB/ENET-BCL identisch zu BT-Pfad
+    status: HYPOTHESIS
+    source: technologies/bmw-bcl/SHEET.md
+unknowns:
+  -
+    statement: BCL-Akronym offiziell ausgeschrieben
+    status: UNKNOWN
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Gleiches Framing auf allen HU-Generationen
+    status: UNKNOWN
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "HU Watchdog-Pong = exakt `13371337`"
+    status: UNKNOWN
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: HU = RFCOMM/SPP-Server immer / Phone immer Client
+    status: UNKNOWN
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-SAS-004
+    statement: Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN.
+    status: OPEN
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - live_path_closed_standalone_open
+    unknown_reason: implementation_unknown
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+rejected:
+  -
+    statement: BCL = Etch
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "Phone-App ist RFCOMM **Server**"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "`SDP_BCL` = BMW-proprietäre UUID"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Watchdog nur „alive“ ohne Timing
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "OPEN dest **4004** folgt deterministisch auf HANDSHAKE"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: A2DP = BCL-Transport
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-SAS-005
+    statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+    status: REJECTED
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - stub_control_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

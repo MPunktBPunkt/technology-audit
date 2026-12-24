@@ -1,0 +1,112 @@
+{
+  "boot": {
+    "INFO": "S3SDR 6 burst 16380",
+    "VERSION?": "VERSION {\"revision\":\"3ab3b65bb62f2d9427ee33c2c3b627427e729294\",\"build_date\":\"2026-11-16\",\"build_timestamp\":\"2026-11-16T22:19:04Z\",\"profile\":\"esp32s3\"}",
+    "TRANSPORT?": "TRANSPORT UART 2000000",
+    "LIMITS?": "LIMITS {\"gain\":[0,82,1],\"bandwidth\":[13,69,1,0],\"rates\":[80000000,40000000,16000000],\"bits\":[8,10]}",
+    "FREQ": "OK",
+    "GAIN": "GAIN HARDWARE -1 0 82 0"
+  },
+  "runs": [
+    {
+      "ok": true,
+      "header": "DATA 4096 ca7b7b3b 60",
+      "samples": 4096,
+      "crc_hex": "ca7b7b3b",
+      "crc_calc": "ca7b7b3b",
+      "crc_ok": true,
+      "cap_us": 60,
+      "nbytes": 8192,
+      "got": 8192,
+      "elapsed_s": 0.066192626953125,
+      "run": 1,
+      "raw": "cap16_r1_n4096_rate0.raw",
+      "sha256": "32347f3555d1029bb43e3583bb267a6186716b2127ff49154e48cf7350c9125b",
+      "command": "CAP16 4096 0",
+      "freq_mhz": 2442,
+      "I_stats": {
+        "min": -52,
+        "max": 67,
+        "mean": 2.3818359375,
+        "zeros": 62,
+        "sat": 0
+      },
+      "negQ_stats": {
+        "min": -49,
+        "max": 57,
+        "mean": -2.452880859375,
+        "zeros": 111,
+        "sat": 0
+      },
+      "I_mean": 2.3818359375,
+      "negQ_mean": -2.452880859375
+    },
+    {
+      "ok": true,
+      "header": "DATA 4096 41599257 53",
+      "samples": 4096,
+      "crc_hex": "41599257",
+      "crc_calc": "41599257",
+      "crc_ok": true,
+      "cap_us": 53,
+      "nbytes": 8192,
+      "got": 8192,
+      "elapsed_s": 0.06610941886901855,
+      "run": 2,
+      "raw": "cap16_r2_n4096_rate0.raw",
+      "sha256": "7392e681227f630d9ae12f9eb0783f2d9f73bf868dc4f46b129c7f831d9fcad4",
+      "command": "CAP16 4096 0",
+      "freq_mhz": 2442,
+      "I_stats": {
+        "min": -47,
+        "max": 66,
+        "mean": 3.261474609375,
+        "zeros": 80,
+        "sat": 0
+      },
+      "negQ_stats": {
+        "min": -63,
+        "max": 56,
+        "mean": -2.072998046875,
+        "zeros": 120,
+        "sat": 0
+      },
+      "I_mean": 3.261474609375,
+      "negQ_mean": -2.072998046875
+    },
+    {
+      "ok": true,
+      "header": "DATA 4096 df312774 53",
+      "samples": 4096,
+      "crc_hex": "df312774",
+      "crc_calc": "df312774",
+      "crc_ok": true,
+      "cap_us": 53,
+      "nbytes": 8192,
+      "got": 8192,
+      "elapsed_s": 0.06548595428466797,
+      "run": 3,
+      "raw": "cap16_r3_n4096_rate0.raw",
+      "sha256": "d323a9c8a53101818db8f6a81033d3db6ae269cc77143b90fc82a9e1389c2258",
+      "command": "CAP16 4096 0",
+      "freq_mhz": 2442,
+      "I_stats": {
+        "min": -49,
+        "max": 65,
+        "mean": 4.0517578125,
+        "zeros": 82,
+        "sat": 0
+      },
+      "negQ_stats": {
+        "min": -57,
+        "max": 70,
+        "mean": -2.155029296875,
+        "zeros": 124,
+        "sat": 0
+      },
+      "I_mean": 4.0517578125,
+      "negQ_mean": -2.155029296875
+    }
+  ],
+  "timestamp": "2026-11-28T23:50:08.720236+00:00"
+}

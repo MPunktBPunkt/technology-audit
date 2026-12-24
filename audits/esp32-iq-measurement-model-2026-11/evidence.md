@@ -1,0 +1,10 @@
+# A-2026-131 Evidence
+
+| ID | Pointer |
+|----|---------|
+| EVID-MM-MODEL | `MEASUREMENT-MODEL.md` |
+| EVID-RX-A127-VERDICT | A-127 |
+| EVID-WFM-A128-MATRIX | A-128 |
+| EVID-ZB-FEAS | A-129 |
+| EVID-AMB-A130-LAB | A-130 |
+| EVID-AN-P14-ARCH | A-126 |

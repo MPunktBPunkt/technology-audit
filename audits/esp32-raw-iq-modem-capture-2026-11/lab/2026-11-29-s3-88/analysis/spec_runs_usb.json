@@ -1,0 +1,150 @@
+{
+  "r1": {
+    "label": "USB_r1_2442",
+    "freq": 2442,
+    "ms": 1200,
+    "rate_code": 0,
+    "nfft": 256,
+    "start": "SPEC 256 80000000 12288 2442",
+    "end": "SPECEND 0 0 7788 96009327 1200120 192 9031 1743 0 335101 38722 0",
+    "n_frames": 1706,
+    "crc_ok": 1706,
+    "summary": {
+      "pwr_mean_avg": 53.173056491793666,
+      "pwr_max_max": 135,
+      "dc_avg": 109.20750293083236,
+      "mid_avg": 23.22274325908558
+    },
+    "first_frames": [
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 14,
+        "pwr_max": 106,
+        "pwr_mean": 48.3203125,
+        "dc": 102,
+        "mid": 24,
+        "flags": 2,
+        "seq": 0
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 105,
+        "pwr_mean": 48.42578125,
+        "dc": 102,
+        "mid": 21,
+        "flags": 2,
+        "seq": 1
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 106,
+        "pwr_mean": 48.35546875,
+        "dc": 104,
+        "mid": 21,
+        "flags": 2,
+        "seq": 2
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 126,
+        "pwr_mean": 49.93359375,
+        "dc": 126,
+        "mid": 22,
+        "flags": 2,
+        "seq": 3
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 18,
+        "pwr_max": 111,
+        "pwr_mean": 48.828125,
+        "dc": 100,
+        "mid": 22,
+        "flags": 2,
+        "seq": 4
+      }
+    ]
+  },
+  "r2": {
+    "label": "USB_r2_2412",
+    "freq": 2412,
+    "ms": 1200,
+    "rate_code": 0,
+    "nfft": 256,
+    "start": "SPEC 256 80000000 12288 2412",
+    "end": "SPECEND 0 0 7788 96009258 1200120 188 9024 1747 0 335143 38680 0",
+    "n_frames": 1706,
+    "crc_ok": 1706,
+    "summary": {
+      "pwr_mean_avg": 52.46184422626026,
+      "pwr_max_max": 150,
+      "dc_avg": 106.88335287221571,
+      "mid_avg": 22.73915592028136
+    },
+    "first_frames": [
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 12,
+        "pwr_max": 115,
+        "pwr_mean": 52.203125,
+        "dc": 106,
+        "mid": 20,
+        "flags": 2,
+        "seq": 0
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 116,
+        "pwr_mean": 52.796875,
+        "dc": 112,
+        "mid": 21,
+        "flags": 2,
+        "seq": 1
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 18,
+        "pwr_max": 112,
+        "pwr_mean": 52.5546875,
+        "dc": 110,
+        "mid": 22,
+        "flags": 2,
+        "seq": 2
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 118,
+        "pwr_mean": 52.546875,
+        "dc": 111,
+        "mid": 19,
+        "flags": 2,
+        "seq": 3
+      },
+      {
+        "crc_ok": true,
+        "bins": 256,
+        "pwr_min": 17,
+        "pwr_max": 117,
+        "pwr_mean": 52.9921875,
+        "dc": 109,
+        "mid": 24,
+        "flags": 2,
+        "seq": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "standard": "IEEE 802.15.4-like O-QPSK half-sine software vector (desk)",
+  "chip_rate_hz": 2000000.0,
+  "sample_rate_hz": 8000000.0,
+  "n_samples": 768,
+  "sha256": "6bb1f59016a57df048d9c25275c813be35e10640d063c53b14bcfadb3780d2c6",
+  "note": "GENERATED only until RF MEASURED; not Zigbee stack interoperability",
+  "symbols_used": [
+    "0 x8",
+    "8"
+  ]
+}

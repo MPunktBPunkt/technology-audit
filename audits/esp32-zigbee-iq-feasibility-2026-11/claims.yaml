@@ -1,0 +1,41 @@
+schema_version: 1
+audit_id: A-2026-129
+claims:
+  - id: C-ZB-001
+    statement: >
+      ESP-IQ can tune 2.4 GHz Wi-Fi channel frequencies covering the IEEE 802.15.4
+      2.4 GHz channel raster subset used by Zigbee (2412–2472 MHz grid).
+    status: FACT
+    related_evidence: [EVID-RX-CODE-RATES, EVID-ZB-FEAS]
+  - id: C-ZB-002
+    statement: >
+      A software path can map 4-bit symbols → 32-chip DSSS → O-QPSK half-sine shaped
+      complex baseband → IQ10 words suitable for the NCO TX loader.
+    status: FACT
+    related_evidence: [EVID-ZB-SW-OQPSK]
+    notes: Software/GENERATED FACT only; not RF MEASURED.
+  - id: C-ZB-003
+    statement: >
+      The A-127 trusted analysis span ±5 MHz is wide enough that a 2 Mchip/s 802.15.4
+      signal is not bandwidth-blocked relative to that trust window.
+    status: INFERENCE
+    related_evidence: [EVID-RX-A127-VERDICT, EVID-ZB-FEAS]
+  - id: C-ZB-004
+    statement: >
+      ESP-IQ has demonstrated RF emission and demodulation of a complete IEEE 802.15.4
+      PHY frame (SHR/PHR/PSDU) on lab hardware.
+    status: REJECTED
+    related_evidence: [EVID-ZB-RF-PRESENCE]
+    notes: Opportunistic HOLD showed no PHY demonstration; no demodulator.
+  - id: C-ZB-005
+    statement: >
+      ESP-IQ interoperate with a real Zigbee device (join/associate or known MAC frame RX/TX).
+    status: UNKNOWN
+    unknown_reason: no_zigbee_dut
+    related_evidence: []
+  - id: C-ZB-006
+    statement: >
+      Because A-128 proves programmable narrowband IQ burst TX, Zigbee/802.15.4 support
+      is automatically a FACT capability of ESP-IQ.
+    status: REJECTED
+    related_evidence: [EVID-WFM-A128-MATRIX]

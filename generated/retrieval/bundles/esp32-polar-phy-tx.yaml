@@ -1,0 +1,487 @@
+# GENERATED retrieval bundle for esp32-polar-phy-tx
+# generated: 2026-12-24
+
+topic: esp32-polar-phy-tx
+generated: 2026-12-24
+current:
+  family: esp32-polar-phy-tx
+  status: partial
+  evidence_maturity: R0
+  strongest_evidence:
+    - EVID-IQ-LAB-S3-ID
+    - EVID-TONE-2026-10-12-003
+    - EVID-TX-2026-11-29-RXREADY
+  confirmed:
+    -
+      id: C-TX-002
+      statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+      supported_by: []
+    -
+      id: C-TX-003
+      statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+      supported_by: []
+    -
+      id: C-TX-004
+      statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+      supported_by: []
+    -
+      id: C-TX-005
+      statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+      supported_by: []
+    -
+      id: C-TX-007
+      statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+      supported_by: []
+    -
+      id: C-TX-009
+      statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+      supported_by: []
+    -
+      id: C-TX-014
+      statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+      supported_by: []
+    -
+      id: C-TX-015
+      statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+      supported_by: []
+  open_points:
+    - "[C-WFM-011] Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX."
+    - "[UNKNOWN] Pegel, Nebenaussendungen"
+    - "[UNKNOWN] Transfer"
+    - Reproduktion polar-TX auf zweitem Lab-Board (fremde Messung)?
+    - Spurious / ACLR / Harmonics messbar?
+    - Übertragbarkeit C5 5 GHz-PHY (vermutlich nein ohne Gate)?
+  next_evidence: "[C-WFM-011] Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX."
+  rejected_highlights:
+    -
+      id: null
+      statement: Polar-TX = APLL-FM auf anderem Chip
+      status: REJECTED
+    -
+      id: null
+      statement: "Author-Hz/dB = KB-`MEASURED`"
+      status: REJECTED
+    -
+      id: null
+      statement: Raw I/Q TX ist Release-Pfad
+      status: REJECTED
+    -
+      id: null
+      statement: Thermal-Modell board-übertragbar
+      status: REJECTED
+    -
+      id: null
+      statement: Ohne Lizenz Antenne ok
+      status: REJECTED
+    -
+      id: C-WFM-009
+      statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+      status: REJECTED
+    -
+      id: C-WFM-010
+      statement: Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-030
+      directory: esp32-sdr-trx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-043
+      directory: esp32sdr-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-128
+      directory: esp32-tx-capability-2026-11
+      status: closed
+      environment: lab
+  methods:
+    - methods/esp32-modem-dump-capture.md
+    - methods/hw-path-gate.md
+  last_relevant_change: 2026-11-30
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp32-polar-phy-tx/SHEET.md
+  - audits/esp32-s3-tx-phy-2026-11/README.md
+  - audits/esp32-sdr-trx-2026-foreign/README.md
+  - audits/esp32-tx-capability-2026-11/README.md
+  - audits/esp32sdr-2026-foreign/README.md
+primary:
+  - esp32-polar-phy-tx
+maturity:
+  technology: R1
+  field_evidence: R0
+  reusability: W2
+  evidence_scope: []
+applications:
+  - projects/esp32-sdr-trx/applications/esp32-polar-phy-tx.md
+audits:
+  -
+    audit_id: A-2026-030
+    directory: esp32-sdr-trx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32-sdr-trx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-043
+    directory: esp32sdr-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32sdr-2026-foreign
+    started: 2026-10-12
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-128
+    directory: esp32-tx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-tx-capability-2026-11
+    started: 2026-11-30
+methods:
+  - methods/esp32-modem-dump-capture.md
+  - methods/hw-path-gate.md
+evidence_ids:
+  - EVID-IQ-LAB-S3-ID
+  - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
+facts:
+  -
+    statement: Trägerquelle ohne Sample-Buffer
+    status: FACT
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Schmalband-FM/SSB/RTTY
+    status: FACT
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Polar (mag)
+    status: FACT
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Live-Modulation
+    status: FACT
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-004
+    statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: desk
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-014
+    statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-015
+    statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-016
+    statement: The verified IQ→RF burst path remains reproducible after MCU hard reset (RTS) and after STOP→TX / multi-burst / NCO toggle / IQ change on the same boot.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-017
+    statement: "On the verified research/iq-tx + NCO-clear path, a host-generated BLE 1M GFSK IQ10 buffer (modulation entirely in IQ; NCO cleared not used as FM) produces RF bursts that an independent .88 CAP16 observer sees as GFSK-like frequency modulation (not CW-only)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-018
+    statement: "On the BLE-1M GFSK IQ10 HOLD→independent CAP16 path, single-shot trials (no energy-based CAP retries) yield a high empty-capture rate while HOLD UART completion still reports play activity — empty CAP is a distinct failure class from AA-miss or CRC-fail."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-WFM-001
+    statement: ESP-IQ lab TX can emit CW / single-tone RF (Wi-Fi TXTONE and/or NCO IQ tone) that an independent CAP16 RX measures at the expected relative baseband frequency.
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-002
+    statement: "Programmed positive and negative frequency offsets (±Δf) on the NCO-clear Raw-IQ path are MEASURED on CAP16 within ~50 kHz for Δf in 0.5–5 MHz (Phase 10), relative BB only."
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-003
+    statement: Amplitude steps and 0°/90° phase variants of a tone are RF-observable as same locked frequency with changing relative RMS/phase metrics (not absolute dBm/phase cal).
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-004
+    statement: Burst IQ TX via MCU re-HOLD of a preloaded SRAM buffer is reproducible RF; continuous new-sample 80 Msps TX stream is not available.
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-005
+    statement: "GFSK BLE 1M advertising waveforms generated as IQ10, transferred to TX buffer, emitted on .89, MEASURED on .88 CAP16, and DEMODULATED to CRC-valid PDU/payload are FACT on the controlled lab path."
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-008
+    statement: "The evidence-backed TX class for ESP-IQ lab is a programmable narrowband IQ burst transmitter (not an unrestricted arbitrary IQ transmitter, not continuous SDR TX)."
+    status: FACT
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+inferences:
+  -
+    statement: kHz-Drift ohne Korrektur
+    status: INFERENCE
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-WFM-006
+    statement: A simple 2-FSK alternating-tone IQ buffer can be GENERATED and LOADed; RF emission and symbol demodulation are not fully gated in A-128 → not FACT as FSK modem.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-007
+    statement: Independent I/Q sample load (arbitrary buffer words) exists in code and accepts multi-tone IQ; full arbitrary-waveform RF fidelity across modulations is not proven.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+hypotheses:
+  -
+    statement: S3 Universal-RF-Node „fertig“
+    status: HYPOTHESIS
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+unknowns:
+  -
+    statement: "Pegel, Nebenaussendungen"
+    status: UNKNOWN
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Transfer
+    status: UNKNOWN
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: REVISED
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-WFM-011
+    statement: Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX.
+    status: UNKNOWN
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-128
+rejected:
+  -
+    statement: Polar-TX = APLL-FM auf anderem Chip
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: "Author-Hz/dB = KB-`MEASURED`"
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Raw I/Q TX ist Release-Pfad
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Thermal-Modell board-übertragbar
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    statement: Ohne Lizenz Antenne ok
+    status: REJECTED
+    source: technologies/esp32-polar-phy-tx/SHEET.md
+  -
+    id: C-WFM-009
+    statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-010
+    statement: Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

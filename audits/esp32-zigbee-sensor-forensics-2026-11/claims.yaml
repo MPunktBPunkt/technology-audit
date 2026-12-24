@@ -1,0 +1,141 @@
+schema_version: 1
+audit_id: A-2026-132
+claims:
+  - id: C-ZBF-001
+    statement: >
+      ESP32-C6 and ESP32-H2 include IEEE 802.15.4 radio hardware usable under ESP-IDF
+      (esp_ieee802154 / OpenThread RCP targets); ESP32-S3 does not.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-c6-h2-vs-s3
+      protocol: IEEE802.15.4
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-REPO-INV, EVID-ZBF-OT-RCP-DOCS]
+    transfer_limits: [soc_family_specific]
+
+  - id: C-ZBF-002
+    statement: >
+      kevonxt/Esp32ZigSniff (MIT, pin 0238269) implements ESP32-C6 promiscuous 802.15.4 RX
+      via esp_ieee802154_set_promiscuous and exports ZS records (channel, RSSI, LQI,
+      timestamp, PSDU) to Wireshark via IEEE 802.15.4 TAP extcap.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-c6
+      protocol: IEEE802.15.4
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-ZIGSNIFF-CODE, EVID-ZBF-REPO-INV]
+    transfer_limits: [software_evidence_only]
+
+  - id: C-ZBF-003
+    statement: >
+      Lab host tshark includes IEEE 802.15.4 (wpan/wpan-tap) and Zigbee NWK/APS/ZCL
+      dissectors covering Basic, OnOff, Power Configuration, Temperature/Humidity/
+      Illuminance Measurement, Occupancy Sensing, Electrical Measurement, and IAS Zone.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: Zigbee/ZCL
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-TSHARK]
+
+  - id: C-ZBF-004
+    statement: >
+      A passive 802.15.4 sniffer without network/link keys cannot reliably recover
+      encrypted Zigbee APS/ZCL sensor attribute payloads; MAC headers and metadata
+      remain the primary visible layer.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: Zigbee-security
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-SECURITY-NOTES]
+    notes: Standard Zigbee security model + Wireshark key dependency; not a live decrypt test.
+
+  - id: C-ZBF-005
+    statement: >
+      ESP-IQ alone is not a sufficient architecture for Zigbee sensor decode (no S3
+      802.15.4 radio; A-129 rejected PHY demod / auto Zigbee capability).
+    status: REJECTED
+    environment: desk
+    scope:
+      device: esp-iq-s3
+      protocol: Zigbee
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZB-RF-PRESENCE, EVID-ZBF-HW-PROBE, EVID-ZBF-ARCH]
+    notes: Rejects OPTION A (ESP-IQ-only) as primary path.
+
+  - id: C-ZBF-006
+    statement: >
+      Recommended architecture is OPTION C — ESP32-C6/H2 as 802.15.4 sniffer exporting
+      raw frames to host Wireshark/Analyzer, with ESP-IQ optional for parallel RF/IQ
+      correlation by channel and time.
+    status: INFERENCE
+    environment: desk
+    scope:
+      device: esp32-c6-h2-plus-esp-iq
+      protocol: IEEE802.15.4/Zigbee
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-ARCH, EVID-ZBF-ZIGSNIFF-CODE, EVID-ZBF-TSHARK, EVID-RX-A127-VERDICT]
+    derived_from: [C-ZBF-001, C-ZBF-002, C-ZBF-003, C-ZBF-005]
+    transfer_limits: [hardware_sniffer_rx_not_measured_here]
+
+  - id: C-ZBF-007
+    statement: >
+      This lab session has no ESP32-C6 or ESP32-H2 attached; C6/H2 promiscuous RX and
+      Wireshark live capture were not MEASURED on our hardware.
+    status: FACT
+    environment: lab
+    scope:
+      environment: lab
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-HW-PROBE]
+    notes: SOFTWARE-EVIDENCE=available; HARDWARE-EVIDENCE=unavailable → audit PARTIAL.
+
+  - id: C-ZBF-008
+    statement: >
+      Espressif Zigbee SDK (Apache-2.0) is appropriate for Zigbee device/gateway roles
+      and documents ot_rcp on H2/C6 for 802.15.4 radio; it is not the preferred primary
+      passive Zigbee sniffer path versus Esp32ZigSniff or ot_rcp+pyspinel.
+    status: INFERENCE
+    environment: desk
+    scope:
+      protocol: Zigbee
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-REPO-INV, EVID-ZBF-ZBSDK-DOCS]
+
+  - id: C-ZBF-009
+    statement: >
+      Manufacturer-specific Zigbee clusters/attributes on our concrete home sensors are
+      fully decoded by stock Wireshark ZCL dissectors.
+    status: UNKNOWN
+    unknown_reason: no_field_capture
+    environment: desk
+    scope:
+      protocol: Zigbee/ZCL
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: []
+    notes: Deferred to A-133 real sensor capture.
+
+  - id: C-ZBF-010
+    statement: >
+      Frame↔IQ burst correlation (shared capture ID, channel, timestamp) between a C6/H2
+      sniffer and ESP-IQ CAP16 is integrable in the Analyzer with thin host glue.
+    status: HYPOTHESIS
+    environment: desk
+    scope:
+      device: dual-path-analyzer
+      protocol: IEEE802.15.4
+      environment: desk
+      project: esp32-esp-iq
+    related_evidence: [EVID-ZBF-ARCH]
+    notes: Not implemented in A-132; success optional for A-133.

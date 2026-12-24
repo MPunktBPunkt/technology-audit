@@ -1,0 +1,25 @@
+{
+  "n_samples": 2016,
+  "sample_rate_hz": 8000000.0,
+  "duration_s": 0.000252,
+  "duration_us": 252.0,
+  "expected_bits": 152,
+  "expected_duration_us_at_1Msps": 152,
+  "magnitude_mean": 0.49034082889556885,
+  "magnitude_std": 0.412350058555603,
+  "magnitude_min": 0.0,
+  "magnitude_max": 1.231027603149414,
+  "phase_start_rad": 0.0,
+  "phase_end_rad": 31.415931701660156,
+  "inst_freq_mean_hz": 19851.12109375,
+  "inst_freq_std_hz": 294798.71875,
+  "inst_freq_p05_hz": -485426.5,
+  "inst_freq_p95_hz": 561746.5625,
+  "spectrum_peak_hz": 162698.4126984127,
+  "samples_per_symbol": 8.0,
+  "checks": {
+    "finite": true,
+    "non_zero": true,
+    "duration_covers_packet": true
+  }
+}

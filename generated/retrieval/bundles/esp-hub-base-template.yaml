@@ -1,0 +1,570 @@
+# GENERATED retrieval bundle for esp-hub-base-template
+# generated: 2026-12-24
+
+topic: esp-hub-base-template
+generated: 2026-12-24
+current:
+  family: esp-hub-base-template
+  status: partial
+  evidence_maturity: R0
+  strongest_evidence:
+    - EVID-BASE-2026-10-28-001
+    - EVID-BASE-2026-10-28-003
+    - EVID-BASE-2026-10-28-004
+    - EVID-HUB-2026-10-28
+    - EVID-HUB-2026-10-28-001
+    - EVID-HUB-2026-10-28-002
+    - EVID-HUB-2026-10-28-003
+    - EVID-WEB-2026-10-28
+  confirmed:
+    -
+      id: C-IQMOD-001
+      statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+      supported_by: []
+    -
+      id: C-IQMOD-002
+      statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+      supported_by: []
+    -
+      id: C-IQMOD-003
+      statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+      supported_by: []
+    -
+      id: C-IQMOD-004
+      statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+      supported_by: []
+    -
+      id: C-IQMOD-007
+      statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+      supported_by: []
+    -
+      id: C-IQMOD-008
+      statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+      supported_by: []
+    -
+      id: C-IQMOD-009
+      statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+      supported_by: []
+    -
+      id: C-IQMOD-010
+      statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+      supported_by: []
+  open_points:
+    - "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
+    - "[C-IQMOD-024] Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4."
+    - "[C-IQMOD-032] Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5."
+    - "[C-IQMOD-033] Absolute RF power (dBm) remains uncalibrated after Phase 5."
+    - "[C-IQMOD-039] Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6."
+    - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
+    - "Wann Template vs. `esp-module-host` (toolnode)?"
+    - "Stufe C/D: welche Diag-APIs gehören in Produkt-Nodes?"
+    - "M12 (Base **1.11.0** / D-021): `Lifecycle`/`SystemState` + `Fsm<>` — Sheet/Application/Evidence nachziehen (`sysState` additiv; Domain-FSMs bleiben lokal; `allowOta`-Hook)?"
+    - "**1.12.0 / D-022:** UiTab-Shell — Application `esp32-wireguard` / Sheet `esp-module-host` (Flash-Budget dokumentiert)."
+  next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
+  rejected_highlights:
+    -
+      id: null
+      statement: Heartbeat-Kern für Features umbauen
+      status: REJECTED
+    -
+      id: null
+      statement: WLAN-Secrets im Repo
+      status: REJECTED
+    -
+      id: null
+      statement: Beliebige Bin-Namen
+      status: REJECTED
+    -
+      id: null
+      statement: Jede Ableitung braucht neues Hub-Sheet
+      status: REJECTED
+    -
+      id: null
+      statement: "Ableitung = einzelne `.ino` ohne Ordner"
+      status: REJECTED
+    -
+      id: null
+      statement: Diag/Recovery still in A/B nachziehen
+      status: REJECTED
+    -
+      id: null
+      statement: "`src/core/` für Sensorik umbauen"
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-007
+      directory: esp32-esp-hub-2026-pilot
+      status: closed
+      environment: desk
+    -
+      audit_id: A-2026-087
+      directory: esp32-esp-hub-2026-1.10-validation
+      status: closed
+      environment: desk
+    -
+      audit_id: A-2026-118
+      directory: esp32-wireguard-2026-11-dod-close
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-125
+      directory: esp32-esp-iq-2026-11
+      status: active
+      environment: desk
+  methods: []
+  last_relevant_change: 2026-11-29
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp-hub-base-template/SHEET.md
+  - audits/esp32-esp-hub-2026-1.10-validation/README.md
+  - audits/esp32-esp-hub-2026-pilot/README.md
+  - audits/esp32-esp-iq-2026-11/README.md
+  - audits/esp32-wireguard-2026-11-dod-close/README.md
+primary:
+  - esp-hub-base-template
+maturity:
+  technology: R4
+  field_evidence: R0
+  reusability: W4
+  evidence_scope: []
+applications:
+  - projects/esp32-esp-hub/applications/esp-hub-base-template.md
+  - projects/esp32-wireguard/applications/esp-hub-base-template.md
+audits:
+  -
+    audit_id: A-2026-007
+    directory: esp32-esp-hub-2026-pilot
+    status: closed
+    environment: desk
+    path: audits/esp32-esp-hub-2026-pilot
+    started: 2026-10-09
+  -
+    audit_id: A-2026-087
+    directory: esp32-esp-hub-2026-1.10-validation
+    status: closed
+    environment: desk
+    path: audits/esp32-esp-hub-2026-1.10-validation
+    started: 2026-10-28
+  -
+    audit_id: A-2026-118
+    directory: esp32-wireguard-2026-11-dod-close
+    status: closed
+    environment: mixed
+    path: audits/esp32-wireguard-2026-11-dod-close
+    started: 2026-11-27
+  -
+    audit_id: A-2026-125
+    directory: esp32-esp-iq-2026-11
+    status: active
+    environment: desk
+    path: audits/esp32-esp-iq-2026-11
+    started: 2026-11-29
+methods: []
+evidence_ids:
+  - EVID-BASE-2026-10-28-001
+  - EVID-BASE-2026-10-28-003
+  - EVID-BASE-2026-10-28-004
+  - EVID-HUB-2026-10-28
+  - EVID-HUB-2026-10-28-001
+  - EVID-HUB-2026-10-28-002
+  - EVID-HUB-2026-10-28-003
+  - EVID-WEB-2026-10-28
+  - EVID-WEB-2026-10-28-001
+facts:
+  -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-002
+    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-003
+    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-004
+    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-007
+    statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-008
+    statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-009
+    statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-010
+    statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-011
+    statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-012
+    statement: "A 4096-sample capture at 80 MS/s can be produced through the EspSdrCaptureAdapter (esp-sdr@3ab3b65 dump sequence) with on-device CRC validation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-013
+    statement: A 16380-sample CAP16 capture at 80 MS/s succeeds on .88 through ESP32.esp-iq.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-014
+    statement: Dump retune requires WiFi stop/start to restore Hub STA; soft connect alone is insufficient.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-015
+    statement: CAP16 payloads from ESP32.esp-iq can be converted into IQCAP without modifying the stored IQ payload bytes.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-016
+    statement: "IQCAP files derived from ESP32.esp-iq CAP16 data can be rendered as I/Q time-domain, complex scatter, relative spectrum, and burst waterfall."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-017
+    statement: The FFT frequency axis for IQCAP analysis is correctly derived from the capture sample rate and represented as baseband frequency.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-018
+    statement: A synthetic +10 MHz complex tone is recovered at the expected FFT peak by the Phase 3 host analysis pipeline.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-019
+    statement: "A deterministic synthetic IQ matrix (DC, ±1/±10 MHz, dual tone, amplitudes, phase, noise, tone+noise) recovers expected FFT peaks / amplitude ratios through the host IQCAP→iqviz/iq_quality path."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-020
+    statement: "Real CAP16/IQCAP reference captures A/B/C yield reproducible I/Q statistics (mean, RMS, DC, AC RMS, spectrum peaks) on the host analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-021
+    statement: "When AC energy is present, I/Q AC-RMS amplitude ratio on reference captures is near unity (approximately 1.00–1.09)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-022
+    statement: Capture-to-capture IQ content at fixed CAP16 settings is not stationary (DC-only vs energy-bearing bursts; distinct payload SHA-256).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-025
+    statement: "Multi-capture burst waterfall remains a discrete-burst visualization tool, not a continuous spectrum analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-028
+    statement: ESP32.esp-iq can deliver a finished CAP16 burst to a host over WLAN using the IQTX v1 TCP envelope with payload and frame CRC validation.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-029
+    statement: At least ten consecutive remote CAP→reconnect→LAST captures succeed with unique capture IDs and CRC-valid payloads.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-030
+    statement: Two successive IQTX LAST fetches of the same finished buffer are bit-identical (payload SHA-256/CRC) and yield identical host FFT peak and RMS.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-031
+    statement: "Remote IQTX captures are analyzed by the existing host IQCAP/iqviz pipeline including burst waterfall, without a separate remote FFT implementation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-034
+    statement: HTTP POST /api/iq/capture may lose its response body because dump WiFi stop/start tears down the HTTP session; the finished capture remains retrievable via status + IQTX LAST after reconnect.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-036
+    statement: "With a controllable external Wi-Fi SoftAP as TX, CAP16 complex RMS on .88 increases when SoftAP is ON versus OFF for matched channel tunes (measured on channels 1 and 6)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-037
+    statement: Phase-6 loopback captures use the existing IQTX TCP remote path into the same host IQCAP/FFT analyzer without changing CAP16 packing.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+inferences:
+  -
+    id: C-IQMOD-005
+    statement: ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-026
+    statement: "Future remote IQ transport should use sequenced TCP bursts with CRC/metadata, not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host."
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-038
+    statement: CAP16 observes real 2.4 GHz Wi-Fi energy correlating with a known SoftAP channel presence.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+hypotheses:
+  -
+    id: C-IQMOD-027
+    statement: Returning compact host-rendered analysis imagery (PNG/bins) to an ESP display is architecturally feasible later; not implemented in Phase 4.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-035
+    statement: Future ESP display feedback should prefer compact spectrum/parameter vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+unknowns:
+  -
+    id: C-IQMOD-023
+    statement: Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-024
+    statement: Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-032
+    statement: Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-033
+    statement: Absolute RF power (dBm) remains uncalibrated after Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-039
+    statement: Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-040
+    statement: S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT).
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+rejected:
+  -
+    statement: Heartbeat-Kern für Features umbauen
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: WLAN-Secrets im Repo
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: Beliebige Bin-Namen
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: Jede Ableitung braucht neues Hub-Sheet
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: "Ableitung = einzelne `.ino` ohne Ordner"
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: Diag/Recovery still in A/B nachziehen
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+  -
+    statement: "`src/core/` für Sensorik umbauen"
+    status: REJECTED
+    source: technologies/esp-hub-base-template/SHEET.md
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

@@ -2,6 +2,7 @@
 
 ```yaml
 id: libaudio-signchallenge-pipeline-2026-11-19
+audit_id: A-2026-119
 continuation_of:
   - audits/signchallenge-native-localization-2026-11-19/
 subject: libaudio.so (MyBMW ROW 6.11.3 / 56034, arm64-v8a)
@@ -30,7 +31,7 @@ native_sign_impl                                        @ 0xbd73c
   │  lookup security_context by handle (list @ 0x1eb110)
   │  ensure X509* at context+0x18 (fallback: embed cert @ 0x51987)
   │  serial = X509_get_serialNumber-style extract (@ 0x196240 → 0xc4cf0)
-  │  pad16 = MD5(serial_u32)                            @ 0x15523c/0x15466c/0x155170
+  │  pad16 = MD5(u32_be)  # APP_AUTH Wire: u32=0x02000000 @ 0x15523c/…
   │  xored = challenge[16] XOR pad16                    (NEON eor v0.16b)
   │  EVP_MD_CTX + EVP_md5 + DigestInit/Update(xored,16) @ 0xd75f4/0x12b08c/0xd7668/0xd78f0
   │  pkey = lookup(global@0x1eb108, "com.bmwgroup.connected.bmw")  @ 0xbdf84
@@ -62,7 +63,7 @@ AudioModule_a (init)
 ```text
 challenge[16]                         FACT — cmp w27,#0x10 rejects other lengths
       ↓
-MD5( cert_serial as 4 bytes ) → 16 B  FACT — MD5 IV constants @ 0x53770; MD5_Update len=4; MD5_Final
+MD5( u32_be as 4 bytes ) → 16 B       FACT — MD5 IV @ 0x53770; MD5_Update len=4; MD5_Final
       ↓
 XOR (16-byte NEON eor)                FACT — eor v0.16b,v1.16b,v0.16b @ 0xbd89c
       ↓
@@ -72,6 +73,13 @@ RSA via EVP_PKEY_sign                 FACT — pmeth_fn.c; size check w1=#0x200
       ↓
 signature length written to *out_len  FACT — typically 512 for RSA-4096
 ```
+
+**Wire FACT supersession (2026-11-20):** Disassembly shows `MD5(u32)` then XOR — **not**
+raw serial XOR. For APP_AUTH Wire sessions the effective u32 is **`0x02000000`**
+(CertificateType-shaped), **not** the TouchCommand X509 serial `0x0AA9`.  
+RSA-VERIFY 8/8 + 2³² unique hit — product
+`SAS_PAD_RSA_VERIFY_LAB_20261120.md` / gap audit
+[`docs/analysis/F20_CONNECTED_GAP_AUDIT_20261120.md`](../../docs/analysis/F20_CONNECTED_GAP_AUDIT_20261120.md).
 
 | offset | function (role) | input | output | calls | constants | confidence |
 |--------|-----------------|-------|--------|-------|-----------|------------|
@@ -124,7 +132,8 @@ Do **not** open a “derive key from VIN” workstream from this audit.
 | Observation | Class |
 |-------------|-------|
 | `createSecurityContext(package, appName)` stores strdup names on context (`+0x08`,`+0x10`) | **FACT** |
-| Sign uses **MD5(cert_serial_u32)** as XOR **pad** (not raw serial in XOR) from `context+0x18` X509 | **FACT** |
+| Sign uses **MD5(cert_serial_u32)** as XOR **pad** (not raw serial in XOR) from `context+0x18` X509 | **FACT** (native) |
+| APP_AUTH Wire pad-u32 = `0x02000000` (≠ X509 serial `0x0AA9`) | **FACT** (Wire 2026-11-20) |
 | Fallback embed cert CN/attrs include `SAS.CertificateType=APP`, BMW A4A FeatureCertificate | **FACT** |
 | PKEY lookup name hardcoded `"com.bmwgroup.connected.bmw"` | **FACT** |
 | That alias **maps to** the embedded PKCS#12 identity | **INFERENCE** (not dynamically proven; see §G) |
@@ -166,15 +175,22 @@ Not CASE B/C/D for the `signChallenge` path.
 
 **Known:** Java → JNI `AudioModule.g` → in-process OpenSSL RSA in `libaudio.so`, with embedded PKCS#12 providing shrouded private-key material.
 
-**Unknown:** PKCS#12 unlock passphrase / unwrap details (empty vs hardcoded vs derived) — static evidence shows PBE OIDs and a null-password-style call on the **feature-cert** branch (`0x19d860` with `x1=xzr`), but does **not** fully document the init unwrap password without dynamic observation.
+**Crypto systems (rev. 2026-11-22e):** **Three layers.** (1) Feature-PKI: PFX
+`0x5249e` + RSA-**1536** Feature Certificate + BMW pass + `PKCS12_parse` +
+`EVP_SignFinal` (~192 B) — CLOSED, **≠ APP_AUTH**. (2) Generic OpenSSL CMS/PKCS#7
+(`0x168374` = decrypt — REJECTED as APP_AUTH). (3) APP_AUTH RSA-**4096** + field
+MD5/XOR/MD5 + `createSecurityContext` — **OPEN**. Prior “PFX = APP_AUTH E2E CLOSED”
+**REJECTED**. Details: [`PKCS12-ANATOMY.md`](PKCS12-ANATOMY.md).
 
-**STOP:** No attempt to decrypt the shrouded key bag or export a usable private key.
+**STOP:** Do not publish passphrase / PKCS#8 / private key. No brute tooling.
 
 ---
 
 ## G. Next Step
 
-### Preferred — Test A: B3 / wire serial pad cross-check (no key access)
+**Preferred (product):** Weg A / Music RHMI.
+
+### CASE A hygiene — Test A: B3 / wire serial pad cross-check (no key access)
 
 Capture a real MyBMW/AAIdrive session (B3 relay or equivalent jsonl):
 
@@ -185,6 +201,11 @@ Capture a real MyBMW/AAIdrive session (B3 relay or equivalent jsonl):
 Compute `pad16 = MD5(serial_u32_be)` and verify the native transform `challenge XOR pad → MD5` against the CASE A recipe. This bridges **APK ↔ Wire** without private-key access and feeds the A↔B identity question.
 
 Implementation live in `esp32.bt-analyzer`: `tools/sas_pad_crosscheck.py`, B3 `etch.sas` enrichment, `etch_codec.extract_pkcs7_cert_serials` — see consolidation doc below.
+
+**Weg B / binary (optional observe-only):** O1–O6 in
+[`PACK_A-N_EVAL_THREE_CHAINS_20261123.md`](PACK_A-N_EVAL_THREE_CHAINS_20261123.md) —
+`EVP_SignFinal` rückwärts → productive RSA-4096 `EVP_PKEY` (modulus ↔ APP_AUTH SPKI)
++ SAS prep. Credential provider O7 erst danach. Do not re-hunt Feature PFX.
 
 ### Optional — dynamic observe-only (alias binding)
 
@@ -198,11 +219,14 @@ Break on `0xbe448` / PKCS#12 parse and on `EVP_PKEY_sign` to confirm which PKEY 
 - Embedded PKCS#12 **structure/OID inventory only** — no private-key extraction.
 - Imported `open`/`socket` ≠ use on sign path.
 - `CarSecurityService` not re-audited; prior: converges to same native.
+- Iter=1 = cheap KDF (**FACT-math**); does not imply a known passphrase (**UNKNOWN**).
 
 ## Artefakte
 
 - This README (A–G report)
-- `SAS_SIGNER_CASE_A_CLOSED_20261119.md` — dual-gate / VIN / Test A consolidation
-- `FUNCTION-NOTES.md` — per-function FACT/INFERENCE
+- [`SAS_SIGNER_CASE_A_CLOSED_20261119.md`](SAS_SIGNER_CASE_A_CLOSED_20261119.md) — dual-gate / VIN / Test A consolidation
+- [`FUNCTION-NOTES.md`](FUNCTION-NOTES.md) — per-function FACT/INFERENCE
+- [`PKCS12-ANATOMY.md`](PKCS12-ANATOMY.md) — Salt/Iter/MAC claim table (2026-11-21); Feature ≠ APP_AUTH
+- [`PACK_A-N_EVAL_THREE_CHAINS_20261123.md`](PACK_A-N_EVAL_THREE_CHAINS_20261123.md) — Pack A–N claim hygiene; O1–O6 backlog (optional)
 - Prior: `audits/signchallenge-native-localization-2026-11-19/`
 - Product mirror + tooling: `esp32.bt-analyzer` `docs/analysis/SAS_SIGNER_CASE_A_CLOSED_20261119.md`

@@ -1,0 +1,161 @@
+# Structured claims — esp32-raw-iq-modem-capture-2026-11
+schema: technology-audit.claims.v1
+audit_directory: esp32-raw-iq-modem-capture-2026-11
+
+claims:
+  - id: C-IQ-001
+    statement: >
+      ESP32-family chips expose an undocumented on-chip "dump engine" that can
+      copy receiver baseband samples into a fixed SRAM aperture for CPU readout,
+      bypassing the fixed-function Wi-Fi/Bluetooth modem datapath.
+    status: FACT
+    environment: lab
+    scope:
+      source: ESPARGOS/esp-sdr@3ab3b65
+      epistemic: upstream_code_and_docs
+      chip: multi
+    supported_by: [EVID-IQ-2026-11-29-001, EVID-IQ-2026-11-29-004, EVID-IQ-2026-11-29-005]
+    contradicted_by: []
+    transfer_limits: [not_yet_lab_measured_on_our_s3, undoc_may_break_across_idf]
+    unknown_reason: null
+
+  - id: C-IQ-002
+    statement: >
+      On ESP32-S3, snapshot capture uses IQ_BUFFER at 0x3fcd0000 with max 16380
+      32-bit words; control register 0x60033d5c; lane select 0x60033d90;
+      SRAM owner 0x600c101c.
+    status: FACT
+    environment: lab
+    scope:
+      chip: esp32s3
+      source: main/targets/esp32s3/receiver.c
+      epistemic: upstream_code
+    supported_by: [EVID-IQ-2026-11-29-004]
+    transfer_limits: [addresses_chip_specific]
+    unknown_reason: null
+
+  - id: C-IQ-003
+    statement: >
+      Each captured word packs 10-bit signed I, 10-bit signed Q, and an 8-bit
+      gain-index field (ESPARGOS-documented layout); CAP16 sends upper 8 bits of I/Q.
+    status: FACT
+    environment: lab
+    scope:
+      epistemic: upstream_docs
+    supported_by: [EVID-IQ-2026-11-29-006]
+    transfer_limits: [lab_bitexact_validation_pending]
+    unknown_reason: null
+
+  - id: C-IQ-004
+    statement: >
+      "Continuous capture" keeps the dump engine writing a ring while spectra
+      are computed; only a fraction of samples enter FFT windows. It is not a
+      lossless full-rate I/Q stream to the host over USB Serial/JTAG.
+    status: FACT
+    environment: lab
+    scope:
+      chips: [esp32s3, esp32c6, esp32c61, esp32s31]
+    supported_by: [EVID-IQ-2026-11-29-CONT, EVID-IQ-2026-11-29-REJ-80HOST]
+    contradicted_by: []
+    transfer_limits: [s31_parlio_stream_is_separate_path]
+    unknown_reason: null
+
+  - id: C-IQ-005
+    statement: >
+      S3 continuous baseband to host (IQS) is a decimated stream from a 16 MS/s
+      ring (decimation 64..1024 → 250..15.625 kS/s), not raw 80 MS/s USB I/Q.
+    status: FACT
+    environment: lab
+    scope:
+      chip: esp32s3
+      mode: IQS
+    supported_by: [EVID-IQ-2026-11-29-IQS]
+    transfer_limits: [requires_native_usb]
+    unknown_reason: null
+
+  - id: C-IQ-006
+    statement: >
+      Public ESPARGOS esp-sdr implements RX only; any TX capability claims are
+      withheld from public firmware (category A = RX-only).
+    status: FACT
+    environment: desk
+    supported_by: [EVID-IQ-2026-11-29-TXA]
+    transfer_limits: [category_B_C_D_separate]
+    unknown_reason: null
+
+  - id: C-IQ-007
+    statement: >
+      Espressif originally provided the dump path for factory RF testing via
+      librftest.a adctrig.
+    status: HYPOTHESIS
+    environment: desk
+    supported_by: [EVID-IQ-2026-11-29-003]
+    unknown_reason: null
+    transfer_limits: [needs_independent_idf_blob_audit]
+
+  - id: C-IQ-008
+    statement: >
+      Lab ESP32-S3 .88 (MAC 68:b6:b3:29:33:9c) running ESPARGOS/esp-sdr@3ab3b65
+      delivers reproducible CRC-valid CAP16 modem-dump samples over UART
+      (3/3 runs, 4096 samples @ rate 0 / 80 MS/s, FREQ 2442), consistent with
+      the documented (I,-Q) int8 packing.
+    status: FACT
+    environment: lab
+    scope:
+      board: ESP32-S3 .88
+      firmware: esp-sdr@3ab3b65
+      transport: UART_2Mbaud
+      command: CAP16
+    supported_by:
+      - EVID-IQ-LAB-S3-ID
+      - EVID-IQ-LAB-S3-FW
+      - EVID-IQ-LAB-S3-BOOT
+      - EVID-IQ-LAB-S3-CAP
+      - EVID-IQ-LAB-S3-IQ
+    contradicted_by: []
+    transfer_limits:
+      - not_onchip_SPEC_yet
+      - no_bt_wifi_phy_decode
+      - no_calibrated_dbm
+      - no_hci_correlation
+      - board_rev_specific
+    unknown_reason: null
+
+  - id: C-IQ-011
+    statement: >
+      On lab ESP32-S3 .88 with esp-sdr@3ab3b65, on-chip SPEC over native USB
+      (/dev/ttyACM1, TRANSPORT USB 0) produces CRC-valid SPC1 frames
+      (2/2 runs, 256 bins @ 80 MS/s, 1706 frames each, SPECEND status 0).
+    status: FACT
+    environment: lab
+    scope:
+      board: ESP32-S3 .88
+      firmware: esp-sdr@3ab3b65
+      transport: native_USB
+      command: SPEC
+    supported_by:
+      - EVID-IQ-LAB-ACM1-OPEN
+      - EVID-IQ-LAB-S3-SPEC-USB
+    contradicted_by: []
+    transfer_limits:
+      - not_calibrated_dbm
+      - no_bt_wifi_phy_decode
+      - lxc_needs_dev6_passthrough
+      - board_rev_specific
+    unknown_reason: null
+
+  - id: C-IQ-009
+    statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+    status: REJECTED
+    environment: desk
+    supported_by: [EVID-IQ-2026-11-29-REJ-TUNE]
+    contradicted_by: []
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-IQ-010
+    statement: The ESPARGOS "debug path" is CPU JTAG/GDB debugging.
+    status: REJECTED
+    environment: desk
+    supported_by: [EVID-IQ-2026-11-29-REJ-JTAG]
+    unknown_reason: null

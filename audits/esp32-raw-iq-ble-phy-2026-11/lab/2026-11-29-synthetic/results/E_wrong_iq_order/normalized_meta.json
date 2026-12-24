@@ -1,0 +1,9 @@
+{
+  "sample_rate_hz": 80000000.0,
+  "center_frequency_hz": 0.0,
+  "timestamp_host": "2026-11-29T00:00:00Z",
+  "iq_from_cap_convention": "(I,-Q)_int8",
+  "source_capture_id": "synthetic-E_wrong_iq_order",
+  "crc_frame_ok": true,
+  "n_samples": 20160
+}

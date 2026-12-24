@@ -55,13 +55,17 @@ confidence: FACT (structure); INFERENCE name "Feature Certificate" path
 
 ### XOR pad from serial
 
+> **Caveat (Wire supersession 2026-11-20/21):** Native code may *extract* an X509
+> serial, but the **APP_AUTH Wire pad-u32 is `0x02000000`**, **not** X509 serial
+> `0x0AA9`. Pad = serial is **REJECTED**. See SAS pad lab + Gate B closure audit.
+
 ```
 offset: 0x196240 → 0xc4cf0 ; then 0x15523c / 0x15466c / 0x155170
 function: serial extract + MD5_Init/Update(4)/Final
 input: X509* from ctx+0x18
 output: 16-byte digest at [fp-0x20]
 relevant constants: MD5 IV @ 0x53770 = standard MD5
-confidence: FACT
+confidence: FACT (code path exists); Wire pad-u32 ≠ serial — see caveat
 ```
 
 ```
@@ -117,17 +121,24 @@ confidence: FACT
 ## Init / key material
 
 ```
-offset: 0xbe448 (from AudioModule_a → 0xbc7b4)
-function: load_embedded_pkcs12
+offset: 0xbe448 (from AudioModule_a → 0xbc7b4 / 0xbc7ec)
+function: load_embedded_pkcs12_blob
 input: adr 0x5249e ; length 0x10f2 (4338)
-output: parsed crypto state (via 0xca93c)
+output: resource/blob registration via 0xca93c (NOT PKCS12_parse)
 calls: 0xca93c
+downstream: 0xc8484 ; 0x167184 = generic resource/container consumer
+  (REJECTED as PFX unwrap)
+password path: ~0x4e699 → 0xbe458 Base64 → 0xbe59c deobfuscator → 40-B pass (MAC FACT;
+  plaintext withheld — PKCS12-ANATOMY.md)
+parse: 0x164988 = PKCS12_parse ; 0x165b74 = PKCS12_verify_mac (FACT)
 relevant constants:
   - PKCS#12 DER @ 0x5249e
   - OID pkcs8ShroudedKeyBag ×1
   - OID pkcs7-encryptedData ×1
   - OID pbeWithSHAAnd3-KeyTripleDES-CBC ×2
-confidence: FACT (presence/OID inventory only — no unwrap)
+  - PBE salts 8d6188b36bf04974 / 4b7f305e4f959733 iter=1
+  - MAC salt 38dbae698b76e656 iter=1 ; MAC da709b8794d657ab786f8ea210da98955f4822c1
+confidence: FACT (origin + parse/MAC); EVP_PKEY*→sign OPEN
 ```
 
 ---

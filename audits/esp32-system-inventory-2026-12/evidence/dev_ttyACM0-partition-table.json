@@ -1,0 +1,82 @@
+{
+  "entries": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "type_name": "data",
+      "subtype": 2,
+      "subtype_name": "nvs",
+      "offset": 36864,
+      "size": 20480,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "type_name": "data",
+      "subtype": 0,
+      "subtype_name": "ota",
+      "offset": 57344,
+      "size": 8192,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "type_name": "app",
+      "subtype": 16,
+      "subtype_name": "ota_0",
+      "offset": 65536,
+      "size": 1966080,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "type_name": "app",
+      "subtype": 17,
+      "subtype_name": "ota_1",
+      "offset": 2031616,
+      "size": 1966080,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "type_name": "data",
+      "subtype": 130,
+      "subtype_name": "spiffs",
+      "offset": 3997696,
+      "size": 131072,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "type_name": "data",
+      "subtype": 3,
+      "subtype_name": "coredump",
+      "offset": 4128768,
+      "size": 65536,
+      "flags": 0,
+      "encrypted_flag": false,
+      "readonly_flag": false
+    }
+  ],
+  "md5": "b43513b122c41873a9010b82ec3a25bd",
+  "bytes_parsed": 192,
+  "status": "FACT",
+  "evidence": "PARTITION",
+  "decoder": "esp_partition_info_t magic 0x50AA, Arduino-ESP32 3.3.11 esp_partition.h subtype names",
+  "table_sha256": "5826ebb499d58c5707f565be1c80a6e3d1d5d2198dadadb4d9f75d5773ff12aa"
+}

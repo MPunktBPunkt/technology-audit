@@ -1,0 +1,42 @@
+=== virt ===
+lxc
+lxc
+=== try udevadm trigger for ttyACM1 ===
+ttyACM1: Failed to write 'add' to '/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.0/tty/ttyACM1/uevent': Permission denied
+/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.0/tty/ttyACM1
+systemd-udevd is not running.
+crw-rw-rw- 1 root dialout 166, 0 Nov 29 00:50 /dev/ttyACM0
+=== try trigger subsystem tty ===
+ttyACM1: Failed to write 'change' to '/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.0/tty/ttyACM1/uevent': Permission denied
+systemd-udevd is not running.
+crw-rw-rw- 1 root dialout 166, 0 Nov 29 00:50 /dev/ttyACM0
+=== cgroup device access (unified) ===
+cgroup=0::/user.slice/user-1000.slice/session-c162.scope
+proc
+sys
+ls: cannot access '/dev/lxc': No such file or directory
+=== current driver bind ===
+total 0
+drwxr-xr-x  2 nobody nogroup    0 Nov 29 00:57 .
+drwxr-xr-x 14 nobody nogroup    0 Nov 18 19:23 ..
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 2-3.1.1:1.0 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.1/2-3.1.1:1.0
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 2-3.1.1:1.1 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.1/2-3.1.1:1.1
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 2-3.2:1.0 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2/2-3.2:1.0
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 2-3.2:1.1 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2/2-3.2:1.1
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 4-1:1.0 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.0
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 4-1:1.1 -> ../../../../devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.1
+--w-------  1 nobody nogroup 4096 Nov 29 00:57 bind
+lrwxrwxrwx  1 nobody nogroup    0 Nov 29 00:57 module -> ../../../../module/cdc_acm
+-rw-r--r--  1 nobody nogroup 4096 Nov 29 00:57 new_id
+-rw-r--r--  1 nobody nogroup 4096 Nov 29 00:57 remove_id
+--w-------  1 nobody nogroup 4096 Nov 29 00:57 uevent
+--w-------  1 nobody nogroup 4096 Nov 29 00:57 unbind
+=== attempt unbind/bind 4-1:1.0 (may recreate tty) ===
+tee: /sys/bus/usb/drivers/cdc_acm/unbind: Read-only file system
+4-1:1.0
+tee: /sys/bus/usb/drivers/cdc_acm/bind: Read-only file system
+4-1:1.0
+crw-rw-rw- 1 root   dialout 166, 0 Nov 29 00:50 /dev/ttyACM0
+lrwxrwxrwx 1 nobody nogroup      0 Nov 29 00:56 /sys/class/tty/ttyACM0 -> ../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2/2-3.2:1.0/tty/ttyACM0
+lrwxrwxrwx 1 nobody nogroup      0 Nov 29 00:51 /sys/class/tty/ttyACM1 -> ../../devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb4/4-1/4-1:1.0/tty/ttyACM1
+lrwxrwxrwx 1 nobody nogroup      0 Nov 29 00:56 /sys/class/tty/ttyACM2 -> ../../devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.1/2-3.1.1:1.0/tty/ttyACM2

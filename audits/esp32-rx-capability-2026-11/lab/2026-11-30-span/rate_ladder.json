@@ -1,0 +1,141 @@
+{
+  "suite": "a127_rate_ladder",
+  "expected_hz": 5000000.0,
+  "rates": [
+    {
+      "rate_code": 0,
+      "fs": 80000000,
+      "rows": [
+        {
+          "peak_hz": 29296.875,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4970703.125,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "peak_hz": 29296.875,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4970703.125,
+          "nyquist_hz": 40000000.0
+        },
+        {
+          "peak_hz": 29296.875,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 29296.875,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -29296.875,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4970703.125,
+          "nyquist_hz": 40000000.0
+        }
+      ]
+    },
+    {
+      "rate_code": 1,
+      "fs": 40000000,
+      "rows": [
+        {
+          "peak_hz": 14648.4375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 14648.4375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -14648.4375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4985351.5625,
+          "nyquist_hz": 20000000.0
+        },
+        {
+          "peak_hz": 14648.4375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 14648.4375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -14648.4375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4985351.5625,
+          "nyquist_hz": 20000000.0
+        },
+        {
+          "peak_hz": 14648.4375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 14648.4375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -14648.4375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4985351.5625,
+          "nyquist_hz": 20000000.0
+        }
+      ]
+    },
+    {
+      "rate_code": 6,
+      "fs": 16000000,
+      "rows": [
+        {
+          "peak_hz": 5859.375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 5859.375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -5859.375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4994140.625,
+          "nyquist_hz": 8000000.0
+        },
+        {
+          "peak_hz": 5859.375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 5859.375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -5859.375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4994140.625,
+          "nyquist_hz": 8000000.0
+        },
+        {
+          "peak_hz": 5859.375,
+          "rms": 179.60512242138307,
+          "image": {
+            "tone_freq_hz": 5859.375,
+            "tone_dbfs": -96.32615434172904,
+            "image_freq_hz": -5859.375,
+            "image_dbfs": -96.32615434176664,
+            "image_rejection_db": 3.76019215764245e-11
+          },
+          "error_hz": -4994140.625,
+          "nyquist_hz": 8000000.0
+        }
+      ]
+    }
+  ]
+}

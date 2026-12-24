@@ -1,0 +1,290 @@
+# A-2026-125 claims — ESP32.esp-iq hub module
+# Do not duplicate C-IQ-* / C-CAP-* / C-PHY-* / C-TX-* from prior audits.
+
+audit_id: A-2026-125
+schema: technology-audit.claims.v1
+
+claims:
+  - id: C-IQMOD-001
+    statement: >
+      ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE
+      (and/or always-on sketch registration on the product firmware).
+    status: FACT
+    notes: MEASURED Phase 1 on .88.
+
+  - id: C-IQMOD-002
+    statement: >
+      ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: FACT
+    notes: >
+      Phase 2 MEASURED — IQ CAP / CAP16 / POST /api/iq/capture on .88 FW 0.2.0.
+      EVID-IQMOD-CAP16-4096.
+
+  - id: C-IQMOD-003
+    statement: >
+      CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: FACT
+    notes: >
+      UART DATA framing + zlib CRC match; tools/cap16_host.py.
+      EVID-IQMOD-HOST-RT.
+
+  - id: C-IQMOD-004
+    statement: >
+      Captured samples are wire-compatible with the esp32-iq-capture host contract
+      (cap16_i_negq_int8).
+    status: FACT
+    notes: >
+      pack_iq8 identical to esp-sdr@3ab3b65; host treats wire as cap16_i_negq_int8.
+      EVID-IQMOD-CAP16-4096.
+
+  - id: C-IQMOD-005
+    statement: >
+      ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    notes: Product decision aligned with A-2026-124 DECISION.md REJECTED hard-hybrid.
+
+  - id: C-IQMOD-006
+    statement: >
+      Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: INFERENCE
+    notes: S3 register path only; adapter returns unsupported_target off-S3.
+
+  - id: C-IQMOD-007
+    statement: >
+      ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision
+      82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    notes: hub_base_sync.py check → CLEAN.
+
+  - id: C-IQMOD-008
+    statement: >
+      ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    notes: IQ under src/iq/; core BASE_SYNC.
+
+  - id: C-IQMOD-009
+    statement: >
+      ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    notes: Phase 1.
+
+  - id: C-IQMOD-010
+    statement: >
+      ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    notes: Phase 1/2 FW 0.2.0.
+
+  - id: C-IQMOD-011
+    statement: >
+      IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    notes: Phase 1/2 boot logs.
+
+  - id: C-IQMOD-012
+    statement: >
+      A 4096-sample capture at 80 MS/s can be produced through the EspSdrCaptureAdapter
+      (esp-sdr@3ab3b65 dump sequence) with on-device CRC validation.
+    status: FACT
+    notes: us≈56; EVID-IQMOD-CAP16-4096.
+
+  - id: C-IQMOD-013
+    statement: >
+      A 16380-sample CAP16 capture at 80 MS/s succeeds on .88 through ESP32.esp-iq.
+    status: FACT
+    notes: us≈209; 32760 B; EVID-IQMOD-CAP16-16380.
+
+  - id: C-IQMOD-014
+    statement: >
+      Dump retune requires WiFi stop/start to restore Hub STA; soft connect alone is insufficient.
+    status: FACT
+    notes: MEASURED Phase 2 WiFi recovery path.
+
+  - id: C-IQMOD-015
+    statement: >
+      CAP16 payloads from ESP32.esp-iq can be converted into IQCAP without
+      modifying the stored IQ payload bytes.
+    status: FACT
+    notes: Payload SHA-256 preserved across CAP16 -> IQCAP roundtrip.
+
+  - id: C-IQMOD-016
+    statement: >
+      IQCAP files derived from ESP32.esp-iq CAP16 data can be rendered as
+      I/Q time-domain, complex scatter, relative spectrum, and burst waterfall.
+    status: FACT
+    notes: Phase 3 host prototype outputs PNG artefacts from reference captures.
+
+  - id: C-IQMOD-017
+    statement: >
+      The FFT frequency axis for IQCAP analysis is correctly derived from the
+      capture sample rate and represented as baseband frequency.
+    status: FACT
+    notes: 80 MS/s => about -40 MHz .. +40 MHz; synthetic tone validates bin mapping.
+
+  - id: C-IQMOD-018
+    statement: >
+      A synthetic +10 MHz complex tone is recovered at the expected FFT peak
+      by the Phase 3 host analysis pipeline.
+    status: FACT
+    notes: Synthetic IQCAP validation PASS at Fs=80 MHz, N=4096.
+
+  - id: C-IQMOD-019
+    statement: >
+      A deterministic synthetic IQ matrix (DC, ±1/±10 MHz, dual tone, amplitudes,
+      phase, noise, tone+noise) recovers expected FFT peaks / amplitude ratios
+      through the host IQCAP→iqviz/iq_quality path.
+    status: FACT
+    notes: >
+      Phase 4 — tools/iq_quality.py synthetic-matrix; 11/11 PASS;
+      EVID-IQMOD-P4-SYNTH.
+
+  - id: C-IQMOD-020
+    statement: >
+      Real CAP16/IQCAP reference captures A/B/C yield reproducible I/Q statistics
+      (mean, RMS, DC, AC RMS, spectrum peaks) on the host analyzer.
+    status: FACT
+    notes: >
+      Phase 4 — EVID-IQMOD-P4-REAL; A is pure-DC; B/C show ~+6 MHz dominant peak class.
+
+  - id: C-IQMOD-021
+    statement: >
+      When AC energy is present, I/Q AC-RMS amplitude ratio on reference captures
+      is near unity (approximately 1.00–1.09).
+    status: FACT
+    notes: Measured on B, C, and Phase-2 iqcap08_*; cause not attributed.
+
+  - id: C-IQMOD-022
+    statement: >
+      Capture-to-capture IQ content at fixed CAP16 settings is not stationary
+      (DC-only vs energy-bearing bursts; distinct payload SHA-256).
+    status: FACT
+    notes: Phase 4 stability set from Phase-2 raws; EVID-IQMOD-P4-STAB.
+
+  - id: C-IQMOD-023
+    statement: >
+      Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm)
+      are not established by Phase 4 measurements.
+    status: UNKNOWN
+    notes: >
+      set_chanfreq path is FACT as code; RF generator/SA comparison not run this phase.
+      No dBm calibration while AGC/gain path remains uncharacterized.
+
+  - id: C-IQMOD-024
+    statement: >
+      Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative
+      frequency was not executed in Phase 4.
+    status: UNKNOWN
+    notes: Documented gap; do not invent PASS.
+
+  - id: C-IQMOD-025
+    statement: >
+      Multi-capture burst waterfall remains a discrete-burst visualization tool,
+      not a continuous spectrum analyzer.
+    status: FACT
+    notes: Phase 3/4 PNGs; architecture rule unchanged.
+
+  - id: C-IQMOD-026
+    statement: >
+      Future remote IQ transport should use sequenced TCP bursts with CRC/metadata,
+      not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host.
+    status: INFERENCE
+    notes: Phase 4H design assessment; ~32 KiB max CAP16 payload.
+
+  - id: C-IQMOD-027
+    statement: >
+      Returning compact host-rendered analysis imagery (PNG/bins) to an ESP display
+      is architecturally feasible later; not implemented in Phase 4.
+    status: HYPOTHESIS
+    notes: Phase 4I design-only; no new display stack invented.
+
+  - id: C-IQMOD-028
+    statement: >
+      ESP32.esp-iq can deliver a finished CAP16 burst to a host over WLAN using the
+      IQTX v1 TCP envelope with payload and frame CRC validation.
+    status: FACT
+    notes: Phase 5 FW 0.3.0; port 8745; EVID-IQMOD-P5-IQTX.
+
+  - id: C-IQMOD-029
+    statement: >
+      At least ten consecutive remote CAP→reconnect→LAST captures succeed with
+      unique capture IDs and CRC-valid payloads.
+    status: FACT
+    notes: EVID-IQMOD-P5-SEQ; remote_gate_summary.json.
+
+  - id: C-IQMOD-030
+    statement: >
+      Two successive IQTX LAST fetches of the same finished buffer are bit-identical
+      (payload SHA-256/CRC) and yield identical host FFT peak and RMS.
+    status: FACT
+    notes: EVID-IQMOD-P5-BIT; WLAN does not alter IQ samples.
+
+  - id: C-IQMOD-031
+    statement: >
+      Remote IQTX captures are analyzed by the existing host IQCAP/iqviz pipeline
+      including burst waterfall, without a separate remote FFT implementation.
+    status: FACT
+    notes: EVID-IQMOD-P5-WF.
+
+  - id: C-IQMOD-032
+    statement: >
+      Absolute RF frequency mapping from CAP16 baseband bins via a controlled
+      RF generator / SA comparison was not established in Phase 5.
+    status: UNKNOWN
+    notes: EVID-IQMOD-P5-RFREF; no generator available this session.
+
+  - id: C-IQMOD-033
+    statement: >
+      Absolute RF power (dBm) remains uncalibrated after Phase 5.
+    status: UNKNOWN
+    notes: AGC/gain path unchanged; no level sweep vs calibrated source.
+
+  - id: C-IQMOD-034
+    statement: >
+      HTTP POST /api/iq/capture may lose its response body because dump WiFi
+      stop/start tears down the HTTP session; the finished capture remains
+      retrievable via status + IQTX LAST after reconnect.
+    status: FACT
+    notes: MEASURED Phase 5 gate http_capture_tcp_last.
+
+  - id: C-IQMOD-035
+    statement: >
+      Future ESP display feedback should prefer compact spectrum/parameter
+      vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
+    status: HYPOTHESIS
+    notes: Phase 5L design-only.
+
+  - id: C-IQMOD-036
+    statement: >
+      With a controllable external Wi-Fi SoftAP as TX, CAP16 complex RMS on
+      .88 increases when SoftAP is ON versus OFF for matched channel tunes
+      (measured on channels 1 and 6).
+    status: FACT
+    notes: >
+      Phase 6 SoftAP loopback; OFDM not CW; EVID-IQMOD-P6-ONOFF.
+      TX is classic ESP32 SoftAP — not S3 tone/polar/raw-IQ.
+
+  - id: C-IQMOD-037
+    statement: >
+      Phase-6 loopback captures use the existing IQTX TCP remote path into
+      the same host IQCAP/FFT analyzer without changing CAP16 packing.
+    status: FACT
+    notes: EVID-IQMOD-P6-REMOTE.
+
+  - id: C-IQMOD-038
+    statement: >
+      CAP16 observes real 2.4 GHz Wi-Fi energy correlating with a known
+      SoftAP channel presence.
+    status: INFERENCE
+    notes: Supported by multi-channel ON/OFF RMS deltas; not LO calibration.
+
+  - id: C-IQMOD-039
+    statement: >
+      Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6.
+    status: UNKNOWN
+    notes: SoftAP is OFDM; no CW tone; no SA/generator calibration.
+
+  - id: C-IQMOD-040
+    statement: >
+      S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains
+      unproven in this campaign (no second S3 TX DUT).
+    status: UNKNOWN
+    notes: Cross-ref A-2026-123 C-TX-001/002/005 still HYPOTHESIS.

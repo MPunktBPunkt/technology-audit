@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "header": "DATA 4096 ca7b7b3b 60",
+  "samples": 4096,
+  "crc_hex": "ca7b7b3b",
+  "crc_calc": "ca7b7b3b",
+  "crc_ok": true,
+  "cap_us": 60,
+  "nbytes": 8192,
+  "got": 8192,
+  "elapsed_s": 0.066192626953125,
+  "run": 1,
+  "raw": "cap16_r1_n4096_rate0.raw",
+  "sha256": "32347f3555d1029bb43e3583bb267a6186716b2127ff49154e48cf7350c9125b",
+  "command": "CAP16 4096 0",
+  "freq_mhz": 2442,
+  "I_stats": {
+    "min": -52,
+    "max": 67,
+    "mean": 2.3818359375,
+    "zeros": 62,
+    "sat": 0
+  },
+  "negQ_stats": {
+    "min": -49,
+    "max": 57,
+    "mean": -2.452880859375,
+    "zeros": 111,
+    "sat": 0
+  },
+  "I_mean": 2.3818359375,
+  "negQ_mean": -2.452880859375
+}

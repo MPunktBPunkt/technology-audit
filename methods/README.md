@@ -11,6 +11,7 @@ Vorlage: [`templates/method-note.md`](../templates/method-note.md)
 | [`ftms-capability-probe`](ftms-capability-probe.md) | FTMS Caps/Wirkung vor Coach-Firmware | active |
 | [`sdr-spectrum-channel-watch`](sdr-spectrum-channel-watch.md) | RTL-SDR FFT + Kanal-Watch (PMR/Airband) | active |
 | [`hw-path-gate`](hw-path-gate.md) | RF/Clock E-0…E-3 Gates vor Varianten-Sheet | active |
+| [`esp32-modem-dump-capture`](esp32-modem-dump-capture.md) | Undoc dump-engine / Raw-I/Q verifizieren (Desk→Lab) | draft |
 | [`kb-cross-check`](kb-cross-check.md) | KB als Reasoning-Bausteine prüfen (Blindtest) | active |
 | [`msc-lba-timing-instrument`](msc-lba-timing-instrument.md) | MSC Read-Callback LBA/Burst/Latenz (Lab→HU) | active |
 | [`msc-host-read-semantics`](msc-host-read-semantics.md) | Eager-EOF / Prefetch / Cache-Hit (S1–S3) Marker + Auswerteskript | active |
@@ -30,6 +31,7 @@ Vorlage: [`templates/method-note.md`](../templates/method-note.md)
 | [`own-link-motion-sensitivity`](own-link-motion-sensitivity.md) | Own-Link RSSI-Feinring Walk-by (≠ Presence/CSI) | active |
 | [`bt-passive-host-sniff`](bt-passive-host-sniff.md) | nRF Sniffer / Android HCI snoop (passiv, ≠ ESP-MITM) | active |
 | [`bt-hci-host-attach`](bt-hci-host-attach.md) | BlueZ `btattach`/`hciattach` an ESP32 UART H4 Controller | active |
+| [`raw-bcl-etch-forensic`](raw-bcl-etch-forensic.md) | Raw-Bin → BCL → Etch Reassembly → Coverage → Crypto → Timeline | active |
 
 ## Gate-Coverage aus `next-audits.md`
 

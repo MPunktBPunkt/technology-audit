@@ -1,0 +1,19 @@
+{
+  "complex_rms": 102.27797027280606,
+  "dc_dbfs": 0.0,
+  "dc_mag": 52.107355670893334,
+  "bin_resolution_hz": 9765.625,
+  "fft_size": 8192,
+  "top_nondc_peak_hz": -29296.875,
+  "top_nondc_peak_dbfs": -4.598623938262746,
+  "abs_peak_hz": 0.0,
+  "abs_peak_dbfs": 0.0,
+  "image": {
+    "tone_freq_hz": -29296.875,
+    "tone_dbfs": -4.598623938262746,
+    "image_freq_hz": 29296.875,
+    "image_dbfs": -4.786760724937063,
+    "image_rejection_db": 0.18813678667431777
+  },
+  "sha256": "91b3acd47e5c3c6cbc499f7ac3d74e0e9969803dceb383160e22bb81264f3317"
+}

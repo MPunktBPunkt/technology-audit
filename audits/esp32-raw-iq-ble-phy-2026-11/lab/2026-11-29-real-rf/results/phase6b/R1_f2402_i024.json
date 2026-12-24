@@ -1,0 +1,101 @@
+{
+  "tag": "R1_f2402_i024",
+  "fs": 16000000.0,
+  "freq_mhz": 2402,
+  "sha256": "2c9be4755bd8c65611b6c2601d429737af607be30a993479a611e7c083285f7b",
+  "baseline_aa_off": 969,
+  "baseline_aa_hamming": 0,
+  "aa_phase_hits": [
+    {
+      "phase": 0,
+      "aa_off": 969,
+      "n_bits": 1023
+    },
+    {
+      "phase": 1,
+      "aa_off": 969,
+      "n_bits": 1023
+    },
+    {
+      "phase": 4,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 5,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 6,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 7,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 8,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 9,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 10,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 11,
+      "aa_off": 968,
+      "n_bits": 1023
+    },
+    {
+      "phase": 12,
+      "aa_off": 968,
+      "n_bits": 1022
+    },
+    {
+      "phase": 13,
+      "aa_off": 968,
+      "n_bits": 1022
+    },
+    {
+      "phase": 14,
+      "aa_off": 968,
+      "n_bits": 1022
+    },
+    {
+      "phase": 15,
+      "aa_off": 968,
+      "n_bits": 1022
+    }
+  ],
+  "n_aa_phase_hits": 14,
+  "soft_report": {
+    "aa_soft_abs_mean": 0.05824220516143441,
+    "post_aa_soft_abs_mean": 0.059079734068787235,
+    "post_aa_sign_flips": 12,
+    "bits_after_aa": 22
+  },
+  "n_crc_ok": 0,
+  "crc_hits_sample": [],
+  "n_pdu_candidates_logged": 0,
+  "pdu_candidates_sample": [],
+  "sweep": {
+    "cfo_hz_min": -50000,
+    "cfo_hz_max": 50000,
+    "cfo_step_hz": 2500,
+    "phases": 16,
+    "channels": 40,
+    "slips": 8,
+    "conjugate": true,
+    "aa_hamming_max": 1
+  }
+}

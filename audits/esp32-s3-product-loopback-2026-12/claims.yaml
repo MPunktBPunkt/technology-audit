@@ -1,0 +1,103 @@
+schema_version: 1
+audit_id: A-2026-178
+claims:
+  - id: C-178-001
+    statement: >
+      On 2026-12-06 the product HTTP route POST /api/loopback/run at
+      esp-iq 959c0bf ran both directions on the already flashed
+      firmware 0.4.0. .89 is USB 54CE025095 and .88 is USB 54CE026242.
+      Each direction opened the TX port and then the RX port and did
+      not open either port again before the capture returned. The
+      waveform was the existing IQ10 host tone, 2560 words, amplitude
+      400 counts, 1 MHz inside the words, at 40 MS/s, channel label 1,
+      tone CRC 96d8d611, NCO clear forced by the product start. The
+      receiver used the existing CAP16 window, 16380 samples, rate
+      code 6, 16 MS/s, RF label 2412. Both captures were valid. After
+      each capture the host sent TX STOP and closed both ports.
+      Starting the transmitter without a CRC-valid capture is not a
+      pass. A browser was not clicked.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-178-LOOP]
+    transfer_limits: [http_chain_not_a_browser_click, one_direction_per_request, label_2412_is_not_absolute_rf]
+  - id: C-178-002
+    statement: >
+      .89 TX to .88 RX, capture eb569283-fba1-4710-bf27-4fbcf8b048a6
+      at 2026-12-06T22:57:56Z, 16380 samples, 16000000 Hz, payload CRC
+      6ba1d8ba, payload SHA-256
+      94503e4f4b6144d1cb5baff3dec400aa2007ec6d02a5d111a147cdf53d022c7d.
+      The strongest FFT bin with absolute frequency at least 200 kHz
+      was 998046.875 Hz. FFT size 8192, resolution 1953.125 Hz. That
+      bin is one step below 1 MHz and was taken from the CAP16 samples.
+      The stored spectrum has 1024 points from -8000000 Hz to 7984375 Hz.
+      The HTTP response also carried 4095 decimated I and Q values from
+      the same capture. Relative level of the peak bin is 0 dB on the
+      normalized FFT. That number is not dBm.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-178-LOOP]
+    transfer_limits: [baseband_bin_not_absolute_rf, normalized_db_not_dbm, downsampled_plot]
+  - id: C-178-003
+    statement: >
+      .88 TX to .89 RX, capture 4d4ffb38-c7ef-44d9-b7a2-62acdd602fd5
+      at 2026-12-06T22:56:16Z, 16380 samples, 16000000 Hz, payload CRC
+      b4a9cf6f, payload SHA-256
+      80571819e04c9380071df0d2d5d14a30ab3bf57ed8ab716b1caa9ded0e60db8f.
+      The strongest FFT bin with absolute frequency at least 200 kHz
+      was 1000000 Hz, which is an FFT bin at the 1953.125 Hz spacing,
+      not a copy of the TX configuration. The next kept spectrum points
+      were 640625 Hz at about -15.4 dB relative, 1359375 Hz at about
+      -16.3 dB, and 859375 Hz at about -16.8 dB. The HTTP response
+      carried 4095 decimated I and Q values from this capture. The
+      span of the stored spectrum is -8000000 Hz to 7984375 Hz.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-178-LOOP]
+    transfer_limits: [baseband_bin_not_absolute_rf, normalized_db_not_dbm, downsampled_plot]
+  - id: C-178-004
+    statement: >
+      Before any port was opened, the route returned HTTP 400 and
+      verdict FAIL for a missing TX device, a missing RX device, the
+      same port for both, and a waveform other than the host tone.
+      An abort after both opens and before TX START returned verdict
+      FAIL, error aborted, started false, no capture id, and
+      STOPPED running=0 radio_owner=hub state=idle. A later abort,
+      sent after a capture had already completed, left that finished
+      direction a PASS and the stop line was STOPPED running=0
+      radio_owner=tx state=stopped. A missing CRC and a capture with
+      no tone were not injected on the wire. The host verdict returns
+      FAIL when the capture is missing, the CRC flag is false, or the
+      off-DC peak is outside 50 kHz of 1 MHz. Those three results were
+      checked with fixture values.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-178-LOOP]
+    transfer_limits: [fixture_verdict_is_not_a_live_crc_fault, abort_after_capture_keeps_the_capture]
+  - id: C-178-005
+    statement: >
+      This loopback reports a measured absolute RF frequency, a
+      measured TX power in dBm, an EIRP, or a PHY classification.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-178-LOOP]
+    transfer_limits: [labels_say_unknown, peak_is_baseband]

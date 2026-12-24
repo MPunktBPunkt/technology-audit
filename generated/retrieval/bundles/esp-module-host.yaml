@@ -1,0 +1,109 @@
+# GENERATED retrieval bundle for esp-module-host
+# generated: 2026-12-24
+
+topic: esp-module-host
+generated: 2026-12-24
+current:
+  family: esp-module-host
+  status: UNKNOWN
+  evidence_maturity: R1
+  strongest_evidence: []
+  confirmed: []
+  open_points:
+    - Wie weit lässt sich das Interface über Arduino hinaus (IDF) portieren?
+    - Exit 5 RF-Score-Parität
+    - Lab-Bus jetzt mit io-control als Geschwister (Sheet aktiv)
+  next_evidence: Wie weit lässt sich das Interface über Arduino hinaus (IDF) portieren?
+  rejected_highlights:
+    -
+      id: null
+      statement: Alle Module immer compilieren
+      status: REJECTED
+    -
+      id: null
+      statement: Module dürfen Pins ungeprüft teilen
+      status: REJECTED
+    -
+      id: null
+      statement: "Modul-UI muss in Base-`index.html` hardcodiert sein"
+      status: REJECTED
+    -
+      id: null
+      statement: UiTab-Infra kostet »mehrere zehn KiB«
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-014
+      directory: esp32-toolnode-2026-pilot
+      status: active
+      environment: desk
+    -
+      audit_id: A-2026-118
+      directory: esp32-wireguard-2026-11-dod-close
+      status: closed
+      environment: mixed
+  methods: []
+  last_relevant_change: 2026-11-27
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp-module-host/SHEET.md
+  - audits/esp32-toolnode-2026-pilot/README.md
+  - audits/esp32-wireguard-2026-11-dod-close/README.md
+primary:
+  - esp-module-host
+maturity:
+  technology: R3
+  field_evidence: R1
+  reusability: W3
+  evidence_scope: []
+applications:
+  - projects/esp32-esp-hub/applications/esp-module-host.md
+  - projects/esp32-toolnode/applications/esp-module-host.md
+  - projects/esp32-wireguard/applications/esp-module-host.md
+audits:
+  -
+    audit_id: A-2026-014
+    directory: esp32-toolnode-2026-pilot
+    status: active
+    environment: desk
+    path: audits/esp32-toolnode-2026-pilot
+    started: 2026-10-09
+  -
+    audit_id: A-2026-118
+    directory: esp32-wireguard-2026-11-dod-close
+    status: closed
+    environment: mixed
+    path: audits/esp32-wireguard-2026-11-dod-close
+    started: 2026-11-27
+methods: []
+evidence_ids: []
+facts: []
+inferences: []
+hypotheses:
+  -
+    statement: Wizard ersetzt Build-Flags vollständig
+    status: HYPOTHESIS
+    source: technologies/esp-module-host/SHEET.md
+unknowns: []
+rejected:
+  -
+    statement: Alle Module immer compilieren
+    status: REJECTED
+    source: technologies/esp-module-host/SHEET.md
+  -
+    statement: Module dürfen Pins ungeprüft teilen
+    status: REJECTED
+    source: technologies/esp-module-host/SHEET.md
+  -
+    statement: "Modul-UI muss in Base-`index.html` hardcodiert sein"
+    status: REJECTED
+    source: technologies/esp-module-host/SHEET.md
+  -
+    statement: UiTab-Infra kostet »mehrere zehn KiB«
+    status: REJECTED
+    source: technologies/esp-module-host/SHEET.md
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

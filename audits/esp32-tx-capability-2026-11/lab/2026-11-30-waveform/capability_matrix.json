@@ -1,0 +1,104 @@
+{
+  "tx_class_candidate": "programmable narrowband IQ burst transmitter",
+  "matrix": [
+    {
+      "capability": "CW / single tone",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "N/A",
+      "status": "FACT",
+      "note": "Phase7 TXTONE + Phase9/10 NCO tones; A128 tone locks"
+    },
+    {
+      "capability": "+/- frequency offset",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "N/A",
+      "status": "FACT",
+      "note": "Phase9/10/A128 \u00b11/2/5 MHz"
+    },
+    {
+      "capability": "2-FSK (simple alt tones)",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "PARTIAL",
+      "demodulated": "NO",
+      "status": "INFERENCE",
+      "note": "A128 fsk2 buffer+RF energy; no symbol demod gate"
+    },
+    {
+      "capability": "GFSK BLE 1M",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "YES",
+      "status": "FACT",
+      "note": "Phase12 E2E CRC; A128 vector reuse RF presence"
+    },
+    {
+      "capability": "arbitrary IQ (independent I/Q load)",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "PARTIAL",
+      "demodulated": "NO",
+      "status": "INFERENCE",
+      "note": "Code+two-tone RF; not full arbitrary fidelity suite"
+    },
+    {
+      "capability": "burst IQ (HOLD re-trigger)",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "N/A",
+      "status": "FACT",
+      "note": "C-TX-009 / Phase10 retrigger"
+    },
+    {
+      "capability": "amplitude steps",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "N/A",
+      "status": "FACT",
+      "note": "Phase10 amp sweep + A128 amp80/160/280"
+    },
+    {
+      "capability": "phase change 0/90",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "YES",
+      "demodulated": "N/A",
+      "status": "FACT",
+      "note": "Phase10 + A128 same-frequency lock"
+    },
+    {
+      "capability": "frequency hop / jump",
+      "code": "YES",
+      "buffer": "YES",
+      "rf_measured": "UNKNOWN",
+      "demodulated": "NO",
+      "status": "UNKNOWN",
+      "note": "Not separately gated as hop sequence"
+    },
+    {
+      "capability": "O-QPSK-like",
+      "code": "YES_code?",
+      "buffer": "UNKNOWN",
+      "rf_measured": "NO",
+      "demodulated": "NO",
+      "status": "UNKNOWN",
+      "note": "Deferred to A-129"
+    },
+    {
+      "capability": "continuous stream TX",
+      "code": "NO",
+      "buffer": "NO",
+      "rf_measured": "NO",
+      "demodulated": "NO",
+      "status": "REJECTED",
+      "note": "C-TX-015 / Phase11 boundary"
+    }
+  ]
+}

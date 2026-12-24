@@ -1,0 +1,69 @@
+{
+  "phy_feasible_desk": true,
+  "phy_demonstrated_rf": false,
+  "zigbee_demonstrated": false,
+  "rows": [
+    {
+      "block": "2.4 GHz channel",
+      "possible": "YES",
+      "evidence": "WiFi channel tune 2412-2472",
+      "status": "FACT"
+    },
+    {
+      "block": "4-bit symbols",
+      "possible": "YES_SW",
+      "evidence": "software mapping desk",
+      "status": "FACT_software"
+    },
+    {
+      "block": "32-chip DSSS",
+      "possible": "YES_SW",
+      "evidence": "IEEE table in generator",
+      "status": "FACT_software"
+    },
+    {
+      "block": "O-QPSK",
+      "possible": "YES_SW",
+      "evidence": "generator + IQ10 pack",
+      "status": "INFERENCE"
+    },
+    {
+      "block": "half-sine shaping",
+      "possible": "YES_SW",
+      "evidence": "sin(pi k/N) pulse",
+      "status": "INFERENCE"
+    },
+    {
+      "block": "TX IQ\u2192RF via NCO path",
+      "possible": "LIKELY",
+      "evidence": "A-128 narrowband IQ burst class",
+      "status": "HYPOTHESIS"
+    },
+    {
+      "block": "synchronization RX",
+      "possible": "UNKNOWN",
+      "evidence": "no 802.15.4 sync implemented",
+      "status": "UNKNOWN"
+    },
+    {
+      "block": "RX demodulation",
+      "possible": "UNKNOWN",
+      "evidence": "no chip correlator in esp-iq",
+      "status": "UNKNOWN"
+    },
+    {
+      "block": "complete frame",
+      "possible": "UNKNOWN",
+      "evidence": "no PHR/PSDU path",
+      "status": "UNKNOWN"
+    },
+    {
+      "block": "real Zigbee interoperability",
+      "possible": "UNKNOWN",
+      "evidence": "no Zigbee DUT this audit",
+      "status": "UNKNOWN"
+    }
+  ],
+  "trusted_rx_span_mhz_pm": 5,
+  "note": "2 Mchip/s occupies << \u00b15 MHz trusted span"
+}

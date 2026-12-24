@@ -1,0 +1,113 @@
+schema_version: 1
+audit_id: A-2026-172
+claims:
+  - id: C-172-001
+    statement: >
+      On 2026-12-06 WLAN on .88 was channel 11 at 2462 MHz and the SLZB-06
+      NIB was channel 11, PAN 5706. .89, MAC 68:b6:b3:2b:c5:68, was flashed
+      app-only with the existing nco_iq_tx image, ran CH 1 at 40 MS/s with
+      NCO flag 1, and was restored to esp-iq 0.3.8. HTTP afterwards showed
+      sketch 1294304, name HuProbe, Wi-Fi connected, and the last TX INFO
+      reported run=0. .88 stayed esp-iq 0.3.4, sketch 1286064.
+      zigbee.0.info.connection was true before the flash and after the
+      restore. CAP16 was IQ CFG 16380 6 2412 at 16 MS/s.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:2b:c5:68"
+      firmware: nco_iq_tx image, then esp-iq 0.3.8
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [channel_label_not_a_measured_carrier, app_only_flash, restored]
+  - id: C-172-002
+    statement: >
+      At TX peak 400, default POWER and PEAK detected every valid ON window
+      of CW, BPSK, QPSK, 8-PSK, and 16-QAM. POWER false alarms were 8/20,
+      5/19, 4/20, 8/18, and 8/20. BAND false alarms were 20/20, 19/19, 20/20,
+      18/18, and 20/20. IQ detected 19/19, 18/19, 16/20, 15/20, and 15/20.
+      CW ON median RMS was 90.5 and OFF median RMS was 10.5, with 19 of 19
+      ON peaks within 50 kHz of 1 MHz. These are host scores on one CAP16
+      window. They are not an on-chip freeze, and the delay from START to
+      the snapshot was not measured.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [default_thresholds, not_dbm, latency_not_measured]
+  - id: C-172-003
+    statement: >
+      CW ON median RMS stayed between 56 and 90 from peak 400 down to peak 4
+      and was not monotone. POWER detected 20/20 CW ON windows at every
+      tested amplitude. QPSK ON median RMS was 70.8 at peak 400 and 29.0 at
+      peak 100, and POWER detected 14/20 at peak 4. Below peak 200 the QPSK
+      POWER hit moved from the first hops to several thousand samples into
+      the window. A threshold chosen on the first half of QPSK at peak 400
+      and scored on the second half gave POWER 70, PEAK 60, and IQ 180 each
+      9/10 detections and 0/10 false alarms. BAND fraction 0.70 gave 10/10
+      and 2/10.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [held_out_half_is_ten_windows, not_an_amplitude_threshold]
+  - id: C-172-004
+    statement: >
+      Rectangular QPSK at 100 kSym/s and peak 400, with 4 BPSK preamble
+      symbols and 12 known QPSK training symbols, had payload SER 0 on four
+      ON windows. EVM was 0.296, 0.005, 0.280, and 0.004. The two larger
+      values are the windows with about 7.7 percent of CAP16 samples at the
+      int8 rails. Training errors were 0. Both OFF windows had no accepted
+      frame. The corrected carrier was 999289 Hz to 1002072 Hz.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [one_rate, evm_not_uniform]
+  - id: C-172-005
+    statement: >
+      16-QAM at 100 kSym/s used the same preamble and the same 12 training
+      symbols. The 16 payload symbols are the full alphabet. Training
+      errors were 0 on all five ON windows, and all 16 decision bins were
+      occupied. Payload results were 6/48, 3/32, 12/32, 2/32, and 0/32, with
+      EVM 0.250, 0.175, 0.346, 0.250, and 0.089. The zero-error window has
+      no int8 rail hits, RMS 35.4, carrier 999703 Hz, timing offset 77
+      samples, and training correlation 0.9998. The 12/32 window has 9.6
+      percent of samples at the int8 rails. The aired IQ10 buffer peaks at
+      400, has 0 rail hits, and its smallest distinct symbol step is 95
+      counts. The host loopback of that buffer had SER 0. 64-QAM, 256-QAM,
+      and 1024-QAM were not sent.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [one_clean_window, higher_order_not_sent, iq10_step_is_the_buffer]
+  - id: C-172-006
+    statement: >
+      The spectrum and both constellation plots are the zero-error 16-QAM
+      window, SHA-256
+      69486ecb82216216eb8cbe53aaf73f8844f9cbca05227fa4c9d89597033fc5be.
+      Ninety percent of the power, excluding 50 kHz around zero, lies from
+      917969 Hz to 1077148 Hz. The strongest bin is at 1021484 Hz. The
+      carrier mark is the 999703 Hz correction. The raw symbols, after that
+      carrier correction and a magnitude timing search, do not lie on the
+      16 ideals. The training-aligned symbols do.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-172-RUN]
+    transfer_limits: [one_capture, relative_db]

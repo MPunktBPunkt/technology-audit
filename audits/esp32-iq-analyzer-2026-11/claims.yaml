@@ -1,0 +1,165 @@
+# A-2026-126 claims
+schema_version: 1
+audit_id: A-2026-126
+claims:
+  - id: C-AN-001
+    statement: >
+      ESP32 IQ Analyzer V1 can be built by reusing CAP16, IQCAP, iqviz FFT/views,
+      IQTX burst transport, and Phase-12/13 GFSK/BLE decode without inventing a
+      competing raw IQ file format.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-REUSE
+    notes: >
+      Phase 14 reuse matrix; product docs PHASE14-*.md.
+
+  - id: C-AN-002
+    statement: >
+      Continuous lossless ~80 MS/s host IQ streaming is not available in the
+      current esp-iq CAP16/IQTX path and must not be assumed by the Analyzer UI.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-ARCH
+    notes: Reuses A-121/A-124 REJECTED continuous-stream conclusions.
+
+  - id: C-AN-003
+    statement: >
+      Cross-view linking via a shared SelectionRange on one IQSampleBlock is the
+      required UX/architecture rule so Spectrum, Waterfall, I/Q, Demod, and
+      Protocol views refer to the same RF event.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-UI
+    notes: Spec + V0 web prototype demonstrates selection → multi-view refresh.
+
+  - id: C-AN-004
+    statement: >
+      Primary V0/V1 UI shell for the Linux lab is a local Web UI + Python analyzer
+      host; Avalonia remains an optional long-term desktop shell on the same
+      IQCAP/Measurement JSON contracts; WPF/WinUI are rejected as primary.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-UI
+    notes: Decision recorded in PHASE14-UI-DESIGN.md.
+
+  - id: C-AN-005
+    statement: >
+      True on-chip pretrigger IQ ring to host is not proven; V1 trigger uses
+      software gating on burst-loop CAP16 and/or post-hoc selection inside a capture.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-TRIGGER
+    notes: PHASE14-TRIGGER-ARCHITECTURE.md.
+
+  - id: C-AN-006
+    statement: >
+      Absolute RF Hz and dBm must not be presented as calibrated truth in the
+      Analyzer until independent calibration evidence exists.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P14-ARCH
+      - EVID-AN-P15-CORE
+    notes: Aligns with Phase 12/13 / A-127 C-RX-010; Phase-15 Analyzer enforces UNKNOWN abs RF.
+
+  - id: C-AN-007
+    statement: >
+      Phase-15 Analyzer Core applies a shared Capture model to both IQCAP files and
+      live SerialLab CAP16 bursts, with an A-127-derived trust gate (±5 MHz BB;
+      RMS≥170 → spectrum_trust false) separating capture existence from trusted
+      spectral frequency measurement.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P15-CORE
+      - EVID-AN-P15-LIVE
+    notes: >
+      ESP32.esp-iq host/analyzer + phase15 evidence; references A-2026-127 C-RX-005/007
+      without re-declaring those claims as new physics.
+
+  - id: C-AN-008
+    statement: >
+      A live CAP16 capture on .88 can be analyzed, frozen, and exported as IQCAP with
+      bit-exact payload roundtrip through the Phase-15 Analyzer path.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P15-LIVE
+    notes: docs/evidence/phase15/live/LIVE-SUMMARY.json + live_freeze.iqcap
+
+  - id: C-AN-009
+    statement: >
+      Phase-16 TriggerEngine evaluates POWER/BAND/PEAK/IQ conditions on Capture IQ
+      independently of the Web UI and records trigger_sample plus trigger_parameters
+      on each Event.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+      - EVID-AN-P16-LIVE
+    notes: host/analyzer/trigger/; docs/PHASE16-TRIGGER-AND-RF-FORENSICS.md
+
+  - id: C-AN-010
+    statement: >
+      Pretrigger/posttrigger in Phase 16 are configurable software sample marks inside
+      a CAP16/IQCAP window; a hardware on-chip pretrigger ring to host remains
+      UNKNOWN/not proven (extends C-AN-005, does not claim continuous SDR).
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+    notes: PrePostConfig.strategy=software_mark_within_cap16_window
+
+  - id: C-AN-011
+    statement: >
+      A successful trigger does not imply measurement trust; saturated Events
+      (RMS≥170 per A-127) are retained for forensics with spectrum_trust=false.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-OFFLINE
+      - EVID-AN-P16-LIVE
+    notes: References A-2026-127 saturation rule; does not re-declare RX physics.
+
+  - id: C-AN-012
+    statement: >
+      Controlled .89 NCO tone → .88 CAP16 → TriggerEngine produces Band/Peak Events
+      with Event→IQCAP forensic export; multiple Events per Capture are supported.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P16-LIVE
+    notes: docs/evidence/phase16/live/CONTROLLED-RF-TRIGGER.json
+
+  - id: C-AN-013
+    statement: >
+      Phase-17A Spectrum results expose an explicit baseband frequency axis with Fs,
+      FFT size, resolution, window, peak BB, and separate digital-capture vs A-127
+      trusted vs estimated occupied bandwidth fields; absolute RF remains UNKNOWN.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: docs/PHASE17A-MEASUREMENT-AND-SPECTRUM.md
+
+  - id: C-AN-014
+    statement: >
+      SignalCharacterizer provides generic relative metrics (RMS/peak/DC/OBW/etc.)
+      with VALID|ESTIMATED|UNKNOWN|NOT_APPLICABLE statuses and does not identify
+      WLAN/BLE from spectrum shape alone.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: host/analyzer/characterization.py
+
+  - id: C-AN-015
+    statement: >
+      Pipeline status separates capture availability, signal presence, and Event
+      objects; events=0 must not be interpreted as absence of RF energy.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-OFFLINE
+    notes: host/analyzer/status_model.py
+
+  - id: C-AN-016
+    statement: >
+      Live CAP16 measurement of ambient 2.4 GHz activity at LO labels 2437/2435/2439
+      MHz is documented as an RF test-signal exercise; LO MHz is a command label;
+      WLAN PHY identification is not claimed; 16 MS/s does not capture full nominal
+      20 MHz 802.11 channel span.
+    status: FACT
+    related_evidence:
+      - EVID-AN-P17A-LIVE
+    notes: docs/evidence/phase17a/live/WLAN-CH6-MEASUREMENT.json

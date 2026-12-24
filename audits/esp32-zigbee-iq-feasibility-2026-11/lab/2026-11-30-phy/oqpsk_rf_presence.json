@@ -1,0 +1,35 @@
+{
+  "note": "O-QPSK-like IQ at 40Msps HOLD; NOT chiprate-validated RF PHY; presence only",
+  "rows": [
+    {
+      "rms": 4.47213595499958,
+      "sat": false,
+      "peak": 29296.875,
+      "hold": "HOLD 400 nco=1 play=80081000"
+    },
+    {
+      "rms": 179.60512242138307,
+      "sat": true,
+      "peak": 29296.875,
+      "hold": "HOLD 400 nco=1 play=80081000"
+    },
+    {
+      "rms": 179.60512242138307,
+      "sat": true,
+      "peak": 29296.875,
+      "hold": "HOLD 400 nco=1 play=80081000"
+    },
+    {
+      "rms": 179.60512242138307,
+      "sat": true,
+      "peak": 29296.875,
+      "hold": "HOLD 400 nco=1 play=80081000"
+    },
+    {
+      "rms": 179.60512242138307,
+      "sat": true,
+      "peak": 29296.875,
+      "hold": "HOLD 400 nco=1 play=80081000"
+    }
+  ]
+}

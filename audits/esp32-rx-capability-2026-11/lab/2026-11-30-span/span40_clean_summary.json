@@ -1,0 +1,1239 @@
+{
+  "suite": "a127_span40_clean",
+  "amp": 120,
+  "rx_freq_mhz": 2412,
+  "sat_threshold_rms": 170,
+  "points": [
+    {
+      "expected_hz": -18000000.0,
+      "n_rep": 5,
+      "n_clean": 2,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0.0,
+      "error_hz_clean": [
+        18029296.875,
+        17970703.125
+      ],
+      "irr_clean": [
+        0.48943625015754044,
+        0.1134200692511893
+      ],
+      "rms_clean": [
+        115.95129529616896,
+        73.93253529665154
+      ],
+      "rows": [
+        {
+          "complex_rms": 115.95129529616896,
+          "saturated": false,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": -9765.625,
+          "dc_dbfs": -0.15636145993289685,
+          "error_hz": 18029296.875,
+          "image_rejection_db": 0.48943625015754044,
+          "sha256": "3e0383c858c2d357f70f9ff404b708e9ca6109cbc63ffd01ac2cb6b4d8ee1372",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 18029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 73.93253529665154,
+          "saturated": false,
+          "peak_hz": -29296.875,
+          "abs_peak_hz": -9765.625,
+          "dc_dbfs": -2.335711513790874,
+          "error_hz": 17970703.125,
+          "image_rejection_db": 0.1134200692511893,
+          "sha256": "31a5a6ad982c14c634a3a3a942d564a9c196adf28443136665a2f60cb60471e4",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 18029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 18029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -15000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 1,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        0.0
+      ],
+      "irr_clean": [
+        35.74312835217811
+      ],
+      "rms_clean": [
+        59.06891706211165
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 15029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 15029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 59.06891706211165,
+          "saturated": false,
+          "peak_hz": -15000000.0,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 0.0,
+          "image_rejection_db": 35.74312835217811,
+          "sha256": "bbc50e47852edebb59627b487340e5a00184ba70211719923b84fe44e760d841",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 15029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 15029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -12000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 1,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -1953.125
+      ],
+      "irr_clean": [
+        32.78871161560349
+      ],
+      "rms_clean": [
+        31.80912502050807
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 12029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 31.80912502050807,
+          "saturated": false,
+          "peak_hz": -12001953.125,
+          "abs_peak_hz": -12001953.125,
+          "dc_dbfs": -6.1915469288540725,
+          "error_hz": -1953.125,
+          "image_rejection_db": 32.78871161560349,
+          "sha256": "a2e39654c22a776c4702b5a33c9189c6510e9942556643dd535270ddd1da7198",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 12029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 12029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 12029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -10000000.0,
+      "n_rep": 5,
+      "n_clean": 0,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0,
+      "error_hz_clean": [],
+      "irr_clean": [],
+      "rms_clean": [],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 10029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 10029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 10029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 10029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 10029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -7000000.0,
+      "n_rep": 5,
+      "n_clean": 0,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0,
+      "error_hz_clean": [],
+      "irr_clean": [],
+      "rms_clean": [],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 7029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 7029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 7029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 7029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 7029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -5000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0.0,
+      "error_hz_clean": [
+        9003906.25
+      ],
+      "irr_clean": [
+        4.653137241700625
+      ],
+      "rms_clean": [
+        2.23606797749979
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 5029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 5029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 5029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 5029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 2.23606797749979,
+          "saturated": false,
+          "peak_hz": 4003906.25,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 9003906.25,
+          "image_rejection_db": 4.653137241700625,
+          "sha256": "984b570893858d1262c8aaf04a33b8e97c5ae0b56778329b0fa047be2a41f3e9",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -2000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0.0,
+      "error_hz_clean": [
+        -148437.5
+      ],
+      "irr_clean": [
+        30.28060238415555
+      ],
+      "rms_clean": [
+        63.56872876161035
+      ],
+      "rows": [
+        {
+          "complex_rms": 63.56872876161035,
+          "saturated": false,
+          "peak_hz": -2148437.5,
+          "abs_peak_hz": -2148437.5,
+          "dc_dbfs": -23.496199928874212,
+          "error_hz": -148437.5,
+          "image_rejection_db": 30.28060238415555,
+          "sha256": "8b45c8364627f9b2a9ebf5bd522fdb5e665f7923a5468c75e9f6478cdf659974",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 2029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 2029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 2029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 2029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": -1000000.0,
+      "n_rep": 5,
+      "n_clean": 2,
+      "n_lock_50k": 2,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -5859.375,
+        3906.25
+      ],
+      "irr_clean": [
+        35.42187702341667,
+        41.24625520609136
+      ],
+      "rms_clean": [
+        27.957616062505,
+        27.905674773606755
+      ],
+      "rows": [
+        {
+          "complex_rms": 27.957616062505,
+          "saturated": false,
+          "peak_hz": -1005859.375,
+          "abs_peak_hz": -1005859.375,
+          "dc_dbfs": -23.83564822744865,
+          "error_hz": -5859.375,
+          "image_rejection_db": 35.42187702341667,
+          "sha256": "5438a69b3bb13c75f0a0cba35b342093323996036db89e28e5b6b88a22331d5e",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 27.905674773606755,
+          "saturated": false,
+          "peak_hz": -996093.75,
+          "abs_peak_hz": -996093.75,
+          "dc_dbfs": -24.408092867692087,
+          "error_hz": 3906.25,
+          "image_rejection_db": 41.24625520609136,
+          "sha256": "45abb68394cba4fe871ec58eb85007014cdea7cbb190b6458786ea922c163b2e",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 1029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 1029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 1029296.875,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": true,
+      "median_abs_error_hz": 4882.8125,
+      "median_irr_db": 38.334066114754016
+    },
+    {
+      "expected_hz": 1000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 1,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -3906.25
+      ],
+      "irr_clean": [
+        35.867343566545806
+      ],
+      "rms_clean": [
+        27.74261761318225
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 27.74261761318225,
+          "saturated": false,
+          "peak_hz": 996093.75,
+          "abs_peak_hz": 996093.75,
+          "dc_dbfs": -26.797044696674686,
+          "error_hz": -3906.25,
+          "image_rejection_db": 35.867343566545806,
+          "sha256": "3483b506ebd0a285f8b6a70efc25679ad5004a37fb4d1136932e6b46f0ef01d4",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": 2000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0.0,
+      "error_hz_clean": [
+        -9919921.875
+      ],
+      "irr_clean": [
+        12.3379780326409
+      ],
+      "rms_clean": [
+        59.524115796273065
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -1970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -1970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 59.524115796273065,
+          "saturated": false,
+          "peak_hz": -7919921.875,
+          "abs_peak_hz": -7919921.875,
+          "dc_dbfs": -6.949018723664534,
+          "error_hz": -9919921.875,
+          "image_rejection_db": 12.3379780326409,
+          "sha256": "4f796a36e496619cd210167ccec244552dce922c167135caa1f6c1eb661995a4",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -1970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -1970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": 5000000.0,
+      "n_rep": 5,
+      "n_clean": 2,
+      "n_lock_50k": 2,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -9765.625,
+        -9765.625
+      ],
+      "irr_clean": [
+        35.91003597589752,
+        34.837817646522886
+      ],
+      "rms_clean": [
+        64.94847341715392,
+        62.99346017953471
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -4970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -4970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -4970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 64.94847341715392,
+          "saturated": false,
+          "peak_hz": 4990234.375,
+          "abs_peak_hz": 4990234.375,
+          "dc_dbfs": -25.1387360776138,
+          "error_hz": -9765.625,
+          "image_rejection_db": 35.91003597589752,
+          "sha256": "b4b36c249bc039d40a6893480e20e1c88134aaa474c86ddd4e3f280d784c4590",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 62.99346017953471,
+          "saturated": false,
+          "peak_hz": 4990234.375,
+          "abs_peak_hz": 4990234.375,
+          "dc_dbfs": -29.067337277155044,
+          "error_hz": -9765.625,
+          "image_rejection_db": 34.837817646522886,
+          "sha256": "7cd8cc1fdf6b22f1c0ca58294d42cc66f9b508706396902a43b73e0bd180ccf0",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": true,
+      "median_abs_error_hz": 9765.625,
+      "median_irr_db": 35.373926811210204
+    },
+    {
+      "expected_hz": 7000000.0,
+      "n_rep": 5,
+      "n_clean": 1,
+      "n_lock_50k": 1,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -7812.5
+      ],
+      "irr_clean": [
+        41.759248580731864
+      ],
+      "rms_clean": [
+        65.10083262296362
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -6970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -6970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -6970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 65.10083262296362,
+          "saturated": false,
+          "peak_hz": 6992187.5,
+          "abs_peak_hz": 6992187.5,
+          "dc_dbfs": -22.029713337854663,
+          "error_hz": -7812.5,
+          "image_rejection_db": 41.759248580731864,
+          "sha256": "843362171a7e137a038885460818221aaca97ddd084dd191ffeebe88ebefc339",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -6970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    },
+    {
+      "expected_hz": 10000000.0,
+      "n_rep": 5,
+      "n_clean": 2,
+      "n_lock_50k": 2,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -9765.625,
+        -9765.625
+      ],
+      "irr_clean": [
+        34.708433048809226,
+        35.297570202572174
+      ],
+      "rms_clean": [
+        71.34821903435993,
+        71.47302590920009
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -9970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 71.34821903435993,
+          "saturated": false,
+          "peak_hz": 9990234.375,
+          "abs_peak_hz": 9990234.375,
+          "dc_dbfs": -23.55587866210284,
+          "error_hz": -9765.625,
+          "image_rejection_db": 34.708433048809226,
+          "sha256": "c53c03e02b451dfb01c07c0fb83737b9b82df1bbb552ae4386b9195084b196e7",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 71.47302590920009,
+          "saturated": false,
+          "peak_hz": 9990234.375,
+          "abs_peak_hz": 9990234.375,
+          "dc_dbfs": -24.3510366334008,
+          "error_hz": -9765.625,
+          "image_rejection_db": 35.297570202572174,
+          "sha256": "a3197e5aaf54ba658244f8af99303e0cfd1c38e638dd25e51d67f9f129fa9a1c",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -9970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -9970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": true,
+      "median_abs_error_hz": 9765.625,
+      "median_irr_db": 35.0030016256907
+    },
+    {
+      "expected_hz": 12000000.0,
+      "n_rep": 5,
+      "n_clean": 2,
+      "n_lock_50k": 2,
+      "lock_rate_clean": 1.0,
+      "error_hz_clean": [
+        -7812.5,
+        -7812.5
+      ],
+      "irr_clean": [
+        42.49020324153341,
+        39.88548164309406
+      ],
+      "rms_clean": [
+        30.80739688978931,
+        30.04246262453987
+      ],
+      "rows": [
+        {
+          "complex_rms": 30.80739688978931,
+          "saturated": false,
+          "peak_hz": 11992187.5,
+          "abs_peak_hz": 11992187.5,
+          "dc_dbfs": -6.470322385149608,
+          "error_hz": -7812.5,
+          "image_rejection_db": 42.49020324153341,
+          "sha256": "824815b5416028433d2fcb0629fb2a617cfb2243d705986ddea1173d43b01586",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -11970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -11970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -11970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 30.04246262453987,
+          "saturated": false,
+          "peak_hz": 11992187.5,
+          "abs_peak_hz": 11992187.5,
+          "dc_dbfs": -7.521956941765273,
+          "error_hz": -7812.5,
+          "image_rejection_db": 39.88548164309406,
+          "sha256": "c843b51f9c999a29819b7b68e24063189123f8904c64f4011ba96ab0828ee8b7",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": true,
+      "median_abs_error_hz": 7812.5,
+      "median_irr_db": 41.18784244231374
+    },
+    {
+      "expected_hz": 15000000.0,
+      "n_rep": 5,
+      "n_clean": 4,
+      "n_lock_50k": 3,
+      "lock_rate_clean": 0.75,
+      "error_hz_clean": [
+        -14970703.125,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "irr_clean": [
+        0.6680420675739942,
+        32.88035411347387,
+        34.25403276107832,
+        34.79216344692854
+      ],
+      "rms_clean": [
+        93.05340552229605,
+        26.242511952817132,
+        25.898749762446304,
+        28.31182092521713
+      ],
+      "rows": [
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -14970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 93.05340552229605,
+          "saturated": false,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -14970703.125,
+          "image_rejection_db": 0.6680420675739942,
+          "sha256": "ec281f7fa48b57e6a670896d78e7552c8166adc71bcc1dc8e7d5a8fa95274910",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 26.242511952817132,
+          "saturated": false,
+          "peak_hz": 15000000.0,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 0.0,
+          "image_rejection_db": 32.88035411347387,
+          "sha256": "a234ab174fec00ef718535bf114e34fb8e4d02060f72035eb91ef167dc68257f",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 25.898749762446304,
+          "saturated": false,
+          "peak_hz": 15000000.0,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 0.0,
+          "image_rejection_db": 34.25403276107832,
+          "sha256": "49cce09321ec498cab8bc0a4000d02e7f96eb0c5886870d157a9794b333fef9b",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 28.31182092521713,
+          "saturated": false,
+          "peak_hz": 15000000.0,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": 0.0,
+          "image_rejection_db": 34.79216344692854,
+          "sha256": "936c2ed6b925382a8d0fbf77b71529246dcf1f60a8e264e02dd1b6579e331de3",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": true,
+      "median_abs_error_hz": 0.0,
+      "median_irr_db": 33.567193437276096
+    },
+    {
+      "expected_hz": 18000000.0,
+      "n_rep": 5,
+      "n_clean": 4,
+      "n_lock_50k": 0,
+      "lock_rate_clean": 0.0,
+      "error_hz_clean": [
+        -24005859.375,
+        -18029296.875,
+        -24005859.375,
+        -23996093.75
+      ],
+      "irr_clean": [
+        23.125916936477616,
+        3.063894287853266,
+        21.73325725470959,
+        15.851901886644676
+      ],
+      "rms_clean": [
+        49.21349178261486,
+        76.89455734457901,
+        25.284941112652657,
+        24.34885416644385
+      ],
+      "rows": [
+        {
+          "complex_rms": 49.21349178261486,
+          "saturated": false,
+          "peak_hz": -6005859.375,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -24005859.375,
+          "image_rejection_db": 23.125916936477616,
+          "sha256": "87ad098342285631304335fb55f6df806628f4d033babc31fc81f119a78cfb2a",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 179.60512242138307,
+          "saturated": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -17970703.125,
+          "image_rejection_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 76.89455734457901,
+          "saturated": false,
+          "peak_hz": -29296.875,
+          "abs_peak_hz": -9765.625,
+          "dc_dbfs": -2.070429432661617,
+          "error_hz": -18029296.875,
+          "image_rejection_db": 3.063894287853266,
+          "sha256": "2be98a0a38988e708d623f938fc624e556ac482f5f7eab6749d904c12d586769",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 25.284941112652657,
+          "saturated": false,
+          "peak_hz": -6005859.375,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "error_hz": -24005859.375,
+          "image_rejection_db": 21.73325725470959,
+          "sha256": "4f0cca4e04c5ffcb04df87961bc1fa94e78fc4a5c789d1d335dcf3fd6eed7545",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "complex_rms": 24.34885416644385,
+          "saturated": false,
+          "peak_hz": -5996093.75,
+          "abs_peak_hz": -9765.625,
+          "dc_dbfs": -0.021916843992620134,
+          "error_hz": -23996093.75,
+          "image_rejection_db": 15.851901886644676,
+          "sha256": "c9a5531735061114ed6a09c684d374046130c7902ddbd6a82ebeba3d407cdf2a",
+          "hold_reply": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "trusted_candidate": false
+    }
+  ],
+  "trusted_freqs_hz": [
+    -1000000.0,
+    5000000.0,
+    10000000.0,
+    12000000.0,
+    15000000.0
+  ],
+  "trusted_analysis_span": {
+    "class": "FACT",
+    "min_hz": -1000000.0,
+    "max_hz": 15000000.0,
+    "total_mhz": 16.0,
+    "pm_mhz": "\u00b115.0",
+    "criteria": "clean(RMS<170); |f_err| med<=50kHz; IRR med>=20dB; lock_rate_clean>=0.5; n_clean>=2",
+    "scope": "relative BB vs NCO-IQ TX RATE40; RX CAP16 80MS rate0; board .88/.89; abs RF UNKNOWN"
+  }
+}

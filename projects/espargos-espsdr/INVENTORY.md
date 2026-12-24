@@ -19,7 +19,9 @@ pilot_order: [esp32-undoc-iq-rx]
 | C5 5 GHz band in table | `esp32-undoc-iq-rx` | Matrix; Detail → `c5vrx` |
 | Polar / APLL TX | `esp32-polar-phy-tx` / `esp32-apll-fm-tx` | **Abgrenzung** |
 
-Kampagne: [`espargos-espsdr-2026-foreign`](../../audits/espargos-espsdr-2026-foreign/).
+Kampagnen:
+[`espargos-espsdr-2026-foreign`](../../audits/espargos-espsdr-2026-foreign/) (foreign desk) ·
+[`esp32-raw-iq-modem-capture-2026-11`](../../audits/esp32-raw-iq-modem-capture-2026-11/) (independent verification + S3 lab).
 
 ## Übersicht
 

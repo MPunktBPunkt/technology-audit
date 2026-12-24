@@ -1,0 +1,39 @@
+schema_version: 1
+audit_id: A-2026-131
+claims:
+  - id: C-MM-001
+    statement: >
+      The ESP-IQ Analyzer measurement model must treat absolute RF frequency and dBm
+      as UNKNOWN/uncalibrated unless independent calibration evidence exists.
+    status: FACT
+    related_evidence: [EVID-AN-P14-ARCH, EVID-RX-A127-VERDICT, EVID-WFM-A128-MATRIX]
+  - id: C-MM-002
+    statement: >
+      Trusted analysis span for Analyzer frequency displays remains ±5 MHz relative
+      baseband (10 MHz total) per A-2026-127; A-128…130 did not refute or expand it.
+    status: FACT
+    related_evidence: [EVID-RX-A127-VERDICT, EVID-MM-MODEL]
+  - id: C-MM-003
+    statement: >
+      Capture metadata must include sample_rate, tune command, N, CRC/hash, saturation/RMS,
+      firmware pin, and calibration_state=relative_bb_only by default.
+    status: FACT
+    related_evidence: [EVID-MM-MODEL]
+  - id: C-MM-004
+    statement: >
+      Burst ARM/TRIGGER/PRETRIGGER is software/post-hoc only; true on-chip pretrigger
+      IQ ring to host is not FACT.
+    status: FACT
+    related_evidence: [EVID-AN-P14-ARCH, EVID-MM-MODEL]
+  - id: C-MM-005
+    statement: >
+      Phase-14 UI may present controlled BLE decode tools as available; ambient BLE CRC
+      and Zigbee decode must not be presented as proven capabilities.
+    status: FACT
+    related_evidence: [EVID-AMB-A130-LAB, EVID-ZB-FEAS, EVID-MM-MODEL]
+  - id: C-MM-006
+    statement: >
+      Continuous 80 MS/s host streaming and full ±40 MHz trusted analysis are Analyzer
+      capabilities in the current measurement model.
+    status: REJECTED
+    related_evidence: [EVID-RX-A127-VERDICT, EVID-AN-P14-ARCH]

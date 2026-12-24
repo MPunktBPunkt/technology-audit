@@ -1,0 +1,48 @@
+schema_version: 1
+audit_id: A-2026-150
+claims:
+  - id: C-150-001
+    statement: >
+      On ESP32-S3 station MAC 68:b6:b3:29:33:9c, associated at HT20 to
+      SoftAP cap-sweep BSSID 6a:b6:b3:2b:c5:68, with CSI enabled for
+      L-LTF and HT-LTF, ACK dump off, and promiscuous mode not enabled,
+      twelve beacon-only windows of about 2 seconds on channels 1, 6,
+      and 11 produced 0 CSI callbacks. Six windows that overlapped 40
+      unicast UDP datagrams from that access point to 192.168.4.2
+      produced 42, 40, 40, 40, 40, and 40 callbacks. Drops, truncation,
+      and first_word_invalid were 0. Five of the windows were 40 HT
+      frames of 256 bytes with cwb 0 and the SoftAP as the source MAC.
+      The signed sums of the CSI bytes were 5058, -17680, 880, -12599,
+      -12117, and 2783, so a repeated channel did not repeat the bytes.
+      A subnet-broadcast burst on the previous image produced 0 callbacks.
+      This is the public CSI buffer. It is not an ADC sample stream and
+      not an RF amplitude.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.13.0
+    supported_by: [EVID-150-HOLDS, EVID-150-BCAST]
+    transfer_limits: [sta_not_promiscuous, one_softap, not_adc_samples, not_rf_amplitude]
+    notes: The 40-to-40 count match is the measurement. Sequence numbers were not stored, so a strict one-datagram map stays out of the claim.
+
+  - id: C-150-002
+    statement: >
+      In the Arduino-ESP32 3.3.11 headers for ESP-IDF 5.5.5, no header
+      declares a Wi-Fi receiver ADC sample buffer, a raw I/Q buffer, or
+      the ADC resolution, sample rate, clock, or width. esp_phy_get_rx_result
+      returns packet counts and RSSI. get_iq_value in libphy.a phy_debug.o
+      is 0x45 bytes and stores two signed bytes. phy_get_adc_rand touches
+      RTC_CNTL_ANA_CONF_REG at 0x60008034, which is not the SAR ADC data
+      register at 0x60040000. wdev_csi_rx_process in libpp.a is a CSI
+      handoff. None of those library functions was called. Raw PHY ADC
+      access and raw I/Q access are NOT_AVAILABLE from this tree.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      idf: v5.5.5
+    supported_by: [EVID-150-HEADERS, EVID-150-SYMBOLS]
+    transfer_limits: [symbols_not_called, not_a_hardware_specification]
+    notes: Neighbouring names such as get_dc_value make a calibration reading plausible. That role is not part of this claim.

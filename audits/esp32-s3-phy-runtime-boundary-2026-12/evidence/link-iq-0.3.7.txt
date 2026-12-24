@@ -1,0 +1,62 @@
+Desk extract, 2026-12-04. No board was opened. No new capture.
+
+Image
+  esp-iq HEAD 952ee6b60700a588f9a70a53a8464850fa7824e3
+  FW_VERSION string in the ELF: 0.3.7
+  banner string: === ESP-Hub v0.3.7 ===
+  ELF sha256 b8ead3ea2215158b253c45fef78c35c3d81ef6cd25d4120b0548d01c6b00a1f9
+  bin sha256 ed087754e9cafbd6012ffec711b6dda3f67d5f6e99a341dff56309d409fc2fdb
+  path esp-iq/build/esp32.esp32.esp32s3/esp-iq.ino.elf
+  toolchain xtensa-esp32s3-elf-nm / objdump from esp-x32 2601
+  SDK /home/martin/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11
+
+libesp_phy.a members in the archive: 6
+  linked: phy_override.c.obj phy_common.c.obj phy_init.c.obj phy_init_data.c.obj lib_printf.c.obj
+  not linked: btbb_init.c.obj
+
+ld/libphy.a objects linked:
+  phy_analog_cal.o phy_api.o phy_basic.o phy_debug.o phy_feature.o phy_hw_freq.o
+  phy_i2c.o phy_init.o phy_pbus.o phy_pwdet.o phy_reg.o phy_rfpll.o
+  phy_rx_cal.o phy_rx_gain.o phy_track.o phy_tsens.o phy_tx_cal.o phy_tx_gain.o
+
+Defined in the ELF, from ld/libphy.a(phy_rfpll.o) for set_chanfreq:
+  0x420c7db0 set_chanfreq
+  0x420c7c68 chip_v7_set_chan
+  0x420c7ba8 set_channel_rfpll_freq
+  0x420c7b90 set_rf_freq_offset
+  0x420c7b48 set_rfpll_freq
+  0x420c7754 rfpll_set_freq
+  0x420c76a8 write_rfpll_sdm
+  0x420c7a84 rfpll_cap_init_cal
+  0x420c7710 wait_rfpll_cal_end
+  0x400061d4 rom_chan_to_freq   (absolute / ROM)
+
+call8 edges inside that cluster, objdump -d of the 0.3.7 ELF:
+  set_chanfreq            -> chip_v7_set_chan
+  chip_v7_set_chan        -> force_txrx_off, set_channel_rfpll_freq, chip_v7_set_chan_misc, chan14_mic_cfg, phy_11p_set
+  set_channel_rfpll_freq  -> set_rf_freq_offset, set_chan_freq_sw_start
+  set_rf_freq_offset      -> set_rfpll_freq
+  set_rfpll_freq          -> rfpll_set_freq, write_rfpll_sdm, restart_cal, wait_rfpll_cal_end, rfpll_cap_init_cal
+
+Also defined, not called by the sketch:
+  0x420c6080 get_phy_version_str     ld/libphy.a(phy_debug.o)
+  0x420e05a0 phy_get_rf_cal_version  ld/libphy.a(phy_api.o)
+  0x3fca40f6 phy_version_str         size 0x28, in .dram0.bss (NOBITS, not a stored string)
+  0x40376848 esp_clk_cpu_freq        libesp_hw_support.a(esp_clk.c.obj), referenced from startup
+  0x4037685c esp_clk_apb_freq        same
+
+Source at the same commit, read, not executed:
+  IqCaptureController.cpp prints RFBASE after product prepare_rx
+  IqModule.cpp serves /api/iq/status (cfgFreqMhz, samples, error, fw)
+  IqSerialLab.cpp WIFICH calls esp_wifi_get_channel
+  CAP20 has no command in IqSerialLab.cpp
+
+Sketch references found:
+  EspSdrCaptureAdapter.cpp.o -> phy_get_lock, rom_chip_i2c_readReg, rom_chip_i2c_writeReg
+  no sketch reference to get_phy_version_str, phy_get_rf_cal_version, esp_clk_cpu_freq, esp_clk_apb_freq
+
+Format strings present in the image, not a runtime print:
+  phy_version: %d, %s, %s, %s
+  PHY_RF_CAL_NONE
+  PHY_RF_CAL_PARTIAL
+  PHY_RF_CAL_FULL

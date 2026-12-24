@@ -1,0 +1,89 @@
+schema_version: 1
+audit_id: A-2026-180
+claims:
+  - id: C-180-001
+    statement: >
+      The product page at the host under test has three modes:
+      Spectrum, Signal generator, and Loopback. Diagnostics is a
+      second panel. ACQUIRE calls POST /api/spectrum/acquire, one
+      CAP16 at the selected rate and point count, then the FFT of
+      those samples. Center and span crop the drawing and are not
+      sent as a tune. Continuous repeats that request until the page
+      clears its flag. Free run is the only trigger. Power and
+      hardware trigger are NOT_IMPLEMENTED. Single burst is
+      NOT_IMPLEMENTED because TX START repeats until TX STOP.
+      A browser was not opened. That click and a resized viewport
+      are NOT_TESTED. Firmware stayed 0.4.0.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-180-UI]
+    transfer_limits: [browser_click_not_tested, viewport_not_tested, single_burst_not_implemented, hardware_trigger_not_implemented, center_span_is_a_view]
+  - id: C-180-002
+    statement: >
+      On .88, USB 54CE026242, two acquires at 16380 samples and
+      16000000 Hz. Capture 1dcc99c7-b38a-47a4-9ab8-932b1c7c0884,
+      CRC e1aaded2, strongest bin at or above 200 kHz was
+      -7337890.625 Hz, FFT bin 4435. Capture
+      4704ac51-0079-4f81-908a-7cd301caa9d3, CRC fe672114, strongest
+      such bin 1158203.125 Hz, FFT bin 593. Both series have 8192
+      Hann bins from -8000000 Hz to 7998046.875 Hz. No transmitter
+      was running. The command label was 2412. The plotted span is
+      not 2412 MHz.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-180-UI]
+    transfer_limits: [idle_peak_is_the_window, baseband_bin_not_absolute_rf, normalized_db_not_dbm]
+  - id: C-180-003
+    statement: >
+      On .89, USB 54CE025095, TX CONFIG channel label 1 at 40 MS/s,
+      load of the host IQ10 tone at 1000000 Hz inside the words,
+      2560 words, amplitude 400, CRC 96d8d611, radio release, then
+      TX START. Status while running was state=playing running=1
+      radio_owner=tx. TX STOP then reported running=0 state=stopped.
+      A one-buffer burst was not commanded.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-180-UI]
+    transfer_limits: [start_repeats_until_stop, tone_hz_is_inside_the_words, freq_abs_unknown, power_dbm_unknown]
+  - id: C-180-004
+    statement: >
+      POST /api/loopback/run passed both ways on the same host.
+      .89 TX to .88 RX, capture 23e227bc-1444-44a0-9c81-2b9804117fed,
+      16380 samples, CRC 9e83b79c, peak 1000000 Hz, bin 512.
+      .88 TX to .89 RX, capture 273afad4-ec3d-409b-b36b-e7ac227f0ef1,
+      16380 samples, CRC ecea4c4d, peak 1000000 Hz, bin 512.
+      Each peak is the frequency at that FFT bin. Both stops reported
+      running=0.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-180-UI]
+    transfer_limits: [baseband_bin_not_absolute_rf, one_direction_per_request]
+  - id: C-180-005
+    statement: >
+      This page measures absolute RF, TX power in dBm, EIRP, or a PHY.
+      Center and span retune the radio. The CAP16 label 2412 is the
+      frequency scale.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-180-UI]
+    transfer_limits: [labels_say_unknown, axis_is_baseband, view_does_not_tune]

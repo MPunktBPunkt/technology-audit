@@ -1,0 +1,164 @@
+schema_version: 1
+audit_id: A-2026-136
+claims:
+  - id: C-RFPLL-001
+    statement: >
+      The ESP32-S3 digital PLL_CLK (TRM: 320 or 480 MHz, ESP-IDF regi2c
+      block 0x66 named BBPLL, including I2C_BBPLL_OR_LOCK) is not the
+      2.4 GHz radio clock generator. Block 0x66 is not block 0x62.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-RFPLL-TRM, EVID-RFPLL-IDF, EVID-RFPLL-DS]
+    transfer_limits: [not_a_2g4_lo_law]
+
+  - id: C-RFPLL-002
+    statement: >
+      Datasheet v2.2 section 4.3.1.3 says the on-chip clock generator
+      produces quadrature 2.4 GHz clocks and integrates inductors,
+      varactors, filters, regulators, dividers, and calibration. It does
+      not publish a PFD frequency, a feedback modulus, a VCO frequency,
+      a capacitor-code width, or a lock-bit address.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-RFPLL-DS]
+
+  - id: C-RFPLL-003
+    statement: >
+      The hardware design guidelines support a 40 MHz crystal and tell
+      the designer to trim its load until a 2.4 GHz TX tone is inside
+      about ±10 ppm. The crystal therefore pulls the radio carrier.
+      The integer divider between that pin and the radio phase detector
+      is not specified.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-RFPLL-HDG]
+    notes: The missing divider is C-RFPLL-008, not a contradiction of this sentence.
+
+  - id: C-RFPLL-004
+    statement: >
+      On FW 0.3.3, RX MAC 68:b6:b3:29:33:9c, after prepare_rx and before
+      dump_once, requests 2412, 2437, 2462, and 2405 left W = 306666,
+      313bbb, 321111, and 306666. 0x65:0 was 0x63 (bit 4 clear). 0x67:4
+      and 0x67:5 were 0x20 on regi2c hosts 0 and 1. 0x62:7 was 0x03.
+      0x62:12 was 0x00. set_chanfreq(2405) and set_chanfreq(2412) left
+      the same W.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: "0.3.3"
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-RFPLL-BASE]
+    transfer_limits: [one_board, not_absolute_hertz]
+    notes: Recorded before this audit. Not a new capture.
+
+  - id: C-RFPLL-005
+    statement: >
+      The product grid words match W = trunc(f_Hz * 65536 / 30000000) - 32*65536
+      after the ROM channel map, which sends an out-of-range channel to 2412.
+      The 2405 request matching 306666 is that map, not the 2405 term of the formula.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-RFPLL-BASE, EVID-RFPLL-PROBE]
+    transfer_limits: [phy_blob_core_3_3_11, not_an_espressif_specification]
+
+  - id: C-RFPLL-006
+    statement: >
+      eSpDR lo_plan.h at f279bf8 is the source of the normal formula
+      960 MHz + 30 MHz * W / 65536 and the 5/6 formula
+      800 MHz + 25 MHz * W / 65536. Neither formula is the ESP32-S3
+      specification. The PHY blob's truncating form is also reverse
+      engineered, from libphy.a in core 3.3.11, and is not that specification.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: eSpDR@f279bf8
+    supported_by: [EVID-RFPLL-ESPDR, EVID-RFPLL-PROBE, EVID-RFPLL-A135, EVID-RFPLL-DS]
+    notes: The planner-is-real half is already C-S3PLL-003. This claim adds the refusal to promote either formula.
+
+  - id: C-RFPLL-007
+    statement: >
+      Calling 0x63 the official fractional-N sigma-delta register, or
+      calling 0x62:7 bit 1 or 0x62:12 bits 3:2 a proven PLL-lock flag,
+      is not supported. The bytes were read. The names come from eSpDR's
+      scanner, which itself does not call the window bits a lock report.
+    status: REJECTED
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-RFPLL-DS, EVID-RFPLL-ESPDR, EVID-RFPLL-BASE, EVID-RFPLL-A135]
+
+  - id: C-RFPLL-008
+    statement: >
+      The radio PLL reference divider and PFD frequency are the digital
+      BBPLL div_ref on block 0x66, or are otherwise known from public
+      Espressif documents.
+    status: UNKNOWN
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-RFPLL-IDF, EVID-RFPLL-TRM, EVID-RFPLL-HDG]
+    unknown_reason: >
+      Public documents put div_ref on the 320/480 MHz BBPLL. They do not
+      state the divider between the 40 MHz pin and the 2.4 GHz phase detector.
+      30 MHz in the reverse-engineered word is not that statement.
+
+  - id: C-RFPLL-009
+    statement: >
+      VCO frequency, tuning voltage, output-divider ratio, and the
+      capacitor code kept in 0x62:1 and 0x62:2 after prepare_rx are known
+      for the product RX path.
+    status: UNKNOWN
+    environment: desk
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-RFPLL-DS, EVID-RFPLL-A135, EVID-RFPLL-PROBE]
+    unknown_reason: >
+      The datasheet names varactors and calibration only. eSpDR's 512-code
+      scan was not read back on the product. pll_hz in eSpDR is a PLL
+      coordinate, not a measured tank frequency.
+
+  - id: C-RFPLL-010
+    statement: >
+      The raw pack (0x67:4 << 8) | 0x67:5 = 0x2020 is a bandwidth in hertz,
+      and a function named PHY-AUTO set that bandwidth.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    supported_by: [EVID-RFPLL-BASE, EVID-RFPLL-A135]
+    notes: >
+      C-S3PLL-010 remains the open hypothesis that code 32 in the esp-sdr
+      menu matches the measured passband. This claim only rejects reading
+      0x2020 as hertz and rejects a PHY-AUTO step that the product source
+      does not have.
+
+  - id: C-RFPLL-011
+    statement: >
+      set_rf_freq_offset(0, mhz, 0) is a direct programming of W that is
+      still visible in 0x63 when the call returns. On the recorded offset
+      path the blocks 0x62, 0x63, and 0x65 read as 0 while 0x67 stayed
+      0x20, and the baseband peak still moved by about 7 MHz relative to
+      the product 2405 path.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: "0.3.2"
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-RFPLL-PROBE]
+    transfer_limits: [one_board, differential_not_absolute, same_rom_class_tx]

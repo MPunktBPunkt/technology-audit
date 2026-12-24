@@ -1,0 +1,66 @@
+schema_version: 1
+audit_id: A-2026-159
+claims:
+  - id: C-159-001
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, esp-capability 0.17.4 git
+      67a8aa4d14b4, two boots, associated to BSSID 5c:49:79:d1:8e:a6 on
+      channel 11. After WIFI_PS_NONE, phy_force_rx_gain(1, 0) left
+      0x6001c02c at 0x00c052ed through 2 s on both runs, including the
+      read taken after phy_get_rx_gain(0). phy_force_rx_gain(0, 54) then
+      left 0x364052ed through 2 s on both runs, again including the read
+      after the getter. Across both windows and both runs, 0x6001c01c
+      stayed 0xce200ebf, 0x6001c034 stayed 0x900187a4, 0x6001c080 stayed
+      0x4019d408, and phy_get_rx_gain(0) stayed 82. Those three addresses
+      are the source of the three previously recorded AGC words.
+      ram_enable_wifi_agc and ram_disable_wifi_agc were not called. CSI
+      was not armed. No capture ran. Association stayed. .89 was not
+      opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.4
+    supported_by: [EVID-159-RUN]
+    transfer_limits: [two_runs, channel_11_only, agc_words_constant, getter_constant, not_a_gain_in_db]
+  - id: C-159-002
+    statement: >
+      On the second boot, after the driver power-save value was restored
+      to 1 and with no further phy_force_rx_gain call, one read at
+      1285611 us in that window returned 0x324052ed. The read at 1286870
+      us, and the following dense reads, returned 0x364052ed. Bits 22:0
+      stayed 0x4052ed and bit 23 stayed 0. The three AGC words stayed at
+      the same values and phy_get_rx_gain(0) stayed 82. The first boot's
+      restored-power-save window stored no differing sample. The
+      scheduled reads on both boots stayed 0x364052ed. The command ended
+      with 0x364052ed and driver power-save 1. .88 was then restored to
+      esp-iq 0.3.4.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.4
+    supported_by: [EVID-159-RUN]
+    transfer_limits: [one_sample, one_of_two_windows, agc_words_unchanged, writer_not_identified]
+  - id: C-159-003
+    statement: >
+      The commanded change of 0x6001c02c between 0x00c052ed and
+      0x364052ed did not move the three watched words or the getter in
+      these windows. The single 0x32 sample is a change of 0x6001c02c
+      under restored minimum modem sleep, not a change of the three AGC
+      words. The image did not record which function stored 0x32. Bits
+      31:24, bit 23, and the getter value 82 stay unclassified.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.4
+    supported_by: [EVID-159-RUN]
+    transfer_limits: [no_correlation_in_these_windows, not_an_agc_bypass, physical_gain_not_measured]
+    notes: >
+      A constant word is not evidence that AGC is on or off. The high
+      byte 0x32 matches an end state named in A-2026-156, and bits 14:8
+      did not change, so that function is not identified by this sample.

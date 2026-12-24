@@ -1,0 +1,63 @@
+schema_version: 1
+audit_id: A-2026-157
+claims:
+  - id: C-157-001
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, esp-capability 0.17.2 git
+      d2de20f01c71, associated to BSSID 5c:49:79:d1:8e:a6 on channel 11,
+      phy_force_rx_gain(1, 0) left 0x6001c02c as 0x00c052ed on the first
+      read. With the driver power-save value 1, WIFI_PS_MIN_MODEM, the
+      next change was the whole pre-test word 0x364052ed. One window
+      still read 0x00c052ed at 10.001 ms and 0x364052ed at 20.001 ms.
+      The other still read 0x00c052ed at 5.001 ms and 0x364052ed at
+      10.001 ms. Bit 23 was already 0, so phy_force_rx_gain(0, 0) was
+      not called. Association stayed, RSSI stayed -39, and the three AGC
+      words stayed ce200ebf, 900187a4, and 4019d408. .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.2
+    supported_by: [EVID-157-RUN]
+    transfer_limits: [one_station, channel_11_only, full_word_returned, not_a_fixed_40ms_timer, not_an_agc_bypass]
+  - id: C-157-002
+    statement: >
+      On the same boot, after esp_wifi_set_ps reported WIFI_PS_NONE, the
+      same phy_force_rx_gain(1, 0) left 0x00c052ed on every read through
+      200.000 ms and, on the repeat, through 200.001 ms. The command
+      then called phy_force_rx_gain(0, 0). The following read was
+      0x004052ed at 6 us and at 3 us, and that word was still present at
+      200 ms. Bits 22:0 stayed 0x4052ed. The pre-test word 0x364052ed
+      did not return. Association stayed on channel 11. No AGC function
+      and no capture ran.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.2
+    supported_by: [EVID-157-RUN]
+    transfer_limits: [held_for_200ms, not_a_gain_in_db, clear_was_commanded, not_longer_than_200ms]
+  - id: C-157-003
+    statement: >
+      The full-word return occurred in both minimum-modem windows and in
+      neither power-save-off window. That bounds the automatic writer to
+      a path that is active under WIFI_PS_MIN_MODEM and was not active
+      during the 200 ms with WIFI_PS_NONE. It matches the saved-word
+      restore described in A-2026-156. The running image did not record
+      a call of esp_phy_enable, so that function is not shown to be the
+      store. The 28 regi2c bytes read as the earlier zero image while
+      the driver mode was minimum modem, and as the non-zero image while
+      it was off. This command did not store those bytes.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.17.2
+    supported_by: [EVID-157-RUN]
+    transfer_limits: [power_save_correlation_strongly_supported, writer_call_not_traced, zero_readback_not_a_commanded_write]
+    notes: >
+      Power-save correlation is strongly supported. It is not a proof
+      that esp_phy_enable wrote the register.

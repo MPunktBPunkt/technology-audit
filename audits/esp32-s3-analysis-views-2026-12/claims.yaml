@@ -1,0 +1,79 @@
+schema_version: 1
+audit_id: A-2026-182
+claims:
+  - id: C-182-001
+    statement: >
+      At esp-iq 4a0b93f85d6372886bb22fc58c12ce64e09f87b9 one product
+      ACQUIRE builds one AnalysisResult from that CAP16. Spectrum,
+      constellation, and the I/Q view read those samples. I Spectrum and
+      Q Spectrum are FFTs of one component with the other held at 0.
+      Symbols are NOT_IMPLEMENTED and have no rows. The result summary
+      stores a null value for EVM, MER, phase error, magnitude error,
+      carrier frequency error, I/Q offset, I/Q imbalance, gain imbalance,
+      quadrature error, and power. View center is the baseband window.
+      The CAP16 label 2412 MHz is the mix-down command. Absolute RF, dBm,
+      and EIRP stay UNKNOWN. PHY stays NOT_PROVEN. Firmware stayed 0.4.0
+      and was not flashed. esp-capability stayed ae7d2cb.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-182-VIEWS]
+    transfer_limits: [symbols_not_implemented, vsa_values_null, command_label_not_measured_rf, relative_db_not_dbm]
+  - id: C-182-002
+    statement: >
+      On 2026-12-07 a headless Chromium session at 1280 by 900 and at
+      390 by 844 opened the product page. READ on USB 54CE026242 reported
+      firmware 0.4.0. The first ACQUIRE was capture
+      004862ca-353b-43ff-bcf3-7998b6734285. Switching Spectrum,
+      Constellation, I/Q, I Spectrum, Q Spectrum, and the result summary
+      kept that capture and did not POST another acquire. The second
+      ACQUIRE was capture e30633d4-bce1-48b8-8e29-21ab19603ae6, 16380
+      samples at 16 MS/s, CRC d78fb3d2, FFT 8192 Hann, resolution
+      1953.125 Hz, peak -7921875 Hz, bin 4136. Constellation and I/Q
+      then showed that capture. The constellation samples are the I/Q
+      samples. No modulation was named. At 390 px the settings stayed
+      under the plot and a view change did not acquire.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-182-VIEWS]
+    transfer_limits: [one_rx_usb_serial, relative_db_not_dbm, command_label_not_measured_rf]
+  - id: C-182-003
+    statement: >
+      After that view change the product loopback was run again. The
+      first 54CE025095 TX to 54CE026242 RX returned ERR incomplete and
+      verdict FAIL, with no capture. The repeat was capture
+      5eb2f0bf-b8f5-4f16-baa9-50a86e4050cc, CRC e872bbdd, peak 998046.875 Hz,
+      bin 511, verdict PASS. 54CE026242 TX to 54CE025095 RX was capture
+      dc34bdcb-0506-493c-82cf-d981b47f35ad, CRC 7661c24c, peak 1003906.25 Hz,
+      bin 514, verdict PASS. Both passing captures are 16380 samples at
+      16 MS/s with an 8192-bin Hann FFT. Absolute RF, dBm, and EIRP stay
+      UNKNOWN. PHY stays NOT_PROVEN.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-182-LOOP]
+    transfer_limits: [first_direction_needed_a_repeat, peak_is_baseband_bin, absolute_rf_unknown]
+  - id: C-182-004
+    statement: >
+      The constellation view identifies a modulation. The result summary
+      shows a measured EVM, MER, or dBm figure. The 2412 MHz CAP16 label
+      is the measured carrier. Changing the analysis view starts a new
+      CAP16 capture.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-182-VIEWS]
+    transfer_limits: [no_modulation_classifier, vsa_values_null, command_label_not_measured_rf, tab_switch_does_not_capture]

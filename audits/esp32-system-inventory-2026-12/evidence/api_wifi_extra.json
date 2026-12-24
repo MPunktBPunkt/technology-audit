@@ -1,0 +1,13 @@
+{
+  "url": "http://192.168.178.88/api/wifi/extra",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"configured\":false,\"ssid\":null,\"password\":null,\"note\":\"password_never_exported\"}",
+  "json": {
+    "configured": false,
+    "ssid": null,
+    "password": null,
+    "note": "password_never_exported"
+  },
+  "evidence": "RUNTIME"
+}

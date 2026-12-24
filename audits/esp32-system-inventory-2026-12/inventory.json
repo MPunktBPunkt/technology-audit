@@ -1,0 +1,2781 @@
+{
+  "tool": "esp32-inventory",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-04T08:49:58Z",
+  "device_label": "lab-2026-12-04",
+  "policy": {
+    "flash_write": false,
+    "erase": false,
+    "efuse_program": false,
+    "nvs_bytes_read": false,
+    "secret_dump": false,
+    "serial_read_resets_chip": true
+  },
+  "esptool": "/home/martin/.platformio/penv/bin/esptool",
+  "unknowns": [],
+  "esptool_version_text": "esptool v5.6.0\n5.6.0",
+  "usb_ttys": [
+    {
+      "node": "/dev/ttyACM0",
+      "node_exists": true,
+      "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2/2-3.2:1.0",
+      "usb": {
+        "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2",
+        "vid": "1a86",
+        "pid": "55d3",
+        "manufacturer": null,
+        "product": "USB Single Serial",
+        "serial": "54CE026242",
+        "bcd_device": "0445",
+        "speed": "12",
+        "version": "1.10",
+        "interfaces": [
+          {
+            "name": "2-3.2:1.0",
+            "class": "02",
+            "subclass": "02",
+            "protocol": "01",
+            "driver": "cdc_acm"
+          },
+          {
+            "name": "2-3.2:1.1",
+            "class": "0a",
+            "subclass": "00",
+            "protocol": "00",
+            "driver": "cdc_acm"
+          }
+        ]
+      },
+      "evidence": "RUNTIME"
+    },
+    {
+      "node": "/dev/ttyACM1",
+      "node_exists": true,
+      "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-4/2-4.3/2-4.3:1.0",
+      "usb": {
+        "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-4/2-4.3",
+        "vid": "1a86",
+        "pid": "55d3",
+        "manufacturer": null,
+        "product": "USB Single Serial",
+        "serial": "54CE025095",
+        "bcd_device": "0445",
+        "speed": "12",
+        "version": "1.10",
+        "interfaces": [
+          {
+            "name": "2-4.3:1.0",
+            "class": "02",
+            "subclass": "02",
+            "protocol": "01",
+            "driver": "cdc_acm"
+          },
+          {
+            "name": "2-4.3:1.1",
+            "class": "0a",
+            "subclass": "00",
+            "protocol": "00",
+            "driver": "cdc_acm"
+          }
+        ]
+      },
+      "evidence": "RUNTIME"
+    },
+    {
+      "node": "/dev/ttyACM2",
+      "node_exists": true,
+      "sysfs_device": null,
+      "usb": null,
+      "evidence": "RUNTIME",
+      "note": "device node has no sysfs tty device; not opened"
+    },
+    {
+      "node": "/dev/ttyUSB0",
+      "node_exists": true,
+      "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.2/2-3.1.2:1.0/ttyUSB0",
+      "usb": {
+        "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.2",
+        "vid": "10c4",
+        "pid": "ea60",
+        "manufacturer": "Silicon Labs",
+        "product": "CP2104 USB to UART Bridge Controller",
+        "serial": "0258691B",
+        "bcd_device": "0100",
+        "speed": "12",
+        "version": "2.00",
+        "interfaces": [
+          {
+            "name": "2-3.1.2:1.0",
+            "class": "ff",
+            "subclass": "00",
+            "protocol": "00",
+            "driver": "cp210x"
+          }
+        ]
+      },
+      "evidence": "RUNTIME"
+    }
+  ],
+  "http": {
+    "ip": "192.168.178.88",
+    "paths": {
+      "/api/status": {
+        "url": "http://192.168.178.88/api/status",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"name\":\"Esp-iq\",\"version\":\"0.3.4\",\"chip\":\"ESP32-S3\",\"mac\":\"68B6B329339C\",\"ip\":\"192.168.178.88\",\"rssi\":-41,\"uptime\":\"12h 55min\",\"heap\":47260,\"psram\":2084932,\"psramSize\":2097152,\"sketch\":1966080,\"hub\":\"192.168.178.113:8093\",\"interval\":30,\"chipRev\":1,\"cores\":2,\"flashKb\":8192,\"hasPsram\":true,\"minHeap\":22812,\"heapMax\":31732,\"sketchUsed\":1286064,\"module\":\"N8R2\",\"flashRealMb\":8,\"flashVendor\":\"XMC/Micron\",\"psramEfuseMb\":2,\"psramBus\":\"quad\",\"psramVendor\":\"AP_3v3\",\"hwSummary\":\"ESP32-S3 rev 1 \u00b7 Modul N8R2 \u00b7 Flash 8 MiB (XMC/Micron, genutzt 8) \u00b7 PSRAM 2 MiB quad AP_3v3 (aktiv) \u00b7 Heap frei 45 KiB, gr\u00f6\u00dfter Block 30 KiB\",\"sysState\":\"ready\",\"sysStateAgeMs\":46510007,\"wifiStatus\":\"connected\",\"wifiLost\":1,\"wifiReconnect\":1,\"hbOk\":1551,\"hbFail\":0,\"otaAttempts\":0,\"wdtFire\":0,\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"bootGen\":1,\"ckptOpen\":null,\"ckptLastOpen\":null,\"diagRam\":1135,\"diagPrev\":0,\"diagSnaps\":2,\"progIdleAge\":0,\"progHbAge\":18,\"progOtaAge\":null,\"progStalled\":{\"idle\":false,\"heartbeat\":false,\"ota\":false},\"recoveryHard\":0,\"recoveryHist\":0,\"recoveryLast\":null,\"cpu0\":0,\"cpu1\":0,\"cpu\":0,\"otaState\":\"idle\",\"otaProgress\":0,\"otaBytes\":0,\"otaTotal\":0,\"otaActive\":false,\"otaError\":null,\"modules\":[\"iq\"],\"iqEnabled\":true,\"iqTargetSupported\":true,\"iqCapturing\":false,\"iqPhase\":\"5-remote-iqtx\",\"iqBegun\":true,\"iqSamples\":0,\"iqCrc\":\"00000000\",\"iqCrcValid\":false,\"iqError\":\"not_ready\",\"iqCaptureId\":0,\"iqPin\":\"ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\",\"iqRemoteTcpPort\":8745,\"iqRemoteListening\":true,\"iqRemoteFramesSent\":0,\"ios\":{\"iq_enabled\":{\"v\":1.00,\"u\":\"\",\"t\":\"sensor\"},\"iq_supported\":{\"v\":1.00,\"u\":\"\",\"t\":\"sensor\"},\"iq_capturing\":{\"v\":0.00,\"u\":\"\",\"t\":\"sensor\"}}}",
+        "json": {
+          "name": "Esp-iq",
+          "version": "0.3.4",
+          "chip": "ESP32-S3",
+          "mac": "68B6B329339C",
+          "ip": "192.168.178.88",
+          "rssi": -41,
+          "uptime": "12h 55min",
+          "heap": 47260,
+          "psram": 2084932,
+          "psramSize": 2097152,
+          "sketch": 1966080,
+          "hub": "192.168.178.113:8093",
+          "interval": 30,
+          "chipRev": 1,
+          "cores": 2,
+          "flashKb": 8192,
+          "hasPsram": true,
+          "minHeap": 22812,
+          "heapMax": 31732,
+          "sketchUsed": 1286064,
+          "module": "N8R2",
+          "flashRealMb": 8,
+          "flashVendor": "XMC/Micron",
+          "psramEfuseMb": 2,
+          "psramBus": "quad",
+          "psramVendor": "AP_3v3",
+          "hwSummary": "ESP32-S3 rev 1 \u00b7 Modul N8R2 \u00b7 Flash 8 MiB (XMC/Micron, genutzt 8) \u00b7 PSRAM 2 MiB quad AP_3v3 (aktiv) \u00b7 Heap frei 45 KiB, gr\u00f6\u00dfter Block 30 KiB",
+          "sysState": "ready",
+          "sysStateAgeMs": 46510007,
+          "wifiStatus": "connected",
+          "wifiLost": 1,
+          "wifiReconnect": 1,
+          "hbOk": 1551,
+          "hbFail": 0,
+          "otaAttempts": 0,
+          "wdtFire": 0,
+          "resetReason": "power_on",
+          "restartCause": "none",
+          "bootGen": 1,
+          "ckptOpen": null,
+          "ckptLastOpen": null,
+          "diagRam": 1135,
+          "diagPrev": 0,
+          "diagSnaps": 2,
+          "progIdleAge": 0,
+          "progHbAge": 18,
+          "progOtaAge": null,
+          "progStalled": {
+            "idle": false,
+            "heartbeat": false,
+            "ota": false
+          },
+          "recoveryHard": 0,
+          "recoveryHist": 0,
+          "recoveryLast": null,
+          "cpu0": 0,
+          "cpu1": 0,
+          "cpu": 0,
+          "otaState": "idle",
+          "otaProgress": 0,
+          "otaBytes": 0,
+          "otaTotal": 0,
+          "otaActive": false,
+          "otaError": null,
+          "modules": [
+            "iq"
+          ],
+          "iqEnabled": true,
+          "iqTargetSupported": true,
+          "iqCapturing": false,
+          "iqPhase": "5-remote-iqtx",
+          "iqBegun": true,
+          "iqSamples": 0,
+          "iqCrc": "00000000",
+          "iqCrcValid": false,
+          "iqError": "not_ready",
+          "iqCaptureId": 0,
+          "iqPin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+          "iqRemoteTcpPort": 8745,
+          "iqRemoteListening": true,
+          "iqRemoteFramesSent": 0,
+          "ios": {
+            "iq_enabled": {
+              "v": 1.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "iq_supported": {
+              "v": 1.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "iq_capturing": {
+              "v": 0.0,
+              "u": "",
+              "t": "sensor"
+            }
+          }
+        },
+        "evidence": "RUNTIME"
+      },
+      "/api/diag/boot": {
+        "url": "http://192.168.178.88/api/diag/boot",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"bootGen\":1,\"uptimeMs\":46533155,\"panicNow\":{\"generation\":1,\"count\":6,\"breadcrumbs\":[{\"code\":1,\"name\":\"boot\",\"t_ms\":550,\"arg\":1},{\"code\":2,\"name\":\"wifi_up\",\"t_ms\":2464,\"arg\":0},{\"code\":4,\"name\":\"web_up\",\"t_ms\":2477,\"arg\":0},{\"code\":3,\"name\":\"hub_ok\",\"t_ms\":2558,\"arg\":0},{\"code\":6,\"name\":\"wifi_lost\",\"t_ms\":9050,\"arg\":0},{\"code\":3,\"name\":\"hub_ok\",\"t_ms\":46514320,\"arg\":0,\"repeat\":1549}]},\"panicTail\":null,\"checkpoint\":{\"generation\":1,\"open\":[],\"lastOpen\":null,\"lastLeave\":{\"phase\":\"hub\",\"arg\":0,\"t_ms\":46514316}},\"recovery\":{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}}",
+        "json": {
+          "resetReason": "power_on",
+          "restartCause": "none",
+          "bootGen": 1,
+          "uptimeMs": 46533155,
+          "panicNow": {
+            "generation": 1,
+            "count": 6,
+            "breadcrumbs": [
+              {
+                "code": 1,
+                "name": "boot",
+                "t_ms": 550,
+                "arg": 1
+              },
+              {
+                "code": 2,
+                "name": "wifi_up",
+                "t_ms": 2464,
+                "arg": 0
+              },
+              {
+                "code": 4,
+                "name": "web_up",
+                "t_ms": 2477,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 2558,
+                "arg": 0
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 9050,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 46514320,
+                "arg": 0,
+                "repeat": 1549
+              }
+            ]
+          },
+          "panicTail": null,
+          "checkpoint": {
+            "generation": 1,
+            "open": [],
+            "lastOpen": null,
+            "lastLeave": {
+              "phase": "hub",
+              "arg": 0,
+              "t_ms": 46514316
+            }
+          },
+          "recovery": {
+            "hardCount": 0,
+            "historyCount": 0,
+            "prevCause": "none",
+            "history": []
+          }
+        },
+        "evidence": "RUNTIME"
+      },
+      "/api/diag/saved": {
+        "url": "http://192.168.178.88/api/diag/saved",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"saved\":true,\"fw\":\"0.3.4\",\"bootGen\":1,\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"chip\":\"ESP32-S3\",\"flashKb\":8192,\"psramSize\":2097152,\"hasPsram\":true,\"diag\":{\"resetReason\":\"power_on\",\"restartCause\":\"none\",\"bootGen\":1,\"uptimeMs\":701,\"panicNow\":{\"generation\":1,\"count\":1,\"breadcrumbs\":[{\"code\":1,\"name\":\"boot\",\"t_ms\":550,\"arg\":1}]},\"panicTail\":null,\"checkpoint\":{\"generation\":1,\"open\":[],\"lastOpen\":null},\"recovery\":{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}}}",
+        "json": {
+          "saved": true,
+          "fw": "0.3.4",
+          "bootGen": 1,
+          "resetReason": "power_on",
+          "restartCause": "none",
+          "chip": "ESP32-S3",
+          "flashKb": 8192,
+          "psramSize": 2097152,
+          "hasPsram": true,
+          "diag": {
+            "resetReason": "power_on",
+            "restartCause": "none",
+            "bootGen": 1,
+            "uptimeMs": 701,
+            "panicNow": {
+              "generation": 1,
+              "count": 1,
+              "breadcrumbs": [
+                {
+                  "code": 1,
+                  "name": "boot",
+                  "t_ms": 550,
+                  "arg": 1
+                }
+              ]
+            },
+            "panicTail": null,
+            "checkpoint": {
+              "generation": 1,
+              "open": [],
+              "lastOpen": null
+            },
+            "recovery": {
+              "hardCount": 0,
+              "historyCount": 0,
+              "prevCause": "none",
+              "history": []
+            }
+          }
+        },
+        "evidence": "RUNTIME"
+      },
+      "/api/diag/recovery": {
+        "url": "http://192.168.178.88/api/diag/recovery",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}",
+        "json": {
+          "hardCount": 0,
+          "historyCount": 0,
+          "prevCause": "none",
+          "history": []
+        },
+        "evidence": "RUNTIME"
+      },
+      "/api/ui/tabs": {
+        "url": "http://192.168.178.88/api/ui/tabs",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "[{\"id\":\"iq\",\"title\":\"IQ\",\"order\":50,\"panel\":\"/ui/tab/iq\",\"script\":\"/ui/tab/iq.js\"}]",
+        "json": [
+          {
+            "id": "iq",
+            "title": "IQ",
+            "order": 50,
+            "panel": "/ui/tab/iq",
+            "script": "/ui/tab/iq.js"
+          }
+        ],
+        "evidence": "RUNTIME"
+      },
+      "/api/iq/status": {
+        "url": "http://192.168.178.88/api/iq/status",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"module\":\"iq\",\"enabled\":true,\"targetSupported\":true,\"phase\":\"5-remote-iqtx\",\"begun\":true,\"cfgSamples\":4096,\"cfgRate\":0,\"cfgFreqMhz\":2442,\"lastId\":0,\"samples\":0,\"crc\":\"00000000\",\"crcValid\":false,\"durationUs\":0,\"error\":\"not_ready\",\"pin\":\"ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294\",\"fw\":\"0.3.4\",\"remoteTcpPort\":8745,\"remoteListening\":true,\"remoteFramesSent\":0,\"remoteRejects\":0}",
+        "json": {
+          "module": "iq",
+          "enabled": true,
+          "targetSupported": true,
+          "phase": "5-remote-iqtx",
+          "begun": true,
+          "cfgSamples": 4096,
+          "cfgRate": 0,
+          "cfgFreqMhz": 2442,
+          "lastId": 0,
+          "samples": 0,
+          "crc": "00000000",
+          "crcValid": false,
+          "durationUs": 0,
+          "error": "not_ready",
+          "pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+          "fw": "0.3.4",
+          "remoteTcpPort": 8745,
+          "remoteListening": true,
+          "remoteFramesSent": 0,
+          "remoteRejects": 0
+        },
+        "evidence": "RUNTIME"
+      },
+      "/api/wifi/extra": {
+        "url": "http://192.168.178.88/api/wifi/extra",
+        "status": 200,
+        "content_type": "application/json",
+        "body": "{\"configured\":false,\"ssid\":null,\"password\":null,\"note\":\"password_never_exported\"}",
+        "json": {
+          "configured": false,
+          "ssid": null,
+          "password": null,
+          "note": "password_never_exported"
+        },
+        "evidence": "RUNTIME"
+      }
+    }
+  },
+  "devices": [
+    {
+      "port": "/dev/ttyACM0",
+      "usb": {
+        "node": "/dev/ttyACM0",
+        "node_exists": true,
+        "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2/2-3.2:1.0",
+        "usb": {
+          "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.2",
+          "vid": "1a86",
+          "pid": "55d3",
+          "manufacturer": null,
+          "product": "USB Single Serial",
+          "serial": "54CE026242",
+          "bcd_device": "0445",
+          "speed": "12",
+          "version": "1.10",
+          "interfaces": [
+            {
+              "name": "2-3.2:1.0",
+              "class": "02",
+              "subclass": "02",
+              "protocol": "01",
+              "driver": "cdc_acm"
+            },
+            {
+              "name": "2-3.2:1.1",
+              "class": "0a",
+              "subclass": "00",
+              "protocol": "00",
+              "driver": "cdc_acm"
+            }
+          ]
+        },
+        "evidence": "RUNTIME"
+      },
+      "policy": {
+        "flash_write": false,
+        "efuse_program": false,
+        "nvs_bytes_read": false,
+        "resets_into_download_mode": true
+      },
+      "baud": 460800,
+      "esptool_raw_status": {
+        "chip-id": "OK",
+        "flash-id": "OK",
+        "read-mac": "OK",
+        "get-security-info": "OK",
+        "read-flash-status": "OK"
+      },
+      "chip": {
+        "chip_line": "ESP32-S3 (QFN56) (revision v0.1)",
+        "features": "Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 2MB (AP_3v3)",
+        "crystal": "40MHz",
+        "mac_line": "68:b6:b3:29:33:9c",
+        "usb_mode": null,
+        "chip_id": null,
+        "status": "FACT",
+        "evidence": "RUNTIME",
+        "parser_note": "Chip type and crystal re-read from the saved esptool text. The first parser looked for 'Chip is'."
+      },
+      "flash_id": {
+        "manufacturer": "20",
+        "device": "4017",
+        "detected_size": "8MB",
+        "efuse_flash_type": "quad (4 data lines)",
+        "status": "FACT",
+        "evidence": "FLASH"
+      },
+      "mac": {
+        "fields": {
+          "MAC": "68:b6:b3:29:33:9c"
+        },
+        "status": "FACT",
+        "evidence": "EFUSE"
+      },
+      "security": {
+        "secure_boot": "Disabled",
+        "flash_encryption": "Disabled",
+        "jtag_permanent": null,
+        "jtag_soft": null,
+        "usb_access": null,
+        "flags": "0x00000000 (0b0)",
+        "key_purposes_line": "(0, 0, 0, 0, 0, 0, 12)",
+        "status": "FACT",
+        "evidence": "EFUSE",
+        "note": "Key purpose names only. Key bytes are not requested.",
+        "jtag": "not reported as disabled"
+      },
+      "flash_status_text": "esptool v5.6.0\nSerial port /dev/ttyACM0:\nConnecting....\nDetecting chip type... ESP32-S3\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KConnected to ESP32-S3 on /dev/ttyACM0:\nChip type:          ESP32-S3 (QFN56) (revision v0.1)\nFeatures:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 2MB (AP_3v3)\nCrystal frequency:  40MHz\nMAC:                68:b6:b3:29:33:9c\n\nUploading stub flasher...\nRunning stub flasher...\n\u001b[1A\u001b[2K\u001b[1A\u001b[2KStub flasher running.\nChanging baud rate to 460800...\nChanged.\n\nFlash memory status: 0x0200\n\nHard resetting via RTS pin...\n",
+      "connect": "OK",
+      "bootloader": {
+        "status": "FACT",
+        "evidence": "FLASH",
+        "slot_sha256": "446f635cda92373e9b5853d1ad5ca43cc384a76561147510a6b18d719bb58418",
+        "image_sha256": "446f635cda92373e9b5853d1ad5ca43cc384a76561147510a6b18d719bb58418",
+        "image_info": {
+          "image_size": "32768",
+          "image_type": "ESP32-S3",
+          "flash_size": "8MB",
+          "flash_freq": "80m",
+          "flash_mode": "DIO",
+          "segments": "3",
+          "entry": "0x403c88b8",
+          "checksum": "0x59",
+          "validation_hash": "214f7109f730f8ef655043d871c81309f2fa9f88973404a472561cea785494de",
+          "project_name": null,
+          "app_version": null,
+          "compile_time": "Jul 20 2026 11:15:10",
+          "elf_sha256": null,
+          "esp_idf": "v5.5.5",
+          "secure_version": null,
+          "bootloader_version": "1",
+          "chip_id": "9 (ESP32-S3)",
+          "status": "FACT",
+          "evidence": "FIRMWARE"
+        },
+        "strings": [
+          "v5.5.5"
+        ],
+        "bytes_stored": false
+      },
+      "partitions": {
+        "entries": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 2,
+            "subtype_name": "nvs",
+            "offset": 36864,
+            "size": 20480,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 0,
+            "subtype_name": "ota",
+            "offset": 57344,
+            "size": 8192,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 16,
+            "subtype_name": "ota_0",
+            "offset": 65536,
+            "size": 1966080,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 17,
+            "subtype_name": "ota_1",
+            "offset": 2031616,
+            "size": 1966080,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 130,
+            "subtype_name": "spiffs",
+            "offset": 3997696,
+            "size": 131072,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 3,
+            "subtype_name": "coredump",
+            "offset": 4128768,
+            "size": 65536,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          }
+        ],
+        "md5": "b43513b122c41873a9010b82ec3a25bd",
+        "bytes_parsed": 192,
+        "status": "FACT",
+        "evidence": "PARTITION",
+        "decoder": "esp_partition_info_t magic 0x50AA, Arduino-ESP32 3.3.11 esp_partition.h subtype names",
+        "table_sha256": "5826ebb499d58c5707f565be1c80a6e3d1d5d2198dadadb4d9f75d5773ff12aa"
+      },
+      "app_images": [
+        {
+          "name": "app0",
+          "offset": 65536,
+          "partition_size": 1966080,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_sha256": "3d03ba256bd196a3986ea841a676265fc3395c29e7651e1fc801c1b331b55cd9",
+          "partition_sha256": "3d03ba256bd196a3986ea841a676265fc3395c29e7651e1fc801c1b331b55cd9",
+          "image_info": {
+            "image_size": "1966080",
+            "image_type": "ESP32-S3",
+            "flash_size": "8MB",
+            "flash_freq": "80m",
+            "flash_mode": "DIO",
+            "segments": "6",
+            "entry": "0x40375c78",
+            "checksum": "0x8a",
+            "validation_hash": "66a8da412522ddf170fb812cb6882b7925b1b568cfa199736c56f7450b6b627e",
+            "project_name": "arduino-lib-builder",
+            "app_version": "ee57070",
+            "compile_time": "Jul 20 2026 10:51:03",
+            "elf_sha256": "a7c2502cbcaae1c07c57640881448caf3a3794bafefe64f703340dac1834a764",
+            "esp_idf": "v5.5.5",
+            "secure_version": "0",
+            "bootloader_version": null,
+            "chip_id": "9 (ESP32-S3)",
+            "status": "FACT",
+            "evidence": "FIRMWARE"
+          },
+          "strings": [
+            "v5.5.5",
+            "arduino-lib-builder",
+            "ee57070"
+          ],
+          "bytes_stored": false,
+          "image_sha256_note": "SHA-256 covers the padded partition read. Identify the image by validation_hash and ELF SHA256, not by this digest."
+        },
+        {
+          "name": "app1",
+          "offset": 2031616,
+          "partition_size": 1966080,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_magic": 255,
+          "note": "first byte is not ESP image magic 0xE9; partition body not read"
+        }
+      ],
+      "data_partitions": [
+        {
+          "name": "nvs",
+          "subtype_name": "nvs",
+          "content": "NOT_READ",
+          "reason": "partition may contain credentials",
+          "evidence": "PARTITION"
+        },
+        {
+          "entries": [
+            {
+              "slot": 0,
+              "ota_seq": 1,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 1195612314,
+              "crc_matches_ota_seq": true,
+              "crc_calc_zlib_init_ffffffff": 1195612314
+            },
+            {
+              "slot": 1,
+              "ota_seq": 4294967295,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 4294967295,
+              "crc_matches_ota_seq": false,
+              "crc_calc_zlib_init_ffffffff": 558161692
+            }
+          ],
+          "selected_slot_by_max_valid_seq": 0,
+          "evidence": "PARTITION",
+          "decoder": "esp_ota_select_entry_t from Arduino core 3.3.11 esp_flash_partitions.h",
+          "status": "FACT",
+          "name": "otadata",
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "crc_note": "CRC check uses zlib.crc32(ota_seq little-endian, init 0xFFFFFFFF), which matched the stored word. The first tool pass used zlib's default init and mislabeled slot 0."
+        }
+      ]
+    },
+    {
+      "port": "/dev/ttyACM1",
+      "usb": {
+        "node": "/dev/ttyACM1",
+        "node_exists": true,
+        "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-4/2-4.3/2-4.3:1.0",
+        "usb": {
+          "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-4/2-4.3",
+          "vid": "1a86",
+          "pid": "55d3",
+          "manufacturer": null,
+          "product": "USB Single Serial",
+          "serial": "54CE025095",
+          "bcd_device": "0445",
+          "speed": "12",
+          "version": "1.10",
+          "interfaces": [
+            {
+              "name": "2-4.3:1.0",
+              "class": "02",
+              "subclass": "02",
+              "protocol": "01",
+              "driver": "cdc_acm"
+            },
+            {
+              "name": "2-4.3:1.1",
+              "class": "0a",
+              "subclass": "00",
+              "protocol": "00",
+              "driver": "cdc_acm"
+            }
+          ]
+        },
+        "evidence": "RUNTIME"
+      },
+      "policy": {
+        "flash_write": false,
+        "efuse_program": false,
+        "nvs_bytes_read": false,
+        "resets_into_download_mode": true
+      },
+      "baud": 460800,
+      "esptool_raw_status": {
+        "chip-id": "OK",
+        "flash-id": "OK",
+        "read-mac": "OK",
+        "get-security-info": "OK",
+        "read-flash-status": "OK"
+      },
+      "chip": {
+        "chip_line": "ESP32-S3 (QFN56) (revision v0.1)",
+        "features": "Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 2MB (AP_3v3)",
+        "crystal": "40MHz",
+        "mac_line": "68:b6:b3:2b:c5:68",
+        "usb_mode": null,
+        "chip_id": null,
+        "status": "FACT",
+        "evidence": "RUNTIME",
+        "parser_note": "Chip type and crystal re-read from the saved esptool text. The first parser looked for 'Chip is'."
+      },
+      "flash_id": {
+        "manufacturer": "20",
+        "device": "4017",
+        "detected_size": "8MB",
+        "efuse_flash_type": "quad (4 data lines)",
+        "status": "FACT",
+        "evidence": "FLASH"
+      },
+      "mac": {
+        "fields": {
+          "MAC": "68:b6:b3:2b:c5:68"
+        },
+        "status": "FACT",
+        "evidence": "EFUSE"
+      },
+      "security": {
+        "secure_boot": "Disabled",
+        "flash_encryption": "Disabled",
+        "jtag_permanent": null,
+        "jtag_soft": null,
+        "usb_access": null,
+        "flags": "0x00000000 (0b0)",
+        "key_purposes_line": "(0, 0, 0, 0, 0, 0, 12)",
+        "status": "FACT",
+        "evidence": "EFUSE",
+        "note": "Key purpose names only. Key bytes are not requested.",
+        "jtag": "not reported as disabled"
+      },
+      "flash_status_text": "esptool v5.6.0\nSerial port /dev/ttyACM1:\nConnecting...\nDetecting chip type... ESP32-S3\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KConnected to ESP32-S3 on /dev/ttyACM1:\nChip type:          ESP32-S3 (QFN56) (revision v0.1)\nFeatures:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 2MB (AP_3v3)\nCrystal frequency:  40MHz\nMAC:                68:b6:b3:2b:c5:68\n\nUploading stub flasher...\nRunning stub flasher...\n\u001b[1A\u001b[2K\u001b[1A\u001b[2KStub flasher running.\nChanging baud rate to 460800...\nChanged.\n\nFlash memory status: 0x0200\n\nHard resetting via RTS pin...\n",
+      "connect": "OK",
+      "bootloader": {
+        "status": "FACT",
+        "evidence": "FLASH",
+        "slot_sha256": "3eff17704a938362f7dfa0f3b4e79abef36741ff72a2b6299e381e4bebbf92dd",
+        "image_sha256": "3eff17704a938362f7dfa0f3b4e79abef36741ff72a2b6299e381e4bebbf92dd",
+        "image_info": {
+          "image_size": "32768",
+          "image_type": "ESP32-S3",
+          "flash_size": "8MB",
+          "flash_freq": "80m",
+          "flash_mode": "DIO",
+          "segments": "3",
+          "entry": "0x403c88b8",
+          "checksum": "0x59",
+          "validation_hash": "214f7109f730f8ef655043d871c81309f2fa9f88973404a472561cea785494de",
+          "project_name": null,
+          "app_version": null,
+          "compile_time": "Jul 20 2026 11:15:10",
+          "elf_sha256": null,
+          "esp_idf": "v5.5.5",
+          "secure_version": null,
+          "bootloader_version": "1",
+          "chip_id": "9 (ESP32-S3)",
+          "status": "FACT",
+          "evidence": "FIRMWARE"
+        },
+        "strings": [
+          "v5.5.5"
+        ],
+        "bytes_stored": false
+      },
+      "partitions": {
+        "entries": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 2,
+            "subtype_name": "nvs",
+            "offset": 36864,
+            "size": 20480,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 0,
+            "subtype_name": "ota",
+            "offset": 57344,
+            "size": 8192,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 16,
+            "subtype_name": "ota_0",
+            "offset": 65536,
+            "size": 1966080,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 17,
+            "subtype_name": "ota_1",
+            "offset": 2031616,
+            "size": 1966080,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 130,
+            "subtype_name": "spiffs",
+            "offset": 3997696,
+            "size": 131072,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 3,
+            "subtype_name": "coredump",
+            "offset": 4128768,
+            "size": 65536,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          }
+        ],
+        "md5": "b43513b122c41873a9010b82ec3a25bd",
+        "bytes_parsed": 192,
+        "status": "FACT",
+        "evidence": "PARTITION",
+        "decoder": "esp_partition_info_t magic 0x50AA, Arduino-ESP32 3.3.11 esp_partition.h subtype names",
+        "table_sha256": "5826ebb499d58c5707f565be1c80a6e3d1d5d2198dadadb4d9f75d5773ff12aa"
+      },
+      "app_images": [
+        {
+          "name": "app0",
+          "offset": 65536,
+          "partition_size": 1966080,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_sha256": "7c8e59df7cf02ea75dce04051f1618c857ba8d28b13179b80467c2741f3defe1",
+          "partition_sha256": "7c8e59df7cf02ea75dce04051f1618c857ba8d28b13179b80467c2741f3defe1",
+          "image_info": {
+            "image_size": "1966080",
+            "image_type": "ESP32-S3",
+            "flash_size": "8MB",
+            "flash_freq": "80m",
+            "flash_mode": "DIO",
+            "segments": "6",
+            "entry": "0x40375c78",
+            "checksum": "0x32",
+            "validation_hash": "6b8542effe6af306225e98b8f8c3af861a962e0b771b77efa4f4e6750ac6344f",
+            "project_name": "arduino-lib-builder",
+            "app_version": "ee57070",
+            "compile_time": "Jul 20 2026 10:51:03",
+            "elf_sha256": "72e7534a1f0a0fe2090e06ad44a24c3310c6337868aeb374ee97868c226cc2b1",
+            "esp_idf": "v5.5.5",
+            "secure_version": "0",
+            "bootloader_version": null,
+            "chip_id": "9 (ESP32-S3)",
+            "status": "FACT",
+            "evidence": "FIRMWARE"
+          },
+          "strings": [
+            "v5.5.5",
+            "arduino-lib-builder",
+            "ee57070"
+          ],
+          "bytes_stored": false,
+          "image_sha256_note": "SHA-256 covers the padded partition read. Identify the image by validation_hash and ELF SHA256, not by this digest."
+        },
+        {
+          "name": "app1",
+          "offset": 2031616,
+          "partition_size": 1966080,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_magic": 54,
+          "note": "first byte is not ESP image magic 0xE9; partition body not read"
+        }
+      ],
+      "data_partitions": [
+        {
+          "name": "nvs",
+          "subtype_name": "nvs",
+          "content": "NOT_READ",
+          "reason": "partition may contain credentials",
+          "evidence": "PARTITION"
+        },
+        {
+          "entries": [
+            {
+              "slot": 0,
+              "ota_seq": 1,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 1195612314,
+              "crc_matches_ota_seq": true,
+              "crc_calc_zlib_init_ffffffff": 1195612314
+            },
+            {
+              "slot": 1,
+              "ota_seq": 4294967295,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 4294967295,
+              "crc_matches_ota_seq": false,
+              "crc_calc_zlib_init_ffffffff": 558161692
+            }
+          ],
+          "selected_slot_by_max_valid_seq": 0,
+          "evidence": "PARTITION",
+          "decoder": "esp_ota_select_entry_t from Arduino core 3.3.11 esp_flash_partitions.h",
+          "status": "FACT",
+          "name": "otadata",
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "crc_note": "CRC check uses zlib.crc32(ota_seq little-endian, init 0xFFFFFFFF), which matched the stored word. The first tool pass used zlib's default init and mislabeled slot 0."
+        }
+      ]
+    },
+    {
+      "port": "/dev/ttyUSB0",
+      "usb": {
+        "node": "/dev/ttyUSB0",
+        "node_exists": true,
+        "sysfs_device": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.2/2-3.1.2:1.0/ttyUSB0",
+        "usb": {
+          "sysfs": "/sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-3/2-3.1/2-3.1.2",
+          "vid": "10c4",
+          "pid": "ea60",
+          "manufacturer": "Silicon Labs",
+          "product": "CP2104 USB to UART Bridge Controller",
+          "serial": "0258691B",
+          "bcd_device": "0100",
+          "speed": "12",
+          "version": "2.00",
+          "interfaces": [
+            {
+              "name": "2-3.1.2:1.0",
+              "class": "ff",
+              "subclass": "00",
+              "protocol": "00",
+              "driver": "cp210x"
+            }
+          ]
+        },
+        "evidence": "RUNTIME"
+      },
+      "policy": {
+        "flash_write": false,
+        "efuse_program": false,
+        "nvs_bytes_read": false,
+        "resets_into_download_mode": true
+      },
+      "baud": 460800,
+      "esptool_raw_status": {
+        "chip-id": "OK",
+        "flash-id": "OK",
+        "read-mac": "OK",
+        "get-security-info": "ERROR",
+        "read-flash-status": "OK"
+      },
+      "chip": {
+        "chip_line": "ESP32-D0WDQ6 (revision v1.0)",
+        "features": "Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None",
+        "crystal": "40MHz",
+        "mac_line": "c8:c9:a3:cb:7b:08",
+        "usb_mode": null,
+        "chip_id": null,
+        "status": "FACT",
+        "evidence": "RUNTIME",
+        "parser_note": "Chip type and crystal re-read from the saved esptool text. The first parser looked for 'Chip is'."
+      },
+      "flash_id": {
+        "manufacturer": "5e",
+        "device": "4016",
+        "detected_size": "4MB",
+        "efuse_flash_type": null,
+        "status": "FACT",
+        "evidence": "FLASH"
+      },
+      "mac": {
+        "fields": {
+          "MAC": "c8:c9:a3:cb:7b:08"
+        },
+        "status": "FACT",
+        "evidence": "EFUSE"
+      },
+      "security": {
+        "secure_boot": null,
+        "flash_encryption": null,
+        "jtag_permanent": null,
+        "jtag_soft": null,
+        "usb_access": null,
+        "flags": null,
+        "key_purposes_line": null,
+        "status": "UNKNOWN",
+        "evidence": "EFUSE",
+        "note": "Key purpose names only. Key bytes are not requested.",
+        "reason": "get-security-info returned 'Command not implemented' on this ESP32 ROM/stub"
+      },
+      "flash_status_text": "esptool v5.6.0\nSerial port /dev/ttyUSB0:\nConnecting.....\nDetecting chip type... ESP32\n\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2KConnected to ESP32 on /dev/ttyUSB0:\nChip type:          ESP32-D0WDQ6 (revision v1.0)\nFeatures:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None\nCrystal frequency:  40MHz\nMAC:                c8:c9:a3:cb:7b:08\n\nUploading stub flasher...\nRunning stub flasher...\n\u001b[1A\u001b[2K\u001b[1A\u001b[2KStub flasher running.\nChanging baud rate to 460800...\nChanged.\n\nFlash memory status: 0x0200\n\nHard resetting via RTS pin...\n",
+      "connect": "OK",
+      "bootloader": {
+        "status": "FACT",
+        "evidence": "FLASH",
+        "slot_sha256": "49667f39af44736b7d249b8a36a73d89b110e5fa1118b6082e55e36d7a86352e",
+        "image_sha256": "49667f39af44736b7d249b8a36a73d89b110e5fa1118b6082e55e36d7a86352e",
+        "image_info": {
+          "image_size": null,
+          "image_type": null,
+          "flash_size": null,
+          "flash_freq": null,
+          "flash_mode": null,
+          "segments": null,
+          "entry": null,
+          "checksum": null,
+          "validation_hash": null,
+          "project_name": null,
+          "app_version": null,
+          "compile_time": null,
+          "elf_sha256": null,
+          "esp_idf": null,
+          "secure_version": null,
+          "bootloader_version": null,
+          "chip_id": null,
+          "status": "UNKNOWN",
+          "evidence": "FIRMWARE"
+        },
+        "strings": [
+          "v5.5.5"
+        ],
+        "bytes_stored": false
+      },
+      "partitions": {
+        "entries": [
+          {
+            "name": "nvs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 2,
+            "subtype_name": "nvs",
+            "offset": 36864,
+            "size": 20480,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "otadata",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 0,
+            "subtype_name": "ota",
+            "offset": 57344,
+            "size": 8192,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app0",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 16,
+            "subtype_name": "ota_0",
+            "offset": 65536,
+            "size": 1310720,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "type_name": "app",
+            "subtype": 17,
+            "subtype_name": "ota_1",
+            "offset": 1376256,
+            "size": 1310720,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "spiffs",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 130,
+            "subtype_name": "spiffs",
+            "offset": 2686976,
+            "size": 1441792,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          },
+          {
+            "name": "coredump",
+            "type": 1,
+            "type_name": "data",
+            "subtype": 3,
+            "subtype_name": "coredump",
+            "offset": 4128768,
+            "size": 65536,
+            "flags": 0,
+            "encrypted_flag": false,
+            "readonly_flag": false
+          }
+        ],
+        "md5": "972dae2ff872a0142d60bad124c0666b",
+        "bytes_parsed": 192,
+        "status": "FACT",
+        "evidence": "PARTITION",
+        "decoder": "esp_partition_info_t magic 0x50AA, Arduino-ESP32 3.3.11 esp_partition.h subtype names",
+        "table_sha256": "f3134b747fef242287f33aa0be8a5008958132e0c7611f5bc5bb917c02c9e397"
+      },
+      "app_images": [
+        {
+          "name": "app0",
+          "offset": 65536,
+          "partition_size": 1310720,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_sha256": "96dc9ecdc309d560f3c5c86b4d336256b3df9c6f6fbfeb063e187bf16af3edac",
+          "partition_sha256": "96dc9ecdc309d560f3c5c86b4d336256b3df9c6f6fbfeb063e187bf16af3edac",
+          "image_info": {
+            "image_size": "1310720",
+            "image_type": "ESP32",
+            "flash_size": "4MB",
+            "flash_freq": "80m",
+            "flash_mode": "DIO",
+            "segments": "6",
+            "entry": "0x40081bd0",
+            "checksum": "0xd9",
+            "validation_hash": "9c9336f6425ce048a460d2e813eaba1e07386228f09f55d06356b05fe1aca689",
+            "project_name": "arduino-lib-builder",
+            "app_version": "ee57070",
+            "compile_time": "Jul 20 2026 10:51:06",
+            "elf_sha256": "740500b79d6c0ecc8037e480efbd4265053afd7d4142cbd6bde5814f47c5e4ac",
+            "esp_idf": "v5.5.5",
+            "secure_version": "0",
+            "bootloader_version": null,
+            "chip_id": "0 (ESP32)",
+            "status": "FACT",
+            "evidence": "FIRMWARE"
+          },
+          "strings": [
+            "v5.5.5",
+            "arduino-lib-builder",
+            "ee57070"
+          ],
+          "bytes_stored": false,
+          "image_sha256_note": "SHA-256 covers the padded partition read. Identify the image by validation_hash and ELF SHA256, not by this digest."
+        },
+        {
+          "name": "app1",
+          "offset": 1376256,
+          "partition_size": 1310720,
+          "status": "FACT",
+          "evidence": "FLASH",
+          "image_magic": 54,
+          "note": "first byte is not ESP image magic 0xE9; partition body not read"
+        }
+      ],
+      "data_partitions": [
+        {
+          "name": "nvs",
+          "subtype_name": "nvs",
+          "content": "NOT_READ",
+          "reason": "partition may contain credentials",
+          "evidence": "PARTITION"
+        },
+        {
+          "entries": [
+            {
+              "slot": 0,
+              "ota_seq": 1,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 1195612314,
+              "crc_matches_ota_seq": true,
+              "crc_calc_zlib_init_ffffffff": 1195612314
+            },
+            {
+              "slot": 1,
+              "ota_seq": 4294967295,
+              "seq_label_hex": "ffffffffffffffffffffffffffffffffffffffff",
+              "ota_state": 4294967295,
+              "ota_state_name": "ESP_OTA_IMG_UNDEFINED",
+              "crc": 4294967295,
+              "crc_matches_ota_seq": false,
+              "crc_calc_zlib_init_ffffffff": 558161692
+            }
+          ],
+          "selected_slot_by_max_valid_seq": 0,
+          "evidence": "PARTITION",
+          "decoder": "esp_ota_select_entry_t from Arduino core 3.3.11 esp_flash_partitions.h",
+          "status": "FACT",
+          "name": "otadata",
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+          "crc_note": "CRC check uses zlib.crc32(ota_seq little-endian, init 0xFFFFFFFF), which matched the stored word. The first tool pass used zlib's default init and mislabeled slot 0."
+        }
+      ],
+      "bootloader_at_0x1000": {
+        "offset": "0x1000",
+        "status": "FACT",
+        "evidence": "FLASH",
+        "note": "Byte 0 of flash is 0xFF. The ESP32 bootloader image starts at 0x1000. image-info size equals the 0x7000-byte read and includes padding.",
+        "read_sha256": "446ed1bb54df881c734652671eced28c6d66cd8020ca8d5934d9d37b309e1720",
+        "image_info": {
+          "flash_mode": "DIO",
+          "flash_freq": "80m",
+          "flash_size": "4MB",
+          "entry": "0x400805b4",
+          "segments": "3",
+          "checksum": "0x83",
+          "validation_hash": "e2b40af82da5f13d151d387f4e10afa7465df086a7c634c2223636cd74bfc33b",
+          "esp_idf": "v5.5.5",
+          "compile_time": "Jul 20 2026 11:13:25",
+          "bootloader_version": "1"
+        },
+        "package_elf": "esp32-libs/3.3.11/bin/bootloader_qio_80m.elf",
+        "package_unpatched_header": {
+          "flash_mode": "QIO",
+          "flash_freq": "40m",
+          "flash_size": "1MB",
+          "entry": "0x400805b4",
+          "checksum": "0x83",
+          "validation_hash": "23dc3d8561458d812873115262f60a967c482f45d24013efdcd1038e0ccaee8d",
+          "compile_time": "Jul 20 2026 11:13:25"
+        }
+      }
+    },
+    {
+      "port": "/dev/ttyACM2",
+      "usb": {
+        "node": "/dev/ttyACM2",
+        "node_exists": true,
+        "sysfs_device": null,
+        "usb": null,
+        "evidence": "RUNTIME",
+        "note": "device node has no sysfs tty device; not opened"
+      },
+      "policy": {
+        "flash_write": false,
+        "efuse_program": false,
+        "nvs_bytes_read": false,
+        "resets_into_download_mode": true
+      },
+      "esptool": {
+        "status": "UNKNOWN",
+        "reason": "tty node has no sysfs device; not opened"
+      }
+    }
+  ],
+  "arduino_sdk": {
+    "path": "/home/martin/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11",
+    "idf_version_header": "5.5.5",
+    "freertos_version_header": "V10.5.1",
+    "common_libraries": [
+      "libapp_trace.a",
+      "libapp_update.a",
+      "libarduino_tinyusb.a",
+      "libble_mesh.a",
+      "libbt.a",
+      "libbtdm_app.a",
+      "libc_speech_features.a",
+      "libchmorgan__esp-libhelix-mp3.a",
+      "libcmock.a",
+      "libcoexist.a",
+      "libconsole.a",
+      "libcore.a",
+      "libcxx.a",
+      "libdl_lib.a",
+      "libdriver.a",
+      "libefuse.a",
+      "libesp-tls.a",
+      "libesp_adc.a",
+      "libesp_app_format.a",
+      "libesp_audio_front_end.a",
+      "libesp_audio_processor.a",
+      "libesp_bootloader_format.a",
+      "libesp_coex.a",
+      "libesp_common.a",
+      "libesp_driver_cam.a",
+      "libesp_driver_gpio.a",
+      "libesp_driver_gptimer.a",
+      "libesp_driver_i2c.a",
+      "libesp_driver_i2s.a",
+      "libesp_driver_ledc.a",
+      "libesp_driver_mcpwm.a",
+      "libesp_driver_pcnt.a",
+      "libesp_driver_rmt.a",
+      "libesp_driver_sdm_2.a",
+      "libesp_driver_sdmmc.a",
+      "libesp_driver_sdspi.a",
+      "libesp_driver_spi.a",
+      "libesp_driver_touch_sens.a",
+      "libesp_driver_tsens.a",
+      "libesp_driver_twai.a",
+      "libesp_driver_uart.a",
+      "libesp_driver_usb_serial_jtag.a",
+      "libesp_eth.a",
+      "libesp_event.a",
+      "libesp_gdbstub.a",
+      "libesp_hid.a",
+      "libesp_http_client.a",
+      "libesp_http_server.a",
+      "libesp_https_ota.a",
+      "libesp_https_server.a",
+      "libesp_lcd.a",
+      "libesp_local_ctrl.a",
+      "libesp_mm.a",
+      "libesp_netif.a",
+      "libesp_partition.a",
+      "libesp_phy.a",
+      "libesp_pm.a",
+      "libesp_ringbuf.a",
+      "libesp_rom.a",
+      "libesp_security.a",
+      "libesp_timer.a",
+      "libesp_tts_chinese.a",
+      "libesp_vfs_console.a",
+      "libesp_wifi.a",
+      "libesp_zb_api.zczr.a",
+      "libesp_zb_api.zczr.debug.a",
+      "libespcoredump.a",
+      "libespnow.a",
+      "libespressif__cbor.a",
+      "libespressif__cjson.a",
+      "libespressif__dl_fft.a",
+      "libespressif__esp-dsp.a",
+      "libespressif__esp-modbus.a",
+      "libespressif__esp-nn.a",
+      "libespressif__esp-serial-flasher.a",
+      "libespressif__esp-sr.a",
+      "libespressif__esp-tflite-micro.a",
+      "libespressif__esp-zigbee-lib.a",
+      "libespressif__esp32-camera.a",
+      "libespressif__esp_cam_sensor.a",
+      "libespressif__esp_daylight.a",
+      "libespressif__esp_delta_ota.a",
+      "libespressif__esp_diag_data_store.a",
+      "libespressif__esp_diagnostics.a",
+      "libespressif__esp_encrypted_img.a",
+      "libespressif__esp_insights.a",
+      "libespressif__esp_jpeg.a",
+      "libespressif__esp_matter.a",
+      "libespressif__esp_modem.a",
+      "libespressif__esp_rainmaker.a",
+      "libespressif__esp_rcp_update.a",
+      "libespressif__esp_sccb_intf.a",
+      "libespressif__esp_schedule.a",
+      "libespressif__esp_secure_cert_mgr.a",
+      "libespressif__esp_video.a",
+      "libespressif__json_generator.a",
+      "libespressif__json_parser.a",
+      "libespressif__libsodium.a",
+      "libespressif__mdns.a",
+      "libespressif__network_provisioning.a",
+      "libespressif__qrcode.a",
+      "libespressif__rmaker_cmd_resp.a",
+      "libespressif__rmaker_common_2.a",
+      "libespressif__rmaker_common_events.a",
+      "libespressif__rmaker_console.a",
+      "libespressif__rmaker_system_ctrl.a",
+      "libespressif__rmaker_time_sync.a",
+      "libespressif__rmaker_work_queue.a",
+      "libespressif__usb_host_uvc.a",
+      "libeverest.a",
+      "libfatfs.a",
+      "libfb_gfx.a",
+      "libflite_g2p.a",
+      "libfst.a",
+      "libhal.a",
+      "libheap.a",
+      "libhttp_parser.a",
+      "libhufzip.a",
+      "libjoltwallet__littlefs.a",
+      "libjson.a",
+      "liblog.a",
+      "liblwip.a",
+      "libmbedcrypto.a",
+      "libmbedtls.a",
+      "libmbedtls_2.a",
+      "libmbedx509.a",
+      "libmesh.a",
+      "libmqtt.a",
+      "libmultinet.a",
+      "libnet80211.a",
+      "libnewlib.a",
+      "libnsnet.a",
+      "libnvs_flash.a",
+      "libnvs_sec_provider.a",
+      "libopenthread.a",
+      "libp256m.a",
+      "libperfmon.a",
+      "libpp.a",
+      "libprotobuf-c.a",
+      "libprotocomm.a",
+      "libpthread.a",
+      "librt.a",
+      "libsdmmc.a",
+      "libsmartconfig.a",
+      "libsoc.a",
+      "libspiffs.a",
+      "libtcp_transport.a",
+      "libtouch_element.a",
+      "libulp.a",
+      "libunity.a",
+      "libusb.a",
+      "libvadnet.a",
+      "libvfs.a",
+      "libvoice_set_xiaole.a",
+      "libwakenet.a",
+      "libwapi.a",
+      "libwear_levelling.a",
+      "libwifi_provisioning.a",
+      "libwpa_supplicant.a",
+      "libxt_hal.a",
+      "libxtensa.a",
+      "libzboss_port.remote.a",
+      "libzboss_port.remote.debug.a",
+      "libzboss_stack.zczr.a",
+      "libzboss_stack.zczr.debug.a"
+    ],
+    "memory_variants": [
+      {
+        "name": "dio_opi",
+        "libraries": [
+          "libbootloader_support.a",
+          "libesp_hw_support.a",
+          "libesp_psram.a",
+          "libesp_system.a",
+          "libfreertos.a",
+          "libspi_flash.a"
+        ]
+      },
+      {
+        "name": "dio_qspi",
+        "libraries": [
+          "libbootloader_support.a",
+          "libesp_hw_support.a",
+          "libesp_psram.a",
+          "libesp_system.a",
+          "libfreertos.a",
+          "libspi_flash.a"
+        ]
+      },
+      {
+        "name": "ld",
+        "libraries": [
+          "libbtbb.a",
+          "libphy.a"
+        ]
+      },
+      {
+        "name": "lib",
+        "libraries": [
+          "libapp_trace.a",
+          "libapp_update.a",
+          "libarduino_tinyusb.a",
+          "libble_mesh.a",
+          "libbt.a",
+          "libbtdm_app.a",
+          "libc_speech_features.a",
+          "libchmorgan__esp-libhelix-mp3.a",
+          "libcmock.a",
+          "libcoexist.a",
+          "libconsole.a",
+          "libcore.a",
+          "libcxx.a",
+          "libdl_lib.a",
+          "libdriver.a",
+          "libefuse.a",
+          "libesp-tls.a",
+          "libesp_adc.a",
+          "libesp_app_format.a",
+          "libesp_audio_front_end.a",
+          "libesp_audio_processor.a",
+          "libesp_bootloader_format.a",
+          "libesp_coex.a",
+          "libesp_common.a",
+          "libesp_driver_cam.a",
+          "libesp_driver_gpio.a",
+          "libesp_driver_gptimer.a",
+          "libesp_driver_i2c.a",
+          "libesp_driver_i2s.a",
+          "libesp_driver_ledc.a",
+          "libesp_driver_mcpwm.a",
+          "libesp_driver_pcnt.a",
+          "libesp_driver_rmt.a",
+          "libesp_driver_sdm_2.a",
+          "libesp_driver_sdmmc.a",
+          "libesp_driver_sdspi.a",
+          "libesp_driver_spi.a",
+          "libesp_driver_touch_sens.a",
+          "libesp_driver_tsens.a",
+          "libesp_driver_twai.a",
+          "libesp_driver_uart.a",
+          "libesp_driver_usb_serial_jtag.a",
+          "libesp_eth.a",
+          "libesp_event.a",
+          "libesp_gdbstub.a",
+          "libesp_hid.a",
+          "libesp_http_client.a",
+          "libesp_http_server.a",
+          "libesp_https_ota.a",
+          "libesp_https_server.a",
+          "libesp_lcd.a",
+          "libesp_local_ctrl.a",
+          "libesp_mm.a",
+          "libesp_netif.a",
+          "libesp_partition.a",
+          "libesp_phy.a",
+          "libesp_pm.a",
+          "libesp_ringbuf.a",
+          "libesp_rom.a",
+          "libesp_security.a",
+          "libesp_timer.a",
+          "libesp_tts_chinese.a",
+          "libesp_vfs_console.a",
+          "libesp_wifi.a",
+          "libesp_zb_api.zczr.a",
+          "libesp_zb_api.zczr.debug.a",
+          "libespcoredump.a",
+          "libespnow.a",
+          "libespressif__cbor.a",
+          "libespressif__cjson.a",
+          "libespressif__dl_fft.a",
+          "libespressif__esp-dsp.a",
+          "libespressif__esp-modbus.a",
+          "libespressif__esp-nn.a",
+          "libespressif__esp-serial-flasher.a",
+          "libespressif__esp-sr.a",
+          "libespressif__esp-tflite-micro.a",
+          "libespressif__esp-zigbee-lib.a",
+          "libespressif__esp32-camera.a",
+          "libespressif__esp_cam_sensor.a",
+          "libespressif__esp_daylight.a",
+          "libespressif__esp_delta_ota.a",
+          "libespressif__esp_diag_data_store.a",
+          "libespressif__esp_diagnostics.a",
+          "libespressif__esp_encrypted_img.a",
+          "libespressif__esp_insights.a",
+          "libespressif__esp_jpeg.a",
+          "libespressif__esp_matter.a",
+          "libespressif__esp_modem.a",
+          "libespressif__esp_rainmaker.a",
+          "libespressif__esp_rcp_update.a",
+          "libespressif__esp_sccb_intf.a",
+          "libespressif__esp_schedule.a",
+          "libespressif__esp_secure_cert_mgr.a",
+          "libespressif__esp_video.a",
+          "libespressif__json_generator.a",
+          "libespressif__json_parser.a",
+          "libespressif__libsodium.a",
+          "libespressif__mdns.a",
+          "libespressif__network_provisioning.a",
+          "libespressif__qrcode.a",
+          "libespressif__rmaker_cmd_resp.a",
+          "libespressif__rmaker_common_2.a",
+          "libespressif__rmaker_common_events.a",
+          "libespressif__rmaker_console.a",
+          "libespressif__rmaker_system_ctrl.a",
+          "libespressif__rmaker_time_sync.a",
+          "libespressif__rmaker_work_queue.a",
+          "libespressif__usb_host_uvc.a",
+          "libeverest.a",
+          "libfatfs.a",
+          "libfb_gfx.a",
+          "libflite_g2p.a",
+          "libfst.a",
+          "libhal.a",
+          "libheap.a",
+          "libhttp_parser.a",
+          "libhufzip.a",
+          "libjoltwallet__littlefs.a",
+          "libjson.a",
+          "liblog.a",
+          "liblwip.a",
+          "libmbedcrypto.a",
+          "libmbedtls.a",
+          "libmbedtls_2.a",
+          "libmbedx509.a",
+          "libmesh.a",
+          "libmqtt.a",
+          "libmultinet.a",
+          "libnet80211.a",
+          "libnewlib.a",
+          "libnsnet.a",
+          "libnvs_flash.a",
+          "libnvs_sec_provider.a",
+          "libopenthread.a",
+          "libp256m.a",
+          "libperfmon.a",
+          "libpp.a",
+          "libprotobuf-c.a",
+          "libprotocomm.a",
+          "libpthread.a",
+          "librt.a",
+          "libsdmmc.a",
+          "libsmartconfig.a",
+          "libsoc.a",
+          "libspiffs.a",
+          "libtcp_transport.a",
+          "libtouch_element.a",
+          "libulp.a",
+          "libunity.a",
+          "libusb.a",
+          "libvadnet.a",
+          "libvfs.a",
+          "libvoice_set_xiaole.a",
+          "libwakenet.a",
+          "libwapi.a",
+          "libwear_levelling.a",
+          "libwifi_provisioning.a",
+          "libwpa_supplicant.a",
+          "libxt_hal.a",
+          "libxtensa.a",
+          "libzboss_port.remote.a",
+          "libzboss_port.remote.debug.a",
+          "libzboss_stack.zczr.a",
+          "libzboss_stack.zczr.debug.a"
+        ]
+      },
+      {
+        "name": "opi_opi",
+        "libraries": [
+          "libbootloader_support.a",
+          "libesp_hw_support.a",
+          "libesp_psram.a",
+          "libesp_system.a",
+          "libfreertos.a",
+          "libspi_flash.a"
+        ]
+      },
+      {
+        "name": "qio_opi",
+        "libraries": [
+          "libbootloader_support.a",
+          "libesp_hw_support.a",
+          "libesp_psram.a",
+          "libesp_system.a",
+          "libfreertos.a",
+          "libspi_flash.a"
+        ]
+      },
+      {
+        "name": "qio_qspi",
+        "libraries": [
+          "libbootloader_support.a",
+          "libesp_hw_support.a",
+          "libesp_psram.a",
+          "libesp_system.a",
+          "libfreertos.a",
+          "libspi_flash.a"
+        ]
+      }
+    ],
+    "include_dirs": [
+      "app_trace",
+      "app_update",
+      "arduino_tinyusb",
+      "bootloader_support",
+      "bt",
+      "chmorgan__esp-libhelix-mp3",
+      "cmock",
+      "console",
+      "driver",
+      "efuse",
+      "esp-idf",
+      "esp-tls",
+      "esp_adc",
+      "esp_app_format",
+      "esp_bootloader_format",
+      "esp_coex",
+      "esp_common",
+      "esp_driver_ana_cmpr",
+      "esp_driver_bitscrambler",
+      "esp_driver_cam",
+      "esp_driver_dac",
+      "esp_driver_gpio",
+      "esp_driver_gptimer",
+      "esp_driver_i2c",
+      "esp_driver_i2s",
+      "esp_driver_isp",
+      "esp_driver_jpeg",
+      "esp_driver_ledc",
+      "esp_driver_mcpwm",
+      "esp_driver_parlio",
+      "esp_driver_pcnt",
+      "esp_driver_ppa",
+      "esp_driver_rmt",
+      "esp_driver_sdio",
+      "esp_driver_sdm",
+      "esp_driver_sdmmc",
+      "esp_driver_sdspi",
+      "esp_driver_spi",
+      "esp_driver_touch_sens",
+      "esp_driver_tsens",
+      "esp_driver_twai",
+      "esp_driver_uart",
+      "esp_driver_usb_serial_jtag",
+      "esp_eth",
+      "esp_event",
+      "esp_gdbstub",
+      "esp_hal_ieee802154",
+      "esp_hid",
+      "esp_http_client",
+      "esp_http_server",
+      "esp_https_ota",
+      "esp_https_server",
+      "esp_hw_support",
+      "esp_lcd",
+      "esp_local_ctrl",
+      "esp_matter",
+      "esp_matter_bridge",
+      "esp_matter_console",
+      "esp_mm",
+      "esp_netif",
+      "esp_partition",
+      "esp_phy",
+      "esp_pm",
+      "esp_psram",
+      "esp_ringbuf",
+      "esp_rom",
+      "esp_security",
+      "esp_system",
+      "esp_timer",
+      "esp_vfs_console",
+      "esp_wifi",
+      "espcoredump",
+      "espressif__cbor",
+      "espressif__cjson",
+      "espressif__dl_fft",
+      "espressif__esp-dsp",
+      "espressif__esp-modbus",
+      "espressif__esp-nn",
+      "espressif__esp-serial-flasher",
+      "espressif__esp-sr",
+      "espressif__esp-tflite-micro",
+      "espressif__esp-zboss-lib",
+      "espressif__esp-zigbee-lib",
+      "espressif__esp32-camera",
+      "espressif__esp_cam_sensor",
+      "espressif__esp_daylight",
+      "espressif__esp_delta_ota",
+      "espressif__esp_diag_data_store",
+      "espressif__esp_diagnostics",
+      "espressif__esp_encrypted_img",
+      "espressif__esp_insights",
+      "espressif__esp_jpeg",
+      "espressif__esp_matter",
+      "espressif__esp_modem",
+      "espressif__esp_rainmaker",
+      "espressif__esp_rcp_update",
+      "espressif__esp_sccb_intf",
+      "espressif__esp_schedule",
+      "espressif__esp_secure_cert_mgr",
+      "espressif__esp_video",
+      "espressif__jsmn",
+      "espressif__json_generator",
+      "espressif__json_parser",
+      "espressif__libsodium",
+      "espressif__mdns",
+      "espressif__network_provisioning",
+      "espressif__qrcode",
+      "espressif__rmaker_cmd_resp",
+      "espressif__rmaker_common",
+      "espressif__rmaker_common_events",
+      "espressif__rmaker_console",
+      "espressif__rmaker_system_ctrl",
+      "espressif__rmaker_time_sync",
+      "espressif__rmaker_work_queue",
+      "espressif__usb_host_uvc",
+      "fatfs",
+      "fb_gfx",
+      "freertos",
+      "hal",
+      "heap",
+      "http_parser",
+      "idf_test",
+      "ieee802154",
+      "joltwallet__littlefs",
+      "json",
+      "log",
+      "lwip",
+      "mbedtls",
+      "mqtt",
+      "newlib",
+      "nvs_flash",
+      "nvs_sec_provider",
+      "openthread",
+      "perfmon",
+      "protobuf-c",
+      "protocomm",
+      "pthread",
+      "rt",
+      "sdmmc",
+      "soc",
+      "spi_flash",
+      "spiffs",
+      "tcp_transport",
+      "touch_element",
+      "ulp",
+      "unity",
+      "usb",
+      "vfs",
+      "wear_levelling",
+      "wifi_provisioning",
+      "wpa_supplicant",
+      "xtensa"
+    ],
+    "bootloader_elfs": [
+      "bootloader_dio_80m.elf",
+      "bootloader_opi_80m.elf",
+      "bootloader_qio_120m.elf",
+      "bootloader_qio_80m.elf"
+    ],
+    "status": "FACT",
+    "evidence": "SOURCE",
+    "linked_into_firmware": "UNKNOWN",
+    "linked_reason": "no ELF map for the running image was supplied"
+  },
+  "firmware_files": [
+    {
+      "path": "/home/martin/projects/esp-iq/iq.0.3.4.esp32s3.bin",
+      "exists": true,
+      "size": 1286064,
+      "sha256": "d263855a2a7bd4057eb3d6650740dc8eeeff99623f818be3f65331d772221a5a",
+      "evidence": "FIRMWARE",
+      "strings": [
+        "v5.5.5",
+        "arduino-lib-builder",
+        "ee57070"
+      ],
+      "image_info_raw_status": "OK",
+      "image_info": {
+        "image_size": "1286064",
+        "image_type": "ESP32-S3",
+        "flash_size": "8MB",
+        "flash_freq": "80m",
+        "flash_mode": "DIO",
+        "segments": "6",
+        "entry": "0x40375c78",
+        "checksum": "0x8a",
+        "validation_hash": "66a8da412522ddf170fb812cb6882b7925b1b568cfa199736c56f7450b6b627e",
+        "project_name": "arduino-lib-builder",
+        "app_version": "ee57070",
+        "compile_time": "Jul 20 2026 10:51:03",
+        "elf_sha256": "a7c2502cbcaae1c07c57640881448caf3a3794bafefe64f703340dac1834a764",
+        "esp_idf": "v5.5.5",
+        "secure_version": "0",
+        "bootloader_version": null,
+        "chip_id": "9 (ESP32-S3)",
+        "status": "FACT",
+        "evidence": "FIRMWARE"
+      },
+      "image_info_text": "esptool v5.6.0\nImage size: 1286064 bytes\nDetected image type: ESP32-S3\n\nESP32-S3 Image Header\n=====================\nImage version: 1\nEntry point: 0x40375c78\nSegments: 6\nFlash size: 8MB\nFlash freq: 80m\nFlash mode: DIO\n\nESP32-S3 Extended Image Header\n==============================\nWP pin: 0xee (disabled)\nFlash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0\nChip ID: 9 (ESP32-S3)\nMinimal chip revision: v0.0, (legacy min_rev = 0)\nMaximal chip revision: v655.35\n\nSegments Information\n====================\nSegment   Length   Load addr   File offs  Memory types\n-------  -------  ----------  ----------  ------------\n      0  0x357c8  0x3c0f0020  0x00000018  DROM\n      1  0x0588c  0x3fc97300  0x000357e8  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM\n      2  0x04f94  0x40374000  0x0003b07c  MEM_INTERNAL, IRAM\n      3  0xebbd8  0x42000020  0x00040018  IROM\n      4  0x0e358  0x40378f94  0x0012bbf8  MEM_INTERNAL, IRAM\n      5  0x00020  0x50000784  0x00139f58  RTC_DATA\n\nESP32-S3 Image Footer\n=====================\nChecksum: 0x8a (valid)\nValidation hash: 66a8da412522ddf170fb812cb6882b7925b1b568cfa199736c56f7450b6b627e (valid)\n\nApplication Information\n=======================\nProject name: arduino-lib-builder\nApp version: ee57070\nCompile time: Jul 20 2026 10:51:03\nELF file SHA256: a7c2502cbcaae1c07c57640881448caf3a3794bafefe64f703340dac1834a764\nESP-IDF: v5.5.5\nMinimal eFuse block revision: 0.0\nMaximal eFuse block revision: 1.99\nMMU page size: 64 KB\nSecure version: 0\n",
+      "status": "FACT"
+    },
+    {
+      "path": "/home/martin/projects/esp-iq/iq.0.3.6.esp32s3.bin",
+      "exists": true,
+      "size": 1286992,
+      "sha256": "970421a8b6dbdf88e6572e0733d6c684b9c16fd73ca449ffcf5cd1288d828cfe",
+      "evidence": "FIRMWARE",
+      "strings": [
+        "v5.5.5",
+        "arduino-lib-builder",
+        "ee57070"
+      ],
+      "image_info_raw_status": "OK",
+      "image_info": {
+        "image_size": "1286992",
+        "image_type": "ESP32-S3",
+        "flash_size": "8MB",
+        "flash_freq": "80m",
+        "flash_mode": "DIO",
+        "segments": "6",
+        "entry": "0x40375c78",
+        "checksum": "0x32",
+        "validation_hash": "6b8542effe6af306225e98b8f8c3af861a962e0b771b77efa4f4e6750ac6344f",
+        "project_name": "arduino-lib-builder",
+        "app_version": "ee57070",
+        "compile_time": "Jul 20 2026 10:51:03",
+        "elf_sha256": "72e7534a1f0a0fe2090e06ad44a24c3310c6337868aeb374ee97868c226cc2b1",
+        "esp_idf": "v5.5.5",
+        "secure_version": "0",
+        "bootloader_version": null,
+        "chip_id": "9 (ESP32-S3)",
+        "status": "FACT",
+        "evidence": "FIRMWARE"
+      },
+      "image_info_text": "esptool v5.6.0\nImage size: 1286992 bytes\nDetected image type: ESP32-S3\n\nESP32-S3 Image Header\n=====================\nImage version: 1\nEntry point: 0x40375c78\nSegments: 6\nFlash size: 8MB\nFlash freq: 80m\nFlash mode: DIO\n\nESP32-S3 Extended Image Header\n==============================\nWP pin: 0xee (disabled)\nFlash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0\nChip ID: 9 (ESP32-S3)\nMinimal chip revision: v0.0, (legacy min_rev = 0)\nMaximal chip revision: v655.35\n\nSegments Information\n====================\nSegment   Length   Load addr   File offs  Memory types\n-------  -------  ----------  ----------  ------------\n      0  0x35900  0x3c0f0020  0x00000018  DROM\n      1  0x0588c  0x3fc97300  0x00035920  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM\n      2  0x04e5c  0x40374000  0x0003b1b4  MEM_INTERNAL, IRAM\n      3  0xebe48  0x42000020  0x00040018  IROM\n      4  0x0e490  0x40378e5c  0x0012be68  MEM_INTERNAL, IRAM\n      5  0x00020  0x50000784  0x0013a300  RTC_DATA\n\nESP32-S3 Image Footer\n=====================\nChecksum: 0x32 (valid)\nValidation hash: 6b8542effe6af306225e98b8f8c3af861a962e0b771b77efa4f4e6750ac6344f (valid)\n\nApplication Information\n=======================\nProject name: arduino-lib-builder\nApp version: ee57070\nCompile time: Jul 20 2026 10:51:03\nELF file SHA256: 72e7534a1f0a0fe2090e06ad44a24c3310c6337868aeb374ee97868c226cc2b1\nESP-IDF: v5.5.5\nMinimal eFuse block revision: 0.0\nMaximal eFuse block revision: 1.99\nMMU page size: 64 KB\nSecure version: 0\n",
+      "status": "FACT"
+    },
+    {
+      "path": "/home/martin/projects/esp-iq/iq.0.3.3.esp32s3.bin",
+      "exists": true,
+      "size": 1284912,
+      "sha256": "40de223a28f7c1df0eaaa158276f34e8a87a88fcefefb3c84da06cc880e5db27",
+      "evidence": "FIRMWARE",
+      "strings": [
+        "v5.5.5",
+        "arduino-lib-builder",
+        "ee57070"
+      ],
+      "image_info_raw_status": "OK",
+      "image_info": {
+        "image_size": "1284912",
+        "image_type": "ESP32-S3",
+        "flash_size": "8MB",
+        "flash_freq": "80m",
+        "flash_mode": "DIO",
+        "segments": "6",
+        "entry": "0x40375c78",
+        "checksum": "0x49",
+        "validation_hash": "87ff55162db1745924c0db3021b0553f54a3b5067cd064874fac3414813e21e3",
+        "project_name": "arduino-lib-builder",
+        "app_version": "ee57070",
+        "compile_time": "Jul 20 2026 10:51:03",
+        "elf_sha256": "e49f1d06492287da9532dad6c3d7730c4da66951568b500840b8c3e692ec397c",
+        "esp_idf": "v5.5.5",
+        "secure_version": "0",
+        "bootloader_version": null,
+        "chip_id": "9 (ESP32-S3)",
+        "status": "FACT",
+        "evidence": "FIRMWARE"
+      },
+      "image_info_text": "esptool v5.6.0\nImage size: 1284912 bytes\nDetected image type: ESP32-S3\n\nESP32-S3 Image Header\n=====================\nImage version: 1\nEntry point: 0x40375c78\nSegments: 6\nFlash size: 8MB\nFlash freq: 80m\nFlash mode: DIO\n\nESP32-S3 Extended Image Header\n==============================\nWP pin: 0xee (disabled)\nFlash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0\nChip ID: 9 (ESP32-S3)\nMinimal chip revision: v0.0, (legacy min_rev = 0)\nMaximal chip revision: v655.35\n\nSegments Information\n====================\nSegment   Length   Load addr   File offs  Memory types\n-------  -------  ----------  ----------  ------------\n      0  0x356b4  0x3c0f0020  0x00000018  DROM\n      1  0x0588c  0x3fc97300  0x000356d4  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM\n      2  0x050a8  0x40374000  0x0003af68  MEM_INTERNAL, IRAM\n      3  0xeb874  0x42000020  0x00040018  IROM\n      4  0x0e244  0x403790a8  0x0012b894  MEM_INTERNAL, IRAM\n      5  0x00020  0x50000784  0x00139ae0  RTC_DATA\n\nESP32-S3 Image Footer\n=====================\nChecksum: 0x49 (valid)\nValidation hash: 87ff55162db1745924c0db3021b0553f54a3b5067cd064874fac3414813e21e3 (valid)\n\nApplication Information\n=======================\nProject name: arduino-lib-builder\nApp version: ee57070\nCompile time: Jul 20 2026 10:51:03\nELF file SHA256: e49f1d06492287da9532dad6c3d7730c4da66951568b500840b8c3e692ec397c\nESP-IDF: v5.5.5\nMinimal eFuse block revision: 0.0\nMaximal eFuse block revision: 1.99\nMMU page size: 64 KB\nSecure version: 0\n",
+      "status": "FACT"
+    }
+  ],
+  "elf": {
+    "status": "UNKNOWN",
+    "reason": "--elf not given"
+  },
+  "bootloader_artifact": {
+    "path": "/home/martin/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11/bin/bootloader_qio_80m.elf",
+    "exists": true,
+    "evidence": "SOURCE",
+    "sha256": "cf13ad384d04b15d43a75e0e3bbe537cea15916e0aba6183bbd9eb540565fd09",
+    "elf2image_status": "OK",
+    "image_sha256": "6c226dcf414401f5414294974d9a439d0c4cc83ca054790ec7e3ab8f3f7ee26b",
+    "image_size": 19968,
+    "image_info": {
+      "image_size": "19968",
+      "image_type": "ESP32-S3",
+      "flash_size": "1MB",
+      "flash_freq": "40m",
+      "flash_mode": "QIO",
+      "segments": "3",
+      "entry": "0x403c88b8",
+      "checksum": "0x59",
+      "validation_hash": "a264a591714a037caf81e6d7b1cf8e5c0b74d3cab1b2a2f6cdbeec251661eb72",
+      "project_name": null,
+      "app_version": null,
+      "compile_time": "Jul 20 2026 11:15:10",
+      "elf_sha256": null,
+      "esp_idf": "v5.5.5",
+      "secure_version": null,
+      "bootloader_version": "1",
+      "chip_id": "9 (ESP32-S3)",
+      "status": "FACT",
+      "evidence": "FIRMWARE"
+    },
+    "image_info_text": "esptool v5.6.0\nImage size: 19968 bytes\nDetected image type: ESP32-S3\n\nESP32-S3 Image Header\n=====================\nImage version: 1\nEntry point: 0x403c88b8\nSegments: 3\nFlash size: 1MB\nFlash freq: 40m\nFlash mode: QIO\n\nESP32-S3 Extended Image Header\n==============================\nWP pin: 0xee (disabled)\nFlash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0\nChip ID: 9 (ESP32-S3)\nMinimal chip revision: v0.0, (legacy min_rev = 0)\nMaximal chip revision: v655.35\n\nSegments Information\n====================\nSegment   Length   Load addr   File offs  Memory types\n-------  -------  ----------  ----------  ------------\n      0  0x010cc  0x3fce2820  0x00000018  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM\n      1  0x00c2c  0x403c8700  0x000010ec  MEM_INTERNAL, IRAM\n      2  0x030b0  0x403cb700  0x00001d20  MEM_INTERNAL, IRAM\n\nESP32-S3 Image Footer\n=====================\nChecksum: 0x59 (valid)\nValidation hash: a264a591714a037caf81e6d7b1cf8e5c0b74d3cab1b2a2f6cdbeec251661eb72 (valid)\n\nBootloader Information\n======================\nBootloader version: 1\nESP-IDF: v5.5.5\nCompile time: Jul 20 2026 11:15:10\n",
+    "strings": [
+      "v5.5.5"
+    ],
+    "elf_comment": "\nString dump of section '.comment':\n  [     0]  GCC: (crosstool-NG esp-14.2.0_20260121) 14.2.0\n\n",
+    "elf_comment_status": "OK",
+    "status": "FACT",
+    "note": "Local conversion of the package ELF. Not a readout of a device."
+  },
+  "partition_table_file": {
+    "path": "/home/martin/.arduino15/packages/esp32/hardware/esp32/3.3.11/tools/partitions/min_spiffs.csv",
+    "exists": true,
+    "text": "# Name,   Type, SubType, Offset,  Size, Flags\nnvs,      data, nvs,     0x9000,  0x5000,\notadata,  data, ota,     0xe000,  0x2000,\napp0,     app,  ota_0,   0x10000, 0x1E0000,\napp1,     app,  ota_1,   0x1F0000,0x1E0000,\nspiffs,   data, spiffs,  0x3D0000,0x20000,\ncoredump, data, coredump,0x3F0000,0x10000,\n",
+    "sha256": "fe66cdf53d5216316f59ec446e68820b32de1de31d751799d48a8df2452f72fa",
+    "status": "FACT",
+    "evidence": "SOURCE",
+    "note": "CSV text stored as written. Not converted into a flashed table."
+  },
+  "sdkconfigs": [
+    {
+      "path": "/home/martin/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11/qio_qspi/include/sdkconfig.h",
+      "selected": {
+        "CONFIG_IDF_TARGET": "esp32s3",
+        "CONFIG_ESPTOOLPY_FLASHMODE": "dio",
+        "CONFIG_ESPTOOLPY_FLASHFREQ": "80m",
+        "CONFIG_ESPTOOLPY_FLASHSIZE": "16MB",
+        "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "240",
+        "CONFIG_XTAL_FREQ": "40",
+        "CONFIG_ESP_CONSOLE_UART": "1",
+        "CONFIG_FREERTOS_HZ": "1000",
+        "CONFIG_ESP_TASK_WDT_EN": "1",
+        "CONFIG_ESP_TASK_WDT_TIMEOUT_S": "5",
+        "CONFIG_ESP_WIFI_ENABLED": "1",
+        "CONFIG_BT_ENABLED": "1",
+        "CONFIG_BT_NIMBLE_ENABLED": "1",
+        "CONFIG_TINYUSB_ENABLED": "1",
+        "CONFIG_SPIRAM": "1",
+        "CONFIG_SPIRAM_MODE_QUAD": "1",
+        "CONFIG_ESP_PHY_ENABLE_USB": "1",
+        "CONFIG_ARDUINO_IDF_BRANCH": "v5.5.5"
+      },
+      "status": "FACT",
+      "evidence": "SOURCE",
+      "note": "Values are from this file only. They are not a runtime readout."
+    },
+    {
+      "path": "/home/martin/projects/esp-iq/lab/nco_iq_tx_idf/sdkconfig",
+      "selected": {
+        "CONFIG_IDF_TARGET": "esp32s3",
+        "CONFIG_ESPTOOLPY_FLASHMODE": "dio",
+        "CONFIG_ESPTOOLPY_FLASHFREQ": "80m",
+        "CONFIG_ESPTOOLPY_FLASHSIZE": "8MB",
+        "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "240",
+        "CONFIG_XTAL_FREQ": "40",
+        "CONFIG_ESP_CONSOLE_UART": "y",
+        "CONFIG_FREERTOS_HZ": "100",
+        "CONFIG_ESP_TASK_WDT_EN": "y",
+        "CONFIG_ESP_TASK_WDT_TIMEOUT_S": "5",
+        "CONFIG_ESP_WIFI_ENABLED": "y",
+        "CONFIG_ESP_PHY_ENABLE_USB": "y"
+      },
+      "status": "FACT",
+      "evidence": "SOURCE",
+      "note": "Values are from this file only. They are not a runtime readout."
+    }
+  ],
+  "dependencies_lock": {
+    "path": "/home/martin/projects/esp-iq/dependencies.lock",
+    "status": "UNKNOWN",
+    "reason": "dependencies.lock missing"
+  },
+  "idf_component_yml": {
+    "path": "/home/martin/.arduino15/packages/esp32/hardware/esp32/3.3.11/idf_component.yml",
+    "dependencies": [
+      {
+        "name": "include"
+      },
+      {
+        "name": "exclude"
+      },
+      {
+        "name": "idf",
+        "constraint": ">=5.3,<6.2"
+      },
+      {
+        "name": "espressif/mdns",
+        "version_constraint": "^1.11.2"
+      },
+      {
+        "name": "espressif/esp_modem",
+        "version_constraint": "^2.0.2"
+      },
+      {
+        "name": "espressif/esp-zboss-lib",
+        "version_constraint": "==1.6.4\" # compatible with esp-zigbee-lib 1.6.8"
+      },
+      {
+        "name": "espressif/esp-zigbee-lib",
+        "version_constraint": "==1.6.8"
+      },
+      {
+        "name": "espressif/esp-dsp",
+        "version_constraint": "^1.8.0"
+      },
+      {
+        "name": "espressif/network_provisioning",
+        "version_constraint": "1.0.2"
+      },
+      {
+        "name": "espressif/esp_rainmaker",
+        "version_constraint": ">=1.15.0"
+      },
+      {
+        "name": "espressif/rmaker_common",
+        "version_constraint": ">=1.8.5"
+      },
+      {
+        "name": "espressif/esp_insights",
+        "version_constraint": ">=1.3.3"
+      },
+      {
+        "name": "espressif/esp_diag_data_store",
+        "version_constraint": ">=1.0.2"
+      },
+      {
+        "name": "espressif/esp_diagnostics",
+        "version_constraint": ">=1.3.3"
+      },
+      {
+        "name": "espressif/cbor",
+        "version_constraint": "0.6.1~4"
+      },
+      {
+        "name": "espressif/qrcode",
+        "version_constraint": "0.1.0~2"
+      },
+      {
+        "name": "espressif/esp-sr",
+        "version_constraint": "^2.4.5"
+      },
+      {
+        "name": "espressif/esp_hosted",
+        "version_constraint": "^2.9.2"
+      },
+      {
+        "name": "espressif/esp_wifi_remote",
+        "version_constraint": "^1.2.2"
+      },
+      {
+        "name": "espressif/libsodium",
+        "version_constraint": "^1.0.22"
+      },
+      {
+        "name": "espressif/esp-modbus",
+        "version_constraint": "^2.1.3"
+      },
+      {
+        "name": "joltwallet/littlefs",
+        "version_constraint": "^1.22.1"
+      },
+      {
+        "name": "chmorgan/esp-libhelix-mp3",
+        "version_constraint": "1.0.3"
+      },
+      {
+        "name": "espressif/lan867x",
+        "version_constraint": "^2.0.0"
+      },
+      {
+        "name": "espressif/cjson",
+        "version_constraint": "^1.7.19~2"
+      },
+      {
+        "name": "espressif/w5500",
+        "version_constraint": "^1.0.1"
+      },
+      {
+        "name": "espressif/dm9051",
+        "version_constraint": "^1.1.0"
+      },
+      {
+        "name": "espressif/ksz8851snl",
+        "version_constraint": "^1.0.0"
+      }
+    ],
+    "status": "FACT",
+    "evidence": "SOURCE",
+    "note": "Declared constraints from idf_component.yml. Not a lock, not proof of linkage."
+  },
+  "not_measured": [
+    {
+      "field": "task_list",
+      "status": "UNKNOWN",
+      "reason": "no runtime task-dump API was called"
+    },
+    {
+      "field": "cpu_frequency_hz_runtime",
+      "status": "UNKNOWN",
+      "reason": "HTTP status has no CPU Hz field"
+    },
+    {
+      "field": "temperature",
+      "status": "UNKNOWN",
+      "reason": "no temperature sensor readout"
+    },
+    {
+      "field": "supply_voltage",
+      "status": "UNKNOWN",
+      "reason": "no voltage readout"
+    },
+    {
+      "field": "freertos_kernel_git_commit",
+      "status": "UNKNOWN",
+      "reason": "header version is not a kernel git commit"
+    },
+    {
+      "field": "wifi_firmware_blob_version",
+      "status": "UNKNOWN",
+      "reason": "no public version string extracted"
+    },
+    {
+      "field": "phy_binary_version",
+      "status": "UNKNOWN",
+      "reason": "no public PHY version API was called"
+    },
+    {
+      "field": "rf_pll_direct_control",
+      "status": "UNKNOWN",
+      "reason": "this tool does not touch RF registers"
+    }
+  ],
+  "http_after_reset": [
+    {
+      "ip": "192.168.178.89",
+      "evidence": "RUNTIME",
+      "note": "Queried after the serial inventory. .89 uptime is after the esptool hard-reset. .87 was not opened on a serial port.",
+      "paths": {
+        "_api_status": {
+          "name": "HuProbe",
+          "version": "0.3.6",
+          "chip": "ESP32-S3",
+          "mac": "68B6B32BC568",
+          "ip": "192.168.178.89",
+          "rssi": -67,
+          "uptime": "4min 23s",
+          "heap": 42644,
+          "psram": 2084932,
+          "psramSize": 2097152,
+          "sketch": 1966080,
+          "hub": "192.168.178.113:8093",
+          "interval": 30,
+          "chipRev": 1,
+          "cores": 2,
+          "flashKb": 8192,
+          "hasPsram": true,
+          "minHeap": 17924,
+          "heapMax": 28660,
+          "sketchUsed": 1286992,
+          "module": "N8R2",
+          "flashRealMb": 8,
+          "flashVendor": "XMC/Micron",
+          "psramEfuseMb": 2,
+          "psramBus": "quad",
+          "psramVendor": "AP_3v3",
+          "hwSummary": "ESP32-S3 rev 1 \u00b7 Modul N8R2 \u00b7 Flash 8 MiB (XMC/Micron, genutzt 8) \u00b7 PSRAM 2 MiB quad AP_3v3 (aktiv) \u00b7 Heap frei 36 KiB, gr\u00f6\u00dfter Block 24 KiB",
+          "sysState": "ready",
+          "sysStateAgeMs": 260971,
+          "wifiStatus": "connected",
+          "wifiLost": 0,
+          "wifiReconnect": 0,
+          "hbOk": 9,
+          "hbFail": 0,
+          "otaAttempts": 0,
+          "wdtFire": 0,
+          "resetReason": "power_on",
+          "restartCause": "none",
+          "bootGen": 1,
+          "ckptOpen": null,
+          "ckptLastOpen": {
+            "phase": "wifi",
+            "arg": 0
+          },
+          "diagRam": 886,
+          "diagPrev": 0,
+          "diagSnaps": 2,
+          "progIdleAge": 0,
+          "progHbAge": 20,
+          "progOtaAge": null,
+          "progStalled": {
+            "idle": false,
+            "heartbeat": false,
+            "ota": false
+          },
+          "recoveryHard": 0,
+          "recoveryHist": 0,
+          "recoveryLast": null,
+          "cpu0": 0,
+          "cpu1": 11,
+          "cpu": 5,
+          "otaState": "idle",
+          "otaProgress": 0,
+          "otaBytes": 0,
+          "otaTotal": 0,
+          "otaActive": false,
+          "otaError": null,
+          "modules": [
+            "iq"
+          ],
+          "iqEnabled": true,
+          "iqTargetSupported": true,
+          "iqCapturing": false,
+          "iqPhase": "5-remote-iqtx",
+          "iqBegun": true,
+          "iqSamples": 0,
+          "iqCrc": "00000000",
+          "iqCrcValid": false,
+          "iqError": "not_ready",
+          "iqCaptureId": 0,
+          "iqPin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+          "iqRemoteTcpPort": 8745,
+          "iqRemoteListening": true,
+          "iqRemoteFramesSent": 0,
+          "ios": {
+            "iq_enabled": {
+              "v": 1.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "iq_supported": {
+              "v": 1.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "iq_capturing": {
+              "v": 0.0,
+              "u": "",
+              "t": "sensor"
+            }
+          }
+        },
+        "_api_diag_boot": {
+          "resetReason": "power_on",
+          "restartCause": "none",
+          "bootGen": 1,
+          "uptimeMs": 264260,
+          "panicNow": {
+            "generation": 1,
+            "count": 4,
+            "breadcrumbs": [
+              {
+                "code": 1,
+                "name": "boot",
+                "t_ms": 574,
+                "arg": 1
+              },
+              {
+                "code": 2,
+                "name": "wifi_up",
+                "t_ms": 2918,
+                "arg": 0
+              },
+              {
+                "code": 4,
+                "name": "web_up",
+                "t_ms": 2924,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 243296,
+                "arg": 0,
+                "repeat": 8
+              }
+            ]
+          },
+          "panicTail": null,
+          "checkpoint": {
+            "generation": 1,
+            "open": [],
+            "lastOpen": {
+              "phase": "wifi",
+              "arg": 0,
+              "t_ms": 836,
+              "depth": 1
+            },
+            "lastLeave": {
+              "phase": "hub",
+              "arg": 0,
+              "t_ms": 243295
+            }
+          },
+          "recovery": {
+            "hardCount": 0,
+            "historyCount": 0,
+            "prevCause": "none",
+            "history": []
+          }
+        },
+        "_api_iq_status": {
+          "module": "iq",
+          "enabled": true,
+          "targetSupported": true,
+          "phase": "5-remote-iqtx",
+          "begun": true,
+          "cfgSamples": 4096,
+          "cfgRate": 0,
+          "cfgFreqMhz": 2442,
+          "lastId": 0,
+          "samples": 0,
+          "crc": "00000000",
+          "crcValid": false,
+          "durationUs": 0,
+          "error": "not_ready",
+          "pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+          "fw": "0.3.6",
+          "remoteTcpPort": 8745,
+          "remoteListening": true,
+          "remoteFramesSent": 0,
+          "remoteRejects": 0
+        }
+      }
+    },
+    {
+      "ip": "192.168.178.87",
+      "evidence": "RUNTIME",
+      "note": "Queried after the serial inventory. .89 uptime is after the esptool hard-reset. .87 was not opened on a serial port.",
+      "paths": {
+        "_api_status": {
+          "name": "bt-analyzer",
+          "version": "0.4.8",
+          "chip": "ESP32-D0WDQ6",
+          "mac": "C8C9A3CB3794",
+          "ip": "192.168.178.87",
+          "rssi": -47,
+          "uptime": "159h 2min",
+          "heap": 185388,
+          "psram": 0,
+          "psramSize": 0,
+          "sketch": 2031616,
+          "hub": "192.168.178.113:8093",
+          "interval": 30,
+          "chipRev": 100,
+          "cores": 2,
+          "flashKb": 4096,
+          "hasPsram": false,
+          "minHeap": 115832,
+          "heapMax": 110580,
+          "sketchUsed": 1314112,
+          "module": "N4",
+          "flashRealMb": 4,
+          "flashVendor": "Zbit",
+          "psramEfuseMb": 0,
+          "psramBus": null,
+          "psramVendor": null,
+          "hwSummary": "ESP32-D0WDQ6 rev 100 \u00b7 Modul N4 \u00b7 Flash 4 MiB (Zbit, genutzt 4) \u00b7 PSRAM 0 \u00b7 Heap frei 180 KiB, gr\u00f6\u00dfter Block 107 KiB",
+          "sysState": "ready",
+          "sysStateAgeMs": 132549656,
+          "wifiStatus": "connected",
+          "wifiLost": 14,
+          "wifiReconnect": 14,
+          "hbOk": 19064,
+          "hbFail": 19,
+          "otaAttempts": 0,
+          "wdtFire": 0,
+          "resetReason": "software",
+          "restartCause": "hub_ota",
+          "bootGen": 2,
+          "ckptOpen": null,
+          "ckptLastOpen": null,
+          "diagRam": 2681,
+          "diagPrev": 1011,
+          "diagSnaps": 2,
+          "progIdleAge": 0,
+          "progHbAge": 0,
+          "progOtaAge": null,
+          "progStalled": {
+            "idle": false,
+            "heartbeat": false,
+            "ota": false
+          },
+          "recoveryHard": 0,
+          "recoveryHist": 1,
+          "recoveryLast": "hub_ota",
+          "cpu0": 0,
+          "cpu1": 0,
+          "cpu": 0,
+          "otaState": "idle",
+          "otaProgress": 0,
+          "otaBytes": 0,
+          "otaTotal": 0,
+          "otaActive": false,
+          "otaError": null,
+          "modules": [
+            "wireguard"
+          ],
+          "wgState": "configured",
+          "wgConfigured": true,
+          "wgEnabled": false,
+          "wgConnected": false,
+          "wgEndpoint": "p6tl75ts99hjdhv2.myfritz.net:58187",
+          "wgAddress": "192.168.178.202/32",
+          "wgAllowedIps": "192.168.178.0/24",
+          "wgReconnects": 0,
+          "wgHsFail": 0,
+          "wgError": null,
+          "wgPrivateKey": "configured",
+          "wgPresharedKey": "configured",
+          "wgTimeValid": true,
+          "wgTimeEpoch": 1796374597,
+          "ios": {
+            "wg_configured": {
+              "v": 1.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "wg_enabled": {
+              "v": 0.0,
+              "u": "",
+              "t": "sensor"
+            },
+            "wg_connected": {
+              "v": 0.0,
+              "u": "",
+              "t": "sensor"
+            }
+          }
+        },
+        "_api_diag_boot": {
+          "resetReason": "software",
+          "restartCause": "hub_ota",
+          "bootGen": 2,
+          "uptimeMs": 572578861,
+          "panicNow": {
+            "generation": 2,
+            "count": 16,
+            "breadcrumbs": [
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 175900999,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 176052894,
+                "arg": 0,
+                "repeat": 3
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 176108100,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 176173033,
+                "arg": 0,
+                "repeat": 1
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 176196141,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 178063737,
+                "arg": 0,
+                "repeat": 61
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 178086614,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 221424650,
+                "arg": 0,
+                "repeat": 1443
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 221452376,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 245008823,
+                "arg": 0,
+                "repeat": 784
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 245028752,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 263492200,
+                "arg": 0,
+                "repeat": 615
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 263503839,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 439984642,
+                "arg": 0,
+                "repeat": 5881
+              },
+              {
+                "code": 6,
+                "name": "wifi_lost",
+                "t_ms": 440009642,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 572578559,
+                "arg": 0,
+                "repeat": 4417
+              }
+            ]
+          },
+          "panicTail": {
+            "generation": 1,
+            "count": 6,
+            "restartCause": "hub_ota",
+            "breadcrumbs": [
+              {
+                "code": 1,
+                "name": "boot",
+                "t_ms": 565,
+                "arg": 1
+              },
+              {
+                "code": 2,
+                "name": "wifi_up",
+                "t_ms": 3305,
+                "arg": 0
+              },
+              {
+                "code": 4,
+                "name": "web_up",
+                "t_ms": 3323,
+                "arg": 0
+              },
+              {
+                "code": 3,
+                "name": "hub_ok",
+                "t_ms": 6675946,
+                "arg": 0,
+                "repeat": 222
+              },
+              {
+                "code": 5,
+                "name": "ota_start",
+                "t_ms": 6675952,
+                "arg": 0
+              },
+              {
+                "code": 8,
+                "name": "restart",
+                "t_ms": 6688830,
+                "arg": 2
+              }
+            ]
+          },
+          "checkpoint": {
+            "generation": 2,
+            "open": [],
+            "lastOpen": null,
+            "lastLeave": {
+              "phase": "hub",
+              "arg": 0,
+              "t_ms": 572578554
+            }
+          },
+          "recovery": {
+            "hardCount": 0,
+            "historyCount": 1,
+            "prevCause": "hub_ota",
+            "history": [
+              {
+                "reason": "hub_ota",
+                "level": "soft",
+                "bootGen": 1,
+                "uptimeMs": 6688811
+              }
+            ]
+          }
+        },
+        "_api_iq_status": {
+          "status": "EMPTY_OR_MISSING"
+        }
+      }
+    }
+  ],
+  "usb_note": "At session start lsusb showed no 303a:1001. Enumerated serial bridges were 1a86:55d3 serial 54CE026242 (ttyACM0), 1a86:55d3 serial 54CE025095 (ttyACM1), and 10c4:ea60 serial 0258691B (ttyUSB0). /dev/ttyACM2 had no sysfs device and was not opened.",
+  "identity_notes": [
+    "ACM0 app0 validation hash equals iq.0.3.4.esp32s3.bin. That file contains the ASCII string 0.3.4.",
+    "ACM1 app0 validation hash equals iq.0.3.6.esp32s3.bin. That file contains 0.3.6. HTTP 192.168.178.89 reports version 0.3.6 and MAC 68B6B32BC568.",
+    "192.168.178.87 reports MAC C8C9A3CB3794 and is not the ttyUSB0 chip c8:c9:a3:cb:7b:08.",
+    "S3 bootloader checksum 0x59, entry 0x403c88b8 and segment lengths match package bootloader_qio_80m.elf after elf2image. Validation hashes differ because the flashed header is DIO/80m/8MB and the unpatched ELF image is QIO/40m/1MB."
+  ]
+}

@@ -1,0 +1,23 @@
+schema_version: 1
+audit_id: A-2026-151
+claims:
+  - id: C-151-001
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, running esp-capability 0.14.0
+      and associated to FRITZ!Box 7490MA on channel 11, two reads of
+      0x60033d5c, 0x60033d90, and 0x600c101c returned 0. Four words at
+      0x3fcd0000 were 44a2eabf, 0dbe49a6, ea78d14c, and 30e1ce1e on both
+      reads. They are not the esp-iq marker 0xa5a0055a. The second read
+      of 0x62:01, 0x62:05, 0x63:03, 0x63:04, and 0x63:05 was be, be, 32,
+      11, 11. The read before it returned five zeros. This image did not
+      write the three control addresses and did not reserve the dump
+      banks. The four words are not an ADC capture.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.14.0
+    supported_by: [EVID-151-PEEK]
+    transfer_limits: [no_dump_armed, not_an_adc_capture, one_station]
+    notes: The zero radio image on the first of the two associated reads is recorded. It is not a measured LO of 0 Hz.

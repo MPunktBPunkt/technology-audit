@@ -1,0 +1,40 @@
+{
+  "audit_id": "A-2026-122",
+  "phase": "5-synthetic",
+  "phy": "BLE_1M",
+  "symbol_rate_hz": 1000000,
+  "modulation": "GFSK",
+  "bt": 0.5,
+  "modulation_index": 0.5,
+  "frequency_deviation_hz": 250000,
+  "deviation_notes": "Nominal ±250 kHz for LE 1M (modulation index 0.5 at 1 Msym/s). Core Spec: BT=0.5, modulation index 0.45–0.55; min deviation never <185 kHz at 1 Msym/s.",
+  "sources": [
+    {
+      "title": "Rohde & Schwarz 1MA108 Bluetooth White Paper",
+      "url": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_application/application_notes/1ma108/1MA108_4e_Bluetooth_WhitePaper.pdf",
+      "claims": "LE 1M nominal frequency deviation ±250 kHz; Gaussian BT=0.5; modulation index 0.45–0.55"
+    },
+    {
+      "title": "Bluetooth LE primer (bluetooth.com)",
+      "url": "https://www.bluetooth.com/bluetooth-le-primer/",
+      "claims": "LE 1M: 1 Msym/s, BT=0.5, frequency deviation at least ±185 kHz"
+    },
+    {
+      "title": "TI E2E / RF-PHY test practice",
+      "url": "https://e2e.ti.com/support/wireless-connectivity/bluetooth-group/bluetooth/f/bluetooth-forum/811660/cc2640r2f-what-is-the-max-frequency-deviation-for-gfsk-modulation",
+      "claims": "BLE 1 Mbps frequency deviation 250 kHz; average deviation 225–275 kHz"
+    }
+  ],
+  "synthetic_sample_rate_hz": 8000000,
+  "samples_per_symbol": 8,
+  "esp_sdr_capture_rate_hz": 80000000,
+  "center_frequency_baseband_hz": 0,
+  "amplitude": 0.8,
+  "initial_phase_rad": 0.0,
+  "adv_access_address": "0x8E89BED6",
+  "adv_crc_init": "0x555555",
+  "channel_index": 37,
+  "channel_freq_hz": 2402000000,
+  "random_seed": 20261129,
+  "iq_convention_cap16": "(I,-Q)_int8"
+}

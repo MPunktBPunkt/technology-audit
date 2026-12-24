@@ -1,0 +1,79 @@
+{
+  "desk_clones": {
+    "Esp32ZigSniff": {
+      "commit": "02382694fd616e507922ed7955099788149be2f8",
+      "license": "MIT",
+      "target": "ESP32-C6",
+      "apis": [
+        "esp_ieee802154_enable",
+        "esp_ieee802154_set_promiscuous",
+        "esp_ieee802154_receive",
+        "esp_ieee802154_receive_done"
+      ],
+      "export": "ZS binary + Wireshark extcap IEEE802.15.4 TAP",
+      "reuse": "REUSE-DIRECT"
+    },
+    "esp-zigbee-sdk": {
+      "commit": "3ee48e5c755c047a97a29de49df02e2fd3e6c930",
+      "license": "Apache-2.0",
+      "role": "Zigbee stack/examples; gateway uses ot_rcp; not primary passive sniffer",
+      "reuse": "REFERENCE / optional A-133 test net"
+    }
+  },
+  "official": {
+    "esp-idf ot_rcp": {
+      "targets": [
+        "ESP32-C6",
+        "ESP32-H2",
+        "C5",
+        "H21",
+        "H4",
+        "S31"
+      ],
+      "role": "OpenThread RCP; Thread/802.15.4 sniffer via pyspinel; also used by Zigbee gateway docs",
+      "reuse": "REUSE-WITH-ADAPTATION"
+    },
+    "zephyr ieee802154 sniffer": {
+      "blog": "https://developer.espressif.com/blog/2026/11/zephyr-ieee802154-wireshark-sniffer/",
+      "targets": [
+        "H2",
+        "C6",
+        "C5"
+      ],
+      "note": "REFERENCE-ONLY unless we adopt Zephyr"
+    }
+  },
+  "host": {
+    "wireshark_tshark": {
+      "evidence": "lab/TSHARK-WPAN-ZBEE-PROTOCOLS.txt",
+      "protocols_verified": [
+        "wpan",
+        "wpan-tap",
+        "zbee_nwk",
+        "zbee_aps",
+        "zbee_zcl_general.basic",
+        "zbee_zcl_general.onoff",
+        "zbee_zcl_general.power_config",
+        "zbee_zcl_meas_sensing.tempmeas",
+        "zbee_zcl_meas_sensing.relhummeas",
+        "zbee_zcl_meas_sensing.illummeas",
+        "zbee_zcl_meas_sensing.occsen",
+        "zbee_zcl_meas_sensing.elecmes",
+        "zbee_zcl_ias.zone"
+      ],
+      "license": "GPL-2.0-or-later"
+    }
+  },
+  "lab_hw": {
+    "esp32_c6": "NOT_PRESENT",
+    "esp32_h2": "NOT_PRESENT",
+    "esp_iq_s3": "PRESENT",
+    "ports_2026-11-30": {
+      "ACM0": "CH340 1a86:55d3 (esp-iq path)",
+      "ACM2": "CH340 1a86:55d3 (nco_iq_tx path)",
+      "USB0": "CP2104 SoftAP",
+      "ACM1": "ephemeral/absent"
+    },
+    "note": "No Espressif VID 303a C6/H2 observed — see HW-PROBE.json"
+  }
+}

@@ -1,0 +1,483 @@
+# GENERATED retrieval bundle for esp32-apll-fm-tx
+# generated: 2026-12-24
+
+topic: esp32-apll-fm-tx
+generated: 2026-12-24
+current:
+  family: esp32-apll-fm-tx
+  status: partial
+  evidence_maturity: R0
+  strongest_evidence:
+    - EVID-FMRDS-2026-10-13-001
+    - EVID-FMRDS-2026-10-13-003
+    - EVID-FMRDS-2026-10-13-004
+    - EVID-FMRDS-2026-10-13-005
+    - EVID-FMRDS-2026-10-13-008
+    - EVID-FMRDS-2026-10-13-010
+    - EVID-FMRDS-2026-10-13-012
+    - EVID-FMRDS-2026-10-13-022
+  confirmed:
+    -
+      id: C-TX-002
+      statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+      supported_by: []
+    -
+      id: C-TX-003
+      statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+      supported_by: []
+    -
+      id: C-TX-004
+      statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+      supported_by: []
+    -
+      id: C-TX-005
+      statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+      supported_by: []
+    -
+      id: C-TX-007
+      statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+      supported_by: []
+    -
+      id: C-TX-009
+      statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+      supported_by: []
+    -
+      id: C-TX-014
+      statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+      supported_by: []
+    -
+      id: C-TX-015
+      statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+      supported_by: []
+  open_points:
+    - "[UNKNOWN] Pegel, Spurious"
+    - "[UNKNOWN] Pi-DMA-Exit-Risiko existiert identisch am ESP"
+    - "Welche max. Clock-Out-Frequenz erreicht ein **ESP32-S3**-Pad messbar? (E-0/E-1; LCD-PCLK-Kandidat aus Forum)"
+    - Harmonic-Pegel / benötigte Filterdämpfung im Lab?
+    - Glitches beim SDM-Umschalten unter Last (WiFi gleichzeitig)?
+    - S2 APLL-FM (nicht nur CW) messbar?
+    - "G-MPX-0, G-IC-1 und G-LIC-1 als nächste Desk-Gates."
+    - "Lab/Field bleiben `UNKNOWN`."
+    - Keine Folgedatei oder Shared-Navigation wurde in dieser Kampagne geändert.
+  next_evidence: "[UNKNOWN] Pegel, Spurious"
+  rejected_highlights:
+    -
+      id: null
+      statement: APLL-Äquivalent
+      status: REJECTED
+    -
+      id: null
+      statement: „ESP32 kann FM“ gilt für alle ESP32-Serien
+      status: REJECTED
+    -
+      id: null
+      statement: "Alexxdal `#error`-Text „S2 hat kein APLL“"
+      status: REJECTED
+    -
+      id: null
+      statement: ESP32-S3 erbt APLL-FM automatisch
+      status: REJECTED
+    -
+      id: null
+      statement: Antenne am GPIO = harmlos
+      status: REJECTED
+    -
+      id: null
+      statement: Spektrum ist „sauberes FM“
+      status: REJECTED
+    -
+      id: null
+      statement: GPIO0 immer ideal
+      status: REJECTED
+    -
+      id: null
+      statement: RDS = Text an den Sender
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-026
+      directory: pidrive-2026-radio-bt
+      status: active
+      environment: field
+    -
+      audit_id: A-2026-027
+      directory: pi-fm-tx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-029
+      directory: esp-fm-tx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-030
+      directory: esp32-sdr-trx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-049
+      directory: esp-fm-rds-node-2026-foreign
+      status: closed
+      environment: lab
+    -
+      audit_id: A-2026-079
+      directory: tinysstv-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
+  methods:
+    - methods/esp32-modem-dump-capture.md
+    - methods/hw-path-gate.md
+    - methods/kb-cross-check.md
+    - methods/rf-loopback-rds-acceptance.md
+  last_relevant_change: 2026-11-29
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp32-apll-fm-tx/SHEET.md
+  - audits/esp-fm-rds-node-2026-foreign/README.md
+  - audits/esp-fm-tx-2026-foreign/README.md
+  - audits/esp32-s3-tx-phy-2026-11/README.md
+  - audits/esp32-sdr-trx-2026-foreign/README.md
+  - audits/pi-fm-tx-2026-foreign/README.md
+  - audits/pidrive-2026-radio-bt/README.md
+  - audits/tinysstv-2026-foreign/README.md
+primary:
+  - esp32-apll-fm-tx
+maturity:
+  technology: R2
+  field_evidence: R0
+  reusability: W2
+  evidence_scope: []
+applications:
+  - projects/esp-fm-tx/applications/esp32-apll-fm-tx.md
+audits:
+  -
+    audit_id: A-2026-026
+    directory: pidrive-2026-radio-bt
+    status: active
+    environment: field
+    path: audits/pidrive-2026-radio-bt
+    started: 2026-10-09
+  -
+    audit_id: A-2026-027
+    directory: pi-fm-tx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/pi-fm-tx-2026-foreign
+    started: 2026-10-10
+  -
+    audit_id: A-2026-029
+    directory: esp-fm-tx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp-fm-tx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-030
+    directory: esp32-sdr-trx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32-sdr-trx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-049
+    directory: esp-fm-rds-node-2026-foreign
+    status: closed
+    environment: lab
+    path: audits/esp-fm-rds-node-2026-foreign
+    started: 2026-10-13
+  -
+    audit_id: A-2026-079
+    directory: tinysstv-2026-foreign
+    status: active
+    environment: lab
+    path: audits/tinysstv-2026-foreign
+    started: 2026-10-25
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
+methods:
+  - methods/esp32-modem-dump-capture.md
+  - methods/hw-path-gate.md
+  - methods/kb-cross-check.md
+  - methods/rf-loopback-rds-acceptance.md
+evidence_ids:
+  - EVID-FMRDS-2026-10-13-001
+  - EVID-FMRDS-2026-10-13-003
+  - EVID-FMRDS-2026-10-13-004
+  - EVID-FMRDS-2026-10-13-005
+  - EVID-FMRDS-2026-10-13-008
+  - EVID-FMRDS-2026-10-13-010
+  - EVID-FMRDS-2026-10-13-012
+  - EVID-FMRDS-2026-10-13-022
+  - EVID-FMRDS-2026-10-13-023
+  - EVID-FMRDS-2026-10-13-026
+  - EVID-FMRDS-2026-10-13-027
+  - EVID-FMRDS-2026-10-13-030
+  - EVID-IQ-LAB-S3-ID
+  - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
+facts:
+  -
+    statement: Referenz für APLL
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: "Lock-Fenster; `o_div`/`sdm*`"
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Träger im UKW-nahen Bereich
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Pin-Mux Routing
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: GPIO0 oder GPIO16 (projektabhängig)
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: APLL vorhanden
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: I2S teilt APLL-Ausgang oft ÷2
+    status: FACT
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-002
+    statement: ESP32-S3 Wi-Fi Tone TX can be reproduced on lab board .88.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-003
+    statement: ESP32-S3 TX can be verified with an independent ESP32-S3 RX path (CAP16 / SPEC / equivalent).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-004
+    statement: esp32-sdr-trx (research/iq-tx) uses a separate Raw-I/Q playback mechanism (distinct from polar / Wi-Fi tone contracts).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: desk
+  -
+    id: C-TX-005
+    statement: "The Raw-I/Q playback mechanism actually drives an RF TX path (samples affect radiated / coupled RF, not only register done-bits)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-007
+    statement: Raw-I/Q playback works on ESP32-S3 (lab .88 or equivalent S3 DUT).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-009
+    statement: Raw-I/Q playback can run reproducibly longer than a single short SRAM burst (MCU re-trigger of a preloaded buffer across multiple HOLD windows).
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-014
+    statement: Explicit NCO bit18 clear after factory tone prep is causally required for IQ-dependent RF sidebands on the research/iq-tx S3 path.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-015
+    statement: "On the verified research/iq-tx S3 path, the RF-critical datapath is Espressif PHY/ROM bring-up plus direct MMIO (OWNER/PLAY/NCO), hosted inside an ESP-IDF app; FreeRTOS is used for HOLD timing/UART, not for sample streaming."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-016
+    statement: The verified IQ→RF burst path remains reproducible after MCU hard reset (RTS) and after STOP→TX / multi-burst / NCO toggle / IQ change on the same boot.
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-017
+    statement: "On the verified research/iq-tx + NCO-clear path, a host-generated BLE 1M GFSK IQ10 buffer (modulation entirely in IQ; NCO cleared not used as FM) produces RF bursts that an independent .88 CAP16 observer sees as GFSK-like frequency modulation (not CW-only)."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-018
+    statement: "On the BLE-1M GFSK IQ10 HOLD→independent CAP16 path, single-shot trials (no energy-based CAP retries) yield a high empty-capture rate while HOLD UART completion still reports play activity — empty CAP is a distinct failure class from AA-miss or CRC-fail."
+    status: FACT
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+inferences:
+  -
+    statement: LEDC als drop-in 32 MHz/UKW-Clock auf S3
+    status: INFERENCE
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Naive APLL-Search = genaue Audio-/Trägerfreq
+    status: INFERENCE
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+hypotheses:
+  -
+    statement: Clock-Tree-Ausgang ist der einzige UKW-Kandidat auf S3
+    status: HYPOTHESIS
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+unknowns:
+  -
+    statement: "Pegel, Spurious"
+    status: UNKNOWN
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Pi-DMA-Exit-Risiko existiert identisch am ESP
+    status: UNKNOWN
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: REVISED
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+rejected:
+  -
+    statement: APLL-Äquivalent
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: „ESP32 kann FM“ gilt für alle ESP32-Serien
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: "Alexxdal `#error`-Text „S2 hat kein APLL“"
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: ESP32-S3 erbt APLL-FM automatisch
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Antenne am GPIO = harmlos
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: Spektrum ist „sauberes FM“
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: GPIO0 immer ideal
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+  -
+    statement: RDS = Text an den Sender
+    status: REJECTED
+    source: technologies/esp32-apll-fm-tx/SHEET.md
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

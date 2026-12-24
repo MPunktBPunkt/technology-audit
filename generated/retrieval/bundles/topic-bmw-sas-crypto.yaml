@@ -1,0 +1,425 @@
+# GENERATED topic bundle bmw-sas-crypto
+# generated: 2026-12-24
+
+topic: bmw-sas-crypto
+title: BMW SAS / APP_AUTH Crypto
+question: "Wie ist SAS Auth kryptographisch geschlossen (Pad, Digest, RSA-Verify)?"
+generated: 2026-12-24
+current:
+  family: bmw-sas-crypto
+  status: partial
+  evidence_maturity: R3
+  strongest_evidence:
+    - EVID-B3-SAS-CRYPTO-18-18
+    - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    - EVID-B3-SAS-MULTICHANNEL
+  confirmed:
+    -
+      id: C-SAS-001
+      statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
+      supported_by:
+        - EVID-B3-SAS-CRYPTO-18-18
+        - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    -
+      id: C-SAS-002
+      statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
+      supported_by:
+        - EVID-B3-SAS-CRYPTO-18-18
+    -
+      id: C-SAS-003
+      statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
+      supported_by:
+        - EVID-B3-SAS-MULTICHANNEL
+  open_points:
+    - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+    - Gate B2 Standalone-Signer
+    - Welcher Phone-Prozess hält den privaten Key (libaudio CASE A bleibt Codepfad-INFERENCE)
+    - "Welche `BMWRemoting`-Methoden sind auf NBT Evo vs ID6 tatsächlich exponiert? (B3 deckt SAS/AM/RHMI/CDS/AV auf F20)"
+    - "map_* in Feld jemals genutzt?"
+    - "Payload-Felder `ver_getVersion` / `info_getSystemInfo`"
+    - Exakte Semantik aller Knock-Felder / AppTypes jenseits Dissector-Namen?
+    - "USB Accessory / ENET: gleiches Handshake?"
+    - BCL v4 „unknown watchdog“ — HU-seitig bestätigt?
+  next_evidence: "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+  rejected_highlights:
+    -
+      id: C-SAS-005
+      statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+      status: REJECTED
+    -
+      id: null
+      statement: Simulator/Mock login = echte HU-Verifikation
+      status: REJECTED
+    -
+      id: null
+      statement: AOA/BCL Capture = SAS Erfolg
+      status: REJECTED
+    -
+      id: null
+      statement: HS/KNOCK/ACK10 = SAS-Challenge
+      status: REJECTED
+    -
+      id: null
+      statement: "Lab/`f20_sim` Login = echte HU-Auth"
+      status: REJECTED
+    -
+      id: null
+      statement: Pad-u32 APP_AUTH = X509-Serial
+      status: REJECTED
+    -
+      id: null
+      statement: MyBMW nötig für SAS-Protokollmathematik
+      status: REJECTED
+    -
+      id: null
+      statement: RSA-VERIFY dieses B3-Captures pending
+      status: SUPERSEDED
+  transfer_limits:
+    - field_leaf_touchcommand
+    - pad_not_x509_serial
+    - sheet_abgrenzung_ist_nicht
+    - standalone_signer_open
+  audits:
+    -
+      audit_id: A-2026-092
+      directory: bmw-connected-sas-auth-2026-11-06
+      status: closed
+      environment: desk
+    -
+      audit_id: A-2026-115
+      directory: bmw-sas-auth-field-crypto-2026-11-21
+      status: closed
+      environment: mixed
+    -
+      audit_id: A-2026-119
+      directory: libaudio-signchallenge-pipeline-2026-11-19
+      status: complete
+      environment: mixed
+  methods:
+    - methods/raw-bcl-etch-forensic.md
+    - methods/usb-bot-command-observation.md
+    - methods/usb-otg-loop-baseline.md
+    - methods/usb-wifi-coex-discrimination.md
+  last_relevant_change: 2026-11-21
+  note: GENERATED snapshot from SoT — not a second truth
+primary:
+  - bmw-sas-auth
+  - bmw-etch-rpc
+  - bmw-bcl
+applications:
+  - projects/bimmergestalt-idrive-refs/applications/bmw-bcl.md
+  - projects/bimmergestalt-idrive-refs/applications/bmw-etch-rpc.md
+  - projects/bimmergestalt-idrive-refs/applications/bmw-sas-auth.md
+  - projects/esp32-bt-analyzer/applications/bmw-bcl.md
+  - projects/esp32-usb-analyzer/applications/bmw-bcl.md
+  - projects/hu-probe/applications/bmw-sas-auth.md
+audits:
+  -
+    audit_id: A-2026-092
+    directory: bmw-connected-sas-auth-2026-11-06
+    status: closed
+    environment: desk
+    path: audits/bmw-connected-sas-auth-2026-11-06
+    started: 2026-11-06
+  -
+    audit_id: A-2026-115
+    directory: bmw-sas-auth-field-crypto-2026-11-21
+    status: closed
+    environment: mixed
+    path: audits/bmw-sas-auth-field-crypto-2026-11-21
+    started: 2026-11-21
+  -
+    audit_id: A-2026-119
+    directory: libaudio-signchallenge-pipeline-2026-11-19
+    status: complete
+    environment: mixed
+    path: audits/libaudio-signchallenge-pipeline-2026-11-19
+    started: ""
+methods:
+  - methods/raw-bcl-etch-forensic.md
+  - methods/usb-bot-command-observation.md
+  - methods/usb-otg-loop-baseline.md
+  - methods/usb-wifi-coex-discrimination.md
+evidence_ids:
+  - EVID-AA-FRAMEUPDATER
+  - EVID-AA-MAP-FLAVOR
+  - EVID-AOA-030
+  - EVID-AOA-2026-10-28-020
+  - EVID-B3-AM-FIVE-APPS
+  - EVID-B3-AM-SPOTIFY-REJECTED
+  - EVID-B3-AUDIO-BOUNDARY-OPEN
+  - EVID-B3-AV-CONTROL-PATH
+  - EVID-B3-AV-PLAY-315A6
+  - EVID-B3-BCL-COVERAGE
+  - EVID-B3-BCL-FRAG-4000-5306
+  - EVID-B3-BCL-GRAMMAR
+  - EVID-B3-CDS-API
+  - EVID-B3-CDS-NOT-TRACK-BUS
+  - EVID-B3-CDS-VISCTX-50034
+  - EVID-B3-CHECKRESOURCE-11
+  - EVID-B3-ETCH-ENVELOPE
+  - EVID-B3-ETCH-OFFSET-CONV
+  - EVID-B3-ETCH-REASSEMBLY
+  - EVID-B3-SAS-CRYPTO-18-18
+  - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+  - EVID-B3-SAS-MULTICHANNEL
+  - EVID-BG-020
+  - EVID-BTAN-FORENSIC-1117
+  - EVID-DESK-AA-CARAPPS
+  - EVID-DESK-BASIC-DESC
+  - EVID-DESK-RHMI-DIGEST-MATRIX
+  - EVID-F20-14-AA-JOURNAL
+  - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-RESIDX
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-14-DESK-SMARTTHINGS
+  - EVID-F20-14-IL-150721
+  - EVID-F20-14-IL-151452
+  - EVID-F20-15-AA-134300
+  - EVID-F20-15-IL-134131
+  - EVID-F20-15-IL-153319
+  - EVID-F20-15-IL-174135
+  - EVID-F20-15-STATUS-153338
+  - EVID-F20-16-IL-075256
+  - EVID-F20-16-IL-080626
+  - EVID-F20-17-IL-074424
+  - EVID-F20-17-IL-075232
+  - EVID-F20-17-IL-080345
+  - EVID-F20-22-BASIC-024
+  - EVID-F20-22-BASIC-7T
+  - EVID-F20-24-BASIC-ID5-25
+  - EVID-F20-24-BASIC-ID5-26
+  - EVID-F20-24-BASIC-ID5-27
+  - EVID-F20-24-BASIC-ID5-28
+  - EVID-F20-24-BASIC-ID5-29
+  - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-FIELD-REPORT
+  - EVID-IL-RHMI-EVIDENCE-2412
+  - EVID-IL-RHMI-GESAMTBERICHT-2412
+  - EVID-KIT-RHMI-IMAGE
+  - EVID-NBTOSS-001
+  - EVID-NBTOSS-010
+  - EVID-NBTOSS-030
+  - EVID-USBA-2026-10-31-001
+  - EVID-USBA-2026-10-31-004
+  - EVID-USBA-2026-10-31-006
+  - EVID-USBA-2026-10-31-009
+  - EVID-USBA-2026-10-31-012
+  - EVID-USBA-2026-10-31-013
+  - EVID-USBA-2026-11-06-008
+facts:
+  -
+    id: C-SAS-001
+    statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-CRYPTO-18-18
+      - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+    transfer_limits:
+      - f20_capture_specific_counts
+      - leaf_pubkey_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL/RFCOMM
+      protocol: SAS/APP_AUTH
+      project: esp32-bt-analyzer
+    audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-002
+    statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-CRYPTO-18-18
+    transfer_limits:
+      - formula_wire_closed_signer_path_separate
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS/APP_AUTH
+    audit_id: A-2026-115
+    environment: field
+  -
+    id: C-SAS-003
+    statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
+    status: FACT
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-SAS-MULTICHANNEL
+    transfer_limits:
+      - single_channel_sufficiency_unknown
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+inferences: []
+unknowns:
+  -
+    id: C-SAS-004
+    statement: Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN.
+    status: OPEN
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - live_path_closed_standalone_open
+    unknown_reason: implementation_unknown
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+rejected:
+  -
+    id: C-SAS-005
+    statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+    status: REJECTED
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - stub_control_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+  -
+    statement: Simulator/Mock login = echte HU-Verifikation
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: AOA/BCL Capture = SAS Erfolg
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: HS/KNOCK/ACK10 = SAS-Challenge
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: "Lab/`f20_sim` Login = echte HU-Auth"
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: Pad-u32 APP_AUTH = X509-Serial
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: MyBMW nötig für SAS-Protokollmathematik
+    status: REJECTED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    statement: RSA-VERIFY dieses B3-Captures pending
+    status: SUPERSEDED
+    source: technologies/bmw-sas-auth/SHEET.md
+  -
+    id: C-RPKG-R01
+    statement: "November 2026 control-plane text “Music DESCRIPTION blob ABSENT in repo” is superseded: full Spotify-layout DESCRIPTION and zip siblings exist in AAIdrive carapplications assets at desk inventory time."
+    status: SUPERSEDED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-DESK-AA-CARAPPS
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      project: AAIdrive
+    audit_id: A-2026-190
+    environment: desk
+  -
+    statement: IDL = vollständige OEM-Spec
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    statement: "`rhmi_create_version` wird von Apps genutzt"
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    statement: Etch-Port immer 8003
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    statement: Naive DEADBEEF-Suche ohne BCL = vollständiger Decode
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    statement: Live-jsonl = vollständige Methodenliste
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    statement: "Spotify = `am_registerApp`"
+    status: REJECTED
+    source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    id: C-AM-002
+    statement: Spotify / com.spotify.music is registered via am_registerApp in B3.
+    status: REJECTED
+    source: audits/bmw-am-bootstrap-field-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - media_via_rhmi_music_plus_av
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: AM
+    audit_id: A-2026-109
+    environment: field
+  -
+    id: C-AV-002
+    statement: AV PLAY control event proves audible audio playback.
+    status: REJECTED
+    source: audits/bmw-av-session-control-vs-audio-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - audible_not_observed
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: AV
+    audit_id: A-2026-110
+    environment: field
+  -
+    statement: BCL = Etch
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "Phone-App ist RFCOMM **Server**"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "`SDP_BCL` = BMW-proprietäre UUID"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Watchdog nur „alive“ ohne Timing
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "OPEN dest **4004** folgt deterministisch auf HANDSHAKE"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: A2DP = BCL-Transport
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+transfer_limits:
+  - field_leaf_touchcommand
+  - pad_not_x509_serial
+  - sheet_abgrenzung_ist_nicht
+  - standalone_signer_open
+note: GENERATED from docs/retrieval-topics.yaml + SoT — do not hand-edit

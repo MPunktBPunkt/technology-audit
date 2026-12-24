@@ -1,0 +1,75 @@
+schema_version: 1
+audit_id: A-2026-163
+claims:
+  - id: C-163-001
+    statement: >
+      On 2026-12-05 the FRITZ!Box at 192.168.178.1, BSSID
+      5C:49:79:D1:8E:A6, reported TR-064 channel 11 with automatic
+      channel selection on, before and after the captures. SetChannel
+      was not called. The STA on ESP32-S3 68:b6:b3:29:33:9c reported
+      WIFICH channel 11, 2462 MHz, second channel 0, before and after.
+      The TR-064 transmit-packet counter stayed at 28457. The receive
+      counter rose. esp-iq 0.3.4 was not replaced. .89 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-163-RUN]
+    transfer_limits: [configured_channel_not_a_counter, second_channel_is_the_sta_view, tx_counter_did_not_move]
+  - id: C-163-002
+    statement: >
+      PLLPROBE product returned word 306666 at label 2412, 31bbbb at
+      2452, 31e666 at 2457, 323bbb at 2467, and 326666 at 2472. Each of
+      those equals trunc(f_MHz*65536/30)-32*65536 at the requested
+      label. Labels 2437 and 2462 returned 000000, which is a failed
+      read and not a tune of 0 Hz. 0x62:7 was 0x03 and 0x67:4 and
+      0x67:5 were 0x20 on the successful reads. 0x62:1 and 0x62:5 are
+      not in the 0.3.4 reply.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-163-RUN]
+    transfer_limits: [equality_only, not_a_measured_lo, zero_read_is_not_a_tune]
+  - id: C-163-003
+    statement: >
+      Eighty CAP16 windows at 16 MS/s and 16380 samples all matched
+      their header CRC. The 5-to-95 percent span of off-DC power had a
+      median near 14.8 MHz at every label, and the midpoint of that span
+      stayed within about 0.23 MHz of 0, including at label 2412. A bin
+      at +7.000 MHz repeated on 12 of 12 windows at label 2457. A bin at
+      -4.000 MHz repeated on 8 of 8 at label 2452. A bin at -8.000 MHz
+      repeated on 8 of 8 at label 2472. A bin at +6.218 MHz repeated on
+      9 of 12 at label 2467. At the matched label 2462 the leading bins
+      were near +1.26 MHz and -6.36 MHz. None of these series equals
+      2462 MHz minus the RX label, folded into plus or minus 8 MHz. No
+      single added constant makes that equality true for every label.
+      Two of eight windows at label 2412 peaked near -7.34 MHz. That bin
+      did not repeat at label 2462.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-163-RUN]
+    transfer_limits: [full_span_is_not_a_wlan_shape, lines_not_identified, minus_7_3_not_constant]
+  - id: C-163-004
+    statement: >
+      The full-band span and the near-zero center are what a quiet
+      window produces, so they do not show the access-point energy
+      sliding through baseband. The repeated lines are in the captures.
+      They are not identified as the FritzBox, and they do not calibrate
+      the LO.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-163-RUN]
+    transfer_limits: [mixer_not_established, absolute_lo_unknown]

@@ -1,0 +1,111 @@
+schema_version: 1
+audit_id: A-2026-169
+claims:
+  - id: C-169-001
+    statement: >
+      On 2026-12-05 .88, MAC 68:b6:b3:29:33:9c, stayed esp-iq 0.3.4 with
+      sketch 1286064 and captured 348 product CAP16 windows of 16380
+      samples. 332 payloads passed CRC. The 16 failures are all at label
+      2462 and are not spectra. .89 was not opened. WLAN on .88 stayed
+      channel 11 at 2462 MHz after every block. The SLZB NIB was channel
+      11, PAN 5706. The coordinator was disabled for 12 windows at label
+      2405 and then enabled. zigbee.0.info.connection was true afterwards.
+      No classifier was used. A controlled Bluetooth stimulus was not run.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    transfer_limits: [product_cap16, dot89_not_opened, bluetooth_not_stimulated]
+  - id: C-169-002
+    statement: >
+      At 16 MS/s a two-sided line near ±450 kHz is the strongest off-DC
+      bin in 22/24 windows at label 2400, 67/80 at 2405, and 23/24 at
+      2410. At label 2405 its absolute frequency has median 453 kHz, the
+      median RMS is 69.5, and the median 10 dB width is 4.9 kHz. The I
+      variance is about 23 times the Q variance, and the two sidebands
+      differ by a median factor of 1.19. The same hertz stays loud in
+      5/8 windows at 40 MS/s and 7/8 at 80 MS/s. With the coordinator
+      disabled it is 12/12, median RMS 71. The −5 MHz bin at label 2405
+      is below the median floor in those loud windows.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    transfer_limits: [relative_baseband, not_a_resolved_bandwidth, coordinator_off_is_12_windows]
+  - id: C-169-003
+    statement: >
+      At label 2462 the strongest bin is +1.257143 MHz in 63/67 valid
+      windows at 16 MS/s, median RMS 6.86, 10 dB width one FFT bin, with
+      I and Q variances matched. The same hertz, within one bin, is
+      strongest in 4/6 windows at 40 MS/s and 5/7 at 80 MS/s. A top-five
+      peak lies on the label-slid offset in 23/24 windows at label 2457
+      and in 19/24 at label 2467. No valid window has a 10 dB lobe wider
+      than 2.5 MHz. Four temperature-timestamp steps fall inside this
+      run, and the bracketing windows match the ordinary line of their
+      block.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    transfer_limits: [label_2462_yield_67_of_80, no_frame_counter, sensor_time_is_iobroker]
+  - id: C-169-004
+    statement: >
+      Six windows at label 2405 have their strongest bin within two bins
+      of +4 MHz, which is +Fs/4 at 16 MS/s. At label 2472 the strongest
+      bin is −8 MHz in 16/16 windows, which is both −Fs/2 and the folded
+      2400 MHz arithmetic. The folded 2400 MHz line is the strongest bin
+      in 15/16 windows at label 2442 and in 23/24 at label 2457. Those
+      lines have median RMS near 7.5.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    transfer_limits: [fs_fraction_and_2400_fold_coincide_at_2472]
+  - id: C-169-005
+    statement: >
+      The loud ±450 kHz line and the quiet +1.257 MHz line are separable
+      from each other and from the Fs-fraction bins by RMS, I/Q balance,
+      and sideband count. The loud line does not move across labels 2400,
+      2405, and 2410. The quiet line's offset does move with the
+      programmed label. Neither separation identifies WLAN, Zigbee, or
+      Bluetooth. A ~2 MHz Zigbee profile and a wide WLAN channel are not
+      in this set.
+    status: INFERENCE
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    transfer_limits: [no_protocol_name, label_is_not_a_measured_lo]
+  - id: C-169-006
+    statement: >
+      The loud line and the +1.257 MHz line have an identified
+      transmitter, a measured absolute RF frequency, and a measured
+      Bluetooth correspondence.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-iq 0.3.4
+    supported_by: [EVID-169-RUN]
+    unknown_reason: other
+    reason_note: >
+      No frequency counter was used. The Bluetooth HCI socket did not
+      open, so no activity window was recorded. The label walk of the
+      loud line does not show a fixed external carrier, and the 2400
+      MHz arithmetic bin was below the floor while that line was loud.
+    transfer_limits: [no_counter, bluetooth_not_stimulated]

@@ -1,0 +1,108 @@
+schema_version: 1
+audit_id: A-2026-183
+claims:
+  - id: C-183-001
+    statement: >
+      At esp-iq 69eb21053390a34f688bf949fe619a972026c6f4 the spectrum curve
+      is a trace over CAP16 FFTs. Normal shows the current capture.
+      Average is the arithmetic mean of fftshifted |FFT(Hann * samples)|^2,
+      then 10*log10 of that power relative to its own peak. dB values are
+      not averaged. Max hold and min hold keep the binwise maximum or
+      minimum of that linear power and convert once. The peak marker is
+      taken from the visible trace. Constellation and I/Q stay the last
+      capture. The axis key is sample rate, FFT size, bin count, and the
+      frequency-grid endpoints. View center and view span only crop the
+      drawing. The processing order is cap16, iq, iq_filter, fft, trace,
+      views. iq_filter is NOT_IMPLEMENTED and future. No FIR, IIR, low
+      pass, high pass, band pass, or notch is present. Firmware stayed
+      0.4.0 and was not flashed. esp-capability stayed ae7d2cb. Absolute
+      RF, dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-183-TRACE, EVID-183-BROWSER]
+    transfer_limits: [relative_db_not_dbm, iq_filter_not_implemented, view_span_is_a_crop, command_label_not_measured_rf]
+  - id: C-183-002
+    statement: >
+      On 2026-12-07 USB 54CE026242, firmware 0.4.0, produced 16380-sample
+      CAP16 captures with an 8192-bin Hann FFT. Normal capture
+      59f6c5aa-e037-47bf-a131-dd25786029a9, CRC 81c68758, had the same
+      peak on the trace and the capture, 2623046.875 Hz, bin 1343.
+      Average counted 1/8 through 8/8 with no axis reset. At 8/8, capture
+      5aecf968-e1bb-4181-954e-e89d992f1463, CRC 8419448e, the trace peak
+      was -7132812.5 Hz, bin 4540, and the capture peak was 7199218.75 Hz.
+      Max hold count 3 kept 7199218.75 Hz after a capture peaked at
+      -7921875 Hz. Clear set count 0. The next max-hold capture
+      b70fdb85-6a2e-4579-af49-199c31e592cf, CRC 3e5d2a5b, started at
+      count 1 and peaked at 1160156.25 Hz. Min hold count 2 kept
+      -7921875 Hz while that capture peaked at 1160156.25 Hz. A following
+      Normal capture at 16 MS/s, b58dfa8f-f830-40e3-bb28-5989debdb371,
+      CRC deb2a8b5, reported axis_reset true after an 80 MS/s Normal
+      capture. The relative-dB bin spread was 5.941 and 4.793 on two
+      different traces. That is not a noise-floor measurement.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-183-TRACE]
+    transfer_limits: [one_rx_usb_serial, relative_db_spread_is_not_noise_floor, peak_is_baseband_bin]
+  - id: C-183-003
+    statement: >
+      On 2026-12-07 a headless Chromium session opened the product page.
+      READ on USB 54CE026242 reported firmware 0.4.0. The page showed
+      NORMAL on capture 112b5865-8f14-4576-97d1-77ab7d76d7b8, AVERAGE 8/8
+      on capture 6b983eeb-c13c-4dae-ae1a-e0e34b51ccb4, MAX HOLD 3 on
+      capture 7d110dc7-15a3-4851-98e2-6dfdc51f0b60, and MIN HOLD 3 on
+      capture 76ab0742-cb02-470c-9c01-397a713371e3. The peak line was the
+      trace peak. CLEAR TRACE posted /api/trace/clear and did not
+      acquire. Constellation and I/Q then showed capture
+      29aa119b-3dc9-44e8-90ba-bd42a4464f5e, CRC ba67e154, and said the
+      spectrum trace does not change that view. No /api/session/close
+      was posted. At 390 by 844 the settings stayed under the plot. The
+      operator reloaded and reported that Single Average 4 counts
+      ACQUIRE 1/4 through ACQUIRE 4/4, and that a view span of 80 MHz
+      only crops the drawing.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-183-BROWSER]
+    transfer_limits: [operator_confirmed_the_single_average_count, one_rx_usb_serial, relative_db_not_dbm]
+  - id: C-183-004
+    statement: >
+      After the trace change both loopback directions passed on the
+      first attempt. 54CE025095 TX to 54CE026242 RX was capture
+      250b4d6d-24c5-474b-bdee-c7ab8cbe5cf7, CRC ff8a0975, peak
+      1001953.125 Hz, bin 513, verdict PASS. 54CE026242 TX to
+      54CE025095 RX was capture a1dcc827-a62d-45c7-8137-e4414c4ac648,
+      CRC cd3bfcd6, peak 1000000.0 Hz, bin 512, verdict PASS. Both are
+      16380 samples at 16 MS/s with an 8192-bin Hann FFT. Absolute RF,
+      dBm, and EIRP stay UNKNOWN. PHY stays NOT_PROVEN.
+    status: MEASURED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-183-LOOP]
+    transfer_limits: [peak_is_baseband_bin, absolute_rf_unknown]
+  - id: C-183-005
+    statement: >
+      Average filters the RF noise. The displayed peak is the last
+      capture while the curve is an average, max hold, or min hold.
+      The trace averages dB values. A digital I/Q filter is implemented.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-183-TRACE, EVID-183-BROWSER]
+    transfer_limits: [average_is_linear_fft_power, peak_follows_the_visible_trace, iq_filter_not_implemented]

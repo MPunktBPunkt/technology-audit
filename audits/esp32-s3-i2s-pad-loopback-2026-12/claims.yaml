@@ -1,0 +1,75 @@
+schema_version: 1
+audit_id: A-2026-140
+claims:
+  - id: C-140-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability firmware 0.5.0
+      git bbc4849a7233, IDF v5.5.5, I2S0 full duplex Philips 16-bit stereo
+      with dout and din both on GPIO4 and BCLK and WS not pinned returned
+      a known pattern at 8 kHz, 16 kHz, and 48 kHz. Slot 0 is the frame
+      counter as a little-endian uint16. Slot 1 cycles 0x0000, 0xFFFF,
+      0xAAAA, 0x5555. Two runs on the same boot each sent 1440 samples,
+      received 1440, compared 1438 starting at byte 4, and counted 0
+      mismatches. on_recv fired 3 times per step, with overflow 0 and
+      error 0. There was no external wire.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.5.0
+      project: esp32-esp-iq
+    supported_by: [EVID-140-LOOP, EVID-140-REPEAT, EVID-140-ID]
+    transfer_limits:
+      - one_board
+      - gpio4_pad
+      - no_external_wire
+      - philips_16bit_stereo
+      - rates_8_16_48_khz_only
+      - not_a_silicon_maximum
+      - not_iq_or_cap16
+
+  - id: C-140-002
+    statement: >
+      On those same six steps the received slot order matched the
+      transmitted order. The evidence field swap is 0. A swapped-slot
+      match would have been recorded as a failure and was not.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.5.0
+    supported_by: [EVID-140-LOOP, EVID-140-REPEAT]
+    transfer_limits: [philips_16bit_stereo, not_a_separate_slot_only_test]
+
+  - id: C-140-003
+    statement: >
+      An external two-pin I2S cable was not fitted, so a wired TX pin
+      to a different RX pin was not measured. BCLK and WS were not
+      brought out to header pins.
+    status: UNKNOWN
+    unknown_reason: other
+    reason_note: no jumper was installed and no second GPIO was driven
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+    supported_by: [EVID-140-LOOP]
+    transfer_limits: [not_a_cable_result]
+
+  - id: C-140-004
+    statement: >
+      The highest rate this loopback ladder ran is 48 kHz. That is the
+      top of the planned ladder. It is not a measured maximum of the
+      I2S hardware. The pin-free RX ladder that stopped at 192 kHz is a
+      different test and is also not a silicon maximum. Neither rate is
+      an IQ or CAP16 sample rate.
+    status: UNKNOWN
+    unknown_reason: other
+    reason_note: the ladder was not raised past 48 kHz
+    environment: lab
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-140-LOOP, EVID-140-REPEAT]
+    transfer_limits: [not_a_silicon_maximum, not_iq_or_cap16]

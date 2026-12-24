@@ -1,0 +1,65 @@
+schema_version: 1
+audit_id: A-2026-154
+claims:
+  - id: C-154-001
+    statement: >
+      In esp32s3_rev0_rom.elf, rom_rx_gain_force at 0x40038254
+      read-modifies only 0x6001c02c. Bits 31:24 receive the low 8 bits
+      of the second argument. Bit 23 receives bit 0 of the first
+      argument. Bits 22:0 are preserved. The literal masks are
+      0x00ffffff, 0x00800000, and 0xff7fffff. The function calls
+      nothing else. The entry stub at 0x4000642c jumps to that body.
+      phy_force_rx_gain in the IDF v5.5.5 libphy.a masks both arguments
+      to 8 bits and calls that stub. This describes the instructions.
+      It does not by itself measure a gain.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp32s3_rev0_rom.elf and Arduino-ESP32 3.3.11 libphy.a
+    supported_by: [EVID-154-ROM]
+    transfer_limits: [rev0_rom_elf, not_a_measured_gain]
+  - id: C-154-002
+    statement: >
+      On ESP32-S3 MAC 68:b6:b3:29:33:9c, esp-capability 0.16.0 git
+      9513a0252f9f, associated to FRITZ!Box 7490MA BSSID
+      5c:49:79:d1:8e:a6 on channel 11, three windows read 0x6001c02c
+      as 0x364052ed. phy_force_rx_gain(0, 0) then left 0x004052ed, and
+      three following windows of about 2 s each still read 0x004052ed
+      at both ends. Only bits 31:24 changed, from 0x36 to 0x00. Bit 23
+      stayed 0. The 28 regi2c bytes, including blocks 0x62, 0x63, 0x65,
+      and 0x67, stayed on the baseline image. The words 0x6001c01c,
+      0x6001c034, and 0x6001c080 stayed ce200ebf, 900187a4, and
+      4019d408. phy_get_rx_gain(0) returned 82 both times in every
+      window. AP RSSI stayed in -41..-39. CSI noise_floor stayed -93.
+      Signed CSI sums were -2575, -481, and 1115 before the call and
+      916, -887, and -2281 after it. .89 was not opened.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.16.0
+    supported_by: [EVID-154-RUN]
+    transfer_limits: [one_station, channel_11_only, manual_bit_not_sampled, not_a_calibration]
+    notes: >
+      The getter did not follow bits 31:24. The CSI sums are not a
+      repeated step. No dBm value is assigned to 54, 0, or 82.
+  - id: C-154-003
+    statement: >
+      The same image was then asked for phy_force_rx_gain(1, 0) over
+      HTTP. No JSON returned and the host lost its route to the
+      station. No register, RSSI, or CSI sample was taken in that
+      state. A serial restore wrote the saved pair, bit 23 = 0 and
+      bits 31:24 = 54, and read 0x364052ed back with the association
+      present. Three later HTTP windows read that same word, getter
+      82, and the same 28 bytes. ram_disable_wifi_agc was not called.
+      The physical effect of bit 23 was not measured.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.16.0
+    supported_by: [EVID-154-RUN]
+    transfer_limits: [force_bit_not_observed, agc_off_not_executed, cap16_not_executed]

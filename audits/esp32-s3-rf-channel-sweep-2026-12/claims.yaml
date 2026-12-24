@@ -1,0 +1,32 @@
+schema_version: 1
+audit_id: A-2026-146
+claims:
+  - id: C-146-001
+    statement: >
+      On ESP32-S3 .88, MAC 68:b6:b3:29:33:9c, capability 0.11.0 git
+      59bf7b7e9bfa, IDF v5.5.5, two RF.SNAP holds on one boot stayed
+      associated to BSSID 5c:49:79:d1:8e:a6 on primary channel 11.
+      The STA interface bandwidth was 40 and the AP record bandwidth
+      was 20 on both holds. esp_wifi_set_channel and
+      esp_wifi_set_bandwidth were not called. The first hold stored 74
+      CSI callbacks and 26624 bytes in 3001935 µs. The second stored 90
+      callbacks and 31744 bytes in 3000946 µs. Drops were 0. Lengths
+      ran from 128 to 384. Twenty-eight register bytes were read and
+      not written. A 1 ms re-read matched inside each hold, and the two
+      holds matched each other. The nineteen bytes from A-2026-145 were
+      unchanged, including 0x62 host 1 address 0x01 = 0xbe and digital
+      BBPLL 0x66 host 1 address 0x08 = 0xc3. Nine further addresses,
+      already read with rom_chip_i2c_readReg in A-2026-139, read
+      0x62 host 1: 03=7f, 04=3f, 05=be, 06=08, 08=00, 09=02, 0a=f0;
+      0x63 host 1: 01=f3, 02=00. Block 0x66 is the digital BBPLL from
+      regi2c_bbpll.h and is not a 2.4 GHz LO measurement. No byte is
+      channel-correlated from this gate, because channels other than 11
+      were not measured while associated. Field meaning stays UNKNOWN.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      board: "68:b6:b3:29:33:9c"
+      firmware: esp-capability 0.11.0
+    supported_by: [EVID-146-CH11A, EVID-146-CH11B]
+    transfer_limits: [one_channel, associated_sta, read_only, not_channel_correlated, bytes_not_hertz, bbpll_is_not_rf_lo, csi_not_iq]

@@ -1,0 +1,118 @@
+schema: technology-audit.claims.v1
+audit_directory: f20-sas-wire-dec-2026-idrivelab-gap
+
+claims:
+  - id: C-SAS-008-A
+    statement: >
+      On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes
+      and received a valid 16-byte challenge followed by sas_login with 512-byte response.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo BMW 38304
+      phone_app: me.hufman.androidautoidrive.labdbg
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    supported_by: [EVID-F20-14-AA-SAS-150421]
+    contradicted_by: []
+    transfer_limits: [single_drive_single_phone_oneplus12]
+    unknown_reason: null
+
+  - id: C-SAS-009
+    statement: >
+      The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP
+      asset class); merged wire was 6774 bytes before sas_certificate.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: SAS
+      project: AAIdrive
+    supported_by: [EVID-F20-14-AA-SAS-150421]
+    transfer_limits: [byte_counts_journal_only_no_p7b_in_repo]
+    unknown_reason: null
+
+  - id: C-SAS-010
+    statement: >
+      iDriveLab session 20261214-150721 on the same vehicle day did not send
+      sas_certificate; SAS_AUTH failed with missing_sas_app_p7b over direct RFCOMM.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: rfcomm_bcl
+    supported_by: [EVID-F20-14-IL-150721]
+    contradicted_by: []
+    unknown_reason: null
+
+  - id: C-SAS-011
+    statement: >
+      iDriveLab session 20261214-151452 opened myBMW tunnel 4007 and issued
+      rhmi_getCapabilities without prior sas_login; HU returned param handle is invalid.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: mybmw_tcp_localhost
+      protocol: RHMI
+    supported_by: [EVID-F20-14-IL-151452]
+    transfer_limits: [does_not_prove_wire_rejection]
+    unknown_reason: null
+
+  - id: C-SAS-008-B
+    statement: >
+      lab.idrive.console kit_merge_external_app_p7b on myBMW TCP tunnel yields
+      F20 16-byte SAS challenge after sas_certificate (6774-byte wire class,
+      SHA256 prefix b512116d5a65f0fc, appNameUsed a4a_app_BMWTouchCommand_Connection_00.00.10).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    supported_by:
+      - EVID-F20-15-IL-134131
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-IL-174135
+    contradicted_by: []
+    transfer_limits: [multiple_drives_dec_2026_oneplus12]
+    unknown_reason: null
+    related_claims: [C-SAS-008]
+
+  - id: C-SAS-008-C
+    statement: >
+      After kit-merge challenge on F20, iDriveLab sas_login is accepted
+      (authOutcome accepted / AUTHENTICATED) on 2026-12-15 field sessions.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.console
+      transport: mybmw_tcp_localhost
+      protocol: SAS
+    supported_by:
+      - EVID-F20-15-IL-134131
+      - EVID-F20-15-IL-153319
+      - EVID-F20-15-IL-174135
+      - EVID-F20-15-STATUS-134223
+    contradicted_by: []
+    transfer_limits: [login_bytes_not_stored_in_git]
+    unknown_reason: null
+    related_claims: [C-SAS-008-B]
+
+  - id: C-SAS-007-ST
+    statement: >
+      Smartthings APP SPKI matches the APP leaf SPKI in AAIdrive field wire
+      inventory for Dec 2026 (desk tools + inbox metadata).
+    status: STRONG
+    environment: desk
+    scope:
+      protocol: SAS
+      project: idrivelab
+    supported_by: [EVID-F20-14-DESK-SMARTTHINGS]
+    transfer_limits: [spki_prefix_not_full_chain_audit]
+    unknown_reason: null

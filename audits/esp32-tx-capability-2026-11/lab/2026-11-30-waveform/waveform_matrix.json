@@ -1,0 +1,772 @@
+{
+  "suite": "a128_tx_waveform",
+  "rx_freq_mhz": 2412,
+  "dac_fs": 40000000,
+  "amp": 160,
+  "cases": [
+    {
+      "name": "cw_dc_0hz",
+      "expected_hz": 0.0,
+      "load": {
+        "n": 4096,
+        "crc32": "8c462d3e",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 3.0,
+          "sat": false,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 4.2660985855036415e-11,
+          "sha256": "69a56a8578c3e765c26f182d296b41a5fe35a81c56fa157c0fb0c95b9685152d",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 29296.875,
+          "lock": true
+        },
+        {
+          "rms": 117.60312753268406,
+          "sat": false,
+          "peak_hz": 410156.25,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 4.81301607222359,
+          "sha256": "d88cde342edf5258bb0f50ce6d1520927f1f777c3aa49f3f491546aa91d3c08d",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 410156.25,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 29296.875,
+          "lock": false
+        }
+      ],
+      "n_lock": 1,
+      "n_clean": 2
+    },
+    {
+      "name": "tone_+1M",
+      "expected_hz": 1000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "e00e09e2",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -970703.125,
+          "lock": false
+        },
+        {
+          "rms": 29.814796983052307,
+          "sat": false,
+          "peak_hz": 996093.75,
+          "abs_peak_hz": 996093.75,
+          "dc_dbfs": -23.44200285395538,
+          "irr_db": 35.30087774173142,
+          "sha256": "276d678956680e342b9e09a9d6eac447824d326efdd4782cf243a8aab9fe8b61",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -3906.25,
+          "lock": true
+        }
+      ],
+      "n_lock": 1,
+      "n_clean": 1
+    },
+    {
+      "name": "tone_-1M",
+      "expected_hz": -1000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "48fc646f",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 1029296.875,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 1029296.875,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 1029296.875,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "tone_+2M",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "7c77137c",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "tone_-2M",
+      "expected_hz": -2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "843d8bb5",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 2029296.875,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 2029296.875,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 2029296.875,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "tone_+5M",
+      "expected_hz": 5000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "eed89ce4",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -4970703.125,
+          "lock": false
+        },
+        {
+          "rms": 69.97188155955487,
+          "sat": false,
+          "peak_hz": 5000000.0,
+          "abs_peak_hz": 5000000.0,
+          "dc_dbfs": -26.996770713411458,
+          "irr_db": 33.94329718797963,
+          "sha256": "653c9318c81f4c97f558e7e8735fe6a0cd782111dc6502356b235dc65134dc47",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 0.0,
+          "lock": true
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -4970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 1,
+      "n_clean": 1
+    },
+    {
+      "name": "tone_-5M",
+      "expected_hz": -5000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "867e0ce6",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 5029296.875,
+          "lock": false
+        },
+        {
+          "rms": 44.21744145590346,
+          "sat": false,
+          "peak_hz": -888671.875,
+          "abs_peak_hz": -888671.875,
+          "dc_dbfs": -8.741404360927252,
+          "irr_db": 11.461945895067762,
+          "sha256": "decef83c1165064f1030d4ea5b765031c1e8d44bd1a5a1e99c5a5bee8490382e",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 4111328.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 5029296.875,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 1
+    },
+    {
+      "name": "tone_2M_ph0",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "7c77137c",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 65.99420787942539,
+          "sat": false,
+          "peak_hz": 2001953.125,
+          "abs_peak_hz": 2001953.125,
+          "dc_dbfs": -34.36639167478893,
+          "irr_db": 26.84194683781871,
+          "sha256": "b1b711c7d874e65cbc23539ff6a33480c2f500a1c300e1c6b5f1908086d0796d",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": 1953.125,
+          "lock": true
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 1,
+      "n_clean": 1
+    },
+    {
+      "name": "tone_2M_ph90",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "be5ec36f",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "tone_2M_amp80",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "953eeade",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 58.43028552558649,
+          "sat": false,
+          "peak_hz": 1855468.75,
+          "abs_peak_hz": 1855468.75,
+          "dc_dbfs": -11.892799737045268,
+          "irr_db": 31.15649076506653,
+          "sha256": "1decb95eefc72a36a84fc4394fc84e6e93f712a3c70b9fd478ad8e4ce761cfc0",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -144531.25,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 1
+    },
+    {
+      "name": "tone_2M_amp160",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "7c77137c",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "tone_2M_amp280",
+      "expected_hz": 2000000.0,
+      "load": {
+        "n": 4096,
+        "crc32": "16ae8380",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000",
+          "error_hz": -1970703.125,
+          "lock": false
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "two_tone_2p5",
+      "expected_hz": null,
+      "load": {
+        "n": 4096,
+        "crc32": "a2f5931d",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "rms": 34.35062168230638,
+          "sat": false,
+          "peak_hz": 1992187.5,
+          "abs_peak_hz": 1992187.5,
+          "dc_dbfs": -23.589890432146188,
+          "irr_db": 38.14063429034399,
+          "sha256": "5d0a83e8d25dbcac78d3eb6bd34f48906f280e5c3353678f8a586a65b008b3f6",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 1
+    },
+    {
+      "name": "fsk2_p2_m2",
+      "expected_hz": null,
+      "load": {
+        "n": 4096,
+        "crc32": "2add88d8",
+        "reply": "LOADED 4096",
+        "ready": "READY 16384"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80081000"
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 0
+    },
+    {
+      "name": "gfsk_reuse_P0_amp400_cfo-5000_conj0.iq10",
+      "expected_hz": null,
+      "load": {
+        "n": 12288,
+        "crc32": "d38d9232",
+        "reply": "LOADED 12288",
+        "ready": "READY 49152"
+      },
+      "rows": [
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80083000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80083000"
+        },
+        {
+          "rms": 38.0843773718921,
+          "sat": false,
+          "peak_hz": 244140.625,
+          "abs_peak_hz": -9765.625,
+          "dc_dbfs": -2.07368734530929,
+          "irr_db": 27.374536913303345,
+          "sha256": "f8e0a151671e32a779e90526e64a87b8b7c1b41becf173a4a7cfe1db702e3fca",
+          "hold": "HOLD 400 nco=1 play=80083000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80083000"
+        },
+        {
+          "rms": 179.60512242138307,
+          "sat": true,
+          "peak_hz": 29296.875,
+          "abs_peak_hz": 0.0,
+          "dc_dbfs": 0.0,
+          "irr_db": 3.76019215764245e-11,
+          "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+          "hold": "HOLD 400 nco=1 play=80083000"
+        }
+      ],
+      "n_lock": 0,
+      "n_clean": 1
+    }
+  ],
+  "ambient_after_stop": {
+    "rms": 179.60512242138307,
+    "sat": true,
+    "peak_hz": 29296.875,
+    "abs_peak_hz": 0.0,
+    "dc_dbfs": 0.0,
+    "irr_db": 3.76019215764245e-11,
+    "sha256": "9a7185ffef3d2331e5ceda3956430fee88eed2e8431d755a300c33e5ec175898",
+    "hold": null
+  },
+  "gfsk_vector": "docs/evidence/phase12/e2e_20261129T230057Z/tx_vectors/P0_amp400_cfo-5000_conj0.iq10",
+  "gfsk_n": 12288
+}

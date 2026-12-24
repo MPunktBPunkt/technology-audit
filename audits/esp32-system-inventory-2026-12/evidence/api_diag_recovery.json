@@ -1,0 +1,13 @@
+{
+  "url": "http://192.168.178.88/api/diag/recovery",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"hardCount\":0,\"historyCount\":0,\"prevCause\":\"none\",\"history\":[]}",
+  "json": {
+    "hardCount": 0,
+    "historyCount": 0,
+    "prevCause": "none",
+    "history": []
+  },
+  "evidence": "RUNTIME"
+}

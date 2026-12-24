@@ -1,0 +1,1441 @@
+# GENERATED retrieval bundle for esp32-undoc-iq-rx
+# generated: 2026-12-24
+
+topic: esp32-undoc-iq-rx
+generated: 2026-12-24
+current:
+  family: esp32-undoc-iq-rx
+  status: partial
+  evidence_maturity: R1
+  strongest_evidence:
+    - EVID-IQ-2026-11-29-001
+    - EVID-IQ-2026-11-29-004
+    - EVID-IQ-2026-11-29-005
+    - EVID-IQ-2026-11-29-006
+    - EVID-IQ-2026-11-29-CONT
+    - EVID-IQ-2026-11-29-REJ-80HOST
+    - EVID-IQ-2026-11-29-IQS
+    - EVID-IQ-2026-11-29-TXA
+    - EVID-138-LINK
+    - EVID-138-HOLD2
+    - EVID-138-PRIOR-PLL
+    - EVID-138-PRIOR-HOLD
+  confirmed:
+    -
+      id: C-IQMOD-001
+      statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+      supported_by: []
+    -
+      id: C-IQMOD-002
+      statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+      supported_by: []
+    -
+      id: C-IQMOD-003
+      statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+      supported_by: []
+    -
+      id: C-IQMOD-004
+      statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+      supported_by: []
+    -
+      id: C-IQMOD-007
+      statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+      supported_by: []
+    -
+      id: C-IQMOD-008
+      statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+      supported_by: []
+    -
+      id: C-IQMOD-009
+      statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+      supported_by: []
+    -
+      id: C-IQMOD-010
+      statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+      supported_by: []
+  open_points:
+    - "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
+    - "[C-IQMOD-024] Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4."
+    - "[C-IQMOD-032] Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5."
+    - "[C-IQMOD-033] Absolute RF power (dBm) remains uncalibrated after Phase 5."
+    - "[C-IQMOD-039] Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6."
+    - "[C-IQMOD-040] S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT)."
+    - "[C-PHY-005] Reconstructed packet content correlates with existing HCI / bt-analyzer evidence."
+    - "[C-RX-010] Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference."
+    - "[C-RFPLL-008] The radio PLL reference divider and PFD frequency are the digital BBPLL div_ref on block 0x66, or are otherwise known from public Espressif documents."
+    - "[C-RFPLL-009] VCO frequency, tuning voltage, output-divider ratio, and the capacitor code kept in 0x62:1 and 0x62:2 after prepare_rx are known for the product RX path."
+  next_evidence: "[C-IQMOD-023] Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements."
+  rejected_highlights:
+    -
+      id: null
+      statement: „ESP32 kann SDR“ gilt für alle Targets gleich
+      status: REJECTED
+    -
+      id: null
+      statement: S3-80 Msps ohne FPGA = Universal-Node
+      status: REJECTED
+    -
+      id: null
+      statement: Undokumentiert = stabiler Vendor-Contract
+      status: REJECTED
+    -
+      id: null
+      statement: TX öffentlich in ESPARGOS-Firmware
+      status: REJECTED
+    -
+      id: null
+      statement: Tutorial/AI-Code ersetzt Messung
+      status: REJECTED
+    -
+      id: C-CAP-007
+      statement: Continuous lossless 80 MS/s host IQ streaming is required for the tool.
+      status: REJECTED
+    -
+      id: C-CAP-008
+      statement: Uncalibrated tool spectra may be reported as absolute dBm.
+      status: REJECTED
+    -
+      id: C-CAP-009
+      statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-028
+      directory: c5vrx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-030
+      directory: esp32-sdr-trx-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-031
+      directory: espargos-espsdr-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-037
+      directory: esp-sdr-bridge-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-043
+      directory: esp32sdr-2026-foreign
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-121
+      directory: esp32-raw-iq-modem-capture-2026-11
+      status: active
+      environment: mixed
+    -
+      audit_id: A-2026-122
+      directory: esp32-raw-iq-ble-phy-2026-11
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-123
+      directory: esp32-s3-tx-phy-2026-11
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-124
+      directory: esp32-iq-capture-2026-11
+      status: active
+      environment: lab
+    -
+      audit_id: A-2026-125
+      directory: esp32-esp-iq-2026-11
+      status: active
+      environment: desk
+    -
+      audit_id: A-2026-127
+      directory: esp32-rx-capability-2026-11
+      status: closed
+      environment: lab
+    -
+      audit_id: A-2026-128
+      directory: esp32-tx-capability-2026-11
+      status: closed
+      environment: lab
+  methods:
+    - methods/esp32-modem-dump-capture.md
+    - methods/hw-path-gate.md
+  last_relevant_change: 2026-12-04
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp32-undoc-iq-rx/SHEET.md
+  - audits/c5vrx-2026-foreign/README.md
+  - audits/esp-sdr-bridge-2026-foreign/README.md
+  - audits/esp32-esp-iq-2026-11/README.md
+  - audits/esp32-iq-capture-2026-11/README.md
+  - audits/esp32-raw-iq-ble-phy-2026-11/README.md
+  - audits/esp32-raw-iq-modem-capture-2026-11/README.md
+  - audits/esp32-rx-capability-2026-11/README.md
+  - audits/esp32-s3-phy-runtime-boundary-2026-12/README.md
+  - audits/esp32-s3-rfpll-basics-vco-2026-12/README.md
+  - audits/esp32-s3-rfpll-source-forensics-2026-12/README.md
+  - audits/esp32-s3-tune-trace-2026-12/README.md
+  - audits/esp32-s3-tx-phy-2026-11/README.md
+primary:
+  - esp32-undoc-iq-rx
+maturity:
+  technology: R2
+  field_evidence: R1
+  reusability: W2
+  evidence_scope: []
+applications:
+  - projects/c5vrx/applications/esp32-undoc-iq-rx.md
+  - projects/esp-sdr-bridge/applications/esp32-undoc-iq-rx.md
+  - projects/esp32-iq-capture/applications/esp32-undoc-iq-rx.md
+  - projects/esp32-sdr-trx/applications/esp32-undoc-iq-rx.md
+  - projects/esp32sdr/applications/esp32-undoc-iq-rx.md
+  - projects/espargos-espsdr/applications/esp32-undoc-iq-rx.md
+audits:
+  -
+    audit_id: A-2026-028
+    directory: c5vrx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/c5vrx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-030
+    directory: esp32-sdr-trx-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32-sdr-trx-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-031
+    directory: espargos-espsdr-2026-foreign
+    status: active
+    environment: lab
+    path: audits/espargos-espsdr-2026-foreign
+    started: 2026-10-11
+  -
+    audit_id: A-2026-037
+    directory: esp-sdr-bridge-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp-sdr-bridge-2026-foreign
+    started: 2026-10-12
+  -
+    audit_id: A-2026-043
+    directory: esp32sdr-2026-foreign
+    status: active
+    environment: lab
+    path: audits/esp32sdr-2026-foreign
+    started: 2026-10-12
+  -
+    audit_id: A-2026-121
+    directory: esp32-raw-iq-modem-capture-2026-11
+    status: active
+    environment: mixed
+    path: audits/esp32-raw-iq-modem-capture-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-122
+    directory: esp32-raw-iq-ble-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-raw-iq-ble-phy-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-123
+    directory: esp32-s3-tx-phy-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-s3-tx-phy-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-124
+    directory: esp32-iq-capture-2026-11
+    status: active
+    environment: lab
+    path: audits/esp32-iq-capture-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-125
+    directory: esp32-esp-iq-2026-11
+    status: active
+    environment: desk
+    path: audits/esp32-esp-iq-2026-11
+    started: 2026-11-29
+  -
+    audit_id: A-2026-127
+    directory: esp32-rx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-rx-capability-2026-11
+    started: 2026-11-30
+  -
+    audit_id: A-2026-128
+    directory: esp32-tx-capability-2026-11
+    status: closed
+    environment: lab
+    path: audits/esp32-tx-capability-2026-11
+    started: 2026-11-30
+  -
+    audit_id: A-2026-134
+    directory: esp32-slzb-802154-iq-capture-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-slzb-802154-iq-capture-2026-12
+    started: 2026-12-01
+  -
+    audit_id: A-2026-135
+    directory: esp32-s3-rfpll-source-forensics-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-rfpll-source-forensics-2026-12
+    started: 2026-12-03
+  -
+    audit_id: A-2026-136
+    directory: esp32-s3-rfpll-basics-vco-2026-12
+    status: closed
+    environment: lab
+    path: audits/esp32-s3-rfpll-basics-vco-2026-12
+    started: 2026-12-03
+  -
+    audit_id: A-2026-137
+    directory: esp32-system-inventory-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-system-inventory-2026-12
+    started: 2026-12-04
+  -
+    audit_id: A-2026-138
+    directory: esp32-s3-phy-runtime-boundary-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-phy-runtime-boundary-2026-12
+    started: 2026-12-04
+  -
+    audit_id: A-2026-139
+    directory: esp32-s3-tune-trace-2026-12
+    status: evidence
+    environment: lab
+    path: audits/esp32-s3-tune-trace-2026-12
+    started: 2026-12-04
+methods:
+  - methods/esp32-modem-dump-capture.md
+  - methods/hw-path-gate.md
+evidence_ids:
+  - EVID-138-HOLD2
+  - EVID-138-LINK
+  - EVID-138-POLICY
+  - EVID-138-PRIOR-HOLD
+  - EVID-138-PRIOR-PLL
+  - EVID-139-IQ
+  - EVID-139-PRIOR
+  - EVID-139-RUN
+  - EVID-INV-ACM0
+  - EVID-INV-ACM1
+  - EVID-INV-HASH
+  - EVID-INV-HTTP-87
+  - EVID-INV-HTTP-88
+  - EVID-INV-HTTP-89
+  - EVID-INV-POLICY
+  - EVID-INV-RF
+  - EVID-INV-SDK
+  - EVID-INV-USB0
+  - EVID-IQ-2026-11-29
+  - EVID-IQ-2026-11-29-001
+  - EVID-IQ-2026-11-29-003
+  - EVID-IQ-2026-11-29-004
+  - EVID-IQ-2026-11-29-005
+  - EVID-IQ-2026-11-29-006
+  - EVID-IQ-2026-11-29-CONT
+  - EVID-IQ-2026-11-29-FFT
+  - EVID-IQ-2026-11-29-IQS
+  - EVID-IQ-2026-11-29-REJ-80HOST
+  - EVID-IQ-2026-11-29-REJ-JTAG
+  - EVID-IQ-2026-11-29-REJ-TUNE
+  - EVID-IQ-2026-11-29-TXA
+  - EVID-IQ-LAB-S3
+  - EVID-IQ-LAB-S3-ID
+  - EVID-IQ-LAB-S3-SPEC
+  - EVID-RFPLL-A135
+  - EVID-RFPLL-BASE
+  - EVID-RFPLL-DS
+  - EVID-RFPLL-ESPDR
+  - EVID-RFPLL-HDG
+  - EVID-RFPLL-IDF
+  - EVID-RFPLL-PROBE
+  - EVID-RFPLL-TRM
+  - EVID-S3PLL-ESP32SDR
+  - EVID-S3PLL-ESPDR
+  - EVID-S3PLL-ESPIQ
+  - EVID-S3PLL-ESPSDR
+  - EVID-S3PLL-MEAS
+  - EVID-S3PLL-PLANNER
+  - EVID-S3PLL-PROVENANCE
+  - EVID-S3PLL-TXTREE
+  - EVID-TONE-2026-10-12-003
+  - EVID-TX-2026-11-29-RXREADY
+facts:
+  -
+    statement: I/Q oder Diagnose-Samples
+    status: FACT
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: chip-/projektabhängig
+    status: FACT
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Bandbreite begrenzt Duty-Cycle
+    status: FACT
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Backend-Portabilität (G7)
+    status: FACT
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-IQMOD-001
+    statement: ESP32.esp-iq can activate the IQ feature via ESPHUB_ENABLE_IQ_MODULE (and/or always-on sketch registration on the product firmware).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-002
+    statement: ESP32-S3 IQ capture can be initiated through the ESP32.esp-iq module surface.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-003
+    statement: CAP16 capture data can be transported from ESP32.esp-iq to the host without corruption.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-004
+    statement: Captured samples are wire-compatible with the esp32-iq-capture host contract (cap16_i_negq_int8).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-007
+    statement: ESP32.esp-iq vendors esp-hub-base 1.12.0 at pinned revision 82019757887ecc982de0af0debc51fc22c78f8c9 without intentional core forks.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-008
+    statement: ESPHUB_ENABLE_IQ_MODULE enables the IQ module without modifying vendored hub core files.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-009
+    statement: ESP32-S3 firmware builds successfully with IQ module disabled (ESPHUB_ENABLE_IQ_MODULE=0).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-010
+    statement: ESP32-S3 firmware builds successfully with IQ module enabled (ESPHUB_ENABLE_IQ_MODULE=1).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-011
+    statement: IQ module initialization is observable on the ESP32-S3 lab target (.88).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-012
+    statement: "A 4096-sample capture at 80 MS/s can be produced through the EspSdrCaptureAdapter (esp-sdr@3ab3b65 dump sequence) with on-device CRC validation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-013
+    statement: A 16380-sample CAP16 capture at 80 MS/s succeeds on .88 through ESP32.esp-iq.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-014
+    statement: Dump retune requires WiFi stop/start to restore Hub STA; soft connect alone is insufficient.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-015
+    statement: CAP16 payloads from ESP32.esp-iq can be converted into IQCAP without modifying the stored IQ payload bytes.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-016
+    statement: "IQCAP files derived from ESP32.esp-iq CAP16 data can be rendered as I/Q time-domain, complex scatter, relative spectrum, and burst waterfall."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-017
+    statement: The FFT frequency axis for IQCAP analysis is correctly derived from the capture sample rate and represented as baseband frequency.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-018
+    statement: A synthetic +10 MHz complex tone is recovered at the expected FFT peak by the Phase 3 host analysis pipeline.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-019
+    statement: "A deterministic synthetic IQ matrix (DC, ±1/±10 MHz, dual tone, amplitudes, phase, noise, tone+noise) recovers expected FFT peaks / amplitude ratios through the host IQCAP→iqviz/iq_quality path."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-020
+    statement: "Real CAP16/IQCAP reference captures A/B/C yield reproducible I/Q statistics (mean, RMS, DC, AC RMS, spectrum peaks) on the host analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-021
+    statement: "When AC energy is present, I/Q AC-RMS amplitude ratio on reference captures is near unity (approximately 1.00–1.09)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-022
+    statement: Capture-to-capture IQ content at fixed CAP16 settings is not stationary (DC-only vs energy-bearing bursts; distinct payload SHA-256).
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-025
+    statement: "Multi-capture burst waterfall remains a discrete-burst visualization tool, not a continuous spectrum analyzer."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-028
+    statement: ESP32.esp-iq can deliver a finished CAP16 burst to a host over WLAN using the IQTX v1 TCP envelope with payload and frame CRC validation.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-029
+    statement: At least ten consecutive remote CAP→reconnect→LAST captures succeed with unique capture IDs and CRC-valid payloads.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-030
+    statement: Two successive IQTX LAST fetches of the same finished buffer are bit-identical (payload SHA-256/CRC) and yield identical host FFT peak and RMS.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-031
+    statement: "Remote IQTX captures are analyzed by the existing host IQCAP/iqviz pipeline including burst waterfall, without a separate remote FFT implementation."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-034
+    statement: HTTP POST /api/iq/capture may lose its response body because dump WiFi stop/start tears down the HTTP session; the finished capture remains retrievable via status + IQTX LAST after reconnect.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-036
+    statement: "With a controllable external Wi-Fi SoftAP as TX, CAP16 complex RMS on .88 increases when SoftAP is ON versus OFF for matched channel tunes (measured on channels 1 and 6)."
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-037
+    statement: Phase-6 loopback captures use the existing IQTX TCP remote path into the same host IQCAP/FFT analyzer without changing CAP16 packing.
+    status: FACT
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-CAP-002
+    statement: "CAP16 delivers host-decodable (I,-Q) int8 samples with CRC32 verification."
+    status: FACT
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+    environment: lab
+  -
+    id: C-PHY-008
+    statement: "A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated with ground truth fixed before decoding."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-009
+    statement: "The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into complex float with explicit sample-rate / CF metadata for the PHY path."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-010
+    statement: The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-011
+    statement: The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-012
+    statement: Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz) with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-013
+    statement: "ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s)."
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-014
+    statement: A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+inferences:
+  -
+    id: C-IQMOD-005
+    statement: ESP32.esp-iq does not embed IQ sample SoT into esp32.rfmonitor MeasSession.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-006
+    statement: Classic ESP32 (non-S3) is unsupported for IQ capture in v1.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-026
+    statement: "Future remote IQ transport should use sequenced TCP bursts with CRC/metadata, not HTTP/SSE bulk or continuous 80 MS/s streaming; analysis stays on host."
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-038
+    statement: CAP16 observes real 2.4 GHz Wi-Fi energy correlating with a known SoftAP channel presence.
+    status: INFERENCE
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-CAP-001
+    statement: Existing esp-sdr S3 burst firmware is sufficient as the capture backend for a minimal host IQ tool (no new dump-engine firmware required for v1).
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-004
+    statement: Host FFT of CAP16 yields a useful relative (dBFS) spectrum for lab forensics.
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-011
+    statement: "A-2026-124 C# IQ host should remain a separate project from esp32.rfmonitor; RFMonitor stays environment monitor; acquisition FW remains esp-sdr@3ab3b65."
+    status: INFERENCE
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-PHY-001
+    statement: For ESP-SDR I/Q there exists a reusable open-source PHY path that can produce BLE 1M packet evidence with only an adapter (no greenfield demodulator).
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-002
+    statement: A-2026-121 S3 CAP16 artefacts are compatible with at least one existing PHY input format after a documented normalizer.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-003
+    statement: BLE 1M GFSK can be demodulated offline from ESP-SDR I/Q.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-006
+    statement: Snapshot CAP capture is sufficient for at least one complete BLE 1M packet decode.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-007
+    statement: Shipped continuous IQS / esp-sdr-bridge rates (≤250 kS/s) are insufficient for BLE 1M (1 Msps symbols) without a higher-rate continuous path.
+    status: INFERENCE
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-RX-013
+    statement: "Upstream esp-sdr documents an S3 analog RX bandwidth control curve of approximately 13–69 MHz two-sided noise width; esp-iq CAP16 currently leaves LPF in PHY AUTO, so the effective −3 dB width on lab .88 is not MEASURED here."
+    status: INFERENCE
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RFPLL-005
+    statement: "The product grid words match W = trunc(f_Hz * 65536 / 30000000) - 32*65536 after the ROM channel map, which sends an out-of-range channel to 2412. The 2405 request matching 306666 is that map, not the 2405 term of the formula."
+    status: INFERENCE
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-PROBE
+    transfer_limits:
+      - phy_blob_core_3_3_11
+      - not_an_espressif_specification
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: lab
+  -
+    id: C-TX-006
+    statement: "The Raw-I/Q playback mechanism accepts arbitrary complex I/Q samples (independent I and Q, not only tone-generator parameters)."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-008
+    statement: Raw-I/Q playback achieves the claimed sample rate (configured vs effective RF).
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-013
+    statement: "On the ESP32SDR TXDMA path tested in Phase 8, the observed RF effect sits at the same carrier/PA-keying level as TXTONE; digital IQ content did not produce an observable carrier offset on .88 CAP16."
+    status: INFERENCE
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-WFM-006
+    statement: A simple 2-FSK alternating-tone IQ buffer can be GENERATED and LOADed; RF emission and symbol demodulation are not fully gated in A-128 → not FACT as FSK modem.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-007
+    statement: Independent I/Q sample load (arbitrary buffer words) exists in code and accepts multi-tone IQ; full arbitrary-waveform RF fidelity across modulations is not proven.
+    status: INFERENCE
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+hypotheses:
+  -
+    id: C-IQMOD-027
+    statement: Returning compact host-rendered analysis imagery (PNG/bins) to an ESP display is architecturally feasible later; not implemented in Phase 4.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-035
+    statement: Future ESP display feedback should prefer compact spectrum/parameter vectors over PNG round-trips; no display stack in esp-iq v0.3.0.
+    status: HYPOTHESIS
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-CAP-003
+    statement: "A minimal C#/.NET client can drive FREQ+CAP16, verify CRC, and persist IQCAP."
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-005
+    statement: IQCAP save/load enables identical offline re-analysis without the ESP32.
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-006
+    statement: The tool can serve as independent RX instrumentation for A-2026-123 IQ-01…05.
+    status: HYPOTHESIS
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-PHY-004
+    statement: A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-PHY-022
+    statement: An unknown real BLE advertising packet can be fully reconstructed from a CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→ valid CRC→payload) without decoder knowledge of the original payload.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-IQ-007
+    statement: Espressif originally provided the dump path for factory RF testing via librftest.a adctrig.
+    status: HYPOTHESIS
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-003
+    transfer_limits:
+      - needs_independent_idf_blob_audit
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-S3PLL-010
+    statement: The empirical A-134 edges near −12 and +10 MHz are the PHY-auto BBTOP code nearest 21–25 MHz in the esp-sdr noise table.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-MEAS
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: lab
+  -
+    id: C-TX-001
+    statement: ESP32-S3 Polar PHY TX can be reproduced on lab board .88.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+    environment: lab
+  -
+    id: C-TX-010
+    statement: Raw-I/Q TX can transmit a known BLE-1M I/Q test vector (Phase-5 generator reuse).
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-TX-011
+    statement: S3 TX → RF → S3 RX can produce a CRC-valid BLE-1M packet replay with payload identical to the TX vector.
+    status: HYPOTHESIS
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+unknowns:
+  -
+    statement: "Sensitivität, Spurs, DC-Peak"
+    status: UNKNOWN
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: C5/S31 = gleiche Caps wie S3
+    status: UNKNOWN
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-IQMOD-023
+    statement: Absolute RF center frequency of CAP16 baseband bins and absolute power (dBm) are not established by Phase 4 measurements.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-024
+    statement: Controlled lab RF reference tone → CAP16 → FFT expected-vs-measured relative frequency was not executed in Phase 4.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-032
+    statement: Absolute RF frequency mapping from CAP16 baseband bins via a controlled RF generator / SA comparison was not established in Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-033
+    statement: Absolute RF power (dBm) remains uncalibrated after Phase 5.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-039
+    statement: Absolute RF LO mapping (f_RF ↔ f_bb) and dBm remain unknown after Phase 6.
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-IQMOD-040
+    statement: S3 Polar / Wi-Fi Tone / Raw-I/Q TX RF success on lab hardware remains unproven in this campaign (no second S3 TX DUT).
+    status: UNKNOWN
+    source: audits/esp32-esp-iq-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-125
+  -
+    id: C-PHY-005
+    statement: Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: UNKNOWN
+    source: audits/esp32-raw-iq-ble-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-122
+  -
+    id: C-RX-010
+    statement: Absolute RF carrier frequency in Hz and absolute power in dBm are not established for CAP16 on lab .88 without an external calibrated reference.
+    status: UNKNOWN
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-127
+  -
+    id: C-RFPLL-008
+    statement: "The radio PLL reference divider and PFD frequency are the digital BBPLL div_ref on block 0x66, or are otherwise known from public Espressif documents."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-IDF
+      - EVID-RFPLL-TRM
+      - EVID-RFPLL-HDG
+    transfer_limits: []
+    unknown_reason: Public documents put div_ref on the 320/480 MHz BBPLL. They do not state the divider between the 40 MHz pin and the 2.4 GHz phase detector. 30 MHz in the reverse-engineered word is not that statement.
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-136
+    environment: desk
+  -
+    id: C-RFPLL-009
+    statement: "VCO frequency, tuning voltage, output-divider ratio, and the capacitor code kept in 0x62:1 and 0x62:2 after prepare_rx are known for the product RX path."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-DS
+      - EVID-RFPLL-A135
+      - EVID-RFPLL-PROBE
+    transfer_limits: []
+    unknown_reason: "The datasheet names varactors and calibration only. eSpDR's 512-code scan was not read back on the product. pll_hz in eSpDR is a PLL coordinate, not a measured tank frequency."
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: desk
+  -
+    id: C-S3PLL-004
+    statement: "S3 ROM set_chanfreq and set_rf_freq_offset compute the same W, reference, and capacitor code as eSpDR tune_pll."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-ESPDR
+    transfer_limits: []
+    unknown_reason: ROM set_chanfreq and set_rf_freq_offset have no body in the pinned trees; this audit did not disassemble them.
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: desk
+  -
+    id: C-S3PLL-014
+    statement: "Absolute RF frequency of the product LO equals the requested FREQ label at the hertz level, globally."
+    status: UNKNOWN
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-MEAS
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: "Two WLAN anchors agree near BB 0 only at channel resolution. They do not identify the ROM quantizer, the crystal, or the off-grid set_chanfreq(2405) path."
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-135
+    environment: lab
+  -
+    id: C-139-005
+    statement: "NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital filter, and AGC gain were not read. The per-site caller inside libphy was not recovered, because the logged return address is inside the hook. How 0x62:5 came to track 0x62:1 without a logged write to register 5 is not known. The cause of the few-percent amplitude change between the two captures is not known. The older 6996093.75 Hz difference between two CW captures remains unknown and was not remeasured here. set_chanfreq itself was not hooked, so its write list is unknown."
+    status: UNKNOWN
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - not_logged
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
+    id: C-TX-012
+    statement: "The prior \"Raw-I/Q-DAC-TX = REJECTED\" claim must be corrected (SUPERSEDED/REVISED) based on new evidence."
+    status: REVISED
+    source: audits/esp32-s3-tx-phy-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-123
+  -
+    id: C-INV-008
+    statement: "Task list, runtime CPU frequency in hertz, temperature, supply voltage, Wi-Fi firmware blob version, PHY library version, FreeRTOS kernel git commit, and direct RF-PLL register control were not measured."
+    status: UNKNOWN
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-RF
+    transfer_limits:
+      - not_a_control_claim
+    unknown_reason: other
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-WFM-011
+    statement: Absolute TX frequency (Hz) and power (dBm) are calibrated for ESP-IQ Raw-IQ TX.
+    status: UNKNOWN
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_calibrated_rf_reference
+    audit_id: A-2026-128
+rejected:
+  -
+    statement: „ESP32 kann SDR“ gilt für alle Targets gleich
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: S3-80 Msps ohne FPGA = Universal-Node
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Undokumentiert = stabiler Vendor-Contract
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: TX öffentlich in ESPARGOS-Firmware
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    statement: Tutorial/AI-Code ersetzt Messung
+    status: REJECTED
+    source: technologies/esp32-undoc-iq-rx/SHEET.md
+  -
+    id: C-CAP-007
+    statement: Continuous lossless 80 MS/s host IQ streaming is required for the tool.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-008
+    statement: Uncalibrated tool spectra may be reported as absolute dBm.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-009
+    statement: esp32.rfmonitor already contains a CAP16 / Raw-IQ dump path usable as A-2026-124 capture backend.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-CAP-010
+    statement: Concurrent RFMonitor WLAN/BLE monitoring and CAP16 IQ capture in one firmware process is a viable v1 architecture.
+    status: REJECTED
+    source: audits/esp32-iq-capture-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-124
+  -
+    id: C-IQ-009
+    statement: Accepting tune commands 100–6000 MHz implies physical RF reception across that span.
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-TUNE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-IQ-010
+    statement: "The ESPARGOS \"debug path\" is CPU JTAG/GDB debugging."
+    status: REJECTED
+    source: audits/esp32-raw-iq-modem-capture-2026-11/claims.yaml
+    supported_by:
+      - EVID-IQ-2026-11-29-REJ-JTAG
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-121
+    environment: desk
+  -
+    id: C-RX-009
+    statement: Continuous lossless ~80 MS/s host IQ streaming is not available on the current esp-iq CAP16/IQTX path and is not required for trusted-span analysis.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-011
+    statement: Full digital Nyquist (±40 MHz at 80 MS/s) is the trusted analysis span for ESP-IQ CAP16.
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RX-012
+    statement: "On A-127 NCO clean-amp lab (amp 120), tones at ±18 MHz did not meet mapping trust gates (clean frames present but peak ≠ commanded tone)."
+    status: REJECTED
+    source: audits/esp32-rx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-127
+  -
+    id: C-RFPLL-007
+    statement: "Calling 0x63 the official fractional-N sigma-delta register, or calling 0x62:7 bit 1 or 0x62:12 bits 3:2 a proven PLL-lock flag, is not supported. The bytes were read. The names come from eSpDR's scanner, which itself does not call the window bits a lock report."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-DS
+      - EVID-RFPLL-ESPDR
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-A135
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-136
+    environment: desk
+  -
+    id: C-RFPLL-010
+    statement: "The raw pack (0x67:4 << 8) | 0x67:5 = 0x2020 is a bandwidth in hertz, and a function named PHY-AUTO set that bandwidth."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-BASE
+      - EVID-RFPLL-A135
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-136
+    environment: lab
+  -
+    id: C-RFPLL-011
+    statement: "set_rf_freq_offset(0, mhz, 0) is a direct programming of W that is still visible in 0x63 when the call returns. On the recorded offset path the blocks 0x62, 0x63, and 0x65 read as 0 while 0x67 stayed 0x20, and the baseband peak still moved by about 7 MHz relative to the product 2405 path."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-basics-vco-2026-12/claims.yaml
+    supported_by:
+      - EVID-RFPLL-PROBE
+    transfer_limits:
+      - one_board
+      - differential_not_absolute
+      - same_rom_class_tx
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+      firmware: 0.3.2
+    audit_id: A-2026-136
+    environment: lab
+  -
+    id: C-S3PLL-015
+    statement: "The eSpDR W table is the LO the A-134 firmware programmed for FREQ 2405, 2437, or 2462."
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPDR
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+      project: esp32-esp-iq
+    audit_id: A-2026-135
+    environment: desk
+  -
+    id: C-S3PLL-016
+    statement: CAP20 means 20 MS/s or a longer aperture than CAP16 at the same N and rate.
+    status: REJECTED
+    source: audits/esp32-s3-rfpll-source-forensics-2026-12/claims.yaml
+    supported_by:
+      - EVID-S3PLL-ESPSDR
+      - EVID-S3PLL-ESPIQ
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-135
+    environment: desk
+  -
+    id: C-139-004
+    statement: "This call's hooked log does not contain a 512-value walk of 0x62:1. A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and 0x08 values seen during the walk. The bytes 0x302aaa are the values written to 0x63:3/4/5 for the API argument 2405; they are not an external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and 0x62:2 bit 4 is not identified as a VCO capacitor by this run."
+    status: REJECTED
+    source: audits/esp32-s3-tune-trace-2026-12/claims.yaml
+    supported_by:
+      - EVID-139-RUN
+      - EVID-139-PRIOR
+    transfer_limits:
+      - this_call_only
+    unknown_reason: null
+    scope:
+      firmware: 0.3.8
+    audit_id: A-2026-139
+    environment: lab
+  -
+    id: C-INV-009
+    statement: "Treating /dev/ttyACM0 and /dev/ttyACM1 as one SoC is rejected. The MACs are 68:b6:b3:29:33:9c and 68:b6:b3:2b:c5:68, and the app validation hashes differ (0.3.4 vs 0.3.6)."
+    status: REJECTED
+    source: audits/esp32-system-inventory-2026-12/claims.yaml
+    supported_by:
+      - EVID-INV-ACM0
+      - EVID-INV-ACM1
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      device: esp32-s3
+    audit_id: A-2026-137
+    environment: lab
+  -
+    id: C-WFM-009
+    statement: Continuous lossless new-sample ~80 Msps TX streaming is a supported ESP-IQ capability.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+  -
+    id: C-WFM-010
+    statement: Polar PHY TX is MEASURED as RF FACT on lab boards in this audit.
+    status: REJECTED
+    source: audits/esp32-tx-capability-2026-11/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-128
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

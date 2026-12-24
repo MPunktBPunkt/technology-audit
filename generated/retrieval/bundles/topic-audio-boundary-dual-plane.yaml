@@ -1,0 +1,422 @@
+# GENERATED topic bundle audio-boundary-dual-plane
+# generated: 2026-12-24
+
+topic: audio-boundary-dual-plane
+title: Audio Boundary (Control vs Transport)
+question: Ist AV PLAY hörbares Audio — und was ist der nächste Dual-Plane-Beweis?
+generated: 2026-12-24
+current:
+  family: audio-boundary-dual-plane
+  status: partial
+  evidence_maturity: R3
+  strongest_evidence:
+    - EVID-B3-AV-CONTROL-PATH
+    - EVID-B3-AV-PLAY-315A6
+  confirmed:
+    -
+      id: C-AV-001
+      statement: AV control path av_create(…music) → requestConnection(ENTERTAINMENT) → connectionGranted → av_playerStateChanged(PLAY) is FIELD FACT in B3.
+      supported_by:
+        - EVID-B3-AV-CONTROL-PATH
+        - EVID-B3-AV-PLAY-315A6
+  open_points:
+    - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
+    - "[C-AV-004] Audible playback during B3 Music session."
+    - Audio-Transport-Identifikation (P0 Dual-Plane)
+    - Track A→B Re-Init vs Metadata-only
+    - Home Entry Object-ID (P4)
+    - Relay-Tool Quellcode-Pin vs Bridge-Envelope
+    - Automatisches Dual-Plane-Logging im Lab-Harness
+    - Welcher Transport trägt B3-hörbares Audio (falls überhaupt unter Relay)?
+    - "Track-Wechsel: neuer AV-Zyklus oder nur RHMI-Metadata?"
+    - "Zusammenhang AVRCP ↔ `av_*` auf NBT Evo"
+  next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
+  rejected_highlights:
+    -
+      id: C-AV-002
+      statement: AV PLAY control event proves audible audio playback.
+      status: REJECTED
+    -
+      id: null
+      statement: AV PLAY = hörbares Audio bewiesen
+      status: REJECTED
+    -
+      id: null
+      statement: AV Control = A2DP
+      status: REJECTED
+    -
+      id: null
+      statement: "Lab NP stub ohne av_* = Field PLAY-Pfad"
+      status: REJECTED
+    -
+      id: null
+      statement: Dual-Plane Capture unnötig wenn UI sichtbar
+      status: REJECTED
+    -
+      id: null
+      statement: RHMI = BCL
+      status: REJECTED
+    -
+      id: null
+      statement: „NBT“ erscheint als Protokollfeld
+      status: REJECTED
+    -
+      id: null
+      statement: RHMI ersetzt USB-MSC Audio
+      status: REJECTED
+  transfer_limits:
+    - audible_not_observed_in_b3
+    - dual_plane_required
+    - post_play_4004_not_default_audio
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-110
+      directory: bmw-av-session-control-vs-audio-2026-11-21
+      status: closed
+      environment: field
+    -
+      audit_id: A-2026-116
+      directory: esp32-bt-analyzer-b3-relay-topology-2026-11-21
+      status: closed
+      environment: mixed
+  methods:
+    - methods/bt-passive-host-sniff.md
+    - methods/ftms-capability-probe.md
+    - methods/raw-bcl-etch-forensic.md
+    - methods/usb-bot-command-observation.md
+    - methods/usb-otg-loop-baseline.md
+    - methods/usb-wifi-coex-discrimination.md
+  last_relevant_change: 2026-11-21
+  note: GENERATED snapshot from SoT — not a second truth
+primary:
+  - bmw-av
+  - bmw-rhmi
+  - bluetooth-a2dp
+  - bmw-bcl
+applications:
+  - projects/a2dpsinkhfpclient/applications/bluetooth-a2dp.md
+  - projects/bimmergestalt-idrive-refs/applications/bmw-bcl.md
+  - projects/bimmergestalt-idrive-refs/applications/bmw-rhmi.md
+  - projects/bluetooth-stack/applications/bluetooth-a2dp.md
+  - projects/esp-idf-classic-bt/applications/bluetooth-a2dp.md
+  - projects/esp32-a2dp-codecs/applications/bluetooth-a2dp.md
+  - projects/esp32-a2dp-source/applications/bluetooth-a2dp.md
+  - projects/esp32-a2dp/applications/bluetooth-a2dp.md
+  - projects/esp32-bt-analyzer/applications/bluetooth-a2dp.md
+  - projects/esp32-bt-analyzer/applications/bmw-av.md
+  - projects/esp32-bt-analyzer/applications/bmw-bcl.md
+  - projects/esp32-bt-gateway/applications/bluetooth-a2dp.md
+  - projects/esp32-bt-iap/applications/bluetooth-a2dp.md
+  - projects/esp32-usb-analyzer/applications/bmw-bcl.md
+  - projects/espble/applications/bluetooth-a2dp.md
+  - projects/esphome-a2dp-sink/applications/bluetooth-a2dp.md
+  - projects/idrivelab/applications/bmw-rhmi.md
+  - projects/pidrive/applications/bluetooth-a2dp.md
+  - projects/squeezelite-esp32/applications/bluetooth-a2dp.md
+audits:
+  -
+    audit_id: A-2026-110
+    directory: bmw-av-session-control-vs-audio-2026-11-21
+    status: closed
+    environment: field
+    path: audits/bmw-av-session-control-vs-audio-2026-11-21
+    started: 2026-11-21
+  -
+    audit_id: A-2026-116
+    directory: esp32-bt-analyzer-b3-relay-topology-2026-11-21
+    status: closed
+    environment: mixed
+    path: audits/esp32-bt-analyzer-b3-relay-topology-2026-11-21
+    started: 2026-11-21
+methods:
+  - methods/bt-passive-host-sniff.md
+  - methods/ftms-capability-probe.md
+  - methods/raw-bcl-etch-forensic.md
+  - methods/usb-bot-command-observation.md
+  - methods/usb-otg-loop-baseline.md
+  - methods/usb-wifi-coex-discrimination.md
+evidence_ids:
+  - EVID-AA-FRAMEUPDATER
+  - EVID-AA-MAP-FLAVOR
+  - EVID-AOA-030
+  - EVID-AOA-2026-10-28-020
+  - EVID-AUDIOI2S-2026-10-13-001
+  - EVID-AUDIOI2S-2026-10-13-002
+  - EVID-AUDIOI2S-2026-10-13-003
+  - EVID-B3-AM-FIVE-APPS
+  - EVID-B3-AM-SPOTIFY-REJECTED
+  - EVID-B3-AUDIO-BOUNDARY-OPEN
+  - EVID-B3-AV-CONTROL-PATH
+  - EVID-B3-AV-PLAY-315A6
+  - EVID-B3-BCL-COVERAGE
+  - EVID-B3-BCL-FRAG-4000-5306
+  - EVID-B3-BCL-GRAMMAR
+  - EVID-B3-CAPTURE-DISCIPLINE
+  - EVID-B3-CDS-API
+  - EVID-B3-CDS-NOT-TRACK-BUS
+  - EVID-B3-CDS-VISCTX-50034
+  - EVID-B3-CHECKRESOURCE-11
+  - EVID-B3-DUAL-PLANE-PROTOCOL
+  - EVID-B3-ETCH-ENVELOPE
+  - EVID-B3-ETCH-OFFSET-CONV
+  - EVID-B3-ETCH-REASSEMBLY
+  - EVID-B3-RELAY-TOPO
+  - EVID-B3-RHMI-DESC-E9E31C31
+  - EVID-B3-RHMI-H23-MAP
+  - EVID-B3-RHMI-NP-SPINE
+  - EVID-B3-SAS-CRYPTO-18-18
+  - EVID-B3-SAS-LEAF-TOUCHCOMMAND
+  - EVID-B3-SAS-MULTICHANNEL
+  - EVID-BG-020
+  - EVID-BTAN-FORENSIC-1117
+  - EVID-BTHPF-2026-11-04-001
+  - EVID-BTHPF-2026-11-04-010
+  - EVID-BTHPF-2026-11-04-020
+  - EVID-BTHPF-2026-11-04-030
+  - EVID-BTHPF-2026-11-04-031
+  - EVID-BTHPF-2026-11-04-040
+  - EVID-DESK-AA-CARAPPS
+  - EVID-DESK-BASIC-DESC
+  - EVID-DESK-RHMI-DIGEST-MATRIX
+  - EVID-F20-14-AA-JOURNAL
+  - EVID-F20-14-AA-NO-MIRROR
+  - EVID-F20-14-AA-RESIDX
+  - EVID-F20-14-AA-SAS-150421
+  - EVID-F20-14-DESK-SMARTTHINGS
+  - EVID-F20-14-IL-150721
+  - EVID-F20-14-IL-151452
+  - EVID-F20-15-AA-134300
+  - EVID-F20-15-IL-134131
+  - EVID-F20-15-IL-153319
+  - EVID-F20-15-IL-174135
+  - EVID-F20-15-STATUS-153338
+  - EVID-F20-16-IL-075256
+  - EVID-F20-16-IL-080626
+  - EVID-F20-17-IL-074424
+  - EVID-F20-17-IL-075232
+  - EVID-F20-17-IL-080345
+  - EVID-F20-22-BASIC-024
+  - EVID-F20-22-BASIC-7T
+  - EVID-F20-24-BASIC-ID5-25
+  - EVID-F20-24-BASIC-ID5-26
+  - EVID-F20-24-BASIC-ID5-27
+  - EVID-F20-24-BASIC-ID5-28
+  - EVID-F20-24-BASIC-ID5-29
+  - EVID-I2SBLE-2026-10-13-001
+  - EVID-I2SBLE-2026-10-13-002
+  - EVID-I2SBLE-2026-10-13-003
+  - EVID-I2SBLE-2026-10-13-004
+  - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-FIELD-REPORT
+  - EVID-IL-RHMI-EVIDENCE-2412
+  - EVID-IL-RHMI-GESAMTBERICHT-2412
+  - EVID-KIT-RHMI-IMAGE
+  - EVID-NBTOSS-001
+  - EVID-NBTOSS-010
+  - EVID-NBTOSS-030
+  - EVID-USBA-2026-10-31-001
+  - EVID-USBA-2026-10-31-004
+  - EVID-USBA-2026-10-31-006
+  - EVID-USBA-2026-10-31-009
+  - EVID-USBA-2026-10-31-012
+  - EVID-USBA-2026-10-31-013
+  - EVID-USBA-2026-11-06-008
+facts:
+  -
+    id: C-AV-001
+    statement: AV control path av_create(…music) → requestConnection(ENTERTAINMENT) → connectionGranted → av_playerStateChanged(PLAY) is FIELD FACT in B3.
+    status: FACT
+    source: audits/bmw-av-session-control-vs-audio-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-AV-CONTROL-PATH
+      - EVID-B3-AV-PLAY-315A6
+    transfer_limits:
+      - control_plane_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL/Etch
+      protocol: AV
+      project: esp32-bt-analyzer
+    audit_id: A-2026-110
+    environment: field
+inferences: []
+unknowns:
+  -
+    id: C-AV-003
+    statement: Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP).
+    status: NOT_PROVEN
+    source: audits/bmw-av-session-control-vs-audio-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - default_classify_as_rhmi_fragments_inference
+    unknown_reason: protocol_not_observed
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      transport: BCL
+      protocol: AV
+    audit_id: A-2026-110
+    environment: field
+  -
+    id: C-AV-004
+    statement: Audible playback during B3 Music session.
+    status: NOT_OBSERVED
+    source: audits/bmw-av-session-control-vs-audio-2026-11-21/claims.yaml
+    supported_by:
+      - EVID-B3-AUDIO-BOUNDARY-OPEN
+    transfer_limits:
+      - operator_no_sound
+    unknown_reason: conflicting_evidence
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+    audit_id: A-2026-110
+    environment: field
+rejected:
+  -
+    id: C-AV-002
+    statement: AV PLAY control event proves audible audio playback.
+    status: REJECTED
+    source: audits/bmw-av-session-control-vs-audio-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - audible_not_observed
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: AV
+    audit_id: A-2026-110
+    environment: field
+  -
+    statement: AV PLAY = hörbares Audio bewiesen
+    status: REJECTED
+    source: technologies/bmw-av/SHEET.md
+  -
+    statement: AV Control = A2DP
+    status: REJECTED
+    source: technologies/bmw-av/SHEET.md
+  -
+    statement: "Lab NP stub ohne av_* = Field PLAY-Pfad"
+    status: REJECTED
+    source: technologies/bmw-av/SHEET.md
+  -
+    statement: Dual-Plane Capture unnötig wenn UI sichtbar
+    status: REJECTED
+    source: technologies/bmw-av/SHEET.md
+  -
+    statement: RHMI = BCL
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: „NBT“ erscheint als Protokollfeld
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: RHMI ersetzt USB-MSC Audio
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: "Lab `RUNTIME_ACTIVE` / Soak / Seq = F20 Auto-ready"
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: "`checkResource(true)` ⇒ Upload zwingend"
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: "Spotify = `am_registerApp`"
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: "Lab actionId **200** / Sink `PI_DRIVE_TEST` = F20-Map"
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: "Lab modelId **100** = F20 NP"
+    status: REJECTED
+    source: technologies/bmw-rhmi/SHEET.md
+  -
+    statement: A2DP-Sink ohne Default-Route = hörbar
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: Ein Gerät gleichzeitig Sink und Source
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: ESP32-S3 on-chip A2DP
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: AAC/aptX/LDAC „überall“
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: AAC ohne PSRAM auf Classic
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: Pi BlueZ beweist ESP-Gateway
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: Externer HCI „ESP32“ = Bluedroid-FW
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: Multi-Codec-Fork = drop-in Arduino-Library
+    status: REJECTED
+    source: technologies/bluetooth-a2dp/SHEET.md
+  -
+    statement: BCL = Etch
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "Phone-App ist RFCOMM **Server**"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "`SDP_BCL` = BMW-proprietäre UUID"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Watchdog nur „alive“ ohne Timing
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: "OPEN dest **4004** folgt deterministisch auf HANDSHAKE"
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: A2DP = BCL-Transport
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
+    status: REJECTED
+    source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-SAS-005
+    statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+    status: REJECTED
+    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - stub_control_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      hu: NBT Evo
+      protocol: SAS
+    audit_id: A-2026-115
+    environment: field
+transfer_limits:
+  - audible_not_observed_in_b3
+  - dual_plane_required
+  - post_play_4004_not_default_audio
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED from docs/retrieval-topics.yaml + SoT — do not hand-edit

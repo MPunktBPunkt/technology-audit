@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "header": "DATA 16380 9c7591f8 1026",
+  "samples": 16380,
+  "crc_hex": "9c7591f8",
+  "crc_calc": "9c7591f8",
+  "crc_ok": true,
+  "cap_us": 1026,
+  "nbytes": 32760,
+  "got": 32760,
+  "sha256": "31e164089e22718b97c779edd199e89e83d11edf1be840f2bdbf2dca1545036a",
+  "raw": "R5_noadv_i029.raw",
+  "command": "CAP16 16380 6",
+  "rate_code": 6,
+  "sample_rate_hz": 16000000,
+  "freq_mhz": 2402,
+  "tag": "R5_noadv_i029",
+  "timestamp": "2026-11-29T01:17:13.798864+00:00",
+  "board_mac": "68:b6:b3:29:33:9c",
+  "esp_sdr_commit": "3ab3b65bb62f2d9427ee33c2c3b627427e729294"
+}

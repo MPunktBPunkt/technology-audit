@@ -1,0 +1,95 @@
+schema_version: 1
+audit_id: A-2026-176
+claims:
+  - id: C-176-001
+    statement: >
+      esp-iq 333e114, firmware 0.4.0, image SHA-256
+      3c9f8ea6035f281767ef16f720f752e60d3355804d7fbdfb914dc3fe0d1b612f,
+      was flashed to both lab ESP32-S3 boards. On each board, used as
+      the transmitter, TX STATUS, TX CONFIG 1 80, TX CONFIG 1 40,
+      TX LOAD of 2560 IQ10 words CRC 96d8d611, TX START before release,
+      TX RADIO release, TX START, and TX STOP returned the product
+      contract. Rate 80 was ERR bad_rate. Start before release was
+      ERR radio_busy. The success lines say freq_abs=UNKNOWN,
+      power_dbm=UNKNOWN, and nco_clear=forced. Before playback, each
+      board also returned one CRC-valid CAP16 window at 16380 samples,
+      rate 6, label 2412. This verifies the command surface and a
+      fresh-boot RX window. It does not measure absolute hertz or dBm.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-176-OTA]
+    transfer_limits: [command_surface_not_absolute_rf, same_image, fresh_boot_rx_only]
+  - id: C-176-002
+    statement: >
+      With .88 playing that 2560-word 1 MHz buffer at channel label 1
+      and 40 MS/s, and .89 capturing 16380 samples at rate 6 and label
+      2412, the scored ON window peaked at 998046.875 Hz with RMS 91.841
+      and CRC 333f8252. The scored OFF window, taken before start,
+      peaked at -7919921.875 Hz with RMS 11.917 and CRC 4e856d14.
+      The ON bin is 1953 Hz below +1 MHz and inside the 50 kHz test
+      window. The OFF bin is not. Each of those two captures needed
+      three attempts. The earlier attempts returned err=incomplete
+      and CRC 0, which is the existing constant-rail CAP16 result,
+      and those attempts are not spectra.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-176-OTA]
+    transfer_limits: [relative_bin_not_absolute_hz, one_scored_pair, incomplete_attempts_not_spectra]
+  - id: C-176-003
+    statement: >
+      With the same image, .89 playing and .88 capturing, the first
+      OFF window peaked at 7201171.875 Hz with RMS 9.530 and CRC
+      960272b2. The first ON window peaked at 998046.875 Hz with RMS
+      91.239 and CRC ce631629. The ON bin is 1953 Hz below +1 MHz.
+      The OFF bin is not in that window. The capture settings and the
+      loaded buffer match C-176-002. Absolute hertz and dBm are not
+      measured.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-176-OTA]
+    transfer_limits: [relative_bin_not_absolute_hz, one_scored_pair, same_image]
+  - id: C-176-004
+    statement: >
+      Firmware 0.4.0 is an 802.15.4, BLE, WLAN, or Zigbee transmitter,
+      and its status reports an absolute TX frequency, an absolute TX
+      power, or an EIRP.
+    status: REJECTED
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-176-OTA]
+    transfer_limits: [replies_say_unknown, no_phy_name_in_the_contract]
+  - id: C-176-005
+    statement: >
+      The same playback works while the hub STA stays associated, and
+      CAP16 works on the same chip while playback is running. Rate 80
+      and an IQ amplitude number are also a measured carrier rate and
+      a measured power on this image.
+    status: UNKNOWN
+    environment: lab
+    unknown_reason: scope_not_transferable
+    reason_note: >
+      Start was refused until TX RADIO release, and the capture was
+      taken on the other board. TX CONFIG 1 80 returned ERR bad_rate
+      and was not transmitted. Amplitude 400 is a value in the loaded
+      words. This run does not convert it to dBm.
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.4.0
+      project: esp32-esp-iq
+    supported_by: [EVID-176-OTA]
+    transfer_limits: [released_radio_only, other_board_capture_only, rate_40_only]

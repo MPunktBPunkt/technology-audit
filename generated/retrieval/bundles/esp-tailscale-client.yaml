@@ -1,0 +1,100 @@
+# GENERATED retrieval bundle for esp-tailscale-client
+# generated: 2026-12-24
+
+topic: esp-tailscale-client
+generated: 2026-12-24
+current:
+  family: esp-tailscale-client
+  status: UNKNOWN
+  evidence_maturity: R0
+  strongest_evidence:
+    - EVID-CARNET-2026-11-12-020
+    - EVID-CARNET-YYYY-MM-DD
+  confirmed: []
+  open_points:
+    - Minimales Task-/Heap-Budget parallel zu Classic BT Analyzer?
+  next_evidence: Minimales Task-/Heap-Budget parallel zu Classic BT Analyzer?
+  rejected_highlights:
+    -
+      id: null
+      statement: SoftAP nötig für Car-Reachability
+      status: REJECTED
+    -
+      id: null
+      statement: PreferredDERP advertise ≠ connected region
+      status: REJECTED
+    -
+      id: null
+      statement: = esp_wireguard drop-in
+      status: REJECTED
+    -
+      id: null
+      statement: "Cellular/CGNAT: direct UDP immer möglich"
+      status: REJECTED
+    -
+      id: null
+      statement: Desk-Architektur = Lab MEASURED hinter Hotspot
+      status: REJECTED
+  transfer_limits:
+    - sheet_abgrenzung_ist_nicht
+  audits:
+    -
+      audit_id: A-2026-097
+      directory: esp32-car-network-2026-foreign
+      status: closed
+      environment: lab
+  methods: []
+  last_relevant_change: 2026-11-12
+  note: GENERATED snapshot from SoT — not a second truth
+source_of_truth:
+  - technologies/esp-tailscale-client/SHEET.md
+  - audits/esp32-car-network-2026-foreign/README.md
+primary:
+  - esp-tailscale-client
+maturity:
+  technology: R3
+  field_evidence: R0
+  reusability: W3
+  evidence_scope: []
+applications:
+  - projects/esp32-car-network-refs/applications/esp-tailscale-client.md
+audits:
+  -
+    audit_id: A-2026-097
+    directory: esp32-car-network-2026-foreign
+    status: closed
+    environment: lab
+    path: audits/esp32-car-network-2026-foreign
+    started: 2026-11-12
+methods: []
+evidence_ids:
+  - EVID-CARNET-2026-11-12-020
+  - EVID-CARNET-YYYY-MM-DD
+facts: []
+inferences: []
+hypotheses: []
+unknowns: []
+rejected:
+  -
+    statement: SoftAP nötig für Car-Reachability
+    status: REJECTED
+    source: technologies/esp-tailscale-client/SHEET.md
+  -
+    statement: PreferredDERP advertise ≠ connected region
+    status: REJECTED
+    source: technologies/esp-tailscale-client/SHEET.md
+  -
+    statement: = esp_wireguard drop-in
+    status: REJECTED
+    source: technologies/esp-tailscale-client/SHEET.md
+  -
+    statement: "Cellular/CGNAT: direct UDP immer möglich"
+    status: REJECTED
+    source: technologies/esp-tailscale-client/SHEET.md
+  -
+    statement: Desk-Architektur = Lab MEASURED hinter Hotspot
+    status: REJECTED
+    source: technologies/esp-tailscale-client/SHEET.md
+transfer_limits:
+  - sheet_abgrenzung_ist_nicht
+note: GENERATED — do not hand-edit; regenerate via ta-assist index

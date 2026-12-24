@@ -1,0 +1,112 @@
+schema_version: 1
+audit_id: A-2026-156
+claims:
+  - id: C-156-001
+    statement: >
+      ESP32-S3 ROM rom_rx_gain_force at 0x40038254 stores only 0x6001c02c.
+      The first store keeps bits 23:0 with mask 0x00ffffff and inserts the
+      low 8 bits of argument 1 at bits 31:24. The second store keeps every
+      bit except bit 23 with mask 0xff7fffff and inserts bit 0 of argument
+      0 at bit 23. Argument 0 bits 1..7 are removed by the 0x800000 mask.
+      Argument 1 bits above bit 7 do not remain after the 24-bit shift.
+      phy_force_rx_gain masks both arguments to 8 bits and calls it. In
+      the linked esp-capability 0.17.1 image the callers of
+      phy_force_rx_gain are restoreGainFields and handleRxGain. labCap1
+      calls rom_rx_gain_force directly. None of those callers is a timer.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [not_a_gain_in_db, not_a_periodic_caller, bits_22_0_preserved]
+  - id: C-156-002
+    statement: >
+      ROM rom_phy_dig_reg_backup at 0x40037dec writes the full word at
+      buffer offset 48 to 0x6001c02c when its first argument is 0, and
+      reads the register into that slot when the argument is nonzero. It
+      transfers 21 words and returns 21. phy_dig_reg_backup forwards to
+      it. esp_phy_disable calls it with argument 1 when the buffer pointer
+      is set. esp_phy_enable calls it with argument 0 only after that save
+      flag is set. esp_phy_enable_wrapper and esp_phy_disable_wrapper are
+      the entries in g_wifi_osi_funcs, and each passes immediate 1.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: Arduino-ESP32 3.3.11
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [full_word_restore, not_shown_in_the_40ms_window]
+  - id: C-156-003
+    statement: >
+      Other stores of 0x6001c02c do not end in the measured high bytes
+      0x36 or 0x00. rom_enable_agc ends at high byte 0x3e with bit 23
+      clear. rom_agc_reg_init ends at high byte 0x32 with bit 23 clear.
+      rom_pbus_force_mode argument 0, when its status bit is set, ends at
+      high byte 0x32 with bit 23 clear. phy_force_rx_gain_trig, when bit 0
+      of 0x60006104 is set, ends at high byte 0x46 with bit 23 clear.
+      set_rx_gain_table replaces bits 14:8 only, using mask 0xffff80ff.
+      ram_enable_wifi_agc and ram_disable_wifi_agc do not store
+      0x6001c02c. librftest and librfate are not linked into the 0.17.1
+      image. No DMA descriptor literal of this address is in that image.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [end_state_is_not_the_measured_word, not_an_agc_bypass]
+  - id: C-156-004
+    statement: >
+      phy_get_rx_gain does not read 0x6001c02c. It calls the pointer at
+      g_phyFuns offset 40 twice and returns the low 8 bits of the second
+      call. The second call receives the byte at phy_param+502. The live
+      return 82 is not shown by these instructions to equal bits 31:24,
+      and 82 is not 0x36.
+    status: FACT
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [getter_does_not_read_the_word, no_equation_of_82_and_0x36]
+    notes: >
+      The callee at table offset 40 is unnamed. 82 remains an unnamed
+      return value.
+  - id: C-156-005
+    statement: >
+      The only linked software store that can write a previously saved
+      full word 0x364052ed or 0x004052ed without a call from this firmware
+      is the argument-0 path of rom_phy_dig_reg_backup. The RGAIN path
+      does not call esp_wifi_set_ps. Arduino STA begin sets
+      WIFI_PS_MIN_MODEM, and the header says that mode wakes to receive a
+      beacon every DTIM period. The closed Wi-Fi library calls the OSI
+      hooks that lead to esp_phy_enable. This names the software class.
+      It does not show that the hook ran during the measured 20–60 ms.
+    status: INFERENCE
+    environment: desk
+    scope:
+      device: esp32-s3
+      firmware: esp-capability 0.17.1
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [not_traced_in_the_window, not_a_proven_40ms_timer]
+    notes: >
+      A restore of a saved 0x004052ed changes a live 0x00c052ed into
+      0x004052ed. A restore of a saved 0x364052ed returns the whole
+      pre-test word. Both match A-2026-155 only if the saved slot still
+      held that word. The slot was not read.
+  - id: C-156-006
+    statement: >
+      No instruction in the linked image was shown to clear only bit 23
+      on a 10–100 ms timer. A baseband store with no CPU instruction is
+      not excluded. Bits 31:24 are not shown to be a gain index. Bit 23
+      is not shown to be a force or manual enable beyond the ROM store
+      from argument 0 bit 0. A held state with bit 23 equal to 1 was not
+      found in the code, and the earlier measurement did not hold. Gate
+      15B and Gate 15C were not started.
+    status: UNKNOWN
+    environment: desk
+    scope:
+      device: esp32-s3
+    supported_by: [EVID-156-DESK]
+    transfer_limits: [hardware_writer_not_excluded, gate_15b_not_started, gate_15c_not_started]

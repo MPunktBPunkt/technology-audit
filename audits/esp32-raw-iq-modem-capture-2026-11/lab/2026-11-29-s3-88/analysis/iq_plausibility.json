@@ -1,0 +1,50 @@
+[
+  {
+    "run": 1,
+    "n": 4096,
+    "I_mean": 2.3818359375,
+    "I_std": 16.27153627421466,
+    "Q_mean": 2.452880859375,
+    "Q_std": 15.285346667816755,
+    "IQ_corr": -0.025874392787468926,
+    "pwr_mean": 510.094482421875,
+    "pwr_max": 4778,
+    "unique_pairs": 2409,
+    "sat_count": 0,
+    "zero_pairs": 0,
+    "not_all_identical": true,
+    "plausible_iq8": true
+  },
+  {
+    "run": 2,
+    "n": 4096,
+    "I_mean": 3.261474609375,
+    "I_std": 15.137544519357398,
+    "Q_mean": 2.072998046875,
+    "Q_std": 15.630211424538615,
+    "IQ_corr": -0.00492008369426111,
+    "pwr_mean": 488.38330078125,
+    "pwr_max": 4437,
+    "unique_pairs": 2294,
+    "sat_count": 0,
+    "zero_pairs": 2,
+    "not_all_identical": true,
+    "plausible_iq8": true
+  },
+  {
+    "run": 3,
+    "n": 4096,
+    "I_mean": 4.0517578125,
+    "I_std": 16.379822668762174,
+    "Q_mean": 2.155029296875,
+    "Q_std": 15.708810820730047,
+    "IQ_corr": 0.02954948105410606,
+    "pwr_mean": 536.126220703125,
+    "pwr_max": 5009,
+    "unique_pairs": 2404,
+    "sat_count": 0,
+    "zero_pairs": 2,
+    "not_all_identical": true,
+    "plausible_iq8": true
+  }
+]

@@ -1,0 +1,215 @@
+# A-2026-122 claims
+schema_version: 1
+audit_id: A-2026-122
+claims:
+  - id: C-PHY-001
+    statement: >
+      For ESP-SDR I/Q there exists a reusable open-source PHY path
+      that can produce BLE 1M packet evidence with only an adapter
+      (no greenfield demodulator).
+    status: INFERENCE
+    notes: >
+      Phase 5: gr-bluetooth blocked (no GR / archived). Achieved with B+D
+      (normalizer + minimal GFSK) + Scapy-compatible CRC — not pure A/B reuse.
+      C (GR port) remains optional later.
+
+  - id: C-PHY-002
+    statement: >
+      A-2026-121 S3 CAP16 artefacts are compatible with at least one
+      existing PHY input format after a documented normalizer.
+    status: INFERENCE
+    notes: >
+      Phase 5 proved CAP16-like (I,-Q) int8 → normalizer → cf32 for synthetic
+      samples at 80 MS/s. Real A-2026-121 files not yet re-decoded (Phase 6).
+
+  - id: C-PHY-003
+    statement: >
+      BLE 1M GFSK can be demodulated offline from ESP-SDR I/Q.
+    status: INFERENCE
+    notes: >
+      Proved on synthetic ESP-SDR-compatible I/Q only. Real RF = Phase 6.
+
+  - id: C-PHY-004
+    statement: >
+      A real BLE 1M packet can be reconstructed CRC-valid from an S3 capture.
+    status: HYPOTHESIS
+    success_bar: "≥1 CRC-valid; prefer ≥3 independent captures"
+    notes: >
+      Phase 6: AA found on real CAP16; CRC-valid PDU not achieved (see C-PHY-015).
+
+  - id: C-PHY-005
+    statement: >
+      Reconstructed packet content correlates with existing HCI / bt-analyzer evidence.
+    status: UNKNOWN
+    notes: No CRC-valid real PDU available for correlation.
+
+  - id: C-PHY-006
+    statement: >
+      Snapshot CAP capture is sufficient for at least one complete BLE 1M packet decode.
+    status: INFERENCE
+    notes: >
+      Desk: default CAP16 4096@80e6 ≈51µs is shorter than typical ADV (176–376µs) →
+      REJECTED for default 4096 window. Longer CAP (16380@16e6 ≈1.02ms) remains
+      candidate — not yet lab-proven. Continuous IQS@≤250kS/s is REJECTED for BLE 1M
+      symbol recovery as currently shipped (EVID-PHY-IQS-VS-BLE).
+
+  - id: C-PHY-007
+    statement: >
+      Shipped continuous IQS / esp-sdr-bridge rates (≤250 kS/s) are insufficient
+      for BLE 1M (1 Msps symbols) without a higher-rate continuous path.
+    status: INFERENCE
+    related_evidence:
+      - EVID-PHY-BRIDGE-IQS
+      - EVID-PHY-IQS-VS-BLE
+
+  - id: C-PHY-008
+    statement: >
+      A deterministic BLE 1M GFSK test vector (AA, PDU, CRC, bitstream) can be generated
+      with ground truth fixed before decoding.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-VECTOR
+
+  - id: C-PHY-009
+    statement: >
+      The normalizer converts ESP-SDR-compatible (I,-Q) int8 CAP16-like samples into
+      complex float with explicit sample-rate / CF metadata for the PHY path.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-NORM
+
+  - id: C-PHY-010
+    statement: >
+      The selected Phase-5 PHY path (Fallback D minimal GFSK) decodes synthetic BLE 1M I/Q.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-DECODE
+      - EVID-PHY-GRBT-BLOCKED
+
+  - id: C-PHY-011
+    statement: >
+      The synthetic decoder reconstructs a CRC-validated BLE 1M packet identical to ground truth.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-DECODE
+
+  - id: C-PHY-012
+    statement: >
+      Synthetic PHY remains reproducible under defined AWGN (SNR 12 dB) and CFO (+5 kHz)
+      with fixed seed; wrong I/Q order and wrong sample rate fail as required.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-SYNTH-MATRIX
+
+  - id: C-PHY-013
+    statement: >
+      ESP32-S3/ESP-SDR can capture a real BLE-1M-band RF burst in a form consumable
+      by the Phase-5 Normalizer (CAP16 CRC-ok, (I,-Q) int8 @ 16 MS/s).
+    status: FACT
+    related_evidence:
+      - EVID-PHY-REAL-CAP
+
+  - id: C-PHY-014
+    statement: >
+      A real ESP32-S3 RF capture can be passed through the Phase-5 GFSK/packet pipeline
+      to a BLE packet candidate (advertising Access Address detected).
+    status: FACT
+    related_evidence:
+      - EVID-PHY-REAL-AA
+
+  - id: C-PHY-015
+    statement: >
+      A real ESP32-S3 RF capture can be decoded to a CRC-valid BLE-1M packet.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+    notes: >
+      HISTORICAL: Phase 6 ambient host LE advertising — AA FACT, CRC not shown
+      (see C-PHY-017). Phase 12 controlled .89 Raw-IQ GFSK TX → .88 CAP16 yields
+      CRC-valid ADV_IND (multiple captures). Scope = lab controlled TX, not ambient phone.
+
+  - id: C-PHY-016
+    statement: >
+      The decoded real-RF BLE-1M payload matches independently known ground truth.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+    notes: >
+      Phase 12: decoder uses CAP16 IQ only; TX bitstream is comparison ground truth.
+      Payloads P0 and P2 matched on independent CRC-valid captures.
+
+  - id: C-PHY-017
+    statement: >
+      On stored Phase-6 AA-hit CAP16 captures, a broad post-AA sweep (sample phase,
+      CFO ±50 kHz, conjugate, whitening channels 0–39, bit-slip 0–7) does not recover
+      a CRC-valid BLE 1M PDU using the Phase-5 demod core.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-6B-SWEEP
+      - EVID-PHY-P13-PHASE6-REVISIT
+    notes: >
+      Rejects "coarse sync alone fixes CRC" for this ambient-advertising grid.
+      Does NOT contradict Phase-12 controlled-TX CRC (different RF source class).
+      Phase 13L revisit with independent whitening/{37,38,39}+0–39 and CRCInit
+      candidate search still yields 0 CRC on the same AA-hit raws.
+
+  - id: C-PHY-018
+    statement: >
+      A known BLE 1M ADV bitstream modulated to GFSK IQ10, transmitted on the
+      characterized .89 Raw-IQ path (NCO-clear), and captured on .88 CAP16 can be
+      reconstructed end-to-end to Access Address 0x8E89BED6, PDU, valid CRC, and payload.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+      - EVID-PHY-P12-OFFLINE
+    notes: >
+      ESP32.esp-iq Phase 12 FINAL PASS; Levels L1–L6. Not phone BLE / stack / conformity.
+
+  - id: C-PHY-019
+    statement: >
+      At least two distinct known BLE 1M payloads are reproducibly recovered with
+      valid CRC from independent .88 CAP16 captures of .89 Raw-IQ GFSK TX.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P12-E2E
+    notes: >
+      Phase 12 matrix: P0 and P2 CRC+payload match (P1 AA/energy but CRC miss in primary run).
+
+  - id: C-PHY-020
+    statement: >
+      From controlled .88 CAP16 captures of .89 BLE-1M GFSK TX, advertising whitening
+      channel and CRCInit can be uniquely determined by protocol-allowed search over
+      channels {37,38,39} and CRCInit candidates including 0x555555 plus negatives,
+      without supplying expected payload or CRC to the decoder.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P13-BLIND-CONTROLLED
+    notes: >
+      Phase 13 offline: 6/6 Phase-12 CRC captures → UNIQUE ch37 + UNIQUE 0x555555.
+      Live holdcap CRC passes likewise report w=UNIQUE c=UNIQUE; payload match is
+      post-hoc only. Scope = controlled TX path — not unknown ambient.
+
+  - id: C-PHY-021
+    statement: >
+      On the controlled BLE-1M HOLD→CAP16 path, single-shot (no energy-retry) trials
+      separate empty_capture, aa_miss, aa_hit_crc_fail, and crc_pass; empty captures
+      are common and are not classified as automatic TX failures.
+    status: FACT
+    related_evidence:
+      - EVID-PHY-P13-HOLDCAP
+    notes: >
+      Phase 13C n=50: empty 74%, aa_miss 8%, aa_hit_crc_fail 4%, crc_pass 14%.
+      HOLD UART reply still OK on empties.
+
+  - id: C-PHY-022
+    statement: >
+      An unknown real BLE advertising packet can be fully reconstructed from a
+      CAP16 IQ capture alone (AA→PDU→independent whitening→independent CRCInit→
+      valid CRC→payload) without decoder knowledge of the original payload.
+    status: HYPOTHESIS
+    success_bar: "≥1 unknown ambient ADV with UNIQUE whitening+CRCInit and valid CRC"
+    related_evidence:
+      - EVID-PHY-P13-AMBIENT
+    notes: >
+      Phase 13 Track B: 480 ambient snapshots this session → 0 AA; Phase-6 revisit
+      still 0 CRC. Controlled blind path (C-PHY-020) does not satisfy this ambient bar.

@@ -1,0 +1,84 @@
+schema_version: 1
+audit_id: A-2026-139
+claims:
+  - id: C-139-001
+    statement: >
+      On .89 (USB serial 54CE025095, MAC 68:b6:b3:2b:c5:68), firmware 0.3.8,
+      one PLLTRACE run from 2026-12-04T12:10:29Z to 2026-12-04T12:10:41Z
+      called set_chanfreq(2412, 0) once and set_rf_freq_offset(0, 2405, 0)
+      once. The watched bytes moved from W=306666 cap=220 at the post-chanfreq
+      snapshot to W=302aaa cap=224 at the first snapshot after the offset
+      call, and those two values stayed through the snapshot 180285 us after
+      the run's time origin. .88 was not opened.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3 .89
+      firmware: "0.3.8"
+    supported_by: [EVID-139-RUN]
+    transfer_limits: [one_run, not_a_measured_frequency]
+
+  - id: C-139-002
+    statement: >
+      During that set_rf_freq_offset call the four hooked PHY-table slots
+      logged 290 calls, all stored, only blocks 0x62 and 0x63. Slot 0x190
+      wrote 0x62:1 thirteen times, in order 220, 219, 221, 222, 223, 224,
+      225, 226, 227, 228, 229, 230, 224. The same slot wrote 0x63:3/4/5 once
+      as 0x30, 0x2a, 0xaa. 0x62:12 was read twelve times and was not written.
+      Its read values were 0x00 ten times, 0x04 once, and 0x08 once. Every
+      snapshot of 0x62:12, including the one 6 us after the call returned,
+      was 0x00.
+    status: FACT
+    environment: lab
+    scope:
+      firmware: "0.3.8"
+    supported_by: [EVID-139-RUN]
+    transfer_limits: [four_slots_only, one_call]
+
+  - id: C-139-003
+    statement: >
+      Both CAP16 captures of that hold have CRC-valid 16380 samples at rate
+      code 6. After the PLLHOLD spectrum contract the peak of each is bin -2,
+      -1953.60 Hz at 16000000/16380 Hz per bin. Both put 0.989 of the
+      mean-removed power in -2..+2 MHz and about 0.003 in +4..+8 MHz.
+      The sample CRCs differ. DC magnitude moved from 139.18 to 143.83 and
+      RMS from 156.78 to 159.36. W and cap did not move between the captures.
+    status: FACT
+    environment: lab
+    scope:
+      firmware: "0.3.8"
+    supported_by: [EVID-139-IQ]
+    transfer_limits: [one_hold, not_the_old_cw_pair]
+
+  - id: C-139-004
+    statement: >
+      This call's hooked log does not contain a 512-value walk of 0x62:1.
+      A post-call read of 0x62:12 equal to 0 does not preserve the 0x04 and
+      0x08 values seen during the walk. The bytes 0x302aaa are the values
+      written to 0x63:3/4/5 for the API argument 2405; they are not an
+      external measurement of 2405 MHz. The 9-bit assembly of 0x62:1 and
+      0x62:2 bit 4 is not identified as a VCO capacitor by this run.
+    status: REJECTED
+    environment: lab
+    scope:
+      firmware: "0.3.8"
+    supported_by: [EVID-139-RUN, EVID-139-PRIOR]
+    transfer_limits: [this_call_only]
+
+  - id: C-139-005
+    statement: >
+      NCO frequency word, NCO enable, NCO phase, NCO reset, playback, digital
+      filter, and AGC gain were not read. The per-site caller inside libphy
+      was not recovered, because the logged return address is inside the
+      hook. How 0x62:5 came to track 0x62:1 without a logged write to
+      register 5 is not known. The cause of the few-percent amplitude change
+      between the two captures is not known. The older 6996093.75 Hz
+      difference between two CW captures remains unknown and was not
+      remeasured here. set_chanfreq itself was not hooked, so its write list
+      is unknown.
+    status: UNKNOWN
+    environment: lab
+    scope:
+      firmware: "0.3.8"
+    supported_by: [EVID-139-RUN, EVID-139-PRIOR]
+    transfer_limits: [not_logged]

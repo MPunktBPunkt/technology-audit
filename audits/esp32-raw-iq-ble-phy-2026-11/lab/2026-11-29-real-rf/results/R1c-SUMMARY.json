@@ -1,0 +1,29 @@
+{
+  "hits": [
+    {
+      "tag": "R1c_f2402_i085",
+      "aa": true,
+      "aa_off": 237,
+      "crc_ok": false,
+      "pdu": "944ca7192f3facf64e6ce7b3887ee3dff9",
+      "ch": 37,
+      "phase": 1,
+      "slip": 1,
+      "len": 12
+    },
+    {
+      "tag": "R1c_f2402_i114",
+      "aa": true,
+      "aa_off": 869,
+      "crc_ok": false,
+      "pdu": "3c82b04351ed18",
+      "ch": 38,
+      "phase": 12,
+      "slip": 0,
+      "len": 2
+    }
+  ],
+  "crc": null,
+  "n_hits": 2,
+  "pass": false
+}

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "header": "DATA 16380 59ff5f63 1026",
+  "samples": 16380,
+  "crc_hex": "59ff5f63",
+  "crc_calc": "59ff5f63",
+  "crc_ok": true,
+  "cap_us": 1026,
+  "nbytes": 32760,
+  "got": 32760,
+  "sha256": "d85a2aef48a11476764f8d8feff53ebcae260f2c75c315c945dbbb51e79504ca",
+  "raw": "R1c_f2402_i114.raw",
+  "command": "CAP16 16380 6",
+  "rate_code": 6,
+  "sample_rate_hz": 16000000,
+  "freq_mhz": 2402,
+  "tag": "R1c_f2402_i114",
+  "board_mac": "68:b6:b3:29:33:9c",
+  "esp_sdr_commit": "3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "timestamp": "2026-11-29T01:16:22.878437+00:00"
+}

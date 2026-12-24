@@ -1,0 +1,48 @@
+schema_version: 1
+audit_id: A-2026-174
+claims:
+  - id: C-174-001
+    statement: >
+      esp-iq ce7c225, firmware 0.3.9, image SHA-256
+      b594e90607f0a63d124e09cf694245518dba93e2afb74ddd4ea53186a80ecfee,
+      was flashed to both lab ESP32-S3 boards. On each board RX HELP,
+      RX STATUS, RX CONFIG 16380 6 2412, RX TRIGGER POWER, and RX CAPTURE
+      returned the product contract. PLLPROBE returned ERR unknown.
+      The 16380-sample rate-6 capture CRC matched the DATA payload.
+      This verifies the command surface. It does not add an RF measurement.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+      project: esp32-esp-iq
+    supported_by: [EVID-174-88, EVID-174-89]
+    transfer_limits: [command_surface_not_a_new_rf_result, same_image]
+  - id: C-174-002
+    statement: >
+      The POWER reply on both boards was threshold 40, source
+      software_default, eval host, and not a hardware specification.
+      The host PowerTrigger at that default returned 0 hits on each
+      recorded window. Those hit counts are not a detector guarantee
+      and are not the A-2026-172 held-out scores.
+    status: FACT
+    environment: lab
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+    supported_by: [EVID-174-88, EVID-174-89]
+    transfer_limits: [software_default_not_a_specification, two_windows]
+  - id: C-174-003
+    statement: >
+      Both status and config replies reported freq_abs=UNKNOWN and
+      hardware_pretrigger=NOT_PROVEN. This run does not measure an
+      absolute carrier, an absolute power, an ADC raw dump, a ring
+      buffer, or a continuous IQ stream.
+    status: UNKNOWN
+    environment: lab
+    unknown_reason: scope_not_transferable
+    scope:
+      device: esp32-s3
+      firmware: esp-iq 0.3.9
+    supported_by: [EVID-174-88, EVID-174-89]
+    transfer_limits: [unchanged_from_prior_audits]
