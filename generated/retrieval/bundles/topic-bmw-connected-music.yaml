@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-connected-music
-# generated: 2026-12-22
+# generated: 2026-12-24
 
 topic: bmw-connected-music
 title: BMW Connected Music (SAS → RHMI → AV)
 question: "Was wissen wir über Connected Music auf NBT Evo (Auth, UI, AV, Audio-Grenze)?"
-generated: 2026-12-22
+generated: 2026-12-24
 current:
   family: bmw-connected-music
   status: partial
@@ -178,6 +178,7 @@ applications:
   - projects/esp32-usb-analyzer/applications/bmw-nbt-evo.md
   - projects/hu-probe/applications/bmw-nbt-evo.md
   - projects/hu-probe/applications/bmw-sas-auth.md
+  - projects/idrivelab/applications/bmw-rhmi.md
   - projects/pidrive/applications/bmw-nbt-evo.md
 audits:
   -
@@ -269,7 +270,6 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
-  - EVID-BG-RHMI-CHECKRESOURCE
   - EVID-BMWHU-2026-10-05-001
   - EVID-BMWHU-2026-10-12
   - EVID-BMWHU-2026-10-12-001
@@ -309,9 +309,16 @@ evidence_ids:
   - EVID-F20-17-IL-080345
   - EVID-F20-22-BASIC-024
   - EVID-F20-22-BASIC-7T
+  - EVID-F20-24-BASIC-ID5-25
+  - EVID-F20-24-BASIC-ID5-26
+  - EVID-F20-24-BASIC-ID5-27
+  - EVID-F20-24-BASIC-ID5-28
+  - EVID-F20-24-BASIC-ID5-29
   - EVID-HUPROBE-2026-10-15
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-FIELD-REPORT
+  - EVID-IL-RHMI-EVIDENCE-2412
+  - EVID-IL-RHMI-GESAMTBERICHT-2412
   - EVID-KIT-RHMI-IMAGE
   - EVID-MSCRHS-2026-10-15
   - EVID-MSCRHS-2026-10-15-001

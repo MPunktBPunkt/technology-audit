@@ -7,7 +7,7 @@ title: AAIdrive reference RHMI package vs iDrive Basic DESCRIPTION on F20
 project_id: idrivelab
 profile: ops-field
 started: 2026-12-22
-ended: 2026-12-22
+ended: 2026-12-24
 status: closed
 environment: mixed
 standard_version: "0.7.2"
@@ -23,7 +23,8 @@ related_audits:
   - f20-idfrivelab-post-sas-cds-2026-12
   - mybmw-tunnel-sas-transport-2026-12
 note: >
-  Cross-repo synthesis only. No new field sessions. No OEM resource blobs in git.
+  Cross-repo synthesis. Dec 24 supplement: iDrive Basic F20 runs #25–#29 via
+  iDriveLab reports + host inbox JSON (not vendored). No OEM resource blobs in git.
 ```
 
 Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).  
@@ -35,7 +36,7 @@ Supplements: [RESOURCE-INVENTORY.md](RESOURCE-INVENTORY.md) · [SOURCE-WIRE-CORR
 
 Am F20 funktioniert der **AAIdrive-Musikpfad** mit einem **dreierteiligen Ressourcenpaket** (DESCRIPTION + TEXTDB + IMAGEDB) aus dem **Spotify-Layout** (92 085 B, MD5 `e9e31c31…`). In B3 war alles bereits im HU-Cache (**11× `checkResource` gesamt**, davon **3×** auf Music-Handle 23); im Dezember bestätigen instrumentierte AAIdrive-Lab-Journale dieselben Größen/Fingerabdrücke ohne `setResource`-Fehler.
 
-**iDrive Basic** (`basic-minimal`, 933 B DESCRIPTION) und **iDriveLab**-Minimal-XML scheitern am F20 **frühest** an der **ersten** `setResource(DESCRIPTION)` nach **`checkResource` miss** — **bevor** TEXTDB/IMAGEDB überhaupt vorkommen. Layout-Entwicklung kann auf **iDriveSim/7T** weiterlaufen; **Fahrzeugfreigabe** bleibt ein separater SAS-Digest-/Zertifikatsblocker (**HYPOTHESIS**, Desk-Tools **UNREADABLE** auf lokalen `.p7b`).
+**iDrive Basic** (`basic-minimal`, 933 B DESCRIPTION) und **iDriveLab**-Minimal-XML scheitern am F20 **frühest** an der **ersten** `setResource(DESCRIPTION)` nach **`checkResource` miss** — **bevor** TEXTDB/IMAGEDB überhaupt vorkommen. **Neu (24.12.):** Mit **Spotify APP-Leaf** + gebündeltem **ID5-Triplet** kann Basic dieselben Bytes **hochladen** (`#27`, `C-RPKG-010`); **Smartthings-SAS + ID5** bleibt **reject** (`#25`). **Upload ≠ READY:** nach `initialize` scheitert `rhmi_addActionEventHandler` mit **HU_EXCEPTION** (`#27–#29`, `C-RPKG-014`). Desk-Digest-Listen sind mit repariertem **rhmi-digest-matrix** lesbar (`C-RPKG-009`); Whitelist-Korrelation **INFERENCE** (`C-RPKG-H01`).
 
 ---
 
@@ -56,7 +57,7 @@ Am F20 funktioniert der **AAIdrive-Musikpfad** mit einem **dreierteiligen Ressou
 | Repo | Pfad | Branch | Commit | Dirty | Rolle |
 | --- | --- | --- | --- | --- | --- |
 | technology-audit | `/home/martin/projects/technology-audit` | main | `741e26df` | clean | Audit-SoT |
-| idrivelab | `…/idrivelab` | main | `1ff338d9` | clean | Basic/Lab/Rhmi |
+| idrivelab | `…/idrivelab` | main | `9b62b71` | clean | Basic 0.2.10, W0, Feldberichte 24.12. |
 | idrivesim | `…/idrivesim` | main | `f564e110` | `.cache/` | B3 fixtures, sim |
 | AAIdrive | `…/AAIdrive` | main | `18a19de` | ahead 3 | Referenz-Assets |
 | IDriveConnectKit | `…/IDriveConnectKit` | main | `95492b0` | clean | IDL / RHMI |
@@ -75,6 +76,9 @@ Historische Pins (Briefing): AAIdrive `246e11d4` / `18a19de`; Kit `95492b0`. B3-
 3. **Dezember-AAIdrive** exportiert `resources-index.jsonl` mit TEXTDB/IMAGEDB-Größen — schließt November-Lücke „Bytes fehlen“ (nicht „Digest-Liste“).
 4. **Basic** scheitert an DESCRIPTION-Upload; fehlende IMAGEDB/TEXTDB sind **keine** unmittelbare Ursache (C-RPKG-008).
 5. **SUPERSEDED:** „Music DESCRIPTION blob fehlt im Repo“ (A-2026-120) — Assets liegen unter `carapplications/spotify/`.
+6. **ID5 + Spotify-SAS:** Feld-Upload aller drei Typen unter `lab.idrive.basic.rhmi` (`#27`, C-RPKG-010); Repro offen (`#26`, C-RPKG-012).
+7. **Digest-Paarung desk + Feld:** APP-Leaf Listen lesbar; Smartthings NO_MATCH / Spotify MATCH (`C-RPKG-009`, `C-RPKG-H01`).
+8. **Post-initialize:** Action-Handler **HU_EXCEPTION**; Ursache **UNKNOWN** (`C-RPKG-015`).
 
 ---
 
@@ -144,9 +148,10 @@ Vollständig: [DIFFERENTIAL-MATRIX.md](DIFFERENTIAL-MATRIX.md).
 
 | P | Frage | Klasse | Nächster Messpunkt |
 | --- | --- | --- | --- |
-| P0 | Liegt Basic-SHA in `SAS.Digests.RHMIDescriptions` des **richtigen** APP-Zertifikats? | **B** (wire merge) + **D** (field with authorized cert) | Erstes F20-Upload mit OEM-autorisiertem Paket / lesbare Digest-Liste |
-| P1 | Exakte HU-Ablehnungsursache jenseits `setResource failed.` | **D** | Gleicher Test mit instrumentiertem HU-Rückgabe-Logging (ohne Bypass) |
-| P2 | CACHED-Pfad Basic nach hypothetischer Freigabe | **D** | Zweite Anmeldung nach erfolgreichem Upload |
+| P0 | **`rhmi_addActionEventHandler`** nach `initialize` unter Basic-ID5 vs **Musik-AM/RHMI-Identität** | **D** | F20 **0.2.10** Paar `id5-spotify-basic-rhmi` vs `id5-spotify-music-am`; Export **amAppId**, **amEventIdent**, **rhmiEventIdent**; nur Handler-Schritte |
+| P1 | Repro ID5-Upload (#27 vs #26) | **D** | Wiederholung `id5-spotify-basic-rhmi` mit gleicher SAS/Byte-Paarung |
+| P2 | ~~Digest-Liste lokal lesbar~~ | **B** | **Geschlossen** 24.12. (`C-RPKG-009`) — HU-interne Prüfung bleibt UNKNOWN |
+| P3 | CACHED nach Upload (#28/#29) | **D** | **Geschlossen** als Autorisierungsbeleg: **REJECTED** (`C-RPKG-R04`) |
 | P3 | Multimedia-Layout auf diesem F20 statt Spotify | **D** | Erzwingen `FORCE_AUDIOPLAYER` / ID4-Pfad und journalisieren |
 
 **A/B in diesem Audit bearbeitet:** Layout-Auswahl, Inventar, B3-Zuordnung, Journal-Deduplizierung, XML-Struktur (Desk).
@@ -214,11 +219,11 @@ Vollständig: [DIFFERENTIAL-MATRIX.md](DIFFERENTIAL-MATRIX.md).
 
 9. **Offen nach Auswertung:** Lesbare Digest-Liste; erstes **autorisiertes** Upload-Paket am F20; CACHED→initialize für Basic.
 
-10. **Eine nächste Messung mit höchstem Gewinn:** F20-Lauf mit **eingebundenem, digest-autorisiertem** DESCRIPTION-Paket (gleiche App-Id/Slot wie OEM-Musik **oder** dokumentiert freigegebenes Zertifikat) — unterscheidet Whitelist von reinen Layoutfehlern.
+10. **Nächste Messung (24.12.):** **0.2.10** Identitätsvergleich nach `initialize` — Handler-Outcomes only; nicht #28/#29 als Upload-Kontrolle.
 
-11. **Basic 0.2.5–0.3.0:** Layout/Sim **weiter**; F20-Menü-RHMI **gesperrt** bis authorized bundle; 0.3.0 = Paket-/Identitäts-Track.
+11. **Basic 0.2.8–0.2.10:** ID5-**Upload** unter Spotify-APP-Leaf **feldbelegt** (#27); **READY/sichtbare ID5-Shell** unter `lab.idrive.basic.rhmi` **nicht** — Handler-Kante offen.
 
-12. **RHMI-Entwicklung unabhängig von Freigabe?** **Ja** für UI/StateMachine/Simulator (**CLOSED**); **Nein** für HU-sichtbares F20-RHMI ohne Freigabe (**CLOSED**).
+12. **RHMI-Entwicklung unabhängig von Freigabe?** **Ja** für UI/StateMachine/Simulator (**CLOSED**); F20-**Upload** braucht **APP-Leaf + Bytes** (**CLOSED**); F20-**READY** unter Basic-ID5 **offen** (`C-RPKG-015`).
 
 ---
 

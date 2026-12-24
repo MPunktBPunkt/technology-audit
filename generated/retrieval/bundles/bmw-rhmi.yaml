@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-rhmi
-# generated: 2026-12-22
+# generated: 2026-12-24
 
 topic: bmw-rhmi
-generated: 2026-12-22
+generated: 2026-12-24
 current:
   family: bmw-rhmi
   status: partial
@@ -68,13 +68,13 @@ current:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
     - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
+    - "[C-RPKG-015] Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is not determined from available exports."
     - "[C-POST-RHMI-002] iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens the HU lab submenu on F20 after AUTHENTICATED."
     - "[UNKNOWN] Alle Generationen gleiche Widgets"
-    - "F20: exakte SHA-256-Digest-Liste der akzeptierten Resources (Whitelist-Korrelation)."
+    - "Desk: PKCS#7 APP-Leaf `SAS.Digests.*` per Tool lesbar (ID5-Triplet MATCH/NO_MATCH je Leaf); HU-interne verify-Schritte **UNKNOWN**."
+    - "F20: eigener Client — Handler/READY nach `initialize` wenn Upload ok aber Identität abweicht (**OPEN**, audit A-2026-190 `C-RPKG-015`)."
     - Eigener RHMI-Client PoC mit Field-IDs 444/445/446·447/660/661/336/248.
     - "~~TEXTDB/IMAGEDB Extract~~ — **geschlossen** (Sizes/SHA desk + B3/Dec field); siehe [`bmw-rhmi-resource-package-differential-2026-12`](../../audits/bmw-rhmi-resource-package-differential-2026-12/)."
-    - "Richtext-List-Model: HU-seitig bestätigt?"
-    - "Home/Launcher Entry Object-ID (**NOT OBSERVED** in B3)."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -201,6 +201,7 @@ maturity:
     - FIELD
 applications:
   - projects/bimmergestalt-idrive-refs/applications/bmw-rhmi.md
+  - projects/idrivelab/applications/bmw-rhmi.md
 audits:
   -
     audit_id: A-2026-082
@@ -317,7 +318,6 @@ evidence_ids:
   - EVID-B3-RHMI-DESC-E9E31C31
   - EVID-B3-RHMI-H23-MAP
   - EVID-B3-RHMI-NP-SPINE
-  - EVID-BG-RHMI-CHECKRESOURCE
   - EVID-BTAN-FORENSIC-1117
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
@@ -338,7 +338,14 @@ evidence_ids:
   - EVID-F20-17-IL-080345
   - EVID-F20-22-BASIC-024
   - EVID-F20-22-BASIC-7T
+  - EVID-F20-24-BASIC-ID5-25
+  - EVID-F20-24-BASIC-ID5-26
+  - EVID-F20-24-BASIC-ID5-27
+  - EVID-F20-24-BASIC-ID5-28
+  - EVID-F20-24-BASIC-ID5-29
   - EVID-IL-FIELD-REPORT
+  - EVID-IL-RHMI-EVIDENCE-2412
+  - EVID-IL-RHMI-GESAMTBERICHT-2412
   - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
@@ -615,6 +622,96 @@ facts:
     audit_id: A-2026-190
     environment: field
   -
+    id: C-RPKG-009
+    statement: "Desk parse (rhmi-digest-matrix 2026-12-24): ID5 DESCRIPTION/TEXTDB/IMAGEDB SHA-256 triplet is MATCH in Spotify APP leaf (serial 0x5865) and NO_MATCH in Smartthings APP leaf (0x36A7) bundled in iDrive Basic 0.2.10."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-DESK-RHMI-DIGEST-MATRIX
+      - EVID-IL-RHMI-GESAMTBERICHT-2412
+    transfer_limits:
+      - desk_membership_not_vehicle_freigabe
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      project: idrivelab
+    audit_id: A-2026-190
+    environment: desk
+  -
+    id: C-RPKG-010
+    statement: "F20 field run #27 (profile id5-spotify-basic-rhmi, Spotify SAS, RHMI meta lab.idrive.basic.rhmi): rhmi_checkResource MISS×3 then rhmi_setResource OK for DESCRIPTION/TEXTDB/IMAGEDB (92085/393/162483 B), then rhmi_initialize OK."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-27
+      - EVID-IL-RHMI-EVIDENCE-2412
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-011
+    statement: "F20 field run #25 (profile multimedia-reference, Smartthings SAS, ID5 bytes): rhmi_checkResource DESCRIPTION MISS then rhmi_setResource failed — consistent with desk NO_MATCH on Smartthings APP leaf for the same triplet."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-25
+      - EVID-DESK-RHMI-DIGEST-MATRIX
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-012
+    statement: "F20 field run #26 (same id5-spotify-basic-rhmi profile as #27) failed at rhmi_setResource DESCRIPTION after MISS; upload success in #27 is not yet a closed repro gate."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-26
+      - EVID-IL-RHMI-EVIDENCE-2412
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-013
+    statement: "After run #27 uploaded ID5 resources, runs #28 and #29 show rhmi_checkResource CACHED×3 per resource type without new setResource uploads; these are HU cache hits, not fresh digest authorization tests."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-28
+      - EVID-F20-24-BASIC-ID5-29
+    transfer_limits:
+      - do_not_use_as_smartthings_upload_control
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-014
+    statement: "On F20 runs #27–#29 after successful rhmi_initialize, rhmi_addHmiEventHandler succeeds and rhmi_addActionEventHandler returns HU_EXCEPTION; rhmiPhase FAILED and no READY (VIEW_OPENED false)."
+    status: FACT
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - initialize_not_ready
+      - resultKind_malformed_is_decoder_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    audit_id: A-2026-190
+    environment: field
+  -
     id: C-POST-CDS-001
     statement: "After AUTHENTICATED on F20 myBMW tunnel, iDriveLab cds_create plus cds_addPropertyChangedEventHandler produces recurring cds_onPropertyChangedEvent traffic at approximately the probe subscribe interval (1000 ms)."
     status: FACT
@@ -787,23 +884,23 @@ inferences:
     statement: SmartThings-Assets = offizielle Spec
     status: INFERENCE
     source: technologies/bmw-rhmi/SHEET.md
-hypotheses:
   -
     id: C-RPKG-H01
-    statement: "HU setResource failed for unauthorized DESCRIPTIONs correlates with documented SAS.Digests.* whitelist enforcement; exact digest membership for Basic SHA-256 was not extracted from local p7b files in this audit (rhmi-digest-matrix UNREADABLE)."
-    status: HYPOTHESIS
+    statement: "HU setResource failed when uploaded RHMI bytes SHA-256 are absent from SAS.Digests.* on the session APP leaf; desk membership (rhmi-digest-matrix) matches field rejects (#25 Smartthings ID5) and field accept (#27 Spotify APP + ID5 triplet). Does not prove internal HU verifyResource steps."
+    status: INFERENCE
     source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-DESK-RHMI-DIGEST-MATRIX
-      - EVID-BG-RHMI-CHECKRESOURCE
+    supported_by: []
     transfer_limits:
       - no_pkcs7_lists_in_git
-    unknown_reason: digest_list_not_readable_locally
+      - desk_membership_not_wire_decoder
+    unknown_reason: hu_verify_internals_not_observed
     scope:
+      vehicle: BMW F20
       protocol: RHMI
       project: idrivelab
     audit_id: A-2026-190
-    environment: desk
+    environment: mixed
+hypotheses: []
 unknowns:
   -
     statement: Alle Generationen gleiche Widgets
@@ -851,6 +948,20 @@ unknowns:
     scope:
       vehicle: BMW F20
     audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RPKG-015
+    statement: Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is not determined from available exports.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-27
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: handler_registration_cause_not_in_capture
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
     environment: field
   -
     id: C-POST-RHMI-002
@@ -973,6 +1084,34 @@ rejected:
       - EVID-B3-CHECKRESOURCE-11
     transfer_limits: []
     unknown_reason: null
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-R03
+    statement: Spotify SAS APP leaf digest membership alone implies a finished RHMI app with READY on F20 under iDrive Basic lab.idrive.basic.rhmi identity.
+    status: REJECTED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-27
+      - EVID-IL-RHMI-EVIDENCE-2412
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-190
+    environment: field
+  -
+    id: C-RPKG-R04
+    statement: "Runs #28 or #29 after #27 prove Smartthings-SAS ID5 upload authorization or fresh whitelist acceptance (checkResource CACHED only)."
+    status: REJECTED
+    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-28
+      - EVID-F20-24-BASIC-ID5-29
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
     audit_id: A-2026-190
     environment: field
 transfer_limits:

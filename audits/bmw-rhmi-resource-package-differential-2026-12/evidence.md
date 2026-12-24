@@ -17,8 +17,16 @@
 | EVID-F20-22-BASIC-7T | iDriveSim / idrivelab `lab-results-20261222-basic-7t-idrivesim-tunnel.md` | pass |
 | EVID-DESK-BASIC-DESC | `idrivelab/app-basic/.../rhmi_basic_minimal_description.xml` | pass |
 | EVID-DESK-IL-MINIMAL | `idrivelab/app/.../rhmi_minimal_description.xml` | pass |
-| EVID-DESK-RHMI-DIGEST-MATRIX | `idrivelab/tools/rhmi-digest-matrix.py` runs on local `.p7b` (exit 3 UNREADABLE) | pass |
+| EVID-DESK-RHMI-DIGEST-MATRIX | `idrivelab` @ `9b62b71`: W0 MATCH/NO_MATCH on bundled Spotify vs Smartthings APP leaves | pass |
 | EVID-BG-RHMI-CHECKRESOURCE | Audit A-2026-101 `rhmi_setResourceCached` semantics | pass |
+| EVID-F20-24-BASIC-ID5-25 | `~/idrive-lab/inbox/basic-menu/run-1798106792161-25-*.json` multimedia-reference reject | pass |
+| EVID-F20-24-BASIC-ID5-26 | `~/idrive-lab/inbox/basic-menu/run-1798106824322-26-*.json` id5-spotify-basic-rhmi fail | pass |
+| EVID-F20-24-BASIC-ID5-27 | `~/idrive-lab/inbox/basic-menu/run-1798106910668-27-*.json` ID5 upload + initialize OK | pass |
+| EVID-F20-24-BASIC-ID5-28 | `~/idrive-lab/inbox/basic-menu/run-1798106974483-28-*.json` cache + handler fail | pass |
+| EVID-F20-24-BASIC-ID5-29 | `~/idrive-lab/inbox/basic-menu/run-1798107022027-29-*.json` cache + handler fail | pass |
+| EVID-IL-RHMI-GESAMTBERICHT-2412 | iDriveLab `docs/lab-results/lab-results-20261224-rhmi-gesamtbericht.md` | pass |
+| EVID-IL-RHMI-EVIDENCE-2412 | iDriveLab `docs/basic/RHMI-EVIDENCE.md` @ 0.2.10 | pass |
+| EVID-IL-LAB-BASIC-ID5-2412 | iDriveLab `docs/lab-results/lab-results-20261224-f20-basic-028-id5.md` | pass |
 
 ## EVID-B3-CHECKRESOURCE-11
 
@@ -81,8 +89,43 @@ Field Basic **0.2.4** / handle **21**: `checkResource` DESCRIPTION **miss** (`re
 
 ## EVID-DESK-RHMI-DIGEST-MATRIX
 
-Runs 2026-12-22: `sas-app.p7b`, `sas-app-multimedia-bmw.p7b`, AAIdrive `spotify.p7b` → list parsing **UNREADABLE** (exit 3).  
-Historical desk note in Basic field report: **NO** on older ASCII scrape — treat as **desk partial**, not wire proof.
+Runs **2026-12-22** (pre-repair tool): ASCII scrape → **UNREADABLE** (exit 3) — superseded as *sole* negative for list readability.
+
+Runs **2026-12-24** on iDriveLab `main` `9b62b71` (`tools/rhmi-digest-matrix.py` reads each X.509 leaf; digest OID `1.3.6.1.4.1.513.59.4.2` from **APP** leaf only):
+
+| APP leaf | Serial | ID5 DESCRIPTION / TEXTDB / IMAGEDB |
+| --- | --- | --- |
+| Spotify `sas-app-spotify.p7b` | 0x5865 | **MATCH** / **MATCH** / **MATCH** |
+| Smartthings `sas-app.p7b` | 0x36A7 | **NO_MATCH** / **NO_MATCH** / **NO_MATCH** |
+
+Assets: `app-basic/src/main/assets/rhmi/id5/` (92085 / 393 / 162483 B; SHA-256 per `RHMI-EVIDENCE` E17/E18).  
+`SAS.Digests.WidgetDatabases` still **UNREADABLE** in all sampled leaves (irrelevant for ID5 triplet).
+
+## EVID-F20-24-BASIC-ID5-27 (gold path)
+
+Export `run-1798106910668-27-…json`, app **0.2.8**, profile `id5-spotify-basic-rhmi`, `rhmiMetaAppId=lab.idrive.basic.rhmi`, `sasAppAsset=secrets/sas-app-spotify.p7b`.
+
+Steps (operator summary): MISS×3 → `setResource` OK×3 → `initialize` OK → `addHmiEventHandler` OK → `addActionEventHandler` **HU_EXCEPTION** → `rhmiPhase=FAILED`, `VIEW_OPENED=false`.
+
+## EVID-F20-24-BASIC-ID5-25
+
+`multimedia-reference` + Smartthings SAS: `checkResource` DESCRIPTION MISS → `setResource` → HU text **setResource failed.** — no `initialize`.
+
+## EVID-F20-24-BASIC-ID5-26
+
+Same profile as #27; DESCRIPTION `setResource failed.` after MISS (contrast #27 — repro **OPEN**).
+
+## EVID-F20-24-BASIC-ID5-28 / EVID-F20-24-BASIC-ID5-29
+
+After #27 cache priming: `checkResource` **CACHED**×3, `initialize` OK, same **HU_EXCEPTION** on `addActionEventHandler`. **Not** authorization re-tests (`C-RPKG-013`, `C-RPKG-R04`).
+
+## Desk synthesis (no raw inbox in git)
+
+| ID | Path |
+| --- | --- |
+| EVID-IL-RHMI-GESAMTBERICHT-2412 | `iDriveLab/docs/lab-results/lab-results-20261224-rhmi-gesamtbericht.md` |
+| EVID-IL-LAB-BASIC-ID5-2412 | `iDriveLab/docs/lab-results/lab-results-20261224-f20-basic-028-id5.md` |
+| EVID-IL-RHMI-EVIDENCE-2412 | `iDriveLab/docs/basic/RHMI-EVIDENCE.md` |
 
 ## Transfer limits (evidence)
 

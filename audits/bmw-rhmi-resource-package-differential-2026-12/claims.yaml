@@ -126,18 +126,133 @@ claims:
 
   - id: C-RPKG-H01
     statement: >
-      HU setResource failed for unauthorized DESCRIPTIONs correlates with
-      documented SAS.Digests.* whitelist enforcement; exact digest membership
-      for Basic SHA-256 was not extracted from local p7b files in this audit
-      (rhmi-digest-matrix UNREADABLE).
-    status: HYPOTHESIS
+      HU setResource failed when uploaded RHMI bytes SHA-256 are absent from
+      SAS.Digests.* on the session APP leaf; desk membership (rhmi-digest-matrix)
+      matches field rejects (#25 Smartthings ID5) and field accept (#27 Spotify
+      APP + ID5 triplet). Does not prove internal HU verifyResource steps.
+    status: INFERENCE
+    environment: mixed
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+      project: idrivelab
+    supported_by:
+      - EVID-DESK-RHMI-DIGEST-MATRIX
+      - EVID-F20-24-BASIC-ID5-25
+      - EVID-F20-24-BASIC-ID5-27
+      - EVID-BG-RHMI-CHECKRESOURCE
+    transfer_limits: [no_pkcs7_lists_in_git, desk_membership_not_wire_decoder]
+    unknown_reason: hu_verify_internals_not_observed
+
+  - id: C-RPKG-009
+    statement: >
+      Desk parse (rhmi-digest-matrix 2026-12-24): ID5 DESCRIPTION/TEXTDB/IMAGEDB
+      SHA-256 triplet is MATCH in Spotify APP leaf (serial 0x5865) and NO_MATCH
+      in Smartthings APP leaf (0x36A7) bundled in iDrive Basic 0.2.10.
+    status: FACT
     environment: desk
     scope:
       protocol: RHMI
       project: idrivelab
-    supported_by: [EVID-DESK-RHMI-DIGEST-MATRIX, EVID-BG-RHMI-CHECKRESOURCE]
-    transfer_limits: [no_pkcs7_lists_in_git]
-    unknown_reason: digest_list_not_readable_locally
+    supported_by: [EVID-DESK-RHMI-DIGEST-MATRIX, EVID-IL-RHMI-GESAMTBERICHT-2412]
+    transfer_limits: [desk_membership_not_vehicle_freigabe]
+    unknown_reason: null
+
+  - id: C-RPKG-010
+    statement: >
+      F20 field run #27 (profile id5-spotify-basic-rhmi, Spotify SAS, RHMI meta
+      lab.idrive.basic.rhmi): rhmi_checkResource MISS×3 then rhmi_setResource OK
+      for DESCRIPTION/TEXTDB/IMAGEDB (92085/393/162483 B), then rhmi_initialize OK.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      protocol: RHMI
+    supported_by: [EVID-F20-24-BASIC-ID5-27, EVID-IL-RHMI-EVIDENCE-2412]
+    transfer_limits:
+      - single_gold_session_repro_open
+      - basic_upload_not_aaidrive_ready
+    unknown_reason: null
+    related_claims: [C-RPKG-012]
+
+  - id: C-RPKG-011
+    statement: >
+      F20 field run #25 (profile multimedia-reference, Smartthings SAS, ID5 bytes):
+      rhmi_checkResource DESCRIPTION MISS then rhmi_setResource failed — consistent
+      with desk NO_MATCH on Smartthings APP leaf for the same triplet.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      protocol: RHMI
+    supported_by: [EVID-F20-24-BASIC-ID5-25, EVID-DESK-RHMI-DIGEST-MATRIX]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-RPKG-012
+    statement: >
+      F20 field run #26 (same id5-spotify-basic-rhmi profile as #27) failed at
+      rhmi_setResource DESCRIPTION after MISS; upload success in #27 is not yet
+      a closed repro gate.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-24-BASIC-ID5-26, EVID-IL-RHMI-EVIDENCE-2412]
+    transfer_limits: []
+    unknown_reason: null
+    related_claims: [C-RPKG-010]
+
+  - id: C-RPKG-013
+    statement: >
+      After run #27 uploaded ID5 resources, runs #28 and #29 show rhmi_checkResource
+      CACHED×3 per resource type without new setResource uploads; these are HU cache
+      hits, not fresh digest authorization tests.
+    status: MEASURED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-24-BASIC-ID5-28, EVID-F20-24-BASIC-ID5-29]
+    transfer_limits: [do_not_use_as_smartthings_upload_control]
+    unknown_reason: null
+
+  - id: C-RPKG-014
+    statement: >
+      On F20 runs #27–#29 after successful rhmi_initialize, rhmi_addHmiEventHandler
+      succeeds and rhmi_addActionEventHandler returns HU_EXCEPTION; rhmiPhase FAILED
+      and no READY (VIEW_OPENED false).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      protocol: RHMI
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-27
+      - EVID-F20-24-BASIC-ID5-28
+      - EVID-F20-24-BASIC-ID5-29
+    transfer_limits: [initialize_not_ready, resultKind_malformed_is_decoder_only]
+    unknown_reason: null
+    related_claims: [C-RPKG-015]
+
+  - id: C-RPKG-015
+    statement: >
+      Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on
+      Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is
+      not determined from available exports.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-24-BASIC-ID5-27]
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: handler_registration_cause_not_in_capture
+    related_claims: [C-RPKG-014]
 
   - id: C-RPKG-R01
     statement: >
@@ -162,5 +277,31 @@ claims:
     scope:
       session: FIELD_B3_GATEB_20261121T112446Z
     supported_by: [EVID-B3-CHECKRESOURCE-11]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-RPKG-R03
+    statement: >
+      Spotify SAS APP leaf digest membership alone implies a finished RHMI app
+      with READY on F20 under iDrive Basic lab.idrive.basic.rhmi identity.
+    status: REJECTED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-24-BASIC-ID5-27, EVID-IL-RHMI-EVIDENCE-2412]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-RPKG-R04
+    statement: >
+      Runs #28 or #29 after #27 prove Smartthings-SAS ID5 upload authorization
+      or fresh whitelist acceptance (checkResource CACHED only).
+    status: REJECTED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+    supported_by: [EVID-F20-24-BASIC-ID5-28, EVID-F20-24-BASIC-ID5-29]
     transfer_limits: []
     unknown_reason: null

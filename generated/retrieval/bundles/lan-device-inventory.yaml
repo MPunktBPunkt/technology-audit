@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for lan-device-inventory
-# generated: 2026-12-22
+# generated: 2026-12-24
 
 topic: lan-device-inventory
-generated: 2026-12-22
+generated: 2026-12-24
 current:
   family: lan-device-inventory
   status: UNKNOWN

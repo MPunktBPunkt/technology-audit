@@ -7,7 +7,7 @@ primary: H
 tags: [automotive, ui, foreign-desk]
 type: technology
 status: active
-seen_in: [bimmergestalt-idrive-refs, esp32-bt-analyzer]
+seen_in: [bimmergestalt-idrive-refs, esp32-bt-analyzer, idrivelab]
 maturity:
   technology: R2
   implementation: R2
@@ -53,15 +53,15 @@ Application
       → für Typ in {DESCRIPTION, TEXTDB?, IMAGEDB?, WIDGETDB?}:
            checkResource(MD5, handle, size, name="", type)
            if false: setResource(handle, bytes, type)
-      → rhmi_initialize(handle)
-      → addAction/Hmi handlers
+      → rhmi_initialize(handle)   # success ≠ READY / sichtbare Shell
+      → addAction/Hmi handlers    # kann nach initialize noch scheitern (Feld Basic ID5)
         → setData / setProperty
           → onActionEvent ↔ ack
 ```
 
 Cache-Check = **MD5** der Bytes (`RHMIUtils.rhmi_setResourceCached`).  
-Whitelist = **SHA-256** in `SAS.Digests.*` (`verifyResource` / `libhmiremoting.so`).  
-Beide Prüfungen nicht vermischen.
+Whitelist = **SHA-256** in `SAS.Digests.*` auf dem **APP**-Leaf (`verifyResource` / `libhmiremoting.so`), nicht APP_AUTH.  
+Beide Prüfungen nicht vermischen. `checkResource(true)` = Blob im HU-Cache (**MEASURED**), nicht erneute Digest-Freigabe.
 
 ## Komponenten / Events (Auszug)
 
@@ -117,7 +117,8 @@ Engineering.
 
 ## Offene Fragen (A)
 
-- F20: exakte SHA-256-Digest-Liste der akzeptierten Resources (Whitelist-Korrelation).
+- Desk: PKCS#7 APP-Leaf `SAS.Digests.*` per Tool lesbar (ID5-Triplet MATCH/NO_MATCH je Leaf); HU-interne verify-Schritte **UNKNOWN**.
+- F20: eigener Client — Handler/READY nach `initialize` wenn Upload ok aber Identität abweicht (**OPEN**, audit A-2026-190 `C-RPKG-015`).
 - Eigener RHMI-Client PoC mit Field-IDs 444/445/446·447/660/661/336/248.
 - ~~TEXTDB/IMAGEDB Extract~~ — **geschlossen** (Sizes/SHA desk + B3/Dec field); siehe [`bmw-rhmi-resource-package-differential-2026-12`](../../audits/bmw-rhmi-resource-package-differential-2026-12/).
 - Richtext-List-Model: HU-seitig bestätigt?
@@ -126,8 +127,8 @@ Engineering.
 ## Lessons
 
 - Marketing-Generation ≠ Capability-String.
-- Resource-Digests in Certs sind der **Hauptblocker** für eigene Uploads (Desk Doc + Lab whitelist + Feld checkResource) — autorisierte Bytes nötig, nicht nur korrekte Etch-Calls.
-- `checkResource(true)` ⇒ kein `setResource` für diesen Typ; danach `initialize`.
+- Resource-Digests in **APP**-Leaf sind der **Upload-Blocker** für eigene Bytes — korrekte Etch-Sequenz reicht nicht ohne passende SAS-Leaf + SHA-256-Mitgliedschaft (Feld: reject vs accept auf gleichen ID5-Bytes je Leaf).
+- `checkResource(true)` ⇒ kein `setResource` für diesen Typ; danach ggf. `initialize` — **nicht** gleich READY.
 - Sneaky-Apps senden oft nur DESCRIPTION (keine TEXTDB/IMAGEDB), um Unsigned-Rejects zu vermeiden.
 - Lab Action→eigene Sink beweist Verdrahtbarkeit, nicht OEM-Semantik am F20 — Field-IDs jetzt bekannt.
 - Ältere Freezes (ESP/RFCOMM „OPEN P0“ in FREEZE_C5CB0E6) durch write11-Retry-Stand **SUPERSEDED** — Connected-Transport nicht erneut aufmachen.

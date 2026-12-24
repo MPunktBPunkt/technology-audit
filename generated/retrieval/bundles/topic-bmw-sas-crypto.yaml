@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-sas-crypto
-# generated: 2026-12-22
+# generated: 2026-12-24
 
 topic: bmw-sas-crypto
 title: BMW SAS / APP_AUTH Crypto
 question: "Wie ist SAS Auth kryptographisch geschlossen (Pad, Digest, RSA-Verify)?"
-generated: 2026-12-22
+generated: 2026-12-24
 current:
   family: bmw-sas-crypto
   status: partial
@@ -164,7 +164,6 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
-  - EVID-BG-RHMI-CHECKRESOURCE
   - EVID-BTAN-FORENSIC-1117
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
@@ -188,8 +187,15 @@ evidence_ids:
   - EVID-F20-17-IL-080345
   - EVID-F20-22-BASIC-024
   - EVID-F20-22-BASIC-7T
+  - EVID-F20-24-BASIC-ID5-25
+  - EVID-F20-24-BASIC-ID5-26
+  - EVID-F20-24-BASIC-ID5-27
+  - EVID-F20-24-BASIC-ID5-28
+  - EVID-F20-24-BASIC-ID5-29
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-FIELD-REPORT
+  - EVID-IL-RHMI-EVIDENCE-2412
+  - EVID-IL-RHMI-GESAMTBERICHT-2412
   - EVID-KIT-RHMI-IMAGE
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
