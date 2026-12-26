@@ -1,0 +1,229 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-rhmi-id5-post-ready-f20-2026-12
+
+claims:
+  - id: C-ID5-POST-001
+    statement: >
+      On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on
+      the wire for successful registration after rhmi_initialize on the ID5 path;
+      omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      protocol: RHMI
+      profile: id5-spotify-music-am
+    supported_by:
+      - EVID-IL-LAB-33-READY
+      - EVID-F20-24-BASIC-ID5-33
+    transfer_limits: [bmw_host_specific]
+    related_claims: [C-ID5-POST-S01]
+    unknown_reason: null
+
+  - id: C-ID5-POST-002
+    statement: >
+      Under profile id5-spotify-basic-rhmi with lab.idrive.basic.rhmi.events and
+      Spotify SAS, F20 reaches rhmiPhase READY with actionId=-1 on the action
+      handler (#34); operator reports VIEW_OPENED and CONTROLS_WORK true at 0.2.12.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: lab.idrive.basic
+      profile: id5-spotify-basic-rhmi
+    supported_by:
+      - EVID-IL-LAB-34-READY
+      - EVID-F20-24-BASIC-ID5-34
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-003
+    statement: >
+      E22 toolbar single-press sweep (#38, 0.2.15) delivers expected rhmi_onActionEvent
+      pairs select 238-243 and press 198-213 for six toolbar icons; operator
+      CONTROLS_WORK true; no rhmi_ackActionEvent in timeline.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-spotify-basic-rhmi
+      build_max: 0.2.15
+    supported_by:
+      - EVID-IL-LAB-38-E22
+      - EVID-F20-25-BASIC-ID5-38
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-004
+    statement: >
+      Canonical F20 E22 field session #42 (0.2.16.1, launch F20) shows READY,
+      shell rhmi_setData on models 447/445/456/455, toolbar wire including 201/204,
+      DEBUG_WIRE acks only for actionIds 238 and 198, operator CONTROLS_WORK false.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-spotify-basic-rhmi
+      run: 42
+    supported_by:
+      - EVID-IL-LAB-42-FIELD
+      - EVID-F20-26-BASIC-ID5-42
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-005
+    statement: >
+      Profile id5-basic-lab under launch NORMAL on F20 fails immediately with
+      reference_unavailable without rhmi_create (#41); distinct from RHMI byte or SAS defect.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-basic-lab
+    supported_by:
+      - EVID-IL-LAB-41-BASIC-LAB
+      - EVID-F20-26-BASIC-ID5-41
+      - EVID-IL-CODE-RHMI-REF-POLICY
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-006
+    statement: >
+      Bundled id5 ui_description.xml places queue list state 12 (models 524/530)
+      and browse state 16 (550/554); desk Gesamtbericht section 3.2 table maps
+      browse queue both to state 12 — documented mismatch, browse authoritative in XML.
+    status: FACT
+    environment: desk
+    scope:
+      project: idrivelab
+      asset: id5/ui_description.xml
+    supported_by:
+      - EVID-IL-ID5-UI-DESC
+      - EVID-IL-MENU-LAB-GESAMT
+    transfer_limits: [desk_xml_not_field_navigation_proof]
+    unknown_reason: null
+
+  - id: C-ID5-POST-007
+    statement: >
+      ID5 menu-lab dummy lists, toolbar tooltips, and ACK patterns in Basic
+      0.2.18 through 0.2.21.0 are evidenced from CHANGELOG and desk reports only;
+      no F20 field export at versionCode 69 or newer was available for this audit.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: lab.idrive.basic
+      versions: ["0.2.18", "0.2.19", "0.2.20", "0.2.21"]
+    supported_by:
+      - EVID-IL-CHANGELOG-MENU-LAB
+      - EVID-IL-MENU-LAB-GESAMT
+      - EVID-IL-PIN-E0D1461
+    transfer_limits: [code_desk_not_field_ge_0_2_17]
+    unknown_reason: null
+
+  - id: C-ID5-POST-008
+    statement: >
+      BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic
+      0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-basic-lab
+      build_min: 0.2.21
+    supported_by:
+      - EVID-IL-CODE-RHMI-REF-POLICY
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: exit_criterion_6_no_field_run_0_2_21_basic_lab
+
+  - id: C-ID5-POST-009
+    statement: >
+      Normative E22 run 39 (single toolbar press then one rhmi_ackActionEvent with
+      confirmId=1 via product path, operator HU comparison) is not closed as its own field run;
+      distinct from cumulative app run number 39 clarification doc.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-spotify-basic-rhmi
+    supported_by:
+      - EVID-IL-E22-RESEARCH
+      - EVID-IL-LAB-39-CLARIFY
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: exit_criterion_5_e22_hash_39_open
+
+  - id: C-ID5-POST-010
+    statement: >
+      Host inbox spot-check of canonical run 1798284689674-42-cc8a4f65 agrees with
+      iDriveLab field report for observations CONTROLS_WORK false, setData models
+      447/445/456/455, and actionId histogram 238/198/239/201/240/204.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      run: 42
+    supported_by:
+      - EVID-F20-26-BASIC-ID5-42
+      - EVID-IL-LAB-42-FIELD
+    transfer_limits: [bmw_host_specific, inbox_not_vendored]
+    unknown_reason: null
+
+  - id: C-ID5-POST-S01
+    statement: >
+      A-2026-190 C-RPKG-015 unknown root cause for handler HU_EXCEPTION is
+      SUPERSEDED for the missing actionId hypothesis (#31 vs #33); remaining
+      handler semantics under other profiles/builds stay UNKNOWN.
+    status: SUPERSEDED
+    environment: field
+    scope:
+      related_audit: A-2026-190
+      claim: C-RPKG-015
+    supported_by:
+      - EVID-IL-LAB-33-READY
+      - EVID-F20-24-BASIC-ID5-33
+    related_claims: [C-ID5-POST-001, C-RPKG-015]
+    transfer_limits: [partial_supersession_only]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R01
+    statement: >
+      DEBUG_WIRE rhmi_ackActionEvent entries in session #42 constitute finished
+      E22 product acknowledgement or prove toolbar 201/204 work without product handler.
+    status: REJECTED
+    environment: field
+    scope:
+      run: 42
+    supported_by:
+      - EVID-IL-LAB-42-FIELD
+      - EVID-F20-26-BASIC-ID5-42
+    related_claims: [C-ID5-POST-004]
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R02
+    statement: >
+      Successful rhmi_initialize or resource upload alone implies rhmiPhase READY
+      and working toolbar under lab.idrive.basic.rhmi without handler registration evidence.
+    status: REJECTED
+    environment: field
+    scope:
+      related_audit: A-2026-190
+    supported_by:
+      - EVID-F20-24-BASIC-ID5-27
+      - EVID-IL-LAB-34-READY
+    related_claims: [C-RPKG-R03, C-ID5-POST-002]
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R03
+    statement: >
+      Seven cumulative inbox exports numbered 42 from the same session must be
+      counted as seven independent field experiments.
+    status: REJECTED
+    environment: field
+    scope:
+      run: 42
+    supported_by:
+      - EVID-IL-LAB-42-FIELD
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
