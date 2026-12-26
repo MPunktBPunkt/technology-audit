@@ -59,6 +59,12 @@ Application
           → onActionEvent ↔ ack
 ```
 
+**Handler-Wire (FIELD, Basic ID5-Pfad):** Mindestens ein Feldcapture verlangt auf
+`rhmi_addActionEventHandler` explizit **`actionId=-1`**; Weglassen → `HU_EXCEPTION`
+trotz erfolgreichem `rhmi_initialize` (Audit A-2026-191; `bmw_host_specific`).
+**READY** = erfolgreiche Handler-Registrierung + `rhmiPhase`, nicht gleichbedeutend mit
+sichtbarer View oder Toolbar-Produkt-ACK.
+
 Cache-Check = **MD5** der Bytes (`RHMIUtils.rhmi_setResourceCached`).  
 Whitelist = **SHA-256** in `SAS.Digests.*` auf dem **APP**-Leaf (`verifyResource` / `libhmiremoting.so`), nicht APP_AUTH.  
 Beide Prüfungen nicht vermischen. `checkResource(true)` = Blob im HU-Cache (**MEASURED**), nicht erneute Digest-Freigabe.

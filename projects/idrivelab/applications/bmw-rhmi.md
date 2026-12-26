@@ -5,7 +5,7 @@ project_id: idrivelab
 tech_slug: bmw-rhmi
 status: active
 sheet: ../../../technologies/bmw-rhmi/SHEET.md
-audit: ../../../audits/bmw-rhmi-resource-package-differential-2026-12/
+audit: ../../../audits/bmw-rhmi-id5-post-ready-f20-2026-12/
 maturity:
   technology: R2
   implementation: R2
@@ -13,8 +13,9 @@ maturity:
   reusability: W2
 ```
 
-Pins: iDriveLab `main` `9b62b71` (iDrive Basic **0.2.10** / `versionCode` 60).  
-Normativ im Ursprungsrepo: `docs/basic/RHMI-EVIDENCE.md`, `docs/basic/DEVELOPER-MENU-RHMI.md`, `tools/rhmi-digest-matrix.py`.
+Pins: iDriveLab `main` **`e0d1461`** (iDrive Basic **0.2.21.0** / `versionCode` **73**).  
+Vorgänger-Pin A-2026-190: `9b62b71` (0.2.10).  
+Normativ im Ursprungsrepo: `docs/basic/RHMI-EVIDENCE.md`, `docs/basic/E22-ACTION-RESEARCH.md`, `docs/basic/ID5-DESCRIPTION-MAP.md`, `tools/rhmi-digest-matrix.py`.
 
 ## Rolle (Ebene B)
 
@@ -25,24 +26,37 @@ ID5-Referenzbytes: `app-basic/src/main/assets/rhmi/id5/` (gleiche Größen/MD5 w
 
 ## Ebene C — F20 (Dez 2026)
 
-| Claim | Claim-ID | Evidence-ID | Status |
-|-------|----------|-------------|--------|
-| `basic-minimal` DESCRIPTION miss → `setResource failed` | `C-RPKG-005` / `006` | `EVID-F20-22-BASIC-024` | `FACT` |
-| ID5 + Smartthings SAS → reject (#25) | `C-RPKG-011` | `EVID-F20-24-BASIC-ID5-25` | `FACT` |
-| ID5 + Spotify SAS → upload OK×3, `initialize` OK (#27) | `C-RPKG-010` | `EVID-F20-24-BASIC-ID5-27` | `FACT` |
-| Gleiches Profil #26 scheitert (Repro offen) | `C-RPKG-012` | `EVID-F20-24-BASIC-ID5-26` | `FACT` |
-| `addActionEventHandler` → `HU_EXCEPTION` nach `initialize` | `C-RPKG-014` | `EVID-F20-24-BASIC-ID5-27` … `29` | `FACT` |
-| Handler-Reject-Ursache | `C-RPKG-015` | — | `UNKNOWN` |
-| Desk: ID5 SHA ∈ Spotify APP leaf, ∉ Smartthings | `C-RPKG-009` | `EVID-DESK-RHMI-DIGEST-MATRIX` | `FACT` |
+### Geschlossen (A-2026-190, Ressourcenpfad)
 
-**REJECTED:** `checkResource` CACHED nach #28/#29 als Upload-Autorisierung (`C-RPKG-R04`). Spotify-SAS allein = READY (`C-RPKG-R03`).
+| Claim | Claim-ID | Status |
+|-------|----------|--------|
+| `basic-minimal` DESCRIPTION miss → `setResource failed` | `C-RPKG-005` / `006` | `FACT` |
+| ID5 + Spotify SAS → upload OK×3, `initialize` OK (#27) | `C-RPKG-010` | `FACT` |
+| `addActionEventHandler` → `HU_EXCEPTION` (#27–#29, historisch) | `C-RPKG-014` | `FACT` |
+| Desk: ID5 SHA ∈ Spotify APP leaf | `C-RPKG-009` | `FACT` |
+
+### Post-READY (A-2026-191, aktiv)
+
+| Claim | Claim-ID | Stufe |
+|-------|----------|-------|
+| `actionId=-1` auf Handler (#31 vs #33) | `C-ID5-POST-001` | FIELD |
+| READY + View unter `lab.idrive.basic.rhmi` (#34) | `C-ID5-POST-002` | FIELD |
+| E22 Toolbar-Paare 238–243 / 198–213 (#38) | `C-ID5-POST-003` | FIELD |
+| #42 Shell-`setData`, Debug-ACK nur 238/198 | `C-ID5-POST-004` | FIELD+DEBUG |
+| `id5-basic-lab` + `NORMAL` → `reference_unavailable` (#41) | `C-ID5-POST-005` | FIELD |
+| Menü-Lab 0.2.18–0.2.21 ohne F20 ≥0.2.17 | `C-ID5-POST-007` | CODE/DESK |
+| Inbox #42 ↔ Bericht konsistent | `C-ID5-POST-010` | FIELD |
+
+**SUPERSEDED (teil):** `C-RPKG-015` fehlendes `actionId` → `C-ID5-POST-S01`.  
+**REJECTED:** Upload/`initialize` = READY (`C-RPKG-R03`, `C-ID5-POST-R02`); DEBUG-ACK = Produkt (`C-ID5-POST-R01`).
 
 ## Offene Fragen
 
-- F20 **0.2.10:** `id5-spotify-basic-rhmi` vs `id5-spotify-music-am` — nur `addHmiEventHandler` / `addActionEventHandler`; Exportfelder `amAppId`, `amEventIdent`, `rhmiEventIdent`.
-- Repro gold path #27 vs #26.
+- **E22-#39:** ein normatives ACK `confirmId=1` + Operator-HU (`C-ID5-POST-009`).
+- **`id5-basic-lab` READY** unter `launch=F20` @ 0.2.21 (`C-ID5-POST-008`).
 
 ## Verwandt
 
 - Technology: [`bmw-rhmi`](../../../technologies/bmw-rhmi/SHEET.md)
-- Audit: [A-2026-190](../../../audits/bmw-rhmi-resource-package-differential-2026-12/README.md)
+- Audit (aktiv): [A-2026-191](../../../audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md)
+- Audit (geschlossen): [A-2026-190](../../../audits/bmw-rhmi-resource-package-differential-2026-12/README.md)

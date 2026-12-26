@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-sas-crypto
-# generated: 2026-12-24
+# generated: 2026-12-26
 
 topic: bmw-sas-crypto
 title: BMW SAS / APP_AUTH Crypto
 question: "Wie ist SAS Auth kryptographisch geschlossen (Pad, Digest, RSA-Verify)?"
-generated: 2026-12-24
+generated: 2026-12-26
 current:
   family: bmw-sas-crypto
   status: partial
@@ -323,18 +323,16 @@ rejected:
     status: SUPERSEDED
     source: technologies/bmw-sas-auth/SHEET.md
   -
-    id: C-RPKG-R01
-    statement: "November 2026 control-plane text “Music DESCRIPTION blob ABSENT in repo” is superseded: full Spotify-layout DESCRIPTION and zip siblings exist in AAIdrive carapplications assets at desk inventory time."
+    id: C-ID5-POST-S01
+    statement: "A-2026-190 C-RPKG-015 unknown root cause for handler HU_EXCEPTION is SUPERSEDED for the missing actionId hypothesis (#31 vs #33); remaining handler semantics under other profiles/builds stay UNKNOWN."
     status: SUPERSEDED
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-DESK-AA-CARAPPS
-    transfer_limits: []
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - partial_supersession_only
     unknown_reason: null
-    scope:
-      project: AAIdrive
-    audit_id: A-2026-190
-    environment: desk
+    audit_id: A-2026-191
+    environment: field
   -
     statement: IDL = vollständige OEM-Spec
     status: REJECTED
