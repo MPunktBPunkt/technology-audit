@@ -1,10 +1,10 @@
 # GENERATED topic bundle audio-boundary-dual-plane
-# generated: 2026-12-26
+# generated: 2026-12-27
 
 topic: audio-boundary-dual-plane
 title: Audio Boundary (Control vs Transport)
 question: Ist AV PLAY hörbares Audio — und was ist der nächste Dual-Plane-Beweis?
-generated: 2026-12-26
+generated: 2026-12-27
 current:
   family: audio-boundary-dual-plane
   status: partial
@@ -53,16 +53,16 @@ current:
       statement: Dual-Plane Capture unnötig wenn UI sichtbar
       status: REJECTED
     -
+      id: C-AUDIO-005
+      statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+      status: REJECTED
+    -
+      id: C-AUDIO-006
+      statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+      status: REJECTED
+    -
       id: null
       statement: RHMI = BCL
-      status: REJECTED
-    -
-      id: null
-      statement: „NBT“ erscheint als Protokollfeld
-      status: REJECTED
-    -
-      id: null
-      statement: RHMI ersetzt USB-MSC Audio
       status: REJECTED
   transfer_limits:
     - audible_not_observed_in_b3
@@ -137,6 +137,17 @@ methods:
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - AUD-AUDIO-002
+  - AUD-AUDIO-003
+  - AUD-AUDIO-004
+  - AUD-AUDIO-005
+  - AUD-AUDIO-007
+  - AUD-AUDIO-009
+  - AUD-AUDIO-010
+  - AUD-AUDIO-011
+  - AUD-AUDIO-014
+  - AUD-AUDIO-REF-004
+  - AUD-AUDIO-REF-005
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AOA-030
@@ -308,6 +319,31 @@ rejected:
     status: REJECTED
     source: technologies/bmw-av/SHEET.md
   -
+    id: C-AUDIO-005
+    statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-006
+    statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-REF-004
+    transfer_limits:
+      - hu_might_use_av_elsewhere_out_of_aaidrive_scope
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
+  -
     statement: RHMI = BCL
     status: REJECTED
     source: technologies/bmw-rhmi/SHEET.md
@@ -399,21 +435,6 @@ rejected:
     statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
     status: REJECTED
     source: technologies/bmw-bcl/SHEET.md
-  -
-    id: C-SAS-005
-    statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
-    status: REJECTED
-    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - stub_control_only
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      protocol: SAS
-    audit_id: A-2026-115
-    environment: field
 transfer_limits:
   - audible_not_observed_in_b3
   - dual_plane_required

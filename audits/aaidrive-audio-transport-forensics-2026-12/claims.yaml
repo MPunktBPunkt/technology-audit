@@ -1,0 +1,119 @@
+schema: technology-audit.claims.v1
+audit_directory: aaidrive-audio-transport-forensics-2026-12
+
+claims:
+  - id: C-AUDIO-001
+    statement: >
+      AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat
+      TransportControls for play, pause, skip, seek, and metadata reads.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      layer: android_media
+    supported_by: [AUD-AUDIO-004]
+    transfer_limits: [control_only_not_audio_frames]
+    unknown_reason: null
+
+  - id: C-AUDIO-002
+    statement: >
+      AAIdrive transports now-playing metadata (title, artist, queue, cover images)
+      to the HU via RHMI models and events over the Etch client.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: RHMI
+      transport: etch_localhost_proxy
+    supported_by: [AUD-AUDIO-002, AUD-AUDIO-003, AUD-AUDIO-014]
+    transfer_limits: [metadata_and_images_not_pcm]
+    unknown_reason: null
+
+  - id: C-AUDIO-003
+    statement: >
+      AAIdrive implements BMWRemoting av_* as audio-session control only
+      (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons)
+      with no source-level audio payload APIs.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: AV
+    supported_by: [AUD-AUDIO-005, AUD-AUDIO-007, AUD-AUDIO-009]
+    transfer_limits: [bmwremoting_jar_not_vendored_in_repo]
+    unknown_reason: null
+
+  - id: C-AUDIO-004
+    statement: >
+      AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts
+      STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: bluetooth_a2dp
+    supported_by: [AUD-AUDIO-010, AUD-AUDIO-011]
+    transfer_limits: [does_not_encode_or_packetize_a2dp]
+    unknown_reason: null
+
+  - id: C-AUDIO-005
+    statement: >
+      AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+    supported_by: []
+    contradicted_by: [AUD-AUDIO-008, AUD-AUDIO-009]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AUDIO-006
+    statement: >
+      The av_* Etch API surface available to AAIdrive constitutes a real F20 audio
+      data transport used by AAIdrive.
+    status: REJECTED
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: AV
+    supported_by: [AUD-AUDIO-005, AUD-AUDIO-REF-004]
+    contradicted_by: []
+    transfer_limits: [hu_might_use_av_elsewhere_out_of_aaidrive_scope]
+    unknown_reason: null
+
+  - id: C-AUDIO-007
+    statement: >
+      AAIdrive architecture is hybrid — Bluetooth A2DP carries audible media while
+      Connected/Etch carries control, metadata, RHMI, and AV session state.
+    status: INFERENCE
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      vehicle: BMW F20
+    supported_by:
+      - AUD-AUDIO-004
+      - AUD-AUDIO-005
+      - AUD-AUDIO-010
+      - AUD-AUDIO-012
+      - AUD-AUDIO-013
+      - AUD-AUDIO-REF-001
+      - AUD-AUDIO-REF-005
+    transfer_limits:
+      - no_dual_plane_f20_correlation_in_this_audit
+      - a2dp_stream_not_proven_causally_from_aaidrive_play_call
+    unknown_reason: end_to_end_wire_correlation_missing
+
+  - id: C-AUDIO-008
+    statement: >
+      On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026
+      remoting journals.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      phone_app: me.hufman.androidautoidrive
+      protocol: AV
+    supported_by: [AUD-AUDIO-REF-005]
+    transfer_limits: [journal_events_not_payload_dump]
+    unknown_reason: null

@@ -1,26 +1,56 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-26
+# generated: 2026-12-27
 
 topic: bmw-etch-rpc
-generated: 2026-12-26
+generated: 2026-12-27
 current:
   family: bmw-etch-rpc
   status: partial
   evidence_maturity: R3
   strongest_evidence:
+    - AUD-AUDIO-004
+    - AUD-AUDIO-002
+    - AUD-AUDIO-003
+    - AUD-AUDIO-014
+    - AUD-AUDIO-005
+    - AUD-AUDIO-007
+    - AUD-AUDIO-009
+    - AUD-AUDIO-010
+    - AUD-AUDIO-011
+    - AUD-AUDIO-REF-005
     - EVID-B3-AM-FIVE-APPS
     - EVID-B3-AV-CONTROL-PATH
-    - EVID-B3-AV-PLAY-315A6
-    - EVID-AA-FRAMEUPDATER
-    - EVID-KIT-RHMI-IMAGE
-    - EVID-BTAN-FORENSIC-1117
-    - EVID-F20-14-AA-NO-MIRROR
-    - EVID-AA-MAP-FLAVOR
-    - EVID-F20-14-AA-SAS-150421
-    - EVID-IL-FIELD-REPORT
-    - EVID-B3-CHECKRESOURCE-11
-    - EVID-F20-14-AA-JOURNAL
   confirmed:
+    -
+      id: C-AUDIO-001
+      statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+      supported_by:
+        - AUD-AUDIO-004
+    -
+      id: C-AUDIO-002
+      statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+      supported_by:
+        - AUD-AUDIO-002
+        - AUD-AUDIO-003
+        - AUD-AUDIO-014
+    -
+      id: C-AUDIO-003
+      statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+      supported_by:
+        - AUD-AUDIO-005
+        - AUD-AUDIO-007
+        - AUD-AUDIO-009
+    -
+      id: C-AUDIO-004
+      statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+      supported_by:
+        - AUD-AUDIO-010
+        - AUD-AUDIO-011
+    -
+      id: C-AUDIO-008
+      statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+      supported_by:
+        - AUD-AUDIO-REF-005
     -
       id: C-AM-001
       statement: "Exactly five am_registerApp entries in B3 (Google, Alexa, Bluetooth, YouTube, Screen Mirroring)."
@@ -35,26 +65,6 @@ current:
     -
       id: C-ID5-POST-001
       statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
-      supported_by: []
-    -
-      id: C-ID5-POST-002
-      statement: "Under profile id5-spotify-basic-rhmi with lab.idrive.basic.rhmi.events and Spotify SAS, F20 reaches rhmiPhase READY with actionId=-1 on the action handler (#34); operator reports VIEW_OPENED and CONTROLS_WORK true at 0.2.12."
-      supported_by: []
-    -
-      id: C-ID5-POST-003
-      statement: "E22 toolbar single-press sweep (#38, 0.2.15) delivers expected rhmi_onActionEvent pairs select 238-243 and press 198-213 for six toolbar icons; operator CONTROLS_WORK true; no rhmi_ackActionEvent in timeline."
-      supported_by: []
-    -
-      id: C-ID5-POST-004
-      statement: "Canonical F20 E22 field session #42 (0.2.16.1, launch F20) shows READY, shell rhmi_setData on models 447/445/456/455, toolbar wire including 201/204, DEBUG_WIRE acks only for actionIds 238 and 198, operator CONTROLS_WORK false."
-      supported_by: []
-    -
-      id: C-ID5-POST-005
-      statement: "Profile id5-basic-lab under launch NORMAL on F20 fails immediately with reference_unavailable without rhmi_create (#41); distinct from RHMI byte or SAS defect."
-      supported_by: []
-    -
-      id: C-ID5-POST-006
-      statement: "Bundled id5 ui_description.xml places queue list state 12 (models 524/530) and browse state 16 (550/554); desk Gesamtbericht section 3.2 table maps browse queue both to state 12 — documented mismatch, browse authoritative in XML."
       supported_by: []
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
@@ -94,12 +104,12 @@ current:
       statement: "Spotify = `am_registerApp`"
       status: REJECTED
     -
-      id: C-AM-002
-      statement: Spotify / com.spotify.music is registered via am_registerApp in B3.
+      id: C-AUDIO-005
+      statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
       status: REJECTED
     -
-      id: C-AV-002
-      statement: AV PLAY control event proves audible audio playback.
+      id: C-AUDIO-006
+      statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -166,10 +176,11 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-24
+  last_relevant_change: 2026-12-27
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
+  - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bimmergestalt-idrive-2026-foreign/README.md
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
   - audits/bmw-am-bootstrap-field-2026-11-21/README.md
@@ -181,7 +192,6 @@ source_of_truth:
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
-  - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -327,9 +337,27 @@ audits:
     environment: mixed
     path: audits/bmw-rhmi-id5-post-ready-f20-2026-12
     started: 2026-12-24
+  -
+    audit_id: A-2026-192
+    directory: aaidrive-audio-transport-forensics-2026-12
+    status: closed
+    environment: desk
+    path: audits/aaidrive-audio-transport-forensics-2026-12
+    started: 2026-12-27
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
+  - AUD-AUDIO-002
+  - AUD-AUDIO-003
+  - AUD-AUDIO-004
+  - AUD-AUDIO-005
+  - AUD-AUDIO-007
+  - AUD-AUDIO-009
+  - AUD-AUDIO-010
+  - AUD-AUDIO-011
+  - AUD-AUDIO-014
+  - AUD-AUDIO-REF-004
+  - AUD-AUDIO-REF-005
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AOA-030
@@ -392,6 +420,81 @@ facts:
     statement: Challenge immer 16 Bytes
     status: FACT
     source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    id: C-AUDIO-001
+    statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-004
+    transfer_limits:
+      - control_only_not_audio_frames
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-002
+    statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-002
+      - AUD-AUDIO-003
+      - AUD-AUDIO-014
+    transfer_limits:
+      - metadata_and_images_not_pcm
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      transport: etch_localhost_proxy
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-003
+    statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-007
+      - AUD-AUDIO-009
+    transfer_limits:
+      - bmwremoting_jar_not_vendored_in_repo
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-004
+    statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-010
+      - AUD-AUDIO-011
+    transfer_limits:
+      - does_not_encode_or_packetize_a2dp
+    unknown_reason: null
+    scope:
+      protocol: bluetooth_a2dp
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-008
+    statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-REF-005
+    transfer_limits:
+      - journal_events_not_payload_dump
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: AV
+    audit_id: A-2026-192
+    environment: field
   -
     id: C-AM-001
     statement: "Exactly five am_registerApp entries in B3 (Google, Alexa, Bluetooth, YouTube, Screen Mirroring)."
@@ -894,89 +997,23 @@ facts:
       protocol: CDS
     audit_id: A-2026-189
     environment: field
-  -
-    id: C-POST-CDS-004
-    statement: "On F20 with iDriveLab 0.4.10, sequential one-shot cds_getPropertyAsync over the expanded F20-lab catalog (264 names) yields 167 distinct properties with CDS outcome RESPONSE in one session without bulk subscribe handlers."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-17-IL-074424
-    transfer_limits:
-      - 97_catalog_slots_no_first_response_in_session
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: CDS
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-CDS-003
-    statement: Remaining F20-lab probe properties predominantly return PLACEHOLDER (often ident 0); some carry JSON or error 401 without RESPONSE classification.
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-15-IL-153319
-      - EVID-F20-15-STATUS-153338
-    transfer_limits:
-      - does_not_enumerate_every_property_name_in_catalog
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: CDS
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-AM-001
-    statement: "After AUTHENTICATED, iDriveLab am_registerApp on F20 tunnel completes without Etch failure; Connected Drive shows an iDriveLab multimedia entry."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-15-IL-174135
-    transfer_limits:
-      - menu_visible_does_not_imply_rhmi_open
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: AM
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-RHMI-001
-    statement: "On F20 with iDriveLab 0.4.1 auto HU menu, rhmi_setResource DESCRIPTION is rejected (HU text setResource failed) and rhmi_initialize returns Could not initialize application Error 204 in the same session."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-15-IL-174135
-    transfer_limits:
-      - single_short_session
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-RHMI-005
-    statement: "On F20 after AUTHENTICATED, iDriveLab lab RHMI DESCRIPTION (~4 KiB) and minimal DESCRIPTION (~1 KiB) both fail rhmi_setResource with HU text setResource failed through app versions 0.4.4 and 0.4.5 in Dec 2026 sessions."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-16-IL-075256
-      - EVID-F20-16-IL-080626
-      - EVID-F20-17-IL-080345
-    transfer_limits:
-      - does_not_test_rhmi_authorized_bundle_0_4_9
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-189
-    environment: field
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
     status: INFERENCE
     source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    id: C-AUDIO-007
+    statement: "AAIdrive architecture is hybrid — Bluetooth A2DP carries audible media while Connected/Etch carries control, metadata, RHMI, and AV session state."
+    status: INFERENCE
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: end_to_end_wire_correlation_missing
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-192
+    environment: desk
   -
     id: C-RPKG-H01
     statement: "HU setResource failed when uploaded RHMI bytes SHA-256 are absent from SAS.Digests.* on the session APP leaf; desk membership (rhmi-digest-matrix) matches field rejects (#25 Smartthings ID5) and field accept (#27 Spotify APP + ID5 triplet). Does not prove internal HU verifyResource steps."
@@ -1135,6 +1172,31 @@ rejected:
     statement: "Spotify = `am_registerApp`"
     status: REJECTED
     source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    id: C-AUDIO-005
+    statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-006
+    statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-REF-004
+    transfer_limits:
+      - hu_might_use_av_elsewhere_out_of_aaidrive_scope
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
   -
     id: C-AM-002
     statement: Spotify / com.spotify.music is registered via am_registerApp in B3.

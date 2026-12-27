@@ -1,22 +1,54 @@
 # GENERATED retrieval bundle for avrcp
-# generated: 2026-12-26
+# generated: 2026-12-27
 
 topic: avrcp
-generated: 2026-12-26
+generated: 2026-12-27
 current:
   family: avrcp
-  status: UNKNOWN
+  status: partial
   evidence_maturity: R0
   strongest_evidence:
-    - EVID-BMWHU-2026-10-05-001
-    - EVID-BMWHU-2026-10-12
-    - EVID-BMWHU-2026-10-12-001
-    - EVID-BMWHU-2026-10-12-002
-    - EVID-BMWHU-2026-10-12-005
-    - EVID-BMWHU-2026-10-12-006
-    - EVID-BMWHU-2026-10-12-007
-    - EVID-BTHPF-2026-11-04-001
-  confirmed: []
+    - AUD-AUDIO-004
+    - AUD-AUDIO-002
+    - AUD-AUDIO-003
+    - AUD-AUDIO-014
+    - AUD-AUDIO-005
+    - AUD-AUDIO-007
+    - AUD-AUDIO-009
+    - AUD-AUDIO-010
+    - AUD-AUDIO-011
+    - AUD-AUDIO-REF-005
+  confirmed:
+    -
+      id: C-AUDIO-001
+      statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+      supported_by:
+        - AUD-AUDIO-004
+    -
+      id: C-AUDIO-002
+      statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+      supported_by:
+        - AUD-AUDIO-002
+        - AUD-AUDIO-003
+        - AUD-AUDIO-014
+    -
+      id: C-AUDIO-003
+      statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+      supported_by:
+        - AUD-AUDIO-005
+        - AUD-AUDIO-007
+        - AUD-AUDIO-009
+    -
+      id: C-AUDIO-004
+      statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+      supported_by:
+        - AUD-AUDIO-010
+        - AUD-AUDIO-011
+    -
+      id: C-AUDIO-008
+      statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+      supported_by:
+        - AUD-AUDIO-REF-005
   open_points:
     - "[UNKNOWN] ESP-A2DP-Lib = Cover Art + Browse"
     - NBT-Evo Browse-Subset und Abs-Volume-Support?
@@ -57,6 +89,10 @@ current:
     -
       id: null
       statement: Altes Repo „Metadata unsupported“ = heute wahr
+      status: REJECTED
+    -
+      id: C-AUDIO-005
+      statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -130,11 +166,12 @@ current:
     - methods/msc-trace-correlation.md
     - methods/nbt-cache-eviction-play-intent.md
     - methods/nbt-medium-identity-resume.md
-  last_relevant_change: 2026-11-17
+  last_relevant_change: 2026-12-27
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/avrcp/SHEET.md
   - audits/a2dpsinkhfpclient-2026-foreign/README.md
+  - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bluetooth-stack-2026-foreign/README.md
   - audits/bt-classic-gaps-2026-foreign/README.md
   - audits/esp-idf-classic-bt-2026-foreign/README.md
@@ -145,7 +182,6 @@ source_of_truth:
   - audits/esp32-bt-analyzer-host-profiles-2026-desk/README.md
   - audits/esp32-bt-gateway-2026-planning/README.md
   - audits/esp32-bt-iap-2026-foreign/README.md
-  - audits/espble-2026-foreign/README.md
 primary:
   - avrcp
 maturity:
@@ -285,6 +321,13 @@ audits:
     environment: mixed
     path: audits/nbt-evo-bt-control-plane-closure-2026-11-21
     started: ""
+  -
+    audit_id: A-2026-192
+    directory: aaidrive-audio-transport-forensics-2026-12
+    status: closed
+    environment: desk
+    path: audits/aaidrive-audio-transport-forensics-2026-12
+    started: 2026-12-27
 methods:
   - methods/bt-passive-host-sniff.md
   - methods/callback-reentry-state-lifetime.md
@@ -295,8 +338,20 @@ methods:
   - methods/nbt-cache-eviction-play-intent.md
   - methods/nbt-medium-identity-resume.md
   - methods/plug-power-reset-isolation.md
+  - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
 evidence_ids:
+  - AUD-AUDIO-002
+  - AUD-AUDIO-003
+  - AUD-AUDIO-004
+  - AUD-AUDIO-005
+  - AUD-AUDIO-007
+  - AUD-AUDIO-009
+  - AUD-AUDIO-010
+  - AUD-AUDIO-011
+  - AUD-AUDIO-014
+  - AUD-AUDIO-REF-004
+  - AUD-AUDIO-REF-005
   - EVID-BMWHU-2026-10-05-001
   - EVID-BMWHU-2026-10-12
   - EVID-BMWHU-2026-10-12-001
@@ -315,8 +370,95 @@ evidence_ids:
   - EVID-TINYUSB-MSC-2026-10-12-003
   - EVID-USBMSC-2026-10-04-001
   - EVID-USBMSC-2026-10-04-004
-facts: []
-inferences: []
+facts:
+  -
+    id: C-AUDIO-001
+    statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-004
+    transfer_limits:
+      - control_only_not_audio_frames
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-002
+    statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-002
+      - AUD-AUDIO-003
+      - AUD-AUDIO-014
+    transfer_limits:
+      - metadata_and_images_not_pcm
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      transport: etch_localhost_proxy
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-003
+    statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-007
+      - AUD-AUDIO-009
+    transfer_limits:
+      - bmwremoting_jar_not_vendored_in_repo
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-004
+    statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-010
+      - AUD-AUDIO-011
+    transfer_limits:
+      - does_not_encode_or_packetize_a2dp
+    unknown_reason: null
+    scope:
+      protocol: bluetooth_a2dp
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-008
+    statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-REF-005
+    transfer_limits:
+      - journal_events_not_payload_dump
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: AV
+    audit_id: A-2026-192
+    environment: field
+inferences:
+  -
+    id: C-AUDIO-007
+    statement: "AAIdrive architecture is hybrid — Bluetooth A2DP carries audible media while Connected/Etch carries control, metadata, RHMI, and AV session state."
+    status: INFERENCE
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: end_to_end_wire_correlation_missing
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-192
+    environment: desk
 hypotheses:
   -
     statement: AVRCP-TG als Source vollständig
@@ -356,6 +498,31 @@ rejected:
     statement: Altes Repo „Metadata unsupported“ = heute wahr
     status: REJECTED
     source: technologies/avrcp/SHEET.md
+  -
+    id: C-AUDIO-005
+    statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-006
+    statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-REF-004
+    transfer_limits:
+      - hu_might_use_av_elsewhere_out_of_aaidrive_scope
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

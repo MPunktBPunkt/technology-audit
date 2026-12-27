@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-connected-music
-# generated: 2026-12-26
+# generated: 2026-12-27
 
 topic: bmw-connected-music
 title: BMW Connected Music (SAS → RHMI → AV)
 question: "Was wissen wir über Connected Music auf NBT Evo (Auth, UI, AV, Audio-Grenze)?"
-generated: 2026-12-26
+generated: 2026-12-27
 current:
   family: bmw-connected-music
   status: partial
@@ -241,6 +241,17 @@ methods:
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - AUD-AUDIO-002
+  - AUD-AUDIO-003
+  - AUD-AUDIO-004
+  - AUD-AUDIO-005
+  - AUD-AUDIO-007
+  - AUD-AUDIO-009
+  - AUD-AUDIO-010
+  - AUD-AUDIO-011
+  - AUD-AUDIO-014
+  - AUD-AUDIO-REF-004
+  - AUD-AUDIO-REF-005
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AOA-030
@@ -656,6 +667,16 @@ rejected:
     status: REJECTED
     source: technologies/bmw-bcl/SHEET.md
   -
+    id: C-AUDIO-005
+    statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
     statement: IDL = vollständige OEM-Spec
     status: REJECTED
     source: technologies/bmw-etch-rpc/SHEET.md
@@ -680,6 +701,21 @@ rejected:
     status: REJECTED
     source: technologies/bmw-etch-rpc/SHEET.md
   -
+    id: C-AUDIO-006
+    statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-REF-004
+    transfer_limits:
+      - hu_might_use_av_elsewhere_out_of_aaidrive_scope
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
+  -
     statement: RHMI = BCL
     status: REJECTED
     source: technologies/bmw-rhmi/SHEET.md
@@ -689,14 +725,6 @@ rejected:
     source: technologies/bmw-rhmi/SHEET.md
   -
     statement: RHMI ersetzt USB-MSC Audio
-    status: REJECTED
-    source: technologies/bmw-rhmi/SHEET.md
-  -
-    statement: "Lab `RUNTIME_ACTIVE` / Soak / Seq = F20 Auto-ready"
-    status: REJECTED
-    source: technologies/bmw-rhmi/SHEET.md
-  -
-    statement: "`checkResource(true)` ⇒ Upload zwingend"
     status: REJECTED
     source: technologies/bmw-rhmi/SHEET.md
 transfer_limits:

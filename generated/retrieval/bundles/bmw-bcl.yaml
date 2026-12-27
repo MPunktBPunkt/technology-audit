@@ -1,25 +1,56 @@
 # GENERATED retrieval bundle for bmw-bcl
-# generated: 2026-12-26
+# generated: 2026-12-27
 
 topic: bmw-bcl
-generated: 2026-12-26
+generated: 2026-12-27
 current:
   family: bmw-bcl
   status: partial
   evidence_maturity: R3
   strongest_evidence:
+    - AUD-AUDIO-004
+    - AUD-AUDIO-002
+    - AUD-AUDIO-003
+    - AUD-AUDIO-014
+    - AUD-AUDIO-005
+    - AUD-AUDIO-007
+    - AUD-AUDIO-009
+    - AUD-AUDIO-010
+    - AUD-AUDIO-011
+    - AUD-AUDIO-REF-005
     - EVID-B3-BCL-GRAMMAR
     - EVID-B3-BCL-FRAG-4000-5306
-    - EVID-B3-BCL-COVERAGE
-    - EVID-B3-SAS-CRYPTO-18-18
-    - EVID-B3-SAS-LEAF-TOUCHCOMMAND
-    - EVID-B3-SAS-MULTICHANNEL
-    - EVID-F20-14-AA-SAS-150421
-    - EVID-F20-14-IL-150721
-    - EVID-F20-14-IL-151452
-    - EVID-F20-14-DESK-SMARTTHINGS
-    - EVID-IL-CODE-TUNNEL-GUARD
   confirmed:
+    -
+      id: C-AUDIO-001
+      statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+      supported_by:
+        - AUD-AUDIO-004
+    -
+      id: C-AUDIO-002
+      statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+      supported_by:
+        - AUD-AUDIO-002
+        - AUD-AUDIO-003
+        - AUD-AUDIO-014
+    -
+      id: C-AUDIO-003
+      statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+      supported_by:
+        - AUD-AUDIO-005
+        - AUD-AUDIO-007
+        - AUD-AUDIO-009
+    -
+      id: C-AUDIO-004
+      statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+      supported_by:
+        - AUD-AUDIO-010
+        - AUD-AUDIO-011
+    -
+      id: C-AUDIO-008
+      statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+      supported_by:
+        - AUD-AUDIO-REF-005
     -
       id: C-BCL-001
       statement: "BCL frame is u16BE cmd|src|dest|len + payload; dest 4004=Etch, 5001=Watchdog."
@@ -35,32 +66,6 @@ current:
       statement: "hu_to_phone BCL coverage 100%; phone_to_hu ~99.76% with classified desync gaps."
       supported_by:
         - EVID-B3-BCL-COVERAGE
-    -
-      id: C-SAS-001
-      statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
-      supported_by:
-        - EVID-B3-SAS-CRYPTO-18-18
-        - EVID-B3-SAS-LEAF-TOUCHCOMMAND
-    -
-      id: C-SAS-002
-      statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
-      supported_by:
-        - EVID-B3-SAS-CRYPTO-18-18
-    -
-      id: C-SAS-003
-      statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
-      supported_by:
-        - EVID-B3-SAS-MULTICHANNEL
-    -
-      id: C-SAS-008-A
-      statement: "On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes and received a valid 16-byte challenge followed by sas_login with 512-byte response."
-      supported_by:
-        - EVID-F20-14-AA-SAS-150421
-    -
-      id: C-SAS-009
-      statement: The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP asset class); merged wire was 6774 bytes before sas_certificate.
-      supported_by:
-        - EVID-F20-14-AA-SAS-150421
   open_points:
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
     - "[UNKNOWN] BCL-Akronym offiziell ausgeschrieben"
@@ -103,8 +108,8 @@ current:
       statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
       status: REJECTED
     -
-      id: C-SAS-005
-      statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
+      id: C-AUDIO-005
+      statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
       status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
@@ -174,10 +179,11 @@ current:
     - methods/usb-bot-command-observation.md
     - methods/usb-otg-loop-baseline.md
     - methods/usb-wifi-coex-discrimination.md
-  last_relevant_change: 2026-12-14
+  last_relevant_change: 2026-12-27
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-bcl/SHEET.md
+  - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bimmergestalt-idrive-2026-foreign/README.md
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
   - audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/README.md
@@ -189,7 +195,6 @@ source_of_truth:
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
   - audits/esp32-usb-analyzer-2026-pilot/README.md
   - audits/f20-sas-wire-dec-2026-idrivelab-gap/README.md
-  - audits/f20-sdp-vs-nbt-aad-2026-11-19/README.md
 primary:
   - bmw-bcl
 maturity:
@@ -330,12 +335,30 @@ audits:
     environment: mixed
     path: audits/mybmw-tunnel-sas-transport-2026-12
     started: 2026-12-14
+  -
+    audit_id: A-2026-192
+    directory: aaidrive-audio-transport-forensics-2026-12
+    status: closed
+    environment: desk
+    path: audits/aaidrive-audio-transport-forensics-2026-12
+    started: 2026-12-27
 methods:
   - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
   - methods/usb-otg-loop-baseline.md
   - methods/usb-wifi-coex-discrimination.md
 evidence_ids:
+  - AUD-AUDIO-002
+  - AUD-AUDIO-003
+  - AUD-AUDIO-004
+  - AUD-AUDIO-005
+  - AUD-AUDIO-007
+  - AUD-AUDIO-009
+  - AUD-AUDIO-010
+  - AUD-AUDIO-011
+  - AUD-AUDIO-014
+  - AUD-AUDIO-REF-004
+  - AUD-AUDIO-REF-005
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
   - EVID-B3-BCL-COVERAGE
@@ -368,6 +391,81 @@ facts:
     statement: MyBMW belegt HU-SPP; parallel AAIdrive/nbt-aad stört
     status: FACT
     source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-AUDIO-001
+    statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-004
+    transfer_limits:
+      - control_only_not_audio_frames
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-002
+    statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-002
+      - AUD-AUDIO-003
+      - AUD-AUDIO-014
+    transfer_limits:
+      - metadata_and_images_not_pcm
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+      transport: etch_localhost_proxy
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-003
+    statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-007
+      - AUD-AUDIO-009
+    transfer_limits:
+      - bmwremoting_jar_not_vendored_in_repo
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-004
+    statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-010
+      - AUD-AUDIO-011
+    transfer_limits:
+      - does_not_encode_or_packetize_a2dp
+    unknown_reason: null
+    scope:
+      protocol: bluetooth_a2dp
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-008
+    statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+    status: FACT
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-REF-005
+    transfer_limits:
+      - journal_events_not_payload_dump
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+      protocol: AV
+    audit_id: A-2026-192
+    environment: field
   -
     id: C-BCL-001
     statement: "BCL frame is u16BE cmd|src|dest|len + payload; dest 4004=Etch, 5001=Watchdog."
@@ -657,6 +755,18 @@ inferences:
     statement: HU = SDP provider / RFCOMM server
     status: INFERENCE
     source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-AUDIO-007
+    statement: "AAIdrive architecture is hybrid — Bluetooth A2DP carries audible media while Connected/Etch carries control, metadata, RHMI, and AV session state."
+    status: INFERENCE
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: end_to_end_wire_correlation_missing
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-192
+    environment: desk
 hypotheses:
   -
     statement: USB/ENET-BCL identisch zu BT-Pfad
@@ -723,6 +833,31 @@ rejected:
     statement: Native AA (nbt-aad) = BCL-Pfad von BclCarLink
     status: REJECTED
     source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-AUDIO-005
+    statement: AAIdrive transports encoded or PCM audio through BCL/Etch.
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-AUDIO-006
+    statement: "The av_* Etch API surface available to AAIdrive constitutes a real F20 audio data transport used by AAIdrive."
+    status: REJECTED
+    source: audits/aaidrive-audio-transport-forensics-2026-12/claims.yaml
+    supported_by:
+      - AUD-AUDIO-005
+      - AUD-AUDIO-REF-004
+    transfer_limits:
+      - hu_might_use_av_elsewhere_out_of_aaidrive_scope
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-192
+    environment: desk
   -
     id: C-SAS-005
     statement: Lab-stub / mybmw-sim certificate is accepted by F20 as live APP_AUTH.
