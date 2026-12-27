@@ -82,7 +82,7 @@ Beide Prüfungen nicht vermischen. `checkResource(true)` = Blob im HU-Cache (**M
 | App-ID | `me.hufman.androidautoidrive.music` |
 | Handles (create) | 21 calendar · 22 readout · **23 music** · 24 mapview · 25 screenmirror |
 | DESCRIPTION | MD5 `e9e31c31110680e13b7a112a7d77eb55`, 92085 B — Spotify-Layout (`carapplications/spotify/`); extract CLOSED |
-| TEXTDB / IMAGEDB (Music BMW) | 393 B / 162483 B — fingerprints CLOSED (B3 cache + AAIdrive assets; audit A-2026-190) |
+| TEXTDB / IMAGEDB (Music BMW) | 393 B / 162483 B — fingerprints CLOSED (B3 cache + AAIdrive assets; audit A-2026-190); **32** PNGs inventoried in [IMAGEDB-ICON-INVENTORY.md](IMAGEDB-ICON-INVENTORY.md) |
 | NP models | **444**/655 `"Spotify"` · **445** artist · **446/447** title · **456** cover · **458** playlist |
 | Actions | **336**, **248** |
 | Events | **660** multimediaInfo · **661** statusbar |
