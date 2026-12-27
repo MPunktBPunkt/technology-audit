@@ -1,6 +1,6 @@
 # IMAGEDB Icon Inventory — ID5 Spotify/BMW RHMI bundle
 
-**Stand:** 2026-12-27 · **Scope:** nur dieses konkrete IMAGEDB (`images.zip`), nicht „BMW global“.
+**Stand:** 2026-12-27 (Desk-Review aller 32 PNGs) · **Scope:** nur dieses konkrete IMAGEDB (`images.zip`), nicht „BMW global“.
 
 Normative Rekonstruktion: `idrivelab/tools/rhmi-imagedb-inventory.py` gegen das gebündelte Asset.
 
@@ -36,6 +36,10 @@ AAIdrive-Spiegel (Desk): `~/projects/AAIdrive/app/src/main/assets/carapplication
 
 Überwiegend **65×51** Graustufen-Masken (`mode=L`); Ausnahmen: **147**/**148** große RGBA-Hintergründe, **162** farbiges Logo **57×57**, **157**/**1010** **57×51**, **1011**/**1012** **65×50**.
 
+**Wichtige Icon-Paare (visuell, nicht semantisch):** **154** = Lautsprecher+Listen-Glyphe (Toolbar-Default), **162** = grünes Spotify-Logo (`entryButton`). Daumen-hoch/runter liegen im Pool bei **1004–1006**, nicht bei **159–161** (dort Skip/Shuffle-Glyphen).
+
+**INFERENCE:** Die **1000**-Serie bildet viele Konzepte aus **147–162** erneut ab (Shuffle/Repeat/Skip/Daumen). Kein Byte-identischer Duplikat-Hash im Zip; Bedeutung (z. B. Normal vs. aktiv) **nicht** aus DESCRIPTION belegt.
+
 ## 4. Complete image table
 
 SHA-256 pro PNG: JSON-Ausgabe des Tools (`--json`). Spalte **Runtime-setzbar?** bezieht sich auf **neue** Zuweisung per `rhmi_setData` an ein **leeres** `imageIdModel` — nicht darauf, ob die ID statisch schon in der DESCRIPTION vorkommt.
@@ -44,38 +48,39 @@ SHA-256 pro PNG: JSON-Ausgabe des Tools (`--json`). Spalte **Runtime-setzbar?** 
 
 | imageId | bytes | size | mode | referenziert? | Runtime-setzbar? | visuelle Beschreibung | Evidenz |
 |--------:|------:|------|------|---------------|------------------|------------------------|---------|
-| 147 | 41932 | 200×200 | RGBA | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: große RGBA-Hintergrundgrafik, konzentrische Bögen (200×200) | FACT |
-| 148 | 66409 | 320×320 | RGBA | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: große RGBA-Hintergrundgrafik, konzentrische Bögen (320×320) | FACT |
-| 149 | 1523 | 65×51 | P | ja | NEIN / statisch in DESCRIPTION | visuell: schräge CD-/Scheiben-Silhouette | FACT |
+| 147 | 41932 | 200×200 | RGBA | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Hintergrundgrafik, Vinyl/Schallplatten-Textur (200×200 RGBA) | FACT |
+| 148 | 66409 | 320×320 | RGBA | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Hintergrundgrafik, Vinyl/Schallplatten-Textur (320×320 RGBA) | FACT |
+| 149 | 1523 | 65×51 | P | ja | NEIN / statisch in DESCRIPTION | visuell: CD/Vinyl-Scheibe (schräg) | FACT |
 | 150 | 352 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Häkchen / Checkmark | FACT |
 | 151 | 422 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Personenkopf-/Profil-Silhouette | FACT |
 | 152 | 694 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Shuffle-Pfeile mit Häkchen darunter | FACT |
-| 153 | 354 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: beamed Doppel-Musiknote | FACT |
-| 154 | 296 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Lautsprecher mit drei horizontalen Listenbalken | FACT |
+| 153 | 354 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: beamed Doppel-Musiknote (zwei Köpfe) | FACT |
+| 154 | 296 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Lautsprecher mit horizontalen Linien (nicht Spotify-Logo) | FACT |
 | 155 | 356 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Lupe / Suchsymbol | FACT |
 | 156 | 309 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Einzelnote mit drei Listenbalken | FACT |
-| 157 | 1179 | 57×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: offenes Buch mit Textzeilen (rechte Seite) | FACT |
-| 158 | 897 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Personensilhouette mit zwei Funkbögen oben | FACT |
-| 159 | 582 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: kreuzende Pfeile nach rechts (Shuffle-Glyphe) | FACT |
-| 160 | 330 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Skip-Back (Balken + hohles Dreieck links) | FACT |
-| 161 | 321 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Skip-Forward (hohles Dreieck rechts + Balken) | FACT |
-| 162 | 1254 | 57×57 | RGBA | ja | NEIN / statisch in DESCRIPTION | visuell: grüner Kreis mit schwarzen Schallwellen (Spotify-Markenlogo) | FACT |
-| 1000 | 281 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: drei horizontale abgerundete Balken (Listen/Hamburger) | FACT |
-| 1001 | 23542 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Medien-Stapel / Scheibe im Rechteckrahmen | FACT |
-| 1002 | 23268 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1003 | 23423 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1004 | 23535 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1005 | 23589 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1006 | 23540 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1007 | 23464 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Repeat-Loop mit Häkchen am rechten Ende | FACT |
-| 1008 | 610 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Repeat-One (Pfeil-Loop mit Ziffer 1) | FACT |
-| 1009 | 23588 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1010 | 1120 | 57×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1011 | 465 | 65×50 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1012 | 463 | 65×50 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1013 | 23490 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1014 | 23417 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: nicht einzeln desk-verifiziert | UNKNOWN |
-| 1015 | 23397 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: zwei horizontale Loop-Pfeile (Repeat aus) | FACT |
+| 157 | 1179 | 57×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: aufgeschlagenes Buch mit Textzeilen | FACT |
+| 158 | 897 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Person mit Funkwellen oben (Podcast/Live-Glyphe) | FACT |
+| 159 | 582 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: gekreuzte Shuffle-Pfeile nach rechts | FACT |
+| 160 | 330 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Skip zurück (`|<`) | FACT |
+| 161 | 321 | 65×51 | L | ja | NEIN / statisch in DESCRIPTION | visuell: Skip vor (`>|`) | FACT |
+| 162 | 1254 | 57×57 | RGBA | ja | NEIN / statisch in DESCRIPTION | visuell: grünes Spotify-Rundlogo | FACT |
+| 1000 | 281 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Listen-Menü (drei horizontale Balken) | FACT |
+| 1001 | 23542 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Archiv/Box (Scheibe im Rahmen) | FACT |
+| 1002 | 23268 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Plus | FACT |
+| 1003 | 23423 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Häkchen | FACT |
+| 1004 | 23535 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Daumen hoch | FACT |
+| 1005 | 23589 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Daumen hoch + Häkchen | FACT |
+| 1006 | 23540 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Daumen runter | FACT |
+| 1007 | 23464 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Repeat-Schleife + Häkchen | FACT |
+| 1008 | 610 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Repeat-Eins (Schleife mit „1“) | FACT |
+| 1009 | 23588 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Funk-/Live-Signal (konzentrische Kreise) | FACT |
+| 1010 | 1120 | 57×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Lautsprecher + Liste (Variante zu 154) | FACT |
+| 1011 | 465 | 65×50 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Skip vor | FACT |
+| 1012 | 463 | 65×50 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Skip zurück | FACT |
+| 1013 | 23490 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Shuffle + Häkchen | FACT |
+| 1014 | 23417 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Shuffle (ohne Häkchen) | FACT |
+| 1015 | 23397 | 65×51 | L | nein | POTENTIELL / nur per leeres imageIdModel + Feldtest | visuell: Repeat (ohne Häkchen) | FACT |
+
 
 <!-- TABLE:END -->
 
@@ -157,10 +162,10 @@ AAIdrive `MusicImageIDsSpotify` mappt u. a. Shuffle **152/159**, Repeat **1007/1
 
 | Klasse | Aussagen |
 |--------|----------|
-| **FACT** | 32 PNGs; Größen/Modi; XML-Referenzen; State 10/23/24 Button-Zahlen; leere Modelle 616–621 |
+| **FACT** | 32 PNGs; Größen/Modi; XML-Referenzen; State 10/23/24 Button-Zahlen; leere Modelle 616–621; **alle 32** visuelle Formen (Desk-PNG-Review) |
 | **MEASURED** | (noch keine) runtime `IMAGEID`-Tests für unreferenzierte IDs oder State 23 |
-| **INFERENCE** | Nutzbarkeit vorhandener IDs über 616–621; AAIdrive-ID-Konstanten für Repeat/Shuffle |
-| **UNKNOWN** | visuelle Form 1002–1006, 1009–1014; HUD-Verhalten State 23/461 |
+| **INFERENCE** | Nutzbarkeit vorhandener IDs über 616–621; AAIdrive-ID-Konstanten; parallele 147–162 vs. 1000–1015 Icon-Familien |
+| **UNKNOWN** | HU-Darstellung/Skalierung (v. a. **147/148** auf `imageIdModel`); State 23/461 Feldverhalten |
 | **REJECTED** | globale BMW-30/6-Icon-Mythen; freie Entry-Button-PNGs ohne autorisiertes Pack |
 
 ## 9. Runtime test plan (P0 Lab)
