@@ -20,6 +20,7 @@ technologies:
   - bmw-etch-rpc
   - bmw-rhmi
 related_audits:
+  - aaidrive-audio-source-av-context-2026-12
   - bmw-av-session-control-vs-audio-2026-11-21
   - esp32-bt-analyzer-f20-connected-2026-11-17
   - libaudio-signchallenge-pipeline-2026-11-19

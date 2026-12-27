@@ -1,0 +1,160 @@
+schema: technology-audit.claims.v1
+audit_directory: aaidrive-audio-source-av-context-2026-12
+
+claims:
+  - id: C-AVCTX-001
+    statement: >
+      Every BMW AV ENTERTAINMENT request goes through AVContextHandler.av_requestContext,
+      which first calls MusicController.connectAppManually for the target MusicAppInfo.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: AV
+    supported_by: [AUD-AVCTX-001]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-002
+    statement: >
+      av_requestConnection(ENTERTAINMENT) is invoked only when MusicAppMode.shouldRequestAudioContext()
+      is true and currentContext is false and avHandle exists.
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+      protocol: AV
+    supported_by: [AUD-AVCTX-002, AUD-AVCTX-003]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-003
+    statement: >
+      When shouldRequestAudioContext is false, av_requestContext skips av_requestConnection
+      and directly enacts PLAY via MediaController (USB controller-only scenario).
+    status: FACT
+    environment: desk
+    scope:
+      phone_app: me.hufman.androidautoidrive
+    supported_by: [AUD-AVCTX-002]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-004
+    statement: >
+      HU AM icon tap (am_onAppEvent) triggers av_requestContext for that app and RHMI FocusEvent
+      toward the playback state.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: AM
+      protocol_rhmi: RHMI
+    supported_by: [AUD-AVCTX-004]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-005
+    statement: >
+      RHMI App-Switcher list selection calls av_requestContext for the chosen app.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: RHMI
+    supported_by: [AUD-AVCTX-005]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-006
+    statement: >
+      Musik Entry-Button (non-bookmark) calls av_requestContext for current app or Spotify
+      when ID5 layout and intentional Spotify dwell match.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: RHMI
+    supported_by: [AUD-AVCTX-006]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-007
+    statement: >
+      MusicAppDiscovery follows active Android MediaSessions: getPlayingApp selects STATE_PLAYING
+      controllable sessions and connectAppAutomatically switches MusicController.
+    status: FACT
+    environment: desk
+    scope:
+      layer: android_media
+    supported_by: [AUD-AVCTX-007, AUD-AVCTX-008]
+    transfer_limits: [requires_notification_listener_access]
+    unknown_reason: null
+
+  - id: C-AVCTX-008
+    statement: >
+      After av_connectionGranted, AVContextHandler may connectAppAutomatically if
+      currentAppController is not ready but currentAppInfo is set.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: AV
+    supported_by: [AUD-AVCTX-009]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-009
+    statement: >
+      ID5 globalMetadata (HU chrome) updates only when audio context is not required
+      or avContext.currentContext is true after HU grant.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: RHMI
+    supported_by: [AUD-AVCTX-010]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-010
+    statement: >
+      Android AudioFocus is not used on the AAIdrive music Etch path; BMW AV ENTERTAINMENT
+      is a separate session contract from AudioManager focus.
+    status: FACT
+    environment: desk
+    scope:
+      layer: android_media
+    supported_by: [AUD-AVCTX-011]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-011
+    statement: >
+      BtStatus A2DP connectivity callbacks in MusicAppService only adjust STREAM_MUSIC volume;
+      they do not invoke av_requestContext or av_requestConnection.
+    status: FACT
+    environment: desk
+    scope:
+      protocol: bluetooth_a2dp
+    supported_by: [AUD-AVCTX-012]
+    transfer_limits: []
+    unknown_reason: null
+
+  - id: C-AVCTX-012
+    statement: >
+      AAIdrive PLAY on the HU causes A2DP media streaming to start.
+    status: INFERENCE
+    environment: desk
+    scope:
+      pairing: phone_f20
+    supported_by: [AUD-AVCTX-013]
+    transfer_limits: []
+    unknown_reason: dual_plane_field_correlation_open
+
+  - id: C-AVCTX-013
+    statement: >
+      MusicAppMode enables shouldRequestAudioContext for localhost BT tunnel port 4007
+      or configured USB AOAv2 audio support (heuristicAudioContext).
+    status: FACT
+    environment: desk
+    scope:
+      transport: etch_localhost_proxy
+    supported_by: [AUD-AVCTX-003]
+    transfer_limits: []
+    unknown_reason: null

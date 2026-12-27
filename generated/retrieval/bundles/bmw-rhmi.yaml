@@ -8,64 +8,61 @@ current:
   status: partial
   evidence_maturity: R3
   strongest_evidence:
-    - AUD-AUDIO-004
-    - AUD-AUDIO-002
-    - AUD-AUDIO-003
-    - AUD-AUDIO-014
-    - AUD-AUDIO-005
-    - AUD-AUDIO-007
-    - AUD-AUDIO-009
-    - AUD-AUDIO-010
-    - AUD-AUDIO-011
-    - AUD-AUDIO-REF-005
-    - EVID-B3-AM-FIVE-APPS
-    - EVID-B3-AV-CONTROL-PATH
+    - AUD-AVCTX-001
+    - AUD-AVCTX-002
+    - AUD-AVCTX-003
+    - AUD-AVCTX-004
+    - AUD-AVCTX-005
+    - AUD-AVCTX-006
+    - AUD-AVCTX-007
+    - AUD-AVCTX-008
+    - AUD-AVCTX-009
+    - AUD-AVCTX-010
+    - AUD-AVCTX-011
+    - AUD-AVCTX-012
   confirmed:
     -
-      id: C-AUDIO-001
-      statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
+      id: C-AVCTX-001
+      statement: "Every BMW AV ENTERTAINMENT request goes through AVContextHandler.av_requestContext, which first calls MusicController.connectAppManually for the target MusicAppInfo."
       supported_by:
-        - AUD-AUDIO-004
+        - AUD-AVCTX-001
     -
-      id: C-AUDIO-002
-      statement: "AAIdrive transports now-playing metadata (title, artist, queue, cover images) to the HU via RHMI models and events over the Etch client."
+      id: C-AVCTX-002
+      statement: av_requestConnection(ENTERTAINMENT) is invoked only when MusicAppMode.shouldRequestAudioContext() is true and currentContext is false and avHandle exists.
       supported_by:
-        - AUD-AUDIO-002
-        - AUD-AUDIO-003
-        - AUD-AUDIO-014
+        - AUD-AVCTX-002
+        - AUD-AVCTX-003
     -
-      id: C-AUDIO-003
-      statement: "AAIdrive implements BMWRemoting av_* as audio-session control only (create, requestConnection ENTERTAINMENT, playerStateChanged, multimedia buttons) with no source-level audio payload APIs."
+      id: C-AVCTX-003
+      statement: "When shouldRequestAudioContext is false, av_requestContext skips av_requestConnection and directly enacts PLAY via MediaController (USB controller-only scenario)."
       supported_by:
-        - AUD-AUDIO-005
-        - AUD-AUDIO-007
-        - AUD-AUDIO-009
+        - AUD-AVCTX-002
     -
-      id: C-AUDIO-004
-      statement: AAIdrive monitors Bluetooth A2DP connection to BMW/MINI devices and adjusts STREAM_MUSIC volume when a Bluetooth A2DP output device is present.
+      id: C-AVCTX-004
+      statement: HU AM icon tap (am_onAppEvent) triggers av_requestContext for that app and RHMI FocusEvent toward the playback state.
       supported_by:
-        - AUD-AUDIO-010
-        - AUD-AUDIO-011
+        - AUD-AVCTX-004
     -
-      id: C-AUDIO-008
-      statement: "On F20, AAIdrive Music sessions use av_* control as documented in Dec 2026 remoting journals."
+      id: C-AVCTX-005
+      statement: RHMI App-Switcher list selection calls av_requestContext for the chosen app.
       supported_by:
-        - AUD-AUDIO-REF-005
+        - AUD-AVCTX-005
     -
-      id: C-AM-001
-      statement: "Exactly five am_registerApp entries in B3 (Google, Alexa, Bluetooth, YouTube, Screen Mirroring)."
+      id: C-AVCTX-006
+      statement: Musik Entry-Button (non-bookmark) calls av_requestContext for current app or Spotify when ID5 layout and intentional Spotify dwell match.
       supported_by:
-        - EVID-B3-AM-FIVE-APPS
+        - AUD-AVCTX-006
     -
-      id: C-AV-001
-      statement: AV control path av_create(…music) → requestConnection(ENTERTAINMENT) → connectionGranted → av_playerStateChanged(PLAY) is FIELD FACT in B3.
+      id: C-AVCTX-007
+      statement: "MusicAppDiscovery follows active Android MediaSessions: getPlayingApp selects STATE_PLAYING controllable sessions and connectAppAutomatically switches MusicController."
       supported_by:
-        - EVID-B3-AV-CONTROL-PATH
-        - EVID-B3-AV-PLAY-315A6
+        - AUD-AVCTX-007
+        - AUD-AVCTX-008
     -
-      id: C-ID5-POST-001
-      statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
-      supported_by: []
+      id: C-AVCTX-008
+      statement: "After av_connectionGranted, AVContextHandler may connectAppAutomatically if currentAppController is not ready but currentAppInfo is set."
+      supported_by:
+        - AUD-AVCTX-009
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
@@ -180,6 +177,7 @@ current:
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-rhmi/SHEET.md
+  - audits/aaidrive-audio-source-av-context-2026-12/README.md
   - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bimmergestalt-idrive-2026-foreign/README.md
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
@@ -191,7 +189,6 @@ source_of_truth:
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-music-handle23-field-2026-11-21/README.md
   - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
-  - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
 primary:
   - bmw-rhmi
 maturity:
@@ -317,6 +314,13 @@ audits:
     environment: desk
     path: audits/aaidrive-audio-transport-forensics-2026-12
     started: 2026-12-27
+  -
+    audit_id: A-2026-193
+    directory: aaidrive-audio-source-av-context-2026-12
+    status: closed
+    environment: desk
+    path: audits/aaidrive-audio-source-av-context-2026-12
+    started: 2026-12-27
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -331,6 +335,19 @@ evidence_ids:
   - AUD-AUDIO-014
   - AUD-AUDIO-REF-004
   - AUD-AUDIO-REF-005
+  - AUD-AVCTX-001
+  - AUD-AVCTX-002
+  - AUD-AVCTX-003
+  - AUD-AVCTX-004
+  - AUD-AVCTX-005
+  - AUD-AVCTX-006
+  - AUD-AVCTX-007
+  - AUD-AVCTX-008
+  - AUD-AVCTX-009
+  - AUD-AVCTX-010
+  - AUD-AVCTX-011
+  - AUD-AVCTX-012
+  - AUD-AVCTX-013
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-B3-AM-FIVE-APPS
@@ -378,6 +395,159 @@ evidence_ids:
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
 facts:
+  -
+    id: C-AVCTX-001
+    statement: "Every BMW AV ENTERTAINMENT request goes through AVContextHandler.av_requestContext, which first calls MusicController.connectAppManually for the target MusicAppInfo."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-001
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-002
+    statement: av_requestConnection(ENTERTAINMENT) is invoked only when MusicAppMode.shouldRequestAudioContext() is true and currentContext is false and avHandle exists.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-002
+      - AUD-AVCTX-003
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-003
+    statement: "When shouldRequestAudioContext is false, av_requestContext skips av_requestConnection and directly enacts PLAY via MediaController (USB controller-only scenario)."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-002
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-004
+    statement: HU AM icon tap (am_onAppEvent) triggers av_requestContext for that app and RHMI FocusEvent toward the playback state.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-004
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: AM
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-005
+    statement: RHMI App-Switcher list selection calls av_requestContext for the chosen app.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-005
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-006
+    statement: Musik Entry-Button (non-bookmark) calls av_requestContext for current app or Spotify when ID5 layout and intentional Spotify dwell match.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-006
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-007
+    statement: "MusicAppDiscovery follows active Android MediaSessions: getPlayingApp selects STATE_PLAYING controllable sessions and connectAppAutomatically switches MusicController."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-007
+      - AUD-AVCTX-008
+    transfer_limits:
+      - requires_notification_listener_access
+    unknown_reason: null
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-008
+    statement: "After av_connectionGranted, AVContextHandler may connectAppAutomatically if currentAppController is not ready but currentAppInfo is set."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-009
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: AV
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-009
+    statement: ID5 globalMetadata (HU chrome) updates only when audio context is not required or avContext.currentContext is true after HU grant.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-010
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: RHMI
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-010
+    statement: Android AudioFocus is not used on the AAIdrive music Etch path; BMW AV ENTERTAINMENT is a separate session contract from AudioManager focus.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-011
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-011
+    statement: BtStatus A2DP connectivity callbacks in MusicAppService only adjust STREAM_MUSIC volume; they do not invoke av_requestContext or av_requestConnection.
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-012
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      protocol: bluetooth_a2dp
+    audit_id: A-2026-193
+    environment: desk
+  -
+    id: C-AVCTX-013
+    statement: MusicAppMode enables shouldRequestAudioContext for localhost BT tunnel port 4007 or configured USB AOAv2 audio support (heuristicAudioContext).
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-003
+    transfer_limits: []
+    unknown_reason: null
+    scope:
+      transport: etch_localhost_proxy
+    audit_id: A-2026-193
+    environment: desk
   -
     id: C-AUDIO-001
     statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
@@ -786,190 +956,22 @@ facts:
       protocol: RHMI
     audit_id: A-2026-190
     environment: field
-  -
-    id: C-RPKG-006
-    statement: iDriveLab and iDrive Basic minimal DESCRIPTIONs (930 B / 933 B) are not present in F20 HU resource cache (checkResource miss) in Dec 2026 field sessions; setResource then fails with HU text setResource failed.
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - cache_miss_not_proof_digest_list
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-007
-    statement: "On iDriveSim lab profile, Basic basic-minimal reaches rhmi/ready without F20 upload authorization (simulator accepts client DESCRIPTION)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-7T
-    transfer_limits:
-      - sim_not_f20_whitelist
-    unknown_reason: null
-    scope:
-      project: idrivesim
-    audit_id: A-2026-190
-    environment: lab
-  -
-    id: C-RPKG-008
-    statement: "Missing IMAGEDB or TEXTDB is not the immediate cause of Basic F20 DESCRIPTION setResource failure, because the client stops after DESCRIPTION reject and never queues later resource types in basic-minimal."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-024
-      - EVID-DESK-BASIC-DESC
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-009
-    statement: "Desk parse (rhmi-digest-matrix 2026-12-24): ID5 DESCRIPTION/TEXTDB/IMAGEDB SHA-256 triplet is MATCH in Spotify APP leaf (serial 0x5865) and NO_MATCH in Smartthings APP leaf (0x36A7) bundled in iDrive Basic 0.2.10."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-DESK-RHMI-DIGEST-MATRIX
-      - EVID-IL-RHMI-GESAMTBERICHT-2412
-    transfer_limits:
-      - desk_membership_not_vehicle_freigabe
-    unknown_reason: null
-    scope:
-      protocol: RHMI
-      project: idrivelab
-    audit_id: A-2026-190
-    environment: desk
-  -
-    id: C-RPKG-010
-    statement: "F20 field run #27 (profile id5-spotify-basic-rhmi, Spotify SAS, RHMI meta lab.idrive.basic.rhmi): rhmi_checkResource MISS×3 then rhmi_setResource OK for DESCRIPTION/TEXTDB/IMAGEDB (92085/393/162483 B), then rhmi_initialize OK."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-24-BASIC-ID5-27
-      - EVID-IL-RHMI-EVIDENCE-2412
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-011
-    statement: "F20 field run #25 (profile multimedia-reference, Smartthings SAS, ID5 bytes): rhmi_checkResource DESCRIPTION MISS then rhmi_setResource failed — consistent with desk NO_MATCH on Smartthings APP leaf for the same triplet."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-24-BASIC-ID5-25
-      - EVID-DESK-RHMI-DIGEST-MATRIX
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-012
-    statement: "F20 field run #26 (same id5-spotify-basic-rhmi profile as #27) failed at rhmi_setResource DESCRIPTION after MISS; upload success in #27 is not yet a closed repro gate."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-24-BASIC-ID5-26
-      - EVID-IL-RHMI-EVIDENCE-2412
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-013
-    statement: "After run #27 uploaded ID5 resources, runs #28 and #29 show rhmi_checkResource CACHED×3 per resource type without new setResource uploads; these are HU cache hits, not fresh digest authorization tests."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-24-BASIC-ID5-28
-      - EVID-F20-24-BASIC-ID5-29
-    transfer_limits:
-      - do_not_use_as_smartthings_upload_control
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-014
-    statement: "On F20 runs #27–#29 after successful rhmi_initialize, rhmi_addHmiEventHandler succeeds and rhmi_addActionEventHandler returns HU_EXCEPTION; rhmiPhase FAILED and no READY (VIEW_OPENED false)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - initialize_not_ready
-      - resultKind_malformed_is_decoder_only
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-POST-CDS-001
-    statement: "After AUTHENTICATED on F20 myBMW tunnel, iDriveLab cds_create plus cds_addPropertyChangedEventHandler produces recurring cds_onPropertyChangedEvent traffic at approximately the probe subscribe interval (1000 ms)."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-15-IL-153319
-      - EVID-F20-15-IL-174135
-    transfer_limits:
-      - observed_push_not_guaranteed_all_properties
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: mybmw_tcp_localhost
-      protocol: CDS
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-CDS-002
-    statement: "On F20 lab probe-f20-lab.json (31 property names), exactly four properties classify as CDS outcome RESPONSE with stable JSON when correct ident is used: vehicle.language, vehicle.country, driving.speedActual, sensors.temperatureExterior."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-15-STATUS-153338
-      - EVID-F20-15-IL-153319
-    transfer_limits:
-      - ident_map_partial_in_probe
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: CDS
-    audit_id: A-2026-189
-    environment: field
-  -
-    id: C-POST-CDS-004
-    statement: "On F20 with iDriveLab 0.4.10, sequential one-shot cds_getPropertyAsync over the expanded F20-lab catalog (264 names) yields 167 distinct properties with CDS outcome RESPONSE in one session without bulk subscribe handlers."
-    status: FACT
-    source: audits/f20-idfrivelab-post-sas-cds-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-17-IL-074424
-    transfer_limits:
-      - 97_catalog_slots_no_first_response_in_session
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: CDS
-    audit_id: A-2026-189
-    environment: field
 inferences:
   -
     statement: SmartThings-Assets = offizielle Spec
     status: INFERENCE
     source: technologies/bmw-rhmi/SHEET.md
+  -
+    id: C-AVCTX-012
+    statement: AAIdrive PLAY on the HU causes A2DP media streaming to start.
+    status: INFERENCE
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - AUD-AVCTX-013
+    transfer_limits: []
+    unknown_reason: dual_plane_field_correlation_open
+    audit_id: A-2026-193
+    environment: desk
   -
     id: C-AUDIO-007
     statement: "AAIdrive architecture is hybrid — Bluetooth A2DP carries audible media while Connected/Etch carries control, metadata, RHMI, and AV session state."
