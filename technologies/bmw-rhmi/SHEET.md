@@ -75,6 +75,16 @@ Beide Prüfungen nicht vermischen. `checkResource(true)` = Blob im HU-Cache (**M
 - HMI-Event-IDs in Kit-Code u. a.: Focus=1, RequestData=2, Visible=11 (Implementierungswissen; B3 Wire bestätigt 1/2/11).
 - Media: RHMI-Views **plus** [`bmw-av`](../bmw-av/SHEET.md) Session-Control (≠ Audio-Transport).
 
+### Toolbar `imageIdModel` vs. Listen-Zellen (Ebene A)
+
+In typischen ID5-Music-BUNDLES (Spotify/BMW-Triplet, Desk):
+
+- **Sichtbare Audio-Toolbar** hängt an `audioHmiState`-`toolbarComponents` → **`imageIdModel`**-Referenzen; Laufzeit-Updates nutzen **`IMAGEID`** in den IMAGEDB-Slot der DESCRIPTION (statische oder per `rhmi_setData` gesetzte `imageId`).
+- **Listen-Zeilen** (`RaListModel`) werden oft als **mehrspaltige Tabelle** serialisiert: Checkbox-Spalte **`IMAGEID`**, Icon-Spalte **`IMAGEDATA`** (rohe PNG-Bytes am Draht), Text-Spalte String — Muster aus Referenz-Apps (Desk), nicht vermischt mit Toolbar-IMAGEDB-Pfad.
+- **COMPONENT-`property`-Flags** auf Toolbar-Buttons können Sichtbarkeit/Bedienbarkeit in der signierten DESCRIPTION festlegen; das ist **kein** Ersatz für Laufzeit-`IMAGEID` und erklärt nicht alle Fälle ohne OEM-Legende (**INFERENCE** bis Property-Semantik belegt ist).
+
+Detail-Inventar: [IMAGEDB-ICON-INVENTORY.md](IMAGEDB-ICON-INVENTORY.md).
+
 ### Music Handle 23 (FIELD FACT — B3)
 
 | Item | Wert |

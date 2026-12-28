@@ -22,8 +22,8 @@ related_audits:
   - f20-idfrivelab-post-sas-cds-2026-12
 note: >
   Cross-repo synthesis after A-2026-190 closed the upload/initialize barrier.
-  iDriveLab pin e0d1461 (Basic 0.2.21.0). Field exports cited by path only —
-  not vendored. transfer_limits: bmw_host_specific.
+  Campaign pin e0d1461 (0.2.21 desk) plus field Nachzug idrivelab be75373 (Basic 0.3.12).
+  Field exports cited by path only — not vendored. transfer_limits: bmw_host_specific.
 ```
 
 Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).  
@@ -35,7 +35,9 @@ Widersprüche: [CONTRADICTIONS.md](CONTRADICTIONS.md).
 
 Nach erfolgreichem **ID5-Ressourcenpfad** und **`rhmi_initialize`** (A-2026-190: Upload ≠ READY) ist am F20 der **READY**-Zustand unter **`id5-spotify-basic-rhmi`** mit **`lab.idrive.basic.rhmi`** belegt (#33/#34). Die verbleibende Handler-Barriere aus #27–#29 ist für das akzeptierte Profil **teilweise SUPERSEDED**: explizites **`actionId=-1`** auf `rhmi_addActionEventHandler` schließt die Kante (#31 vs #33, `C-ID5-POST-001`).
 
-**Post-READY** trennt dieses Audit **FIELD** (Toolbar-Wire, Operator, Shell-`setData`) von **CODE/DESK** (Menü-Lab 0.2.18–0.2.21 ohne F20-Export ≥0.2.17) und von **DEBUG** (Wire-RPC-ACKs ≠ Produkt-ACK, ≠ normatives E22-#39).
+**Post-READY** trennt dieses Audit **FIELD** (Toolbar-Wire, Operator, Shell-`setData`) von **CODE/DESK** (Menü-Lab 0.2.18–0.2.21 @ Pin e0d1461) und von **DEBUG** (Wire-RPC-ACKs ≠ Produkt-ACK, ≠ normatives E22-#39).
+
+**28.12.2026 (Nachmittag):** Basic **0.3.12** / vc **88**, Profil **`id5-spotify-basic-rhmi`**, Fokus **`audioHmiState` 24** — dynamische Toolbar-**IMAGEID** auf **465–475** (inkl. **1000** auf **465**) operator-sichtbar; Tooltips **464–474**; Host-Listen **515/554/530/570**; **616@23** nur Draht, HU-Sicht **REJECTED** (scoped). `C-ID5-POST-007` bleibt historisch für e0d1461; **`C-ID5-POST-S02`** für 0.3.12-Feld.
 
 | Lauf | Build | Kurz |
 |------|-------|------|
@@ -44,6 +46,7 @@ Nach erfolgreichem **ID5-Ressourcenpfad** und **`rhmi_initialize`** (A-2026-190:
 | **#38** | 0.2.15 | Toolbar 238–243 / 198–213, `CONTROLS_WORK=true`, kein ACK |
 | **#41** | 0.2.16.1 | `id5-basic-lab` + `NORMAL` → `reference_unavailable` |
 | **#42** | 0.2.16.1 | Shell-`setData`, Debug-ACK nur 238/198, `CONTROLS_WORK=false` |
+| **RS-28-001** | 0.3.12 | P0 **616/154@23** Draht; State-24 Executor + Menü-Lab Feld |
 
 ---
 
@@ -63,11 +66,13 @@ Nach erfolgreichem **ID5-Ressourcenpfad** und **`rhmi_initialize`** (A-2026-190:
 
 | Repo | Branch | Commit | Rolle |
 | --- | --- | --- | --- |
-| technology-audit | `audit/a-2026-191-id5-post-ready-f20` | (this PR) | Audit-SoT |
-| idrivelab | `main` | `e0d1461` | Basic **0.2.21.0** / vc **73**, Lab-Berichte, Assets |
-| Inbox (Host) | — | — | `~/idrive-lab/inbox/basic-menu/` — Roh-JSON nicht in git |
+| technology-audit | `main` | `bfe0c78…` (HEAD beim Nachzug) | Audit-SoT |
+| idrivelab (Desk-Kampagne) | `main` | `e0d1461` | Basic **0.2.21.0** / vc **73** — `C-ID5-POST-007` historisch |
+| idrivelab (Feld 28.12.) | `main` | **`be75373`** | Basic **0.3.12** / vc **88**, State-24-Bericht, XML |
+| AAIdrive (Listen-Referenz) | `main` | **`cc81d8e`** | 3-Zellen-Liste / IMAGEDATA — kein Basic-Feld |
+| Inbox (Host) | — | — | `~/idrive-lab/inbox/basic-menu/` · `basic-debug-probes/` |
 
-Normativ im Ursprungsrepo @ Pin: `docs/basic/RHMI-EVIDENCE.md`, `E22-ACTION-RESEARCH.md`, `ID5-DESCRIPTION-MAP.md`, `CHANGELOG.md`.
+Normativ @ be75373: `docs/lab-results/lab-results-20261228-f20-basic-state24-menu-lab-field.md`, `ui_description.xml`, Executor-Examples `state24-*.json`.
 
 ---
 
@@ -82,6 +87,7 @@ Normativ im Ursprungsrepo @ Pin: `docs/basic/RHMI-EVIDENCE.md`, `E22-ACTION-RESE
 | 5 | Normatives **E22-#39** (ein Produkt-ACK `confirmId=1`, Operator-HU) | **offen** |
 | 6 | **BASIC_LAB** READY @ 0.2.21 am F20 (`launch=F20`) | **offen** |
 | 7 | Inbox-Rohprüfung kanonisch #42 vs Bericht (Exit 6 Audit-Assist) | **erfüllt** (26.12. Assistenz-Lauf) |
+| 8 | State-24 Menü-Lab (Icons/Texte/Listen) F20 unter 0.3.12 | **teil-erfüllt** (28.12.; Listenwahl ohne Dist **offen**) |
 
 ---
 
@@ -97,16 +103,19 @@ A-190 wird **nicht** umgeschrieben.
 
 ---
 
-## 6. Nächste Messung (aus README, unverändert)
+## 6. Nächste Messung (F20-Plan, zur Prüfung — kein Ergebnis)
 
-1. **A:** Basic **0.2.21.0**, Profil **`id5-basic-lab`**, Menü **`launch=F20`** bis READY (nach `RhmiReferencePolicy` 0.2.17).
-2. **B:** **0.2.21.0**, **`id5-spotify-basic-rhmi`**, normatives **E22-#39**: ein Toolbar-ACK mit **`confirmId=1`**, getrennte Provenance vom Debug-Kanal.
+1. **`~/idrive-lab/dist/iDriveBasic-debug.apk`** installieren (Dist nach 28.12. ~16:30, gleicher vc **88**, neuer Bytecode mit Listenwahl).
+2. Profil **`id5-spotify-basic-rhmi`**, **`audioHmiState` 24**, Executor `state24-list-descriptions` oder `rhmi_set_phone_menu` (nach HU-Reset erneut anmelden).
+3. **Apps** (Toolbar → Liste **515**): erste Zeile wählen — Titel **447** / Artist **445** **ohne** Host-`rhmi_shell_apply`.
+4. Danach erst **PiDrive:** Profil **`id5-pidrive-basic-rhmi`**, Mission **`RHMI-PIDRIVE-STATE24-001`**.
+5. Weiter offen unverändert: **`id5-basic-lab` READY @ `launch=F20`** (`C-ID5-POST-008`); normatives **E22-#39** (`C-ID5-POST-009`).
 
 ---
 
 ## 7. Knowledge Feedback
 
-- **Application:** [`projects/idrivelab/applications/bmw-rhmi.md`](../../projects/idrivelab/applications/bmw-rhmi.md) — Pin `e0d1461`, Ebene-C-Tabelle post-READY.
+- **Application:** [`projects/idrivelab/applications/bmw-rhmi.md`](../../projects/idrivelab/applications/bmw-rhmi.md) — Pin **`be75373`**, Ebene-C inkl. 28.12.
 - **Technology (Ebene A):** [`technologies/bmw-rhmi/SHEET.md`](../../technologies/bmw-rhmi/SHEET.md) — Lifecycle-Hinweis `actionId=-1` / READY≠initialize (ohne F20-Laufnummern).
 
 ---
@@ -120,6 +129,7 @@ A-190 wird **nicht** umgeschrieben.
 | E22 #38 | `docs/lab-results/lab-results-20261225-f20-basic-0215-run38-e22-toolbar.md` |
 | #40–#42 | `docs/lab-results/lab-results-20261226-f20-basic-0216-field.md` |
 | Menü-Lab | `docs/lab-results/lab-results-20261226-idf5-menu-lab-gesamtbericht.md` |
+| **State 24 Feld** | `docs/lab-results/lab-results-20261228-f20-basic-state24-menu-lab-field.md` @ **be75373** |
 | XML States | `app-basic/src/main/assets/rhmi/id5/ui_description.xml` |
 
 Kanonischer Inbox-Pin #42:  

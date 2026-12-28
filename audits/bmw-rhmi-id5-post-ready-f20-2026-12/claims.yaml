@@ -168,6 +168,312 @@ claims:
     transfer_limits: [bmw_host_specific, inbox_not_vendored]
     unknown_reason: null
 
+  - id: C-ID5-POST-011
+    statement: >
+      On F20 2026-12-28 under id5-spotify-basic-rhmi with Basic 0.3.12 (versionCode 88)
+      and audioHmiState 24, runtime IMAGEID on toolbar imageIdModels 465/467/469/471/473/475
+      to 1000/153/160/161/152/1007 is wire-accepted and operator-visible (all six icons
+      replaced, including 1000 on model 465).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-spotify-basic-rhmi
+      build: "0.3.12"
+      versionCode: 88
+      hmiState: 24
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-TOOLBAR
+      - EVID-IL-ID5-UI-DESC-BE75373
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-012
+    statement: >
+      Toolbar tooltip strings on text models 464/466/468/470/472/474 via rhmi_set_data
+      are operator-visible on F20 State 24 in the same 0.3.12 afternoon session.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      profile: id5-spotify-basic-rhmi
+      models: [464, 466, 468, 470, 472, 474]
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LABELS
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-013
+    statement: >
+      Host rhmi_shell_apply updating track/artist models 447 and 445 changes the visible
+      shell title on F20 State 24 in the 2026-12-28 session (DEBUG-RPC path, not product-only).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      models: [447, 445]
+      channel: debug_executor
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LABELS
+      - EVID-F20-28-STATE24-LISTS
+    transfer_limits: [bmw_host_specific, debug_path_not_product_ack]
+    unknown_reason: null
+
+  - id: C-ID5-POST-014
+    statement: >
+      Host raw_etch_phone_menu filling list models 515/554/530/570 with single-cell rows
+      "Titel – Beschreibung" yields operator-visible list text on F20 State 24; apps list
+      515 not individually confirmed in one operator message (see evidence note).
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      lists: [515, 554, 530, 570]
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LISTS
+      - EVID-F20-28-STATE24-LABELS
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-015
+    statement: >
+      Column header models 513 and 514 accept rhmi_set_data on the wire in the State-24
+      list experiment; operator did not individually confirm header visibility.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      models: [513, 514]
+      visibility: wire_only
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LISTS
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-016
+    statement: >
+      IMAGEID 154 on imageIdModel 616 after rhmi_set_state 23 is wire-accepted but not
+      operator-visible on the HU in session RS-2026-12-28-001; scoped rejection for
+      State-23-toolbar visibility claims on models 616–621.
+    status: REJECTED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      model: 616
+      hmiState: 23
+      aspect: runtime_visible
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-RS-616-WIRE
+      - EVID-IL-ID5-UI-DESC-BE75373
+    related_claims: [C-ID5-POST-R05]
+    transfer_limits: [bmw_host_specific, scoped_state23_toolbar_only]
+    unknown_reason: null
+
+  - id: C-ID5-POST-017
+    statement: >
+      Selecting a phone-menu list row on the APK installed during the afternoon field
+      run (versionCode 88) does not change shell metadata without host rhmi_shell_apply;
+      auto list-select handler bytecode was built only into a later Dist with the same
+      versionCode.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      build_at_run: "0.3.12"
+      versionCode: 88
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LISTS
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: implementation_unknown
+
+  - id: C-ID5-POST-018
+    statement: >
+      iDriveLab @ be75373 wires LIST_SELECT actions (e.g. 272/278/315/334) to
+      applyId5ListSelection → setMetadata on models 447/445 in RhmiMultimediaShell;
+      not proven on F20 until a field run with post-session Dist bytecode.
+    status: FACT
+    environment: desk
+    scope:
+      repo: idrivelab
+      commit: be75373
+      component: RhmiMultimediaShell
+    supported_by:
+      - EVID-IL-CODE-LIST-SELECT-BE75373
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [code_not_field_until_dist_run]
+    unknown_reason: null
+
+  - id: C-ID5-POST-019
+    statement: >
+      In bundled id5 ui_description.xml @ be75373, toolbarHmiState 23 buttons 139–144
+      bind imageIdModels 616–621 and each carries property id=1 false and property id=2
+      false; audioHmiState 24 toolbar buttons 644–649 and toolbarHmiState 10 buttons
+      49–56 lack these property pairs on the buttons.
+    status: FACT
+    environment: desk
+    scope:
+      asset: id5/ui_description.xml
+      commit: be75373
+    supported_by:
+      - EVID-IL-ID5-UI-DESC-BE75373
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [desk_xml_not_hu_render_proof]
+    unknown_reason: null
+
+  - id: C-ID5-POST-020
+    statement: >
+      Property id 1 and id 2 on State-23 toolbar buttons 616–621 denote visible and
+      active/enabled in usual RHMI component schemas; not confirmed from an OEM property
+      legend in this bundle.
+    status: INFERENCE
+    environment: desk
+    scope:
+      asset: id5/ui_description.xml
+    supported_by:
+      - EVID-IL-ID5-UI-DESC-BE75373
+      - EVID-IL-LAB-28-STATE24-FIELD
+    related_claims: [C-ID5-POST-019, C-ID5-POST-016]
+    transfer_limits: [desk_xml_not_hu_render_proof]
+    unknown_reason: null
+
+  - id: C-ID5-POST-021
+    statement: >
+      toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have
+      no F20 visibility or wire outcome in the 2026-12-28 campaign session.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      hmiState: 23
+      models: [615, 622, 624, 625, 626]
+    supported_by:
+      - EVID-IL-ID5-UI-DESC-BE75373
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: no_field_capture
+
+  - id: C-ID5-POST-022
+    statement: >
+      rhmi_set_state to toolbarHmiState 23 during RS-2026-12-28-001 temporarily showed
+      an FM-radio-like HU view requiring E22-profile recovery; root cause not isolated.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      session: RS-2026-12-28-001
+      aspect: observed_detour
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-RS-616-WIRE
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-023
+    statement: >
+      Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs
+      transition vs handler) is not measured in this audit.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      hmiState: 23
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+    related_claims: [C-ID5-POST-022]
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: other
+
+  - id: C-ID5-POST-024
+    statement: >
+      Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in
+      iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed
+      (mission RHMI-PIDRIVE-STATE24-001 pending).
+    status: UNKNOWN
+    environment: field
+    scope:
+      profile: id5-pidrive-basic-rhmi
+    supported_by:
+      - EVID-IL-PIDRIVE-PROFILE-BE75373
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: no_field_capture
+
+  - id: C-ID5-POST-025
+    statement: >
+      AAIdrive AppSwitcherView and related music list adapters use three cells per row
+      (checkbox IMAGEID, icon IMAGEDATA, text); desk reference only, not Basic F20 proof
+      for list icon cells.
+    status: FACT
+    environment: desk
+    scope:
+      repo: AAIdrive
+      commit: cc81d8e
+    supported_by:
+      - EVID-AAIDRIVE-LIST-3CELL
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [desk_reference_not_basic_field]
+    unknown_reason: null
+
+  - id: C-ID5-POST-026
+    statement: >
+      Basic F20 field evidence for IMAGEDATA in list row column 2 (icons beside text on
+      models 515/554/530/570) is not present in the 2026-12-28 session; Basic sent text
+      only in column 3.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+      lists: [515, 554, 530, 570]
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-AAIDRIVE-LIST-3CELL
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: no_field_capture
+
+  - id: C-ID5-POST-027
+    statement: >
+      Inbox experiment bundles EXP-STATE24-TOOLBAR-ALL-NEW-ICONS, EXP-STATE24-LABELS, and
+      EXP-STATE24-LIST-DESCRIPTIONS spot-check agrees with iDriveLab lab-results-20261228
+      for wire PASS, operator JA on toolbar/icons/tooltips, and title 447 after host
+      shell_apply on list selection; manifest UNKNOWN for HU on toolbar is superseded by
+      hu-observation.json.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+      date: 2026-12-28
+    supported_by:
+      - EVID-F20-28-STATE24-TOOLBAR
+      - EVID-F20-28-STATE24-LABELS
+      - EVID-F20-28-STATE24-LISTS
+      - EVID-IL-LAB-28-STATE24-FIELD
+    transfer_limits: [bmw_host_specific, inbox_not_vendored]
+    unknown_reason: null
+
+  - id: C-ID5-POST-S02
+    statement: >
+      The C-ID5-POST-007 gap (no F20 field export for menu-lab dynamics at versionCode
+      ≥69) is superseded for Basic 0.3.12 versionCode 88 State-24 menu-lab evidence on
+      2026-12-28; C-ID5-POST-007 remains historical for pin e0d1461 and builds 0.2.18–0.2.21.
+    status: SUPERSEDED
+    environment: field
+    scope:
+      related_claim: C-ID5-POST-007
+      field_build: "0.3.12"
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-IL-PIN-BE75373
+    related_claims: [C-ID5-POST-007, C-ID5-POST-011, C-ID5-POST-012, C-ID5-POST-014]
+    transfer_limits: [partial_supersession_only]
+    unknown_reason: null
+
   - id: C-ID5-POST-S01
     statement: >
       A-2026-190 C-RPKG-015 unknown root cause for handler HU_EXCEPTION is
@@ -225,5 +531,57 @@ claims:
       run: 42
     supported_by:
       - EVID-IL-LAB-42-FIELD
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R04
+    statement: >
+      mission-RHMI-IMG-616-154 inbox operator JA (2026-12-28T19:09Z, manifest host
+      127.0.0.1 / FAKE debug session) proves IMAGEID 154 on model 616 was operator-visible
+      on F20 State 23.
+    status: REJECTED
+    environment: field
+    scope:
+      model: 616
+      inbox: mission-RHMI-IMG-616-154
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-RS-616-WIRE
+      - EVID-F20-28-INBOX-616-MISSION-REPLAY
+    related_claims: [C-ID5-POST-016]
+    transfer_limits: [bmw_host_specific]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R05
+    statement: >
+      Further IMAGEID sweeps on State-23 toolbar models 616–621 will reveal HU-visible
+      toolbar icons independent of DESCRIPTION property flags.
+    status: REJECTED
+    environment: field
+    scope:
+      hmiState: 23
+      models: [616, 617, 618, 619, 620, 621]
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-IL-ID5-UI-DESC-BE75373
+      - EVID-F20-28-RS-616-WIRE
+    related_claims: [C-ID5-POST-016, C-ID5-POST-019, C-ID5-POST-020]
+    transfer_limits: [bmw_host_specific, scoped_state23_toolbar]
+    unknown_reason: null
+
+  - id: C-ID5-POST-R06
+    statement: >
+      mission-RHMI-LIST-SELECT-STATE24 instant operator JA at 2026-12-28T19:09Z proves
+      list row selection updated title model 447 without host shell_apply on the afternoon
+      field APK.
+    status: REJECTED
+    environment: field
+    scope:
+      mission: RHMI-LIST-SELECT-STATE24
+    supported_by:
+      - EVID-IL-LAB-28-STATE24-FIELD
+      - EVID-F20-28-STATE24-LISTS
+      - EVID-F20-28-INBOX-LIST-MISSION-REPLAY
+    related_claims: [C-ID5-POST-017]
     transfer_limits: [bmw_host_specific]
     unknown_reason: null

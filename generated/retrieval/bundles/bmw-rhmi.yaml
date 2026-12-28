@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-rhmi
-# generated: 2026-12-27
+# generated: 2026-12-28
 
 topic: bmw-rhmi
-generated: 2026-12-27
+generated: 2026-12-28
 current:
   family: bmw-rhmi
   status: partial
@@ -68,12 +68,12 @@ current:
     - "[C-AV-004] Audible playback during B3 Music session."
     - "[C-ID5-POST-008] BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic 0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured."
     - "[C-ID5-POST-009] Normative E22 run 39 (single toolbar press then one rhmi_ackActionEvent with confirmId=1 via product path, operator HU comparison) is not closed as its own field run; distinct from cumulative app run number 39 clarification doc."
+    - "[C-ID5-POST-017] Selecting a phone-menu list row on the APK installed during the afternoon field run (versionCode 88) does not change shell metadata without host rhmi_shell_apply; auto list-select handler bytecode was built only into a later Dist with the same versionCode."
+    - "[C-ID5-POST-021] toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have no F20 visibility or wire outcome in the 2026-12-28 campaign session."
+    - "[C-ID5-POST-023] Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs transition vs handler) is not measured in this audit."
+    - "[C-ID5-POST-024] Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed (mission RHMI-PIDRIVE-STATE24-001 pending)."
+    - "[C-ID5-POST-026] Basic F20 field evidence for IMAGEDATA in list row column 2 (icons beside text on models 515/554/530/570) is not present in the 2026-12-28 session; Basic sent text only in column 3."
     - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
-    - "[C-RPKG-015] Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is not determined from available exports."
-    - "[C-POST-RHMI-002] iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens the HU lab submenu on F20 after AUTHENTICATED."
-    - "[UNKNOWN] Alle Generationen gleiche Widgets"
-    - "Desk: PKCS#7 APP-Leaf `SAS.Digests.*` per Tool lesbar (ID5-Triplet MATCH/NO_MATCH je Leaf); HU-interne verify-Schritte **UNKNOWN**."
-    - "F20: eigener Client — Handler/READY nach `initialize` wenn Upload ok aber Identität abweicht (**OPEN**, audit A-2026-190 `C-RPKG-015`)."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -763,6 +763,132 @@ facts:
     audit_id: A-2026-191
     environment: field
   -
+    id: C-ID5-POST-011
+    statement: "On F20 2026-12-28 under id5-spotify-basic-rhmi with Basic 0.3.12 (versionCode 88) and audioHmiState 24, runtime IMAGEID on toolbar imageIdModels 465/467/469/471/473/475 to 1000/153/160/161/152/1007 is wire-accepted and operator-visible (all six icons replaced, including 1000 on model 465)."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-012
+    statement: Toolbar tooltip strings on text models 464/466/468/470/472/474 via rhmi_set_data are operator-visible on F20 State 24 in the same 0.3.12 afternoon session.
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-013
+    statement: "Host rhmi_shell_apply updating track/artist models 447 and 445 changes the visible shell title on F20 State 24 in the 2026-12-28 session (DEBUG-RPC path, not product-only)."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+      - debug_path_not_product_ack
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-014
+    statement: "Host raw_etch_phone_menu filling list models 515/554/530/570 with single-cell rows \"Titel – Beschreibung\" yields operator-visible list text on F20 State 24; apps list 515 not individually confirmed in one operator message (see evidence note)."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-015
+    statement: Column header models 513 and 514 accept rhmi_set_data on the wire in the State-24 list experiment; operator did not individually confirm header visibility.
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-018
+    statement: "iDriveLab @ be75373 wires LIST_SELECT actions (e.g. 272/278/315/334) to applyId5ListSelection → setMetadata on models 447/445 in RhmiMultimediaShell; not proven on F20 until a field run with post-session Dist bytecode."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - code_not_field_until_dist_run
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: desk
+  -
+    id: C-ID5-POST-019
+    statement: "In bundled id5 ui_description.xml @ be75373, toolbarHmiState 23 buttons 139–144 bind imageIdModels 616–621 and each carries property id=1 false and property id=2 false; audioHmiState 24 toolbar buttons 644–649 and toolbarHmiState 10 buttons 49–56 lack these property pairs on the buttons."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - desk_xml_not_hu_render_proof
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: desk
+  -
+    id: C-ID5-POST-022
+    statement: rhmi_set_state to toolbarHmiState 23 during RS-2026-12-28-001 temporarily showed an FM-radio-like HU view requiring E22-profile recovery; root cause not isolated.
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-025
+    statement: "AAIdrive AppSwitcherView and related music list adapters use three cells per row (checkbox IMAGEID, icon IMAGEDATA, text); desk reference only, not Basic F20 proof for list icon cells."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - desk_reference_not_basic_field
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: desk
+  -
+    id: C-ID5-POST-027
+    statement: "Inbox experiment bundles EXP-STATE24-TOOLBAR-ALL-NEW-ICONS, EXP-STATE24-LABELS, and EXP-STATE24-LIST-DESCRIPTIONS spot-check agrees with iDriveLab lab-results-20261228 for wire PASS, operator JA on toolbar/icons/tooltips, and title 447 after host shell_apply on list selection; manifest UNKNOWN for HU on toolbar is superseded by hu-observation.json."
+    status: FACT
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+      - inbox_not_vendored
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
     id: C-RHMI-IMG-001
     statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
     status: FACT
@@ -805,157 +931,6 @@ facts:
       vehicle: BMW F20
     audit_id: A-2026-188
     environment: field
-  -
-    id: C-RHMI-IMG-004
-    statement: "LabScreenMirrorLog and VirtualDisplay map pipeline compile only in gmap/mapbox product flavors, not nomapNonalyticsFullDebug."
-    status: FACT
-    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
-    supported_by:
-      - EVID-AA-MAP-FLAVOR
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      project: AAIdrive
-    audit_id: A-2026-188
-    environment: desk
-  -
-    id: C-RHMI-IMG-005
-    statement: "rhmi_onHmiEvent kind=map in AAIdrive music journal denotes RHMI widget type, not JPEG screen mirroring."
-    status: FACT
-    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-      - EVID-IL-FIELD-REPORT
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-188
-    environment: field
-  -
-    id: C-RHMI-001
-    statement: RHMI Handle 23 maps to me.hufman.androidautoidrive.music on F20 B3.
-    status: FACT
-    source: audits/bmw-rhmi-music-handle23-field-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-RHMI-H23-MAP
-    transfer_limits:
-      - aaidrive_music_app_ids
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      protocol: RHMI
-    audit_id: A-2026-114
-    environment: field
-  -
-    id: C-RHMI-002
-    statement: "Music NP spine uses models 444/655 Spotify, 445 artist, 446/447 title, actions 336/248, events 660/661."
-    status: FACT
-    source: audits/bmw-rhmi-music-handle23-field-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-RHMI-NP-SPINE
-    transfer_limits:
-      - lab_model_100_action_200_rejected
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      protocol: RHMI
-    audit_id: A-2026-114
-    environment: field
-  -
-    id: C-RHMI-004
-    statement: Music DESCRIPTION MD5 e9e31c31110680e13b7a112a7d77eb55 size 92085 B (extract CLOSED).
-    status: FACT
-    source: audits/bmw-rhmi-music-handle23-field-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-RHMI-DESC-E9E31C31
-    transfer_limits:
-      - textdb_imagedb_extract_open
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      protocol: RHMI
-    audit_id: A-2026-114
-    environment: field
-  -
-    id: C-RPKG-001
-    statement: "B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B, MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout (86307 B), on wire and in AAIdrive assets."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - aaidrive_layout_selection_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-002
-    statement: "AAIdrive Music reference package on disk (spotify/bmw) includes DESCRIPTION, TEXTDB (393 B), and IMAGEDB (162483 B) with fingerprints matching B3 Music checkResource metadata and Dec 2026 lab resources-index."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_assets_not_proof_vehicle_freigabe
-    unknown_reason: null
-    scope:
-      project: AAIdrive
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-003
-    statement: "B3 session aggregate shows 11 rhmi_checkResource calls across RHMI handles 21–25; Music handle 23 accounts for exactly three (DESCRIPTION, TEXTDB, IMAGEDB)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-B3-CHECKRESOURCE-11
-    transfer_limits:
-      - do_not_attribute_session_totals_to_music_only
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-004
-    statement: "On F20 Dec 2026, AAIdrive labdbg music bootstrap after SAS uses rhmi_setResourceCached for DESCRIPTION/TEXTDB/IMAGEDB with byte sizes matching the spotify/bmw asset triplet; rhmi_initialize succeeds in journal captures without setResource failure."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-JOURNAL
-      - EVID-F20-14-AA-RESIDX
-      - EVID-DESK-AA-CARAPPS
-    transfer_limits:
-      - journal_logs_client_helper_not_raw_checkResource
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-005
-    statement: iDrive Basic basic-minimal on F20 (0.2.4) performs checkResource miss then setResource reject on DESCRIPTION only; IMAGEDB and TEXTDB are not part of the profile and are not attempted before the failure.
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-024
-      - EVID-DESK-BASIC-DESC
-    transfer_limits:
-      - single_profile_basic_minimal
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
 inferences:
   -
     statement: SmartThings-Assets = offizielle Spec
@@ -983,6 +958,17 @@ inferences:
     scope:
       vehicle: BMW F20
     audit_id: A-2026-192
+    environment: desk
+  -
+    id: C-ID5-POST-020
+    statement: Property id 1 and id 2 on State-23 toolbar buttons 616–621 denote visible and active/enabled in usual RHMI component schemas; not confirmed from an OEM property legend in this bundle.
+    status: INFERENCE
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - desk_xml_not_hu_render_proof
+    unknown_reason: null
+    audit_id: A-2026-191
     environment: desk
   -
     id: C-RPKG-H01
@@ -1059,6 +1045,69 @@ unknowns:
     transfer_limits:
       - bmw_host_specific
     unknown_reason: exit_criterion_5_e22_hash_39_open
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-017
+    statement: Selecting a phone-menu list row on the APK installed during the afternoon field run (versionCode 88) does not change shell metadata without host rhmi_shell_apply; auto list-select handler bytecode was built only into a later Dist with the same versionCode.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: implementation_unknown
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-021
+    statement: "toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have no F20 visibility or wire outcome in the 2026-12-28 campaign session."
+    status: UNKNOWN
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: no_field_capture
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-023
+    statement: Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs transition vs handler) is not measured in this audit.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: other
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-024
+    statement: Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed (mission RHMI-PIDRIVE-STATE24-001 pending).
+    status: UNKNOWN
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: no_field_capture
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-026
+    statement: Basic F20 field evidence for IMAGEDATA in list row column 2 (icons beside text on models 515/554/530/570) is not present in the 2026-12-28 session; Basic sent text only in column 3.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: no_field_capture
     scope:
       vehicle: BMW F20
     audit_id: A-2026-191
@@ -1199,6 +1248,31 @@ rejected:
     audit_id: A-2026-110
     environment: field
   -
+    id: C-ID5-POST-016
+    statement: IMAGEID 154 on imageIdModel 616 after rhmi_set_state 23 is wire-accepted but not operator-visible on the HU in session RS-2026-12-28-001; scoped rejection for State-23-toolbar visibility claims on models 616–621.
+    status: REJECTED
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+      - scoped_state23_toolbar_only
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-S02
+    statement: The C-ID5-POST-007 gap (no F20 field export for menu-lab dynamics at versionCode ≥69) is superseded for Basic 0.3.12 versionCode 88 State-24 menu-lab evidence on 2026-12-28; C-ID5-POST-007 remains historical for pin e0d1461 and builds 0.2.18–0.2.21.
+    status: SUPERSEDED
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - partial_supersession_only
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: field
+  -
     id: C-ID5-POST-S01
     statement: "A-2026-190 C-RPKG-015 unknown root cause for handler HU_EXCEPTION is SUPERSEDED for the missing actionId hypothesis (#31 vs #33); remaining handler semantics under other profiles/builds stay UNKNOWN."
     status: SUPERSEDED
@@ -1234,6 +1308,40 @@ rejected:
   -
     id: C-ID5-POST-R03
     statement: Seven cumulative inbox exports numbered 42 from the same session must be counted as seven independent field experiments.
+    status: REJECTED
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-R04
+    statement: "mission-RHMI-IMG-616-154 inbox operator JA (2026-12-28T19:09Z, manifest host 127.0.0.1 / FAKE debug session) proves IMAGEID 154 on model 616 was operator-visible on F20 State 23."
+    status: REJECTED
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-R05
+    statement: Further IMAGEID sweeps on State-23 toolbar models 616–621 will reveal HU-visible toolbar icons independent of DESCRIPTION property flags.
+    status: REJECTED
+    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits:
+      - bmw_host_specific
+      - scoped_state23_toolbar
+    unknown_reason: null
+    audit_id: A-2026-191
+    environment: field
+  -
+    id: C-ID5-POST-R06
+    statement: "mission-RHMI-LIST-SELECT-STATE24 instant operator JA at 2026-12-28T19:09Z proves list row selection updated title model 447 without host shell_apply on the afternoon field APK."
     status: REJECTED
     source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
     supported_by: []

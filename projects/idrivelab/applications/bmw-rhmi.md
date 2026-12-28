@@ -13,7 +13,8 @@ maturity:
   reusability: W2
 ```
 
-Pins: iDriveLab `main` **`e0d1461`** (iDrive Basic **0.2.21.0** / `versionCode` **73**).  
+Pins: iDriveLab `main` **`be75373`** (iDrive Basic **0.3.12** / `versionCode` **88**, Feld 28.12.2026).  
+Desk-Historie Menü-Lab 0.2.18–0.2.21: **`e0d1461`** (vc **73**, Claim `C-ID5-POST-007`).  
 Vorgänger-Pin A-2026-190: `9b62b71` (0.2.10).  
 Normativ im Ursprungsrepo: `docs/basic/RHMI-EVIDENCE.md`, `docs/basic/E22-ACTION-RESEARCH.md`, `docs/basic/ID5-DESCRIPTION-MAP.md`, `tools/rhmi-digest-matrix.py`.
 
@@ -44,16 +45,27 @@ ID5-Referenzbytes: `app-basic/src/main/assets/rhmi/id5/` (gleiche Größen/MD5 w
 | E22 Toolbar-Paare 238–243 / 198–213 (#38) | `C-ID5-POST-003` | FIELD |
 | #42 Shell-`setData`, Debug-ACK nur 238/198 | `C-ID5-POST-004` | FIELD+DEBUG |
 | `id5-basic-lab` + `NORMAL` → `reference_unavailable` (#41) | `C-ID5-POST-005` | FIELD |
-| Menü-Lab 0.2.18–0.2.21 ohne F20 ≥0.2.17 | `C-ID5-POST-007` | CODE/DESK |
+| Menü-Lab 0.2.18–0.2.21 ohne F20 ≥0.2.17 @ e0d1461 | `C-ID5-POST-007` | CODE/DESK (historisch) |
 | Inbox #42 ↔ Bericht konsistent | `C-ID5-POST-010` | FIELD |
+| State-24 Toolbar IMAGEID 465–475 sichtbar (0.3.12) | `C-ID5-POST-011` | FIELD |
+| Tooltips 464–474 / Host-Shell 447/445 | `C-ID5-POST-012` / `013` | FIELD + DEBUG |
+| Listen-Text Host 515/554/530/570 | `C-ID5-POST-014` | FIELD |
+| Spaltenköpfe 513/514 nur Draht | `C-ID5-POST-015` | FIELD (wire) |
+| 616@23 HU-Sichtbarkeit | `C-ID5-POST-016` | REJECTED (scoped) |
+| Listenwahl auf Lauf-APK | `C-ID5-POST-017` | UNKNOWN |
+| Listenwahl-Handler im Repo | `C-ID5-POST-018` | CODE/DESK |
+| State-23 Toolbar Properties 616–621 | `C-ID5-POST-019` / `020` | DESK / INFERENCE |
+| PiDrive-Profil F20 | `C-ID5-POST-024` | UNKNOWN |
+| Listen-Zelle IMAGEDATA | `C-ID5-POST-026` | UNKNOWN |
 
-**SUPERSEDED (teil):** `C-RPKG-015` fehlendes `actionId` → `C-ID5-POST-S01`.  
-**REJECTED:** Upload/`initialize` = READY (`C-RPKG-R03`, `C-ID5-POST-R02`); DEBUG-ACK = Produkt (`C-ID5-POST-R01`).
+**SUPERSEDED (teil):** `C-RPKG-015` → `C-ID5-POST-S01`; Menü-Lab-F20-Lücke @ 0.3.12 → `C-ID5-POST-S02` (neben historischem `C-ID5-POST-007`).  
+**REJECTED:** Upload/`initialize` = READY; DEBUG-ACK = Produkt; State-23-Toolbar-Sicht über 616–621 (`C-ID5-POST-R05`); Inbox-Replay JA für 616/List (`C-ID5-POST-R04`/`R06`).
 
 ## Offene Fragen
 
 - **E22-#39:** ein normatives ACK `confirmId=1` + Operator-HU (`C-ID5-POST-009`).
 - **`id5-basic-lab` READY** unter `launch=F20` @ 0.2.21 (`C-ID5-POST-008`).
+- **Listenwahl ohne Host** mit Dist-APK (`C-ID5-POST-017`); **PiDrive** F20 (`C-ID5-POST-024`); **State-23-Inhalt** 615/622/624–626 (`C-ID5-POST-021`); **FM-Detour-Ursache** (`C-ID5-POST-023`).
 
 ## Verwandt
 

@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for esp-hub-telemetry
-# generated: 2026-12-27
+# generated: 2026-12-28
 
 topic: esp-hub-telemetry
-generated: 2026-12-27
+generated: 2026-12-28
 current:
   family: esp-hub-telemetry
   status: UNKNOWN

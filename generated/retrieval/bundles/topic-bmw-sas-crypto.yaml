@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-sas-crypto
-# generated: 2026-12-27
+# generated: 2026-12-28
 
 topic: bmw-sas-crypto
 title: BMW SAS / APP_AUTH Crypto
 question: "Wie ist SAS Auth kryptographisch geschlossen (Pad, Digest, RSA-Verify)?"
-generated: 2026-12-27
+generated: 2026-12-28
 current:
   family: bmw-sas-crypto
   status: partial
@@ -334,14 +334,17 @@ rejected:
     status: SUPERSEDED
     source: technologies/bmw-sas-auth/SHEET.md
   -
-    id: C-ID5-POST-S01
-    statement: "A-2026-190 C-RPKG-015 unknown root cause for handler HU_EXCEPTION is SUPERSEDED for the missing actionId hypothesis (#31 vs #33); remaining handler semantics under other profiles/builds stay UNKNOWN."
-    status: SUPERSEDED
+    id: C-ID5-POST-016
+    statement: IMAGEID 154 on imageIdModel 616 after rhmi_set_state 23 is wire-accepted but not operator-visible on the HU in session RS-2026-12-28-001; scoped rejection for State-23-toolbar visibility claims on models 616–621.
+    status: REJECTED
     source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
     supported_by: []
     transfer_limits:
-      - partial_supersession_only
+      - bmw_host_specific
+      - scoped_state23_toolbar_only
     unknown_reason: null
+    scope:
+      vehicle: BMW F20
     audit_id: A-2026-191
     environment: field
   -

@@ -1,6 +1,6 @@
 # IMAGEDB Icon Inventory — ID5 Spotify/BMW RHMI bundle
 
-**Stand:** 2026-12-27 (Desk-Review aller 32 PNGs) · **Scope:** nur dieses konkrete IMAGEDB (`images.zip`), nicht „BMW global“.
+**Stand:** 2026-12-28 (Feld-Nachzug State 24) · **Scope:** nur dieses konkrete IMAGEDB (`images.zip`), nicht „BMW global“.
 
 Normative Rekonstruktion: `idrivelab/tools/rhmi-imagedb-inventory.py` gegen das gebündelte Asset.
 
@@ -144,9 +144,10 @@ Weitere statische Modelle **476–478**, **485–487** → **151 / 149 / 153** (
 | 443 | nur definiert | UNKNOWN |
 | 460 | nur definiert | UNKNOWN |
 | 461 | `statusBarImageModel` in State 24 | TEST PENDING |
-| 616–621 | Toolbar State 23, Buttons 139–144 | TEST PENDING |
+| **465–475** | **audioHmiState 24** Toolbar (sichtbare Shell) | **MEASURED** F20 28.12. — runtime **IMAGEID** inkl. **1000→465**, **1007→475** (A-2026-191 `C-ID5-POST-011`) |
+| 616–621 | Toolbar State 23, Buttons 139–144 | **REJECTED** (scoped HU-Sicht); Draht **MEASURED** für 616+154 — **nicht** Visibility-Pfad für Spotify-Shell |
 
-**INFERENCE:** Jede **vorhandene** IMAGEDB-`imageId` kann über 616–621 getestet werden, unabhängig von statischer Referenzierung — bis F20-Bestätigung **UNKNOWN**.
+**INFERENCE:** Weitere IMAGEID-Versuche auf **616–621** für Toolbar-Sicht liefern voraussichtlich keine neue Erkenntnis (DESCRIPTION `property` 1/2=false); **State-23-Inhalts**modelle **615/622/624–626** bleiben separates UNKNOWN (A-2026-191).
 
 AAIdrive `MusicImageIDsSpotify` mappt u. a. Shuffle **152/159**, Repeat **1007/1008/1015**, Checkmark **150** — **INFERENCE** aus Quellcode, nicht HU-Feld für Basic.
 
@@ -163,9 +164,9 @@ AAIdrive `MusicImageIDsSpotify` mappt u. a. Shuffle **152/159**, Repeat **1007/1
 | Klasse | Aussagen |
 |--------|----------|
 | **FACT** | 32 PNGs; Größen/Modi; XML-Referenzen; State 10/23/24 Button-Zahlen; leere Modelle 616–621; **alle 32** visuelle Formen (Desk-PNG-Review) |
-| **MEASURED** | (noch keine) runtime `IMAGEID`-Tests für unreferenzierte IDs oder State 23 |
-| **INFERENCE** | Nutzbarkeit vorhandener IDs über 616–621; AAIdrive-ID-Konstanten; parallele 147–162 vs. 1000–1015 Icon-Familien |
-| **UNKNOWN** | HU-Darstellung/Skalierung (v. a. **147/148** auf `imageIdModel`); State 23/461 Feldverhalten |
+| **MEASURED** | Runtime **IMAGEID** auf **465–475 @ audioHmiState 24** (F20 28.12., unreferenzierte IDs **1000**, **152**, **1007** u. a.); **616@23** nur Draht, HU-Sicht **REJECTED** |
+| **INFERENCE** | AAIdrive-ID-Konstanten; parallele 147–162 vs. 1000–1015 Icon-Familien; State-23-Toolbar vs. State-24-Sichtachse |
+| **UNKNOWN** | HU-Darstellung/Skalierung (v. a. **147/148** auf `imageIdModel`); **461** status bar; State-23 **Inhaltsbereich** 615/622/624–626 |
 | **REJECTED** | globale BMW-30/6-Icon-Mythen; freie Entry-Button-PNGs ohne autorisiertes Pack |
 
 ## 9. Runtime test plan (P0 Lab)
@@ -175,13 +176,11 @@ AAIdrive `MusicImageIDsSpotify` mappt u. a. Shuffle **152/159**, Repeat **1007/1
 **Vorgehen:**
 
 1. SAS-konformes Upload des **unveränderten** Triplets (Digest wie `inventory.json`).
-2. Navigation zu `toolbarHmiState` **23** (nicht Standard-Fokus 24).
-3. `rhmi_setData` **IMAGEID** auf Modelle **616–621** mit Kandidaten:
-   - bekannte Toolbar-IDs **154–159**
-   - unreferenziert: **147, 148, 150, 152, 1000–1015** (Schwerpunkt **1000–1005**, **1007/1008/1015**)
+2. Fokus **`audioHmiState` 24** für sichtbare Toolbar-**IMAGEID** auf **465–475** (P0 erledigt 28.12.).
+3. **`toolbarHmiState` 23:** Toolbar **616–621** für Sichtbarkeit **nicht** weiter priorisieren; stattdessen optional Inhaltsbereich **615/622/624–626**.
 4. Journal: `remoting-journal.jsonl` + HU-Screenshot.
 
-**Ergebnis-Spalte:** bis Feldtest nur **UNKNOWN / TEST PENDING**.
+**Ergebnis-Spalte:** State-24-Toolbar runtime IDs **MEASURED**; State-23-Toolbar-Sicht **REJECTED** (scoped); Inhalts-State-23 **UNKNOWN**.
 
 ## 10. Transfer limits
 
