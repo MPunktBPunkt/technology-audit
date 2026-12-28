@@ -1,0 +1,73 @@
+# A-2026-194 — BMWConnectedAnalysis RHMI desk claims
+schema_version: "1"
+audit_id: A-2026-194
+claims:
+  - id: C-BCA-001
+    statement: >
+      RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE,
+      6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    kit_corroboration: IDriveConnectKit RHMIProperty.PropertyId matches ids 1/2/3/6
+
+  - id: C-BCA-002
+    statement: >
+      Combined-action paradigm: on raAction callback app sets hmiAction targetModel to desired
+      hmiState id via rhmi_setData then rhmi_ackActionEvent; iDrive then shows that hmiState
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    f20_transfer: OPEN
+    idrivelab_note: Prior Basic E22 ack-only tests may not have exercised full chain
+
+  - id: C-BCA-003
+    statement: ACTION_PARAM_LISTINDEX is event/action parameter id 1
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    aaidrive_corroboration: RHMIActionListCallback row index in list views
+
+  - id: C-BCA-004
+    statement: >
+      focusEvent trigger uses HMIEVENT_PARAM_LISTINDEX id 41 with list component id in param 0
+      to set highlighted list row programmatically
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    aaidrive_corroboration: AppSwitcherView.show() FocusEvent map 0 and 41
+
+  - id: C-BCA-005
+    statement: Received HMI event id 11 is VISIBLE with HMIEVENT_PARAM_VISIBLE id 23 in args
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    f20_transfer: OPEN
+    idrivelab_use: wait_until signal for Research Session Engine
+
+  - id: C-BCA-006
+    statement: >
+      audioHmiState playListModel rows use ten fields in documented order
+      (animation, images, texts, visibility flags, isItemEnabled)
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    f20_model: ID5 playListModel 458 in audioHmiState 24
+
+  - id: C-BCA-007
+    statement: >
+      statusbar and notification icon updates follow setData on textModel/imageIdModel
+      then triggerEvent on app-specific statusbarEvent/notificationIconEvent with {0:null} or {0:true}
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    f20_transfer: OPEN
+    scope: Event ids are per-pluginApp DESCRIPTION not global constants
+
+  - id: C-BCA-008
+    statement: >
+      F20 ID5 model 570 is bound to hmiState 18 only; not a component of audioHmiState 24
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+    source: iDriveLab app-basic ui_description.xml
+
+  - id: C-BCA-009
+    statement: >
+      28.12 list setData on model 570 occurred after trigger to state 24 with FOCUS events on
+      componentId 24; journal does not prove visible rendering of 570 while state 24 active
+    status: FACT
+    evidence_class: WIRE-MEASURED
+    inbox: ~/idrive-lab/inbox/basic-debug-probes/experiment-EXP-STATE24-LIST-DESCRIPTIONS/

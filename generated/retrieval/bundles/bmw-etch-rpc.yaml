@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-28
+# generated: 2026-12-29
 
 topic: bmw-etch-rpc
-generated: 2026-12-28
+generated: 2026-12-29
 current:
   family: bmw-etch-rpc
   status: partial
@@ -63,8 +63,8 @@ current:
         - EVID-B3-AV-CONTROL-PATH
         - EVID-B3-AV-PLAY-315A6
     -
-      id: C-ID5-POST-001
-      statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
+      id: C-BCA-001
+      statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
       supported_by: []
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
@@ -176,7 +176,7 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-27
+  last_relevant_change: 2026-12-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
@@ -188,10 +188,10 @@ source_of_truth:
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
+  - audits/bmw-rhmi-connected-analysis-desk-2026-12/README.md
   - audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
-  - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -344,6 +344,13 @@ audits:
     environment: desk
     path: audits/aaidrive-audio-transport-forensics-2026-12
     started: 2026-12-27
+  -
+    audit_id: A-2026-194
+    directory: bmw-rhmi-connected-analysis-desk-2026-12
+    status: closed
+    environment: desk
+    path: audits/bmw-rhmi-connected-analysis-desk-2026-12
+    started: 2026-12-29
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -530,6 +537,87 @@ facts:
       project: esp32-bt-analyzer
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-BCA-001
+    statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-002
+    statement: "Combined-action paradigm: on raAction callback app sets hmiAction targetModel to desired hmiState id via rhmi_setData then rhmi_ackActionEvent; iDrive then shows that hmiState"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-003
+    statement: ACTION_PARAM_LISTINDEX is event/action parameter id 1
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-004
+    statement: focusEvent trigger uses HMIEVENT_PARAM_LISTINDEX id 41 with list component id in param 0 to set highlighted list row programmatically
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-005
+    statement: Received HMI event id 11 is VISIBLE with HMIEVENT_PARAM_VISIBLE id 23 in args
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-006
+    statement: "audioHmiState playListModel rows use ten fields in documented order (animation, images, texts, visibility flags, isItemEnabled)"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-007
+    statement: "statusbar and notification icon updates follow setData on textModel/imageIdModel then triggerEvent on app-specific statusbarEvent/notificationIconEvent with {0:null} or {0:true}"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-008
+    statement: F20 ID5 model 570 is bound to hmiState 18 only; not a component of audioHmiState 24
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-009
+    statement: 28.12 list setData on model 570 occurred after trigger to state 24 with FOCUS events on componentId 24; journal does not prove visible rendering of 570 while state 24 active
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
   -
     id: C-ID5-POST-001
     statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
@@ -831,138 +919,6 @@ facts:
       protocol: RHMI
     audit_id: A-2026-188
     environment: field
-  -
-    id: C-RPKG-001
-    statement: "B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B, MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout (86307 B), on wire and in AAIdrive assets."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - aaidrive_layout_selection_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-002
-    statement: "AAIdrive Music reference package on disk (spotify/bmw) includes DESCRIPTION, TEXTDB (393 B), and IMAGEDB (162483 B) with fingerprints matching B3 Music checkResource metadata and Dec 2026 lab resources-index."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_assets_not_proof_vehicle_freigabe
-    unknown_reason: null
-    scope:
-      project: AAIdrive
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-003
-    statement: "B3 session aggregate shows 11 rhmi_checkResource calls across RHMI handles 21–25; Music handle 23 accounts for exactly three (DESCRIPTION, TEXTDB, IMAGEDB)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-B3-CHECKRESOURCE-11
-    transfer_limits:
-      - do_not_attribute_session_totals_to_music_only
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-004
-    statement: "On F20 Dec 2026, AAIdrive labdbg music bootstrap after SAS uses rhmi_setResourceCached for DESCRIPTION/TEXTDB/IMAGEDB with byte sizes matching the spotify/bmw asset triplet; rhmi_initialize succeeds in journal captures without setResource failure."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-JOURNAL
-      - EVID-F20-14-AA-RESIDX
-      - EVID-DESK-AA-CARAPPS
-    transfer_limits:
-      - journal_logs_client_helper_not_raw_checkResource
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-005
-    statement: iDrive Basic basic-minimal on F20 (0.2.4) performs checkResource miss then setResource reject on DESCRIPTION only; IMAGEDB and TEXTDB are not part of the profile and are not attempted before the failure.
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-024
-      - EVID-DESK-BASIC-DESC
-    transfer_limits:
-      - single_profile_basic_minimal
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-006
-    statement: iDriveLab and iDrive Basic minimal DESCRIPTIONs (930 B / 933 B) are not present in F20 HU resource cache (checkResource miss) in Dec 2026 field sessions; setResource then fails with HU text setResource failed.
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - cache_miss_not_proof_digest_list
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-007
-    statement: "On iDriveSim lab profile, Basic basic-minimal reaches rhmi/ready without F20 upload authorization (simulator accepts client DESCRIPTION)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-7T
-    transfer_limits:
-      - sim_not_f20_whitelist
-    unknown_reason: null
-    scope:
-      project: idrivesim
-    audit_id: A-2026-190
-    environment: lab
-  -
-    id: C-RPKG-008
-    statement: "Missing IMAGEDB or TEXTDB is not the immediate cause of Basic F20 DESCRIPTION setResource failure, because the client stops after DESCRIPTION reject and never queues later resource types in basic-minimal."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-22-BASIC-024
-      - EVID-DESK-BASIC-DESC
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-009
-    statement: "Desk parse (rhmi-digest-matrix 2026-12-24): ID5 DESCRIPTION/TEXTDB/IMAGEDB SHA-256 triplet is MATCH in Spotify APP leaf (serial 0x5865) and NO_MATCH in Smartthings APP leaf (0x36A7) bundled in iDrive Basic 0.2.10."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-DESK-RHMI-DIGEST-MATRIX
-      - EVID-IL-RHMI-GESAMTBERICHT-2412
-    transfer_limits:
-      - desk_membership_not_vehicle_freigabe
-    unknown_reason: null
-    scope:
-      protocol: RHMI
-      project: idrivelab
-    audit_id: A-2026-190
-    environment: desk
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login

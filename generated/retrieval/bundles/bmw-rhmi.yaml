@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-rhmi
-# generated: 2026-12-28
+# generated: 2026-12-29
 
 topic: bmw-rhmi
-generated: 2026-12-28
+generated: 2026-12-29
 current:
   family: bmw-rhmi
   status: partial
@@ -173,7 +173,7 @@ current:
       environment: mixed
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-27
+  last_relevant_change: 2026-12-29
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-rhmi/SHEET.md
@@ -185,10 +185,10 @@ source_of_truth:
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
+  - audits/bmw-rhmi-connected-analysis-desk-2026-12/README.md
   - audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-music-handle23-field-2026-11-21/README.md
-  - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
 primary:
   - bmw-rhmi
 maturity:
@@ -321,6 +321,13 @@ audits:
     environment: desk
     path: audits/aaidrive-audio-source-av-context-2026-12
     started: 2026-12-27
+  -
+    audit_id: A-2026-194
+    directory: bmw-rhmi-connected-analysis-desk-2026-12
+    status: closed
+    environment: desk
+    path: audits/bmw-rhmi-connected-analysis-desk-2026-12
+    started: 2026-12-29
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -659,6 +666,87 @@ facts:
     audit_id: A-2026-110
     environment: field
   -
+    id: C-BCA-001
+    statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-002
+    statement: "Combined-action paradigm: on raAction callback app sets hmiAction targetModel to desired hmiState id via rhmi_setData then rhmi_ackActionEvent; iDrive then shows that hmiState"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-003
+    statement: ACTION_PARAM_LISTINDEX is event/action parameter id 1
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-004
+    statement: focusEvent trigger uses HMIEVENT_PARAM_LISTINDEX id 41 with list component id in param 0 to set highlighted list row programmatically
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-005
+    statement: Received HMI event id 11 is VISIBLE with HMIEVENT_PARAM_VISIBLE id 23 in args
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-006
+    statement: "audioHmiState playListModel rows use ten fields in documented order (animation, images, texts, visibility flags, isItemEnabled)"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-007
+    statement: "statusbar and notification icon updates follow setData on textModel/imageIdModel then triggerEvent on app-specific statusbarEvent/notificationIconEvent with {0:null} or {0:true}"
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-008
+    statement: F20 ID5 model 570 is bound to hmiState 18 only; not a component of audioHmiState 24
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
+    id: C-BCA-009
+    statement: 28.12 list setData on model 570 occurred after trigger to state 24 with FOCUS events on componentId 24; journal does not prove visible rendering of 570 while state 24 active
+    status: FACT
+    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-194
+  -
     id: C-ID5-POST-001
     statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
     status: FACT
@@ -814,122 +902,6 @@ facts:
     scope:
       vehicle: BMW F20
     audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-015
-    statement: Column header models 513 and 514 accept rhmi_set_data on the wire in the State-24 list experiment; operator did not individually confirm header visibility.
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-018
-    statement: "iDriveLab @ be75373 wires LIST_SELECT actions (e.g. 272/278/315/334) to applyId5ListSelection → setMetadata on models 447/445 in RhmiMultimediaShell; not proven on F20 until a field run with post-session Dist bytecode."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - code_not_field_until_dist_run
-    unknown_reason: null
-    audit_id: A-2026-191
-    environment: desk
-  -
-    id: C-ID5-POST-019
-    statement: "In bundled id5 ui_description.xml @ be75373, toolbarHmiState 23 buttons 139–144 bind imageIdModels 616–621 and each carries property id=1 false and property id=2 false; audioHmiState 24 toolbar buttons 644–649 and toolbarHmiState 10 buttons 49–56 lack these property pairs on the buttons."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_xml_not_hu_render_proof
-    unknown_reason: null
-    audit_id: A-2026-191
-    environment: desk
-  -
-    id: C-ID5-POST-022
-    statement: rhmi_set_state to toolbarHmiState 23 during RS-2026-12-28-001 temporarily showed an FM-radio-like HU view requiring E22-profile recovery; root cause not isolated.
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-025
-    statement: "AAIdrive AppSwitcherView and related music list adapters use three cells per row (checkbox IMAGEID, icon IMAGEDATA, text); desk reference only, not Basic F20 proof for list icon cells."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_reference_not_basic_field
-    unknown_reason: null
-    audit_id: A-2026-191
-    environment: desk
-  -
-    id: C-ID5-POST-027
-    statement: "Inbox experiment bundles EXP-STATE24-TOOLBAR-ALL-NEW-ICONS, EXP-STATE24-LABELS, and EXP-STATE24-LIST-DESCRIPTIONS spot-check agrees with iDriveLab lab-results-20261228 for wire PASS, operator JA on toolbar/icons/tooltips, and title 447 after host shell_apply on list selection; manifest UNKNOWN for HU on toolbar is superseded by hu-observation.json."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-      - inbox_not_vendored
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-RHMI-IMG-001
-    statement: "AAIdrive delivers live map frames to the HU by setting RaImageModel values as RHMIResourceData(IMAGEDATA, jpegBytes), which invokes rhmi_setData on the Etch connection."
-    status: FACT
-    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
-    supported_by:
-      - EVID-AA-FRAMEUPDATER
-      - EVID-KIT-RHMI-IMAGE
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      protocol: RHMI
-      project: AAIdrive
-    audit_id: A-2026-188
-    environment: desk
-  -
-    id: C-RHMI-IMG-002
-    statement: F20 field capture 2026-11 showed screen-mirror add-on app id io.bimmergestalt.idriveconnectaddons.screenmirror and ~216 KiB image bursts (~324x666) during YouTube playback after rhmi_onActionEvent.
-    status: FACT
-    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
-    supported_by:
-      - EVID-BTAN-FORENSIC-1117
-    transfer_limits:
-      - nov_2026_log_not_dec_inbox
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-188
-    environment: field
-  -
-    id: C-RHMI-IMG-003
-    statement: AAIdrive labdbg nomap build uploaded from F20 2026-12-14 contains no screen-mirror-journal.jsonl and no screen_mirror journal events.
-    status: FACT
-    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-NO-MIRROR
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-188
     environment: field
 inferences:
   -

@@ -16,7 +16,8 @@ maturity:
 Pins: iDriveLab `main` **`be75373`** (iDrive Basic **0.3.12** / `versionCode` **88**, Feld 28.12.2026).  
 Desk-Historie Menü-Lab 0.2.18–0.2.21: **`e0d1461`** (vc **73**, Claim `C-ID5-POST-007`).  
 Vorgänger-Pin A-2026-190: `9b62b71` (0.2.10).  
-Normativ im Ursprungsrepo: `docs/basic/RHMI-EVIDENCE.md`, `docs/basic/E22-ACTION-RESEARCH.md`, `docs/basic/ID5-DESCRIPTION-MAP.md`, `tools/rhmi-digest-matrix.py`.
+Normativ im Ursprungsrepo: `docs/basic/RHMI-PROTOCOL-REFERENCES.md`, `docs/basic/RHMI-LIST-MECHANICS.md`, `docs/basic/E22-ACTION-RESEARCH.md`, `docs/basic/ID5-DESCRIPTION-MAP.md`, `tools/rhmi-digest-matrix.py`.  
+Desk-Audit Protokollsemantik: [A-2026-194](../../../audits/bmw-rhmi-connected-analysis-desk-2026-12/).
 
 ## Rolle (Ebene B)
 

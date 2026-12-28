@@ -16,6 +16,7 @@ technologies:
   - bmw-etch-rpc
   - bmw-sas-auth
 related_audits:
+  - bmw-rhmi-connected-analysis-desk-2026-12
   - bmw-rhmi-resource-package-differential-2026-12
   - bmw-rhmi-music-handle23-field-2026-11-21
   - bmw-rhmi-imagedata-wire-2026-12

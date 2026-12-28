@@ -17,7 +17,8 @@ maturity:
 ```
 
 Ebene **A**. Fremdquellen: `IDriveConnectKit` RHMI-Deserialization,
-AAIdrive/HassGestalt/Addons, `BMWConnectedAnalysis` RHMI-Docs, Simulator-Renderer.
+AAIdrive/HassGestalt/Addons, **`BMWConnectedAnalysis`** RHMI-Protokolldoku (SOURCE-DOCUMENTATION-FACT;
+Desk-Audit [A-2026-194](../../audits/bmw-rhmi-connected-analysis-desk-2026-12/)), Simulator-Renderer.
 Eigene Evidence: esp32.bt-analyzer F20 Feld 16./17.11. + B3 Gate B 21.11. + f20_sim Lab
 ([`audits/esp32-bt-analyzer-f20-connected-2026-11-17`](../../audits/esp32-bt-analyzer-f20-connected-2026-11-17/),
 [`audits/bimmergestalt-rhmi-checkresource-2026-11-17`](../../audits/bimmergestalt-rhmi-checkresource-2026-11-17/),
@@ -56,8 +57,11 @@ Application
       → rhmi_initialize(handle)   # success ≠ READY / sichtbare Shell
       → addAction/Hmi handlers    # kann nach initialize noch scheitern (Feld Basic ID5)
         → setData / setProperty
-          → onActionEvent ↔ ack
+          → onActionEvent → (optional setData on hmiAction targetModel) → ack → HU state
 ```
+
+**Combined actions (SOURCE-DOCUMENTATION-FACT, BMWConnectedAnalysis `rhmi-events.md`):**  
+`rhmi_onActionEvent(raActionId)` → `rhmi_setData(targetModel, hmiStateId)` → `rhmi_ackActionEvent` → HU shows target state. iDriveLab digest: [RHMI-PROTOCOL-REFERENCES.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/basic/RHMI-PROTOCOL-REFERENCES.md). F20 transfer **OPEN** (prior Basic ack-only E22 runs).
 
 **Handler-Wire (FIELD, Basic ID5-Pfad):** Mindestens ein Feldcapture verlangt auf
 `rhmi_addActionEventHandler` explizit **`actionId=-1`**; Weglassen → `HU_EXCEPTION`
@@ -81,7 +85,7 @@ In typischen ID5-Music-BUNDLES (Spotify/BMW-Triplet, Desk):
 
 - **Sichtbare Audio-Toolbar** hängt an `audioHmiState`-`toolbarComponents` → **`imageIdModel`**-Referenzen; Laufzeit-Updates nutzen **`IMAGEID`** in den IMAGEDB-Slot der DESCRIPTION (statische oder per `rhmi_setData` gesetzte `imageId`).
 - **Listen-Zeilen** (`RaListModel`) werden oft als **mehrspaltige Tabelle** serialisiert: Checkbox-Spalte **`IMAGEID`**, Icon-Spalte **`IMAGEDATA`** (rohe PNG-Bytes am Draht), Text-Spalte String — Muster aus Referenz-Apps (Desk), nicht vermischt mit Toolbar-IMAGEDB-Pfad.
-- **COMPONENT-`property`-Flags** auf Toolbar-Buttons können Sichtbarkeit/Bedienbarkeit in der signierten DESCRIPTION festlegen; das ist **kein** Ersatz für Laufzeit-`IMAGEID` und erklärt nicht alle Fälle ohne OEM-Legende (**INFERENCE** bis Property-Semantik belegt ist).
+- **COMPONENT-`property`-Flags** (SOURCE-DOCUMENTATION-FACT: **1=ENABLED, 2=SELECTABLE, 3=VISIBLE, 6=LIST_COLUMNWIDTH**) können Sichtbarkeit/Bedienbarkeit in DESCRIPTION oder per `rhmi_setProperty` steuern; Laufzeit-Override am F20 Basic-Pfad **OPEN** (fehlender Debug-RPC).
 
 Detail-Inventar: [IMAGEDB-ICON-INVENTORY.md](IMAGEDB-ICON-INVENTORY.md).
 
