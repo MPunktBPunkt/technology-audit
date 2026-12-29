@@ -1,0 +1,102 @@
+# A-2026-195 — ID5 events + instrument cluster desk claims
+schema_version: "1"
+audit_id: A-2026-195
+claims:
+  - id: C-ID5-EVT-001
+    statement: >
+      Main Multimedia pluginApp in iDriveLab ID5 ui_description.xml defines exactly eight
+      events (ids 1–8): two popupEvent, two actionEvent, notificationIconEvent,
+      focusEvent, multimediaInfoEvent, statusbarEvent
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+    source: iDriveLab app-basic/src/main/assets/rhmi/id5/ui_description.xml events section
+
+  - id: C-ID5-EVT-002
+    statement: >
+      statusbarEvent id 8 binds textModel 638; notificationIconEvent id 4 binds imageIdModel 643
+      (default imageId 162); focusEvent id 6 binds targetModel 635
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+
+  - id: C-ID5-EVT-003
+    statement: >
+      multimediaInfoEvent id 7 binds textModel1 636 and textModel2 637; popupEvent id 1 targets
+      hmiState 13 and id 5 targets hmiState 19
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+    f20_transfer: OPEN
+
+  - id: C-ID5-EVT-004
+    statement: >
+      actionEvent id 2 references linkAction 641 actionType navigate with linkModel 571 (Address);
+      actionEvent id 3 references linkAction 642 actionType call with linkModel 572 (Phonenumber)
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+    f20_transfer: OPEN
+    scope: STRUCTURALLY AVAILABLE — does not prove HU accepts nav/call from lab.idrive.basic
+
+  - id: C-ID5-IC-001
+    statement: >
+      instrumentCluster id 146 is a sibling of hmiStates (not nested under a single hmiState);
+      binds playlistModel 535 EntICPlaylist, detailsModel 534 EntICDetails, useCaseModel 536,
+      textModel 540, additionalTextModel 539, skipForward 541, skipBackward 542,
+      action 283, setTrackAction 284
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+
+  - id: C-ID5-IC-002
+    statement: >
+      No XML attribute in ui_description.xml references both multimediaInfoEvent models 636/637
+      and instrumentCluster text models 540/539; they are independent binding sites
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+    idrivelab_field: IC-A vs IC-B separate tests required
+
+  - id: C-ID5-IC-003
+    statement: >
+      BMWConnectedAnalysis rhmi-events.md describes multimediaInfoEvent as setting song title
+      and artist seen in the instrument cluster (and perhaps other places)
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+    f20_transfer: OPEN
+
+  - id: C-ID5-IC-004
+    statement: >
+      BMWConnectedAnalysis rhmi-resources.md lists raListModel modelType values including
+      EntICPlaylist and EntICDetails for instrument-cluster list models
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION-FACT
+
+  - id: C-ID5-IC-005
+    statement: >
+      AAIdrive GlobalMetadata.showSong sets multimediaInfoEvent text models then triggers
+      multimediaInfoEvent and separately sets instrumentCluster textModel; showQueue sets
+      useCaseModel to EntICPlaylist string and fills playlist EntICListModel with seven
+      fields per row (index, title, artist, album, -1, checked, enabled)
+    status: FACT
+    evidence_class: SOURCE-CODE-FACT
+    path: AAIdrive carapp/music/GlobalMetadata.kt
+
+  - id: C-ID5-IC-006
+    statement: >
+      B3 Gate B AAIdrive music wire (handle 23, Nov 2025) includes rhmi_setData on model 536
+      with string value EntICPlaylist and populated EntICPlaylist list model 535
+    status: FACT
+    evidence_class: WIRE-MEASURED
+    scope: Reference app on F20, not iDriveLab Basic
+    evidence_ref: bt-analyzer FIELD_B3_GATEB rhmi_music forensics
+
+  - id: C-ID5-APP-001
+    statement: >
+      Second pluginApp basecoreLink0 (OnlineServices) has zero hmiStates and zero linkActions;
+      only entryButton 656 and three events 659–661 on models 652–655
+    status: FACT
+    evidence_class: DESCRIPTION-FACT
+
+  - id: C-ID5-IC-007
+    statement: >
+      EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented
+      in this audit corpus and has no AAIdrive consumer in GlobalMetadata
+    status: OPEN
+    evidence_class: UNKNOWN
+    suggested_followup: Analysis doc or cross-vehicle DESCRIPTION diff before structured IC details test
