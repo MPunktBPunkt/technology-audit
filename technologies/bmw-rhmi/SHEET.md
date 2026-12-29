@@ -18,7 +18,8 @@ maturity:
 
 Ebene **A**. Fremdquellen: `IDriveConnectKit` RHMI-Deserialization,
 AAIdrive/HassGestalt/Addons, **`BMWConnectedAnalysis`** RHMI-Protokolldoku (SOURCE-DOCUMENTATION-FACT;
-Desk-Audits [A-2026-194](../../audits/bmw-rhmi-connected-analysis-desk-2026-12/) Protokollsemantik,
+Master-Index [A-2026-196](../../audits/bmw-connected-analysis-coverage-2026-12/) (command/event inventory + coverage),
+[A-2026-194](../../audits/bmw-rhmi-connected-analysis-desk-2026-12/) Protokollsemantik,
 [A-2026-195](../../audits/bmw-rhmi-id5-events-entic-desk-2026-12/) ID5 Events + Instrument Cluster),
 Simulator-Renderer.
 Eigene Evidence: esp32.bt-analyzer F20 Feld 16./17.11. + B3 Gate B 21.11. + f20_sim Lab

@@ -15,6 +15,7 @@ technologies:
   - bmw-rhmi
   - bmw-etch-rpc
 related_audits:
+  - bmw-connected-analysis-coverage-2026-12
   - bmw-rhmi-id5-post-ready-f20-2026-12
   - bmw-rhmi-music-handle23-field-2026-11-21
 source_repo: https://github.com/BimmerGestalt/BMWConnectedAnalysis

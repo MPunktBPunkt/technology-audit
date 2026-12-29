@@ -1,0 +1,78 @@
+description_actions_and_events:
+- xml_type: raAction
+  description_source: docs/rhmi-resources.md;docs/rhmi-events.md
+  wire_callbacks:
+  - rhmi_onActionEvent
+  typical_phone_response:
+  - rhmi_setData
+  - rhmi_ackActionEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: combinedAction
+  description_source: docs/rhmi-resources.md;docs/rhmi-events.md
+  wire_callbacks:
+  - rhmi_onActionEvent
+  typical_phone_response:
+  - rhmi_setData
+  - rhmi_ackActionEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: linkAction
+  description_source: docs/rhmi-resources.md;docs/rhmi-events.md
+  wire_callbacks:
+  - rhmi_onActionEvent
+  typical_phone_response:
+  - rhmi_setData
+  - rhmi_ackActionEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: hmiAction
+  description_source: docs/rhmi-resources.md;docs/rhmi-events.md
+  wire_callbacks: []
+  typical_phone_response:
+  - rhmi_setData
+  - rhmi_ackActionEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: actionEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: focusEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: multimediaInfoEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: notificationIconEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: popupEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN
+- xml_type: statusbarEvent
+  description_source: docs/rhmi-events.md
+  wire_methods:
+  - rhmi_triggerEvent
+  - rhmi_triggerHMIEvent
+  evidence: SOURCE-DOCUMENTATION-FACT
+  f20_status: UNKNOWN

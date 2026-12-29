@@ -63,12 +63,13 @@ current:
         - EVID-B3-AV-CONTROL-PATH
         - EVID-B3-AV-PLAY-315A6
     -
-      id: C-BCA-001
-      statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
+      id: C-BCA-COV-001
+      statement: "BMWConnectedAnalysis main@9e96ac6 contains 16 documentation markdown files under docs/ and one reconstructed AIDL security interface; upstream last changed 2024-09-01."
       supported_by: []
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
+    - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
     - "[C-ID5-IC-007] EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata"
     - "[C-ID5-POST-008] BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic 0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured."
     - "[C-ID5-POST-009] Normative E22 run 39 (single toolbar press then one rhmi_ackActionEvent with confirmId=1 via product path, operator HU comparison) is not closed as its own field run; distinct from cumulative app run number 39 clarification doc."
@@ -76,7 +77,6 @@ current:
     - "[C-ID5-POST-021] toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have no F20 visibility or wire outcome in the 2026-12-28 campaign session."
     - "[C-ID5-POST-023] Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs transition vs handler) is not measured in this audit."
     - "[C-ID5-POST-024] Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed (mission RHMI-PIDRIVE-STATE24-001 pending)."
-    - "[C-ID5-POST-026] Basic F20 field evidence for IMAGEDATA in list row column 2 (icons beside text on models 515/554/530/570) is not present in the 2026-12-28 session; Basic sent text only in column 3."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -186,12 +186,12 @@ source_of_truth:
   - audits/bmw-am-bootstrap-field-2026-11-21/README.md
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
+  - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
   - audits/bmw-rhmi-connected-analysis-desk-2026-12/README.md
   - audits/bmw-rhmi-id5-events-entic-desk-2026-12/README.md
   - audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md
-  - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -357,6 +357,13 @@ audits:
     status: closed
     environment: desk
     path: audits/bmw-rhmi-id5-events-entic-desk-2026-12
+    started: 2026-12-29
+  -
+    audit_id: A-2026-196
+    directory: bmw-connected-analysis-coverage-2026-12
+    status: closed
+    environment: desk
+    path: audits/bmw-connected-analysis-coverage-2026-12
     started: 2026-12-29
 methods:
   - methods/raw-bcl-etch-forensic.md
@@ -544,6 +551,105 @@ facts:
       project: esp32-bt-analyzer
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-BCA-COV-001
+    statement: "BMWConnectedAnalysis main@9e96ac6 contains 16 documentation markdown files under docs/ and one reconstructed AIDL security interface; upstream last changed 2024-09-01."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-002
+    statement: "IDriveConnectKit BMWRemoting.etch defines 68 Etch methods/callbacks in domains SAS, CDS, AM, RHMI, AV, and MAP; this supersedes BCA prose as the complete wire symbol list (SOURCE-CODE-FACT)."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-003
+    statement: BCA documents 19 received HMI event IDs and 37 event/action parameter IDs in rhmi-events.md tables.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-004
+    statement: "BCA rhmi-resources.md documents 47 RHMI component property IDs including 1=ENABLED, 2=SELECTABLE, 3=VISIBLE, 6=LIST_COLUMNWIDTH."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-005
+    statement: combinedAction flow (setData on targetModel then rhmi_ackActionEvent) is documented in BCA; F20 HU acceptance of the full chain is not proven by this audit.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-006
+    statement: "BCA does not document a dedicated screen-mirror or sustained video stream protocol; TERMINALUI_* properties and Kit IMAGEDATA resource type are the relevant desk leads only."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-008
+    statement: Known Apps inventory in BCA ties SAS digest SHA256 prefixes to basecore DESCRIPTION templates; it does not prove any third-party app registers on F20 lab vehicle.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-009
+    statement: Map API (map_create through map_onEvent) is fully specified in Kit Etch and narrated in BCA rhmi-map.md; no F20 execution evidence is cited in this audit.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-010
+    statement: "Prior F20 MEASURED claims for SAS, tunnel, CDS subset, and RHMI READY/State-24 remain valid and are not upgraded by BCA documentation alone (see F20-EVIDENCE-MATRIX.md)."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-011
+    statement: Etch AV methods document control/session semantics; they do not transport music PCM (consistent with A-2026-192 SOURCE-CODE-FACT closure).
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-012
+    statement: Machine-readable command-inventory.yaml is reproducible from pinned BCA clone plus Kit Etch via bmw_connected_analysis_inventory.py without embedding vehicle identifiers.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
   -
     id: C-BCA-001
     statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
@@ -738,149 +844,6 @@ facts:
       protocol: RHMI
     audit_id: A-2026-191
     environment: field
-  -
-    id: C-ID5-POST-002
-    statement: "Under profile id5-spotify-basic-rhmi with lab.idrive.basic.rhmi.events and Spotify SAS, F20 reaches rhmiPhase READY with actionId=-1 on the action handler (#34); operator reports VIEW_OPENED and CONTROLS_WORK true at 0.2.12."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-003
-    statement: "E22 toolbar single-press sweep (#38, 0.2.15) delivers expected rhmi_onActionEvent pairs select 238-243 and press 198-213 for six toolbar icons; operator CONTROLS_WORK true; no rhmi_ackActionEvent in timeline."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-004
-    statement: "Canonical F20 E22 field session #42 (0.2.16.1, launch F20) shows READY, shell rhmi_setData on models 447/445/456/455, toolbar wire including 201/204, DEBUG_WIRE acks only for actionIds 238 and 198, operator CONTROLS_WORK false."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-005
-    statement: "Profile id5-basic-lab under launch NORMAL on F20 fails immediately with reference_unavailable without rhmi_create (#41); distinct from RHMI byte or SAS defect."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-006
-    statement: "Bundled id5 ui_description.xml places queue list state 12 (models 524/530) and browse state 16 (550/554); desk Gesamtbericht section 3.2 table maps browse queue both to state 12 — documented mismatch, browse authoritative in XML."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_xml_not_field_navigation_proof
-    unknown_reason: null
-    scope:
-      project: idrivelab
-    audit_id: A-2026-191
-    environment: desk
-  -
-    id: C-ID5-POST-007
-    statement: "ID5 menu-lab dummy lists, toolbar tooltips, and ACK patterns in Basic 0.2.18 through 0.2.21.0 are evidenced from CHANGELOG and desk reports only; no F20 field export at versionCode 69 or newer was available for this audit."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - code_desk_not_field_ge_0_2_17
-    unknown_reason: null
-    audit_id: A-2026-191
-    environment: desk
-  -
-    id: C-ID5-POST-010
-    statement: "Host inbox spot-check of canonical run 1798284689674-42-cc8a4f65 agrees with iDriveLab field report for observations CONTROLS_WORK false, setData models 447/445/456/455, and actionId histogram 238/198/239/201/240/204."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-      - inbox_not_vendored
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-011
-    statement: "On F20 2026-12-28 under id5-spotify-basic-rhmi with Basic 0.3.12 (versionCode 88) and audioHmiState 24, runtime IMAGEID on toolbar imageIdModels 465/467/469/471/473/475 to 1000/153/160/161/152/1007 is wire-accepted and operator-visible (all six icons replaced, including 1000 on model 465)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-012
-    statement: Toolbar tooltip strings on text models 464/466/468/470/472/474 via rhmi_set_data are operator-visible on F20 State 24 in the same 0.3.12 afternoon session.
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-013
-    statement: "Host rhmi_shell_apply updating track/artist models 447 and 445 changes the visible shell title on F20 State 24 in the 2026-12-28 session (DEBUG-RPC path, not product-only)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-      - debug_path_not_product_ack
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-014
-    statement: "Host raw_etch_phone_menu filling list models 515/554/530/570 with single-cell rows \"Titel – Beschreibung\" yields operator-visible list text on F20 State 24; apps list 515 not individually confirmed in one operator message (see evidence note)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
@@ -962,6 +925,15 @@ unknowns:
       hu: NBT Evo
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-BCA-COV-007
+    statement: rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified.
+    status: OPEN
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
   -
     id: C-ID5-IC-007
     statement: EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata

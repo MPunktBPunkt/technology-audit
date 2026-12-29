@@ -1,0 +1,956 @@
+schema_version: '1'
+generated: '2026-12-29'
+upstream_commit: 9e96ac644c75e4949ebecc253e433d028efb4a91
+etch_source: IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+commands:
+- name: am_addAppEventHandler
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  source:
+    documentation:
+    - docs/application-manager.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: am_create
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - string deviceId
+  - byte[] bluetoothAddress
+  source:
+    documentation:
+    - docs/application-manager.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: am_dispose
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: am_onAppEvent
+  domain: AM
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - string ident
+  - string appId
+  - AMEvent event
+  source:
+    documentation:
+    - docs/application-manager.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: am_registerApp
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string appId
+  - Map values
+  source:
+    documentation:
+    - docs/application-manager.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: am_removeAppEventHandler
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: am_showLoadedFailHint
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: am_showLoadedSuccessHint
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: am_showLoadingHint
+  domain: AM
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: av_closeConnection
+  domain: AV
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: av_connectionDeactivated
+  domain: AV
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: av_connectionDenied
+  domain: AV
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_connectionGranted
+  domain: AV
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_create
+  domain: AV
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int instanceID
+  - string id
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_dispose
+  domain: AV
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: av_multimediaButtonEvent
+  domain: AV
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - AVButtonEvent event
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_playerStateChanged
+  domain: AV
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  - AVPlayerState playerState
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_requestConnection
+  domain: AV
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: av_requestPlayerState
+  domain: AV
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - AVConnectionType connectionType
+  - AVPlayerState playerState
+  source:
+    documentation:
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: cds_addPropertyChangedEventHandler
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  - int intervalLimit
+  source:
+    documentation:
+    - docs/cds.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: cds_create
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation:
+    - docs/cds.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: cds_dispose
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: cds_getPropertyAsync
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  source:
+    documentation:
+    - docs/cds.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: cds_getVersion
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: cds_onPropertyChangedEvent
+  domain: CDS
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  - string propertyValue
+  source:
+    documentation:
+    - docs/cds.md
+    - docs/speech.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: cds_removePropertyChangedEventHandler
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: cds_setPropertyAsync
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  - string propertyValue
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: cds_setPropertyBinaryAsync
+  domain: CDS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - string propertyName
+  - string propertyValue
+  - byte[] propertyBinaryValue
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: info_getSystemInfo
+  domain: INFO
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - string component
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: map_abortImport
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int transferId
+  - int reason
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: map_create
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_dispose
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: map_finalizeImport
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int transferId
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_hideOverlay
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string filename
+  - short overlayId
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_highlight
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string filename
+  - short overlayId
+  - string location
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_importData
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int transferId
+  - int seq
+  - byte[] data
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_initializeImport
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string filename
+  - int transferId
+  - int size
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_onEvent
+  domain: MAP
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - int transferId
+  - MapEvent event
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_remove
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string filename
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: map_setMode
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - MapMode mode
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: map_showOverlay
+  domain: MAP
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string filename
+  - short overlayId
+  source:
+    documentation:
+    - docs/rhmi-map.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_ackActionEvent
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int actionId
+  - int confirmId
+  - boolean success
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_addActionEventHandler
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - int actionId
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_addHmiEventHandler
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - int componentId
+  - int eventId
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_checkResource
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] hash
+  - int handle
+  - int size
+  - string name
+  - RHMIResourceType type
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_create
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - string token
+  - RHMIMetaData metaData
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_create_version
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - string token
+  - RHMIVersion rhmiVersion
+  - RHMIMetaData metaData
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_dispose
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_getCapabilities
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - string component
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_getState
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_initialize
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_onActionEvent
+  domain: RHMI
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - string ident
+  - int actionId
+  - Map args
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_onHmiEvent
+  domain: RHMI
+  type: callback
+  direction: hu_to_phone
+  parameters_raw:
+  - int handle
+  - string ident
+  - int componentId
+  - int eventId
+  - Map args
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_removeActionEventHandler
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - int actionId
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_removeHmiEventHandler
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - string ident
+  - int componentId
+  - int eventId
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_setData
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int modelId
+  - object value
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_setModel
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation:
+    - docs/speech.md
+    source_code: []
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+  note: Named in BMWConnectedAnalysis speech.md; verify against Kit Etch revision
+- name: rhmi_setProperty
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int componentId
+  - int propertyId
+  - Map values
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_setResource
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - byte[] data
+  - RHMIResourceType type
+  source:
+    documentation:
+    - docs/rhmi-resources.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_setState
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int state
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: rhmi_triggerEvent
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - int handle
+  - int eventId
+  - Map args
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    - docs/rhmi-audio.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: rhmi_triggerHMIEvent
+  domain: RHMI
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation:
+    - docs/rhmi-events.md
+    - docs/speech.md
+    source_code: []
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+  note: Named in BMWConnectedAnalysis speech.md; verify against Kit Etch revision
+- name: sas_certificate
+  domain: SAS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] data
+  source:
+    documentation:
+    - docs/authentication.md
+    - docs/carapi.md
+    - docs/protocol-etch.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: sas_crl
+  domain: SAS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] data
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: sas_login
+  domain: SAS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] data
+  source:
+    documentation:
+    - docs/authentication.md
+    - docs/carapi.md
+    - docs/protocol-etch.md
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-DOCUMENTATION-FACT
+- name: sas_logout
+  domain: SAS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] data
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: sas_permission
+  domain: SAS
+  type: method
+  direction: phone_to_hu
+  parameters_raw:
+  - byte[] data
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT
+- name: ver_getVersion
+  domain: VER
+  type: method
+  direction: phone_to_hu
+  parameters_raw: []
+  source:
+    documentation: []
+    source_code:
+    - IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch
+  f20_status: UNKNOWN
+  evidence: SOURCE-CODE-FACT

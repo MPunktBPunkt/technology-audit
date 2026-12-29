@@ -1,0 +1,128 @@
+{
+  "snapshot_date": "2026-12-29",
+  "upstream": {
+    "path": "/home/martin/projects/BMWConnectedAnalysis",
+    "url": "https://github.com/BimmerGestalt/BMWConnectedAnalysis.git",
+    "commit": "9e96ac644c75e4949ebecc253e433d028efb4a91",
+    "branch": "main",
+    "last_commit_date": "2024-09-01T22:01:27-07:00"
+  },
+  "idrive_connect_kit": {
+    "path": "/home/martin/projects/IDriveConnectKit",
+    "url": "https://github.com/BimmerGestalt/IDriveConnectKit.git",
+    "commit": "95492b06d43c06c7b7f322001c4dc636c2cecf28",
+    "branch": "main",
+    "last_commit_date": "2025-03-07T20:53:45-08:00"
+  },
+  "documentation_files": 16,
+  "aidl_files": 1,
+  "documentation": [
+    {
+      "file": "docs/advantages.md",
+      "title": "Advantages",
+      "permalink": "/advantages/",
+      "bytes": 3924
+    },
+    {
+      "file": "docs/analysis-approach.md",
+      "title": "Analysis Approach",
+      "permalink": "/analysis-approach/",
+      "bytes": 5664
+    },
+    {
+      "file": "docs/app-behavior.md",
+      "title": "BMW Connected App Behavior",
+      "permalink": "/app-behavior/",
+      "bytes": 5798
+    },
+    {
+      "file": "docs/application-manager.md",
+      "title": "Application Manager",
+      "permalink": "/am/",
+      "bytes": 2812
+    },
+    {
+      "file": "docs/authentication.md",
+      "title": "BMW Connected Authentication",
+      "permalink": "/authentication/",
+      "bytes": 6077
+    },
+    {
+      "file": "docs/carapi.md",
+      "title": "CarAPI",
+      "permalink": "/carapi/",
+      "bytes": 4366
+    },
+    {
+      "file": "docs/cds.md",
+      "title": "BMW Car Data Service",
+      "permalink": "/cds/",
+      "bytes": 11003
+    },
+    {
+      "file": "docs/index.md",
+      "title": "",
+      "permalink": "",
+      "bytes": 1107
+    },
+    {
+      "file": "docs/known-apps.md",
+      "title": "Known Apps",
+      "permalink": "/known-apps/",
+      "bytes": 8029
+    },
+    {
+      "file": "docs/protocol-bcl.md",
+      "title": "BMW BCL Tunneling",
+      "permalink": "/bcl/",
+      "bytes": 1338
+    },
+    {
+      "file": "docs/protocol-etch.md",
+      "title": "BMW Etch RPC",
+      "permalink": "/etch/",
+      "bytes": 1168
+    },
+    {
+      "file": "docs/rhmi-audio.md",
+      "title": "RHMI Audio Interaction",
+      "permalink": "/rhmi-audio/",
+      "bytes": 7027
+    },
+    {
+      "file": "docs/rhmi-events.md",
+      "title": "RHMI Events",
+      "permalink": "/rhmi-events/",
+      "bytes": 7612
+    },
+    {
+      "file": "docs/rhmi-map.md",
+      "title": "RHMI Map State",
+      "permalink": "/rhmi-map/",
+      "bytes": 5597
+    },
+    {
+      "file": "docs/rhmi-resources.md",
+      "title": "RHMI Resources",
+      "permalink": "/rhmi-resources/",
+      "bytes": 11584
+    },
+    {
+      "file": "docs/speech.md",
+      "title": "Speech API",
+      "permalink": "/speech/",
+      "bytes": 3097
+    }
+  ],
+  "aidl": [
+    {
+      "file": "aidl/com/bmwgroup/connected/internal/ICarSecurityService.aidl",
+      "methods": [
+        "createSecurityContext",
+        "releaseSecurityContext",
+        "loadAppCert",
+        "signChallenge"
+      ]
+    }
+  ]
+}
