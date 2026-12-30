@@ -34,6 +34,8 @@ note: >
 
 Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).
 
+**30.12.2026 sync:** [A-2026-197](../f20-aaidrive-cross-capture-sync-2026-12/README.md) · [technology-audit-sync-20261230.md](../../docs/lab-results/technology-audit-sync-20261230.md)
+
 ---
 
 ## Executive summary

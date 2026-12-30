@@ -10,13 +10,13 @@ BMWConnectedAnalysis topic → existing technology-audit → evidence gap.
 | RHMI upload / READY | A-2026-190, A-2026-191 | MEASURED F20 | — |
 | RHMI combinedAction | A-2026-194 | SOURCE-DOC | F20 setData+ACK chain |
 | RHMI events / EntIC | A-2026-195 | SOURCE-DOC + DESCRIPTION | F20 IC missions |
-| IMAGEDATA wire | A-2026-188 | WIRE partial | Visible HU mirror |
+| IMAGEDATA wire | A-2026-188, A-2026-197 | MEASURED cover 456; mirror wire UNKNOWN | MIRROR_CAPTURE A→B |
 | CDS subscribe | A-2026-189 | MEASURED | Full key matrix |
 | AV transport | A-2026-192 | SOURCE-CODE closed | Dual-plane capture |
-| AV context selection | A-2026-193 | SOURCE-CODE | F20 btmon correlate |
+| AV context selection | A-2026-193, A-2026-197 | SOURCE-CODE + Spotify AV grant F20 | A2DP correlate; YT/Audible windows |
 | Map API | — | SOURCE-DOC only | All `map_*` on F20 |
 | Known Apps digests | A-2026-190, IMAGEDB | DESK | Automated SAS↔app map |
-| Screen mirror / stream | bt-analyzer forensic, A-2026-188 | INFERENCE / partial wire | FS-* missions |
+| Screen mirror / stream | A-2026-188, A-2026-197 | HUMAN-OBSERVED HUD; addon Nov wire | Frame transport BINARY_PAYLOAD |
 | Speech / TTS | — | SOURCE-DOC | — |
 | CarAPI provider | — | SOURCE-DOC | — |
 

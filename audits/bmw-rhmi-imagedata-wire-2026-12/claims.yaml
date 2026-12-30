@@ -74,3 +74,41 @@ claims:
       vehicle: BMW F20
     supported_by: []
     unknown_reason: maps_api_key_and_field_run_pending
+
+  - id: C-RHMI-IMG-007
+    statement: >
+      F20 labdbg captures on 2026-12-30 show music cover model 456 as RHMIResourceData
+      IMAGEDATA near 320x320 JPEG on RHMI handle 24 (Spotify/YouTube/Audible sessions).
+    status: MEASURED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    supported_by: [EVID-IL-F20-30-IMG456]
+    evidence_class: MEASURED
+    unknown_reason: null
+
+  - id: C-RHMI-IMG-008
+    statement: >
+      HUD Screen Mirroring was operator-visible on F20 while capture 143542 recorded
+      handle 26 and CDS 50062 without large frame IMAGEDATA in capture.jsonl; wire transport
+      for live mirror frames remains UNKNOWN (logger gap or timing), not disproof of visibility.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by: [EVID-IL-F20-30-MIRROR-GAP]
+    evidence_class: UNKNOWN
+    unknown_reason: mirror_frame_capture_pending
+
+  - id: C-RHMI-IMG-009
+    statement: >
+      Model 531 as the F20 HUD mirror image model is not confirmed by 2026-12-30 captures;
+      treat 531 mirror association as SOURCE-DOCUMENTATION until field BINARY_PAYLOAD evidence.
+    status: UNKNOWN
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by: []
+    evidence_class: SOURCE-DOCUMENTATION
+    unknown_reason: model_531_not_observed_in_dec30_wire

@@ -1,0 +1,80 @@
+# Claim updates applied or recommended by A-2026-197
+schema_version: "1"
+audit_id: A-2026-197
+generated: 2026-12-30
+
+changes:
+  - audit: bmw-rhmi-imagedata-wire-2026-12
+    claim_id: C-RHMI-IMG-002
+    prior_status: STRONG
+    prior_scope: Nov addon bursts
+    new_evidence_class: MEASURED
+    new_status: STRONG
+    change: precision
+    rationale: >
+      Keep Nov addon path; do not infer Dec HUD CDS-50062 mirror uses the same wire signature.
+    change_applied: true
+
+  - audit: bmw-rhmi-imagedata-wire-2026-12
+    claim_id: C-RHMI-IMG-003
+    prior_status: FACT
+    new_evidence_class: MEASURED
+    change: precision
+    rationale: >
+      Still FACT for nomap screen-mirror-journal absence; does not contradict HUMAN-OBSERVED HUD mirror.
+    change_applied: true
+
+  - audit: bmw-rhmi-imagedata-wire-2026-12
+    claim_id: NEW C-RHMI-IMG-007
+    prior_status: null
+    new_evidence_class: MEASURED
+    new_status: MEASURED
+    change: add
+    rationale: F20 music cover 456 JPEG on handle 24 (30 Dec).
+    change_applied: true
+
+  - audit: bmw-rhmi-imagedata-wire-2026-12
+    claim_id: NEW C-RHMI-IMG-008
+    prior_status: null
+    new_evidence_class: UNKNOWN
+    new_status: UNKNOWN
+    change: add
+    rationale: HUD mirror visible human-observed; wire frame transport not in capture.
+    change_applied: true
+
+  - audit: bmw-connected-analysis-coverage-2026-12
+    claim_id: NEW C-BCA-COV-013
+    prior_status: null
+    new_evidence_class: MEASURED
+    change: add
+    rationale: Music shell handle 24 model map F20 30 Dec.
+    change_applied: true
+
+  - audit: aaidrive-audio-source-av-context-2026-12
+    claim_id: NEW C-AVCTX-F20-001
+    prior_status: null
+    new_evidence_class: MEASURED
+    change: add
+    rationale: Spotify AV grant+PLAY in capture 005 window only.
+    change_applied: true
+
+  - audit: capability-map (idrivelab)
+    claim_id: proposed in capability-update-proposed.json
+    prior_status: various
+    new_evidence_class: unchanged
+    change: none
+    rationale: Explicitly not applied per mission rules.
+    change_applied: false
+
+downgrades:
+  - informal_claim: "Model 531 is the F20 mirror model"
+    new_evidence_class: UNKNOWN
+    rationale: No 531 IMAGEDATA in 30 Dec mirror capture; source-doc only.
+
+  - informal_claim: "Model 515 is the AM app list"
+    new_evidence_class: INFERENCE
+    rationale: Text correlates; AM projection not wire-proven.
+
+  - informal_claim: "Mirror does not work because no wire frames"
+    new_evidence_class: REJECTED
+    rationale: Contradicts HUMAN-OBSERVED visibility.

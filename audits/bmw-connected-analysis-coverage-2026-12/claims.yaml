@@ -104,3 +104,35 @@ claims:
     status: FACT
     evidence_class: FACT
     artifact: command-inventory.yaml
+
+  - id: C-BCA-COV-013
+    statement: >
+      F20 captures 2026-12-30 measure shared music shell on RHMI handle 24 (models 445–447,
+      451–452, 456, 458, 462) across Spotify, YouTube and Audible; BCA docs do not replace this field map.
+    status: FACT
+    evidence_class: MEASURED
+    f20:
+      status: MEASURED
+    related_audits:
+      - f20-aaidrive-cross-capture-sync-2026-12
+
+  - id: C-BCA-COV-014
+    statement: >
+      CDS visibleContext and menuTitle on F20 correlate with multimedia vs screen-mirror menus;
+      CDS remains observation-only until control semantics are measured.
+    status: FACT
+    evidence_class: MEASURED
+    f20:
+      status: MEASURED
+    note: correlation_not_causation
+
+  - id: C-BCA-COV-015
+    statement: >
+      Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures
+      despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
+    status: FACT
+    evidence_class: UNKNOWN
+    f20:
+      status: UNKNOWN
+    related_audits:
+      - bmw-rhmi-imagedata-wire-2026-12

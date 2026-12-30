@@ -158,3 +158,20 @@ claims:
     supported_by: [AUD-AVCTX-003]
     transfer_limits: []
     unknown_reason: null
+
+  - id: C-AVCTX-F20-001
+    statement: >
+      F20 capture 005 (2026-12-30) records av_requestConnection, connection grant and
+      AV_PLAYERSTATE_PLAY on AV handle 1 during the Spotify phase only; this does not prove
+      YouTube or Audible omit AV, nor A2DP sustained media after grant.
+    status: MEASURED
+    evidence_class: MEASURED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      capture: CAP-20261230-005
+    supported_by: [EVID-IL-F20-30-AV-SPOTIFY]
+    transfer_limits: [single_capture_window]
+    unknown_reason: null
+    related_audits:
+      - f20-aaidrive-cross-capture-sync-2026-12

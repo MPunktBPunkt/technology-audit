@@ -1,0 +1,145 @@
+# A-2026-197 — F20 AAIdrive 30 Dec 2026 synthesis claims
+schema_version: "1"
+audit_id: A-2026-197
+
+claims:
+  - id: C-F20-AA-001
+    statement: >
+      RHMI handle 24 carries the shared music shell setData for models 445, 446, 447,
+      451, 452, 456, 458 and 462 across Spotify, YouTube and Audible captures on 2026-12-30.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    confidence: high
+    last_verified: 2026-12-30
+    source: iDriveLab cross-capture + forensic-model-lifecycle.json
+    artifact: forensic-model-lifecycle.json
+
+  - id: C-F20-AA-002
+    statement: >
+      Model 456 transports 320x320 cover images as RHMIResourceData (JPEG or PNG) on
+      handle 24; multiple distinct sha256 values observed on source changes.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    confidence: high
+    last_verified: 2026-12-30
+    source: forensic-image-payloads.json
+    note: IMAGEID updates may occur without inline IMAGEDATA in the same second.
+
+  - id: C-F20-AA-003
+    statement: >
+      Models 454 and 455 carry 65x51 PNG assets associated with toolbar model 458.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+    source: forensic-image-payloads.json
+
+  - id: C-F20-AA-004
+    statement: >
+      Spotify phase in capture 005 records av_requestConnection, connection grant and
+      AV_PLAYERSTATE_PLAY on AV handle 1 in the same capture window.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+    source: cross-capture-timeline / capture 005
+    note: Does not prove A2DP media path or sustained playback telemetry.
+
+  - id: C-F20-AA-005
+    statement: >
+      YouTube and Audible sessions show am_registerApp in their capture windows; absence
+      of AV events in those windows is not evidence that AV is unused in general.
+    status: FACT
+    evidence_class: INFERENCE
+    vehicle_scope: F20
+    confidence: medium
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-006
+    statement: >
+      CDS visibleContext 50030 correlates with multimedia menu titles (Spotify, YouTube,
+      Audible); visibleContext 50062 correlates with menuTitle Screen Mirroring.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+    note: CDS is observation layer; visibleContext does not prove RHMI model state.
+
+  - id: C-F20-AA-007
+    statement: >
+      Screen Mirroring was visible on the F20 HU during the mirror capture session
+      (operator observation).
+    status: MEASURED
+    evidence_class: HUMAN-OBSERVED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+    note: Does not identify wire model or payload path.
+
+  - id: C-F20-AA-008
+    statement: >
+      Mirror capture CAP-20261230-143542 records RHMI handle 26, models 511/512/513/521/563,
+      setProperty and CDS 50062 without large IMAGEDATA frame payloads in capture.jsonl.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-009
+    statement: >
+      Mirror frame transport mechanism (model id, payload size series) on F20 remains unknown
+      in 30 Dec captures; absence of wire payloads is a logger-gap or window hypothesis, not
+      proof that the HU did not display mirrored content.
+    status: UNKNOWN
+    evidence_class: UNKNOWN
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-010
+    statement: >
+      Model 531 as the F20 HUD screen-mirror image channel is not confirmed by 30 Dec captures;
+      historical source documentation may still associate 531 with mirror-related UI elsewhere.
+    status: UNKNOWN
+    evidence_class: SOURCE-DOCUMENTATION
+    vehicle_scope: F20
+    f20_measured: false
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-011
+    statement: >
+      Model 515 text content correlates with visible app names in the music shell list;
+      semantic identity as the AM app list projection remains inference.
+    status: INFERENCE
+    evidence_class: INFERENCE
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-012
+    statement: >
+      RHMI handle 26 appears in non-mirror captures with triggerEvent only (no large payloads);
+      handle reuse is context-dependent.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    source: forensic-handles.json
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-013
+    statement: >
+      AAIdrive Research Capture engine (labdbg post-252342d) can emit BINARY_PAYLOAD events,
+      integrity.json and frame-stats.json; this proves logging capability, not F20 mirror path.
+    status: FACT
+    evidence_class: SOURCE-CODE-FACT
+    vehicle_scope: desk
+    environment: desk
+    last_verified: 2026-12-30
+
+  - id: C-F20-AA-014
+    statement: >
+      Captures starting after an active RHMI session may omit rhmi_create, rhmi_setResource and
+      rhmi_initialize; missing init calls are not proof that music apps skip resource authorization.
+    status: FACT
+    evidence_class: INFERENCE
+    vehicle_scope: F20
+    last_verified: 2026-12-30

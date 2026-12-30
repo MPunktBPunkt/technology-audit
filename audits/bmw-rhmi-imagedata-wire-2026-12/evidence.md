@@ -6,6 +6,8 @@
 | EVID-KIT-RHMI-IMAGE | IDriveConnectKit `BMWRemoting.etch` rhmi_setData + IMAGEDATA enum | pass |
 | EVID-BTAN-FORENSIC-1117 | bt-analyzer `docs/analysis/DEEP_FORENSIC_RHMI_SCREENMIRROR_20261117.md` | pass |
 | EVID-F20-14-AA-NO-MIRROR | Inbox `aaidrive-lab-20261214-150421` + `151108` — no mirror journal | pass |
+| EVID-IL-F20-30-IMG456 | iDriveLab `forensic-image-payloads.json` model 456 320×320 on handle 24 | pass |
+| EVID-IL-F20-30-MIRROR-GAP | iDriveLab CAP-20261230-143542 + HUMAN-OBSERVED mirror visible; no large frame wire | pass |
 | EVID-AA-MAP-FLAVOR | AAIdrive `MapAppService` in gmap/mapbox; publish script FLAVOR default gmap | pass |
 | EVID-IL-FIELD-REPORT | iDriveLab `lab-results-20261214-f20-vehicle-aaidrive-idrivelab.md` §2 | pass |
 

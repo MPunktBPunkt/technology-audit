@@ -1,0 +1,48 @@
+schema_version: "1"
+audit_id: A-2026-197
+resolved:
+  - id: X-001
+    topic: mirror_wire_vs_visibility
+    parties:
+      - audit: bmw-rhmi-imagedata-wire-2026-12
+        claim: C-RHMI-IMG-003
+        says: nomap has no mirror journal bytes
+      - audit: f20-aaidrive-cross-capture-sync-2026-12
+        claim: C-F20-AA-007
+        says: HUD mirror was visible
+    resolution: >
+      Different observation planes. Journal path (gmap VirtualDisplay / addon) vs Connected Drive
+      HUD menu. No contradiction if mirror UI is not logged on nomap journal path.
+    status: resolved
+
+  - id: X-002
+    topic: handle_26_semantics
+    parties:
+      - informal: "handle 26 = screen mirror"
+      - audit: f20-aaidrive-cross-capture-sync-2026-12
+        claim: C-F20-AA-012
+    resolution: >
+      Handle 26 used for triggerEvent in music captures and for permission UI in mirror capture;
+      handle id alone is not a transport classifier.
+    status: resolved
+
+  - id: X-003
+    topic: nov_addon_vs_dec_hud
+    parties:
+      - audit: bmw-rhmi-imagedata-wire-2026-12
+        claim: C-RHMI-IMG-002
+      - audit: f20-aaidrive-cross-capture-sync-2026-12
+        claim: C-F20-AA-008
+    resolution: >
+      Nov forensic shows addon app + large bursts; Dec 143542 shows CDS 50062 shell without large
+      payloads. Treat as parallel hypotheses until unified capture proves one path.
+    status: resolved
+
+open:
+  - id: X-004
+    topic: model_531_f20
+    parties:
+      - source: BCA / historical RHMI descriptions
+      - field: 30 Dec captures
+    resolution: pending MIRROR_CAPTURE with BINARY_PAYLOAD evidence
+    status: open

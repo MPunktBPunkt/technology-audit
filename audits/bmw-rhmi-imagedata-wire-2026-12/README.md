@@ -43,3 +43,14 @@ Developer narrative: [RHMI-GRAPHICS-AND-SCREEN-MIRROR-DEVELOPER-GUIDE.md](https:
 ## What stays OPEN
 
 End-to-end **gmap** `frame_sent` journal on F20 after Maps API key + field upload (not done Dec 14).
+
+## Addendum 30.12.2026 (A-2026-197)
+
+| Topic | Verdict |
+| --- | --- |
+| Music cover **456** IMAGEDATA 320×320 on handle **24** | **MEASURED** (30 Dec captures) |
+| HUD mirror **visible** (operator) | **HUMAN-OBSERVED** — not wire |
+| Mirror **frame** bytes / model **531** on F20 | **UNKNOWN** in wire (see C-RHMI-IMG-008/009) |
+| Nov addon ~216 KiB bursts vs Dec CDS **50062** | **Do not conflate** — parallel paths |
+
+Sync: [technology-audit-sync-20261230.md](../../docs/lab-results/technology-audit-sync-20261230.md).
