@@ -165,7 +165,7 @@ Mission-Formulierung „nicht vollständig instrumentiert“ ist **veraltet** f�
 
 - 16:15:54 — `am_sync`: nur **Audible** registered  
 - 16:16:14 — `media_sessions`: Spotify + Audible; **515** zeigt *Audible* → *Audible \| Spotify*  
-- 16:16:14 — `spotifyExcludedFromAm: false` → später **true** (≈16:17:46)  
+- 16:16:14 — `spotifyExcludedFromAm` **false → true** (seq 114 in `capture.jsonl`; gleiche Sekunde wie Spotify in **515**)  
 - **Kein** `am_registerApp` für Spotify
 
 **005:** Spotify ohne AM-Register; AV **MEASURED**; 515 mit Spotify-Label **MEASURED**.
