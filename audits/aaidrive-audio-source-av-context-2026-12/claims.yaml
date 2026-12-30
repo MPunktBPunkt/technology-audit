@@ -175,3 +175,21 @@ claims:
     unknown_reason: null
     related_audits:
       - f20-aaidrive-cross-capture-sync-2026-12
+
+  - id: C-AVCTX-F20-002
+    statement: >
+      F20 capture CAP-20261230-161554 (Spotify evening, labdbg 252342d) shows MediaSession
+      for com.spotify.music and full RHMI now-playing on handle 24 with zero av_* Etch
+      events in that window; this does not overturn capture 005 AV evidence and is not
+      proof that Spotify never uses AV on F20.
+    status: MEASURED
+    evidence_class: MEASURED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      capture: CAP-20261230-161554
+    supported_by: [EVID-IL-F20-30-SPOTIFY-NO-AV-WINDOW]
+    transfer_limits: [single_capture_window]
+    unknown_reason: null
+    related_audits:
+      - f20-aaidrive-cross-capture-sync-2026-12

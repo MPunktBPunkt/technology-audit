@@ -3431,7 +3431,7 @@ audits:
       - bmw-sas-auth
       - bmw-rhmi
     evidence_count: 7
-    claims_count: 6
+    claims_count: 10
     path: audits/bmw-rhmi-imagedata-wire-2026-12
   -
     audit_id: A-2026-189
@@ -3529,7 +3529,7 @@ audits:
       - bmw-rhmi
       - bmw-av
     evidence_count: 13
-    claims_count: 13
+    claims_count: 14
     path: audits/aaidrive-audio-source-av-context-2026-12
   -
     audit_id: A-2026-194

@@ -112,3 +112,17 @@ claims:
     supported_by: []
     evidence_class: SOURCE-DOCUMENTATION
     unknown_reason: model_531_not_observed_in_dec30_wire
+
+  - id: C-RHMI-IMG-010
+    statement: >
+      F20 labdbg 252342d capture CAP-20261230-161554 emits BINARY_PAYLOAD rows with
+      sha256, mime and dimensions that match extracted resources/rhmi sidecars for music
+      model 456 (320x320 JPEG) and toolbar/list PNGs on handle 24.
+    status: MEASURED
+    environment: field
+    scope:
+      vehicle: BMW F20
+      capture: CAP-20261230-161554
+    supported_by: [EVID-IL-F20-30-BINARY-161554]
+    evidence_class: MEASURED
+    unknown_reason: null
