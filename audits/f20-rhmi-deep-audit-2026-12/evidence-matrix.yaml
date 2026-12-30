@@ -1,0 +1,89 @@
+# A-2026-198 capability evidence matrix (F20 RHMI Dec 2026)
+schema_version: "1"
+audit_id: A-2026-198
+generated: 2026-12-30
+
+capabilities:
+  - capability: music.shell.handle24.models445-462
+    f20: MEASURED
+    desk: PARTIAL
+    source: AAIdrive DESCRIPTION
+    status: MEASURED
+    artifacts:
+      - iDriveLab CAP-20261230-161554
+      - forensic-model-lifecycle.json
+
+  - capability: logger.binary_payload.sha256
+    f20: MEASURED
+    desk: FACT
+    source: AAIdrive 252342d
+    status: MEASURED
+    artifacts:
+      - CAP-20261230-161554 frame-stats.json
+
+  - capability: mirror.cds.visibleContext50062
+    f20: MEASURED
+    desk: UNKNOWN
+    source: CDS spec
+    status: MEASURED
+
+  - capability: mirror.control.handle26.512_513
+    f20: MEASURED
+    desk: UNKNOWN
+    source: AAIdrive test const 512
+    status: MEASURED
+
+  - capability: mirror.frame.transport
+    f20: UNKNOWN
+    desk: UNKNOWN
+    source: AAIdrive FrameUpdater
+    status: UNKNOWN
+    open_question: RQ-MIRROR-FRAME
+
+  - capability: mirror.model531.f20
+    f20: UNKNOWN
+    desk: TEST_CONST
+    source: MusicAppTest QUEUE_IMAGE_MODEL
+    status: UNKNOWN
+
+  - capability: e22.ack.target_model_state.f20
+    f20: UNKNOWN
+    desk: SOURCE-DOC
+    source: BMWConnectedAnalysis
+    status: UNKNOWN
+
+  - capability: e22.ack.success_boolean
+    f20: MEASURED_WIRE
+    desk: SOURCE-DOC
+    source: CAP-161554 action 329
+    status: UNKNOWN_SEMANTICS
+
+  - capability: lists.state18.model570.render
+    f20: UNKNOWN
+    desk: FACT_CATALOG
+    source: Id5DescriptionCatalog
+    status: UNKNOWN
+
+  - capability: properties.visible.property3.hud
+    f20: UNKNOWN
+    desk: RPC_FACT
+    source: wire 161554
+    status: UNKNOWN
+
+  - capability: am.model515.semantic
+    f20: INFERENCE
+    desk: UNKNOWN
+    source: captures 161554
+    status: INFERENCE
+
+  - capability: av.spotify.etch
+    f20: CONTEXT_DEPENDENT
+    desk: FACT
+    source: 005 vs 161554
+    status: MEASURED_PARTIAL
+
+  - capability: basic.debug.rhmi_set_property.rpc
+    f20: UNKNOWN_EFFECT
+    desk: FACT
+    source: RhmiDebugCommandRouter
+    status: FACT_RPC_EXISTS

@@ -1,0 +1,30 @@
+{
+  "schema": "capability-update-proposed-v1",
+  "audit_id": "A-2026-198",
+  "generated": "2026-12-30",
+  "note": "NOT APPLIED — proposals for idrivelab/docs/basic/capability-map.yaml review only",
+  "proposals": [
+    {
+      "capability_id": "aaidrive.mirror.frame.transport",
+      "current_status": "UNKNOWN",
+      "proposed_status": "UNKNOWN",
+      "action": "notes_only",
+      "rationale": "161554 proves LOGGER-CAPABILITY for music binaries; mirror transport still unobserved. Widen notes, do not upgrade status."
+    },
+    {
+      "capability_id": "research.logger.binary_payload.f20",
+      "current_status": "absent_or_implicit",
+      "proposed_status": "MEASURED",
+      "action": "add_capability",
+      "rationale": "CAP-20261230-161554 — optional new id in capability-map",
+      "evidence": "CAP-20261230-161554/frame-stats.json"
+    },
+    {
+      "capability_id": "debug.rhmi_set_property.rpc",
+      "current_status": "mixed_in_map",
+      "proposed_status": "FACT_RPC_DEBUG",
+      "action": "clarify_notes",
+      "rationale": "Separate RPC existence (FACT) from F20 HUD effect (UNKNOWN)"
+    }
+  ]
+}

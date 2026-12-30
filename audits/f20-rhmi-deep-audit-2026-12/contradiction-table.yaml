@@ -1,0 +1,54 @@
+# A-2026-198 contradiction / correction table
+schema_version: "1"
+audit_id: A-2026-198
+
+rows:
+  - prior_claim: Handle 26 does not exist on F20 mirror path
+    new_evidence: CAP-161427, 143542 setData 512/513 on handle 26
+    assessment: disproven
+    new_class: REJECTED
+
+  - prior_claim: Binary logger cannot capture image bytes on F20
+    new_evidence: 194 BINARY_PAYLOAD, 16 unique sha256 in 161554
+    assessment: disproven
+    new_class: REJECTED
+
+  - prior_claim: Model 531 is the F20 HUD mirror model
+    new_evidence: zero model 531 in all Dec-30 F20 captures
+    assessment: unproven on F20
+    new_class: UNKNOWN
+
+  - prior_claim: Model 570 is visible in State24 field layout
+    new_evidence: DESCRIPTION maps 570 to State 18; State24 tests exclude 570
+    assessment: scope error
+    new_class: REJECTED_SCOPED
+
+  - prior_claim: Model 515 is the AM application list
+    new_evidence: Spotify in 515 without am_registerApp; Audible only in am_sync
+    assessment: plausible not proven
+    new_class: INFERENCE
+
+  - prior_claim: result=ok means HU accepted mirror or frames
+    new_evidence: 512/513 ok with frameStats.frames=0
+    assessment: disproven
+    new_class: REJECTED
+
+  - prior_claim: Missing mirror IMAGEDATA proves mirror does not work
+    new_evidence: HUMAN-OBSERVED mirror; LOGGER capable; permission UI only captures
+    assessment: invalid inference
+    new_class: REJECTED
+
+  - prior_claim: Spotify never uses AV on F20
+    new_evidence: AV in 005; none in 161554 window
+    assessment: overgeneralized
+    new_class: REJECTED
+
+  - prior_claim: Basic lacks rhmi_set_property entirely
+    new_evidence: RhmiDebugCommandRouter allowlist 0.4.x
+    assessment: outdated for debug build
+    new_class: REJECTED
+
+  - prior_claim: Descriptions in 512/513 are HU-native error strings
+    new_evidence: AAIdrive test INPUT_RESULT_MODEL 512; strings from app RHMI path
+    assessment: likely app-originated
+    new_class: INFERENCE

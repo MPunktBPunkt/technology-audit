@@ -1,0 +1,155 @@
+# A-2026-198 — F20 RHMI deep audit claims
+schema_version: "1"
+audit_id: A-2026-198
+
+claims:
+  - id: C-F20-DEEP-001
+    statement: >
+      iDrive Basic (lab.idrive.basic) and AAIdrive labdbg are distinct product paths;
+      F20 field RHMI wire evidence in Dec 2026 captures comes from labdbg, not Basic APK.
+    status: FACT
+    evidence_class: FACT
+    vehicle_scope: F20
+    confidence: high
+    source: package metadata in capture.jsonl
+
+  - id: C-F20-DEEP-002
+    statement: >
+      CDS visibleContext 50062 with menuTitle Screen Mirroring and appType 4 is observed
+      on F20 in mirror captures 161427 and 143542.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+    source: CAP-20261230-161427 capture.jsonl
+
+  - id: C-F20-DEEP-003
+    statement: >
+      RHMI handle 26 receives setData for models 511, 512, 513, 563 with strings
+      Screen mirroring not ready and Grant mirroring permission on F20 (161427, 143542).
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    note: result=ok is Etch-RPC only; not HUD acceptance.
+
+  - id: C-F20-DEEP-004
+    statement: >
+      No model 531 setData and no large mirror-sized IMAGEDATA on handle 26 in Dec-30
+      F20 labdbg captures including 161427, 143542, 161554, 005.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    last_verified: 2026-12-30
+
+  - id: C-F20-DEEP-005
+    statement: >
+      Mirror frame transport on F20 nomap labdbg remains UNKNOWN; absence of frames in
+      capture windows does not disprove HUMAN-OBSERVED HUD mirror visibility.
+    status: UNKNOWN
+    evidence_class: UNKNOWN
+    vehicle_scope: F20
+    unknown_reason: mirror_frame_capture_pending
+
+  - id: C-F20-DEEP-006
+    statement: >
+      labdbg 252342d emits BINARY_PAYLOAD rows with sha256 and dimensions matching music
+      resourceData on handle 24 (194 events, 16 unique hashes in CAP-20261230-161554).
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    source: CAP-20261230-161554
+
+  - id: C-F20-DEEP-007
+    statement: >
+      ResearchCapture supports MIRROR_CAPTURE mode and MIRROR_FRAME event type in AAIdrive
+      source (99f3eea+); these events were not present in mirror permission captures 161427/143542.
+    status: FACT
+    evidence_class: FACT
+    environment: desk
+    source: AAIdrive ResearchCapture.kt
+
+  - id: C-F20-DEEP-008
+    statement: >
+      rhmi_ackActionEvent in 161554 logs four arguments only; targetModel and targetState
+      are not present in capture JSONL.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+
+  - id: C-F20-DEEP-009
+    statement: >
+      actionId 329 on handle 24 shows rhmi_ackActionEvent success=false four times and
+      success=true once in CAP-20261230-161554; semantic meaning on HU is UNKNOWN.
+    status: MEASURED
+    evidence_class: UNKNOWN
+    vehicle_scope: F20
+    note: Wire success boolean measured; HU semantics unknown.
+
+  - id: C-F20-DEEP-010
+    statement: >
+      Id5DescriptionCatalog maps list model 570 to hmiState 18 in iDrive Basic DESCRIPTION
+      layer; this is not F20 field proof of State-18 visibility.
+    status: FACT
+    evidence_class: SOURCE-DOCUMENTATION
+    environment: desk
+    source: idrivelab Id5DescriptionCatalog.kt
+
+  - id: C-F20-DEEP-011
+    statement: >
+      Sparse rhmi_setData on model 570 appears on F20 in captures 005 and 161554;
+      State-24 menu field evidence must not be transferred to State-18 without dedicated test.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+
+  - id: C-F20-DEEP-012
+    statement: >
+      rhmi_setProperty with propertyId 3 (VISIBLE) and propertyId 6 (LIST_COLUMNWIDTH)
+      on handle 24 is present in F20 wire capture 161554; HUD effect is UNKNOWN.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    note: Semantic property IDs from BCA/SOURCE; F20 visibility UNKNOWN.
+
+  - id: C-F20-DEEP-013
+    statement: >
+      iDrive Basic debug build allowlists rhmi_set_property on RhmiDebugCommandRouter;
+      claim that Basic completely lacks set_property RPC is REJECTED for debug builds.
+    status: FACT
+    evidence_class: FACT
+    environment: desk
+    source: RhmiDebugCommandRouter.kt
+
+  - id: C-F20-DEEP-014
+    statement: >
+      Model 515 text correlates with Audible/Spotify labels while am_sync.registered lists
+      only Audible in 161554; identity of 515 as AM app list remains INFERENCE.
+    status: INFERENCE
+    evidence_class: INFERENCE
+    vehicle_scope: F20
+
+  - id: C-F20-DEEP-015
+    statement: >
+      Capture 005 F20-MEASURES Spotify av_requestConnection and PLAY; capture 161554
+      F20-MEASURES zero av events in its window with MediaSession Spotify present.
+    status: MEASURED
+    evidence_class: MEASURED
+    vehicle_scope: F20
+    note: Does not prove Spotify never uses AV.
+
+  - id: C-F20-DEEP-016
+    statement: >
+      RhmiObservedStateStore does not treat debug setState requests as observed HU state
+      and resets to UNKNOWN on disconnect (unit-tested).
+    status: FACT
+    evidence_class: FACT
+    environment: desk
+    source: RhmiObservedStateStoreTest.kt
+
+  - id: C-F20-DEEP-017
+    statement: >
+      Claim binary logger cannot capture images on F20 is REJECTED after 161554;
+      claim missing mirror payloads prove mirror broken is REJECTED.
+    status: REJECTED
+    evidence_class: REJECTED
+    rationale: superseded by CAP-20261230-161554 and HUMAN-OBSERVED mirror context

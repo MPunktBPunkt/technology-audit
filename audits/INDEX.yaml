@@ -3608,3 +3608,24 @@ audits:
     evidence_count: 0
     claims_count: 14
     path: audits/f20-aaidrive-cross-capture-sync-2026-12
+  -
+    audit_id: A-2026-198
+    directory: f20-rhmi-deep-audit-2026-12
+    id: f20-rhmi-deep-audit-2026-12
+    display_name: A-2026-198 — F20 RHMI deep forensic audit (mirror/E22/570/logger)
+    project_id: idrivelab
+    status: closed
+    profile: mixed-forensics
+    environment: field-synthesis
+    started: 2026-12-30
+    ended: 2026-12-30
+    standard_version: 0.7.2
+    technologies:
+      - bmw-rhmi
+      - bmw-etch-rpc
+      - bmw-cds
+      - bmw-am
+      - bmw-av
+    evidence_count: 0
+    claims_count: 17
+    path: audits/f20-rhmi-deep-audit-2026-12
