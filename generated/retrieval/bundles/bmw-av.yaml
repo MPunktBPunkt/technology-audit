@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-av
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: bmw-av
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: bmw-av
   status: partial
@@ -66,14 +66,14 @@ current:
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
+    - "[C-F20-AA-009] Mirror frame transport mechanism (model id, payload size series) on F20 remains unknown in 30 Dec captures; absence of wire payloads is a logger-gap or window hypothesis, not proof that the HU did not display mirrored content."
+    - "[C-F20-AA-010] Model 531 as the F20 HUD screen-mirror image channel is not confirmed by 30 Dec captures; historical source documentation may still associate 531 with mirror-related UI elsewhere."
+    - "[C-F20-DEEP-005] Mirror frame transport on F20 nomap labdbg remains UNKNOWN; absence of frames in capture windows does not disprove HUMAN-OBSERVED HUD mirror visibility."
     - "[NOT_PROVEN] Post-PLAY Bulk auf BCL dest 4004 = Audio-Stream"
     - Welcher Transport trägt B3-hörbares Audio (falls überhaupt unter Relay)?
     - "Track-Wechsel: neuer AV-Zyklus oder nur RHMI-Metadata?"
     - "Zusammenhang AVRCP ↔ `av_*` auf NBT Evo"
     - Audio-Transport-Identifikation (P0 Dual-Plane)
-    - Track A→B Re-Init vs Metadata-only
-    - Home Entry Object-ID (P4)
-    - Relay-Tool Quellcode-Pin vs Bridge-Envelope
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -104,6 +104,10 @@ current:
       id: C-AV-002
       statement: AV PLAY control event proves audible audio playback.
       status: REJECTED
+    -
+      id: C-F20-DEEP-017
+      statement: Claim binary logger cannot capture images on F20 is REJECTED after 161554; claim missing mirror payloads prove mirror broken is REJECTED.
+      status: REJECTED
   transfer_limits:
     - sheet_abgrenzung_ist_nicht
   audits:
@@ -127,9 +131,19 @@ current:
       directory: aaidrive-audio-source-av-context-2026-12
       status: closed
       environment: desk
+    -
+      audit_id: A-2026-197
+      directory: f20-aaidrive-cross-capture-sync-2026-12
+      status: closed
+      environment: desk
+    -
+      audit_id: A-2026-198
+      directory: f20-rhmi-deep-audit-2026-12
+      status: closed
+      environment: mixed
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-27
+  last_relevant_change: 2026-12-30
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-av/SHEET.md
@@ -137,6 +151,8 @@ source_of_truth:
   - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
   - audits/esp32-bt-analyzer-b3-relay-topology-2026-11-21/README.md
+  - audits/f20-aaidrive-cross-capture-sync-2026-12/README.md
+  - audits/f20-rhmi-deep-audit-2026-12/README.md
 primary:
   - bmw-av
 maturity:
@@ -176,6 +192,20 @@ audits:
     environment: desk
     path: audits/aaidrive-audio-source-av-context-2026-12
     started: 2026-12-27
+  -
+    audit_id: A-2026-197
+    directory: f20-aaidrive-cross-capture-sync-2026-12
+    status: closed
+    environment: desk
+    path: audits/f20-aaidrive-cross-capture-sync-2026-12
+    started: 2026-12-30
+  -
+    audit_id: A-2026-198
+    directory: f20-rhmi-deep-audit-2026-12
+    status: closed
+    environment: mixed
+    path: audits/f20-rhmi-deep-audit-2026-12
+    started: 2026-12-30
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -209,6 +239,8 @@ evidence_ids:
   - EVID-B3-CAPTURE-DISCIPLINE
   - EVID-B3-DUAL-PLANE-PROTOCOL
   - EVID-B3-RELAY-TOPO
+  - EVID-IL-F20-30-AV-SPOTIFY
+  - EVID-IL-F20-30-SPOTIFY-NO-AV-WINDOW
 facts:
   -
     id: C-AVCTX-001
@@ -364,6 +396,34 @@ facts:
     audit_id: A-2026-193
     environment: desk
   -
+    id: C-AVCTX-F20-001
+    statement: "F20 capture 005 (2026-12-30) records av_requestConnection, connection grant and AV_PLAYERSTATE_PLAY on AV handle 1 during the Spotify phase only; this does not prove YouTube or Audible omit AV, nor A2DP sustained media after grant."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-AV-SPOTIFY
+    transfer_limits:
+      - single_capture_window
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-193
+    environment: field
+  -
+    id: C-AVCTX-F20-002
+    statement: "F20 capture CAP-20261230-161554 (Spotify evening, labdbg 252342d) shows MediaSession for com.spotify.music and full RHMI now-playing on handle 24 with zero av_* Etch events in that window; this does not overturn capture 005 AV evidence and is not proof that Spotify never uses AV on F20."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-SPOTIFY-NO-AV-WINDOW
+    transfer_limits:
+      - single_capture_window
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-193
+    environment: field
+  -
     id: C-AUDIO-001
     statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."
     status: FACT
@@ -457,6 +517,189 @@ facts:
       project: esp32-bt-analyzer
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-F20-AA-001
+    statement: "RHMI handle 24 carries the shared music shell setData for models 445, 446, 447, 451, 452, 456, 458 and 462 across Spotify, YouTube and Audible captures on 2026-12-30."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-002
+    statement: Model 456 transports 320x320 cover images as RHMIResourceData (JPEG or PNG) on handle 24; multiple distinct sha256 values observed on source changes.
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-003
+    statement: Models 454 and 455 carry 65x51 PNG assets associated with toolbar model 458.
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-004
+    statement: "Spotify phase in capture 005 records av_requestConnection, connection grant and AV_PLAYERSTATE_PLAY on AV handle 1 in the same capture window."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-005
+    statement: YouTube and Audible sessions show am_registerApp in their capture windows; absence of AV events in those windows is not evidence that AV is unused in general.
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-006
+    statement: "CDS visibleContext 50030 correlates with multimedia menu titles (Spotify, YouTube, Audible); visibleContext 50062 correlates with menuTitle Screen Mirroring."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-007
+    statement: Screen Mirroring was visible on the F20 HU during the mirror capture session (operator observation).
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-008
+    statement: "Mirror capture CAP-20261230-143542 records RHMI handle 26, models 511/512/513/521/563, setProperty and CDS 50062 without large IMAGEDATA frame payloads in capture.jsonl."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-012
+    statement: RHMI handle 26 appears in non-mirror captures with triggerEvent only (no large payloads); handle reuse is context-dependent.
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-013
+    statement: "AAIdrive Research Capture engine (labdbg post-252342d) can emit BINARY_PAYLOAD events, integrity.json and frame-stats.json; this proves logging capability, not F20 mirror path."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+    environment: desk
+  -
+    id: C-F20-AA-014
+    statement: "Captures starting after an active RHMI session may omit rhmi_create, rhmi_setResource and rhmi_initialize; missing init calls are not proof that music apps skip resource authorization."
+    status: FACT
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-DEEP-001
+    statement: "iDrive Basic (lab.idrive.basic) and AAIdrive labdbg are distinct product paths; F20 field RHMI wire evidence in Dec 2026 captures comes from labdbg, not Basic APK."
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-002
+    statement: CDS visibleContext 50062 with menuTitle Screen Mirroring and appType 4 is observed on F20 in mirror captures 161427 and 143542.
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-003
+    statement: "RHMI handle 26 receives setData for models 511, 512, 513, 563 with strings Screen mirroring not ready and Grant mirroring permission on F20 (161427, 143542)."
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-004
+    statement: "No model 531 setData and no large mirror-sized IMAGEDATA on handle 26 in Dec-30 F20 labdbg captures including 161427, 143542, 161554, 005."
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-006
+    statement: "labdbg 252342d emits BINARY_PAYLOAD rows with sha256 and dimensions matching music resourceData on handle 24 (194 events, 16 unique hashes in CAP-20261230-161554)."
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-007
+    statement: ResearchCapture supports MIRROR_CAPTURE mode and MIRROR_FRAME event type in AAIdrive source (99f3eea+); these events were not present in mirror permission captures 161427/143542.
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+    environment: desk
+  -
+    id: C-F20-DEEP-008
+    statement: rhmi_ackActionEvent in 161554 logs four arguments only; targetModel and targetState are not present in capture JSONL.
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-009
+    statement: actionId 329 on handle 24 shows rhmi_ackActionEvent success=false four times and success=true once in CAP-20261230-161554; semantic meaning on HU is UNKNOWN.
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+  -
+    id: C-F20-DEEP-010
+    statement: Id5DescriptionCatalog maps list model 570 to hmiState 18 in iDrive Basic DESCRIPTION layer; this is not F20 field proof of State-18 visibility.
+    status: FACT
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
+    environment: desk
 inferences:
   -
     id: C-AVCTX-012
@@ -481,6 +724,24 @@ inferences:
       vehicle: BMW F20
     audit_id: A-2026-192
     environment: desk
+  -
+    id: C-F20-AA-011
+    statement: Model 515 text content correlates with visible app names in the music shell list; semantic identity as the AM app list projection remains inference.
+    status: INFERENCE
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-DEEP-014
+    statement: Model 515 text correlates with Audible/Spotify labels while am_sync.registered lists only Audible in 161554; identity of 515 as AM app list remains INFERENCE.
+    status: INFERENCE
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
 hypotheses: []
 unknowns:
   -
@@ -518,6 +779,33 @@ unknowns:
       hu: NBT Evo
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-F20-AA-009
+    statement: "Mirror frame transport mechanism (model id, payload size series) on F20 remains unknown in 30 Dec captures; absence of wire payloads is a logger-gap or window hypothesis, not proof that the HU did not display mirrored content."
+    status: UNKNOWN
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-010
+    statement: Model 531 as the F20 HUD screen-mirror image channel is not confirmed by 30 Dec captures; historical source documentation may still associate 531 with mirror-related UI elsewhere.
+    status: UNKNOWN
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-DEEP-005
+    statement: Mirror frame transport on F20 nomap labdbg remains UNKNOWN; absence of frames in capture windows does not disprove HUMAN-OBSERVED HUD mirror visibility.
+    status: UNKNOWN
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: mirror_frame_capture_pending
+    audit_id: A-2026-198
 rejected:
   -
     statement: AV PLAY = hörbares Audio bewiesen
@@ -575,6 +863,15 @@ rejected:
       protocol: AV
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-F20-DEEP-017
+    statement: Claim binary logger cannot capture images on F20 is REJECTED after 161554; claim missing mirror payloads prove mirror broken is REJECTED.
+    status: REJECTED
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

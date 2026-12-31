@@ -1,0 +1,138 @@
+schema: technology-audit.claims.v1
+audit_directory: idriveconnectaddons-screenmirror-desk-2026-12
+
+claims:
+  - id: C-ADDON-SM-001
+    statement: >
+      The screen_mirror add-on is a standalone Android package
+      (io.bimmergestalt.idriveconnectaddons.screenmirror) that exports
+      io.bimmergestalt.carconnection.service; AAIdrive does not embed mirror capture.
+    status: STRONG
+    environment: desk
+    scope:
+      project: IDriveConnectAddons
+      project_aa: AAIdrive
+    supported_by: [EVID-ADDON-MANIFEST, EVID-AA-ADDONS-SERVICE]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-002
+    statement: >
+      On car bind, CarApp performs its own sas_certificate/sas_login, am_create,
+      am_registerApp for the mirror app id, and rhmi_create with DESCRIPTION+IMAGEDB
+      from Smartthings Classic assets before initialize.
+    status: STRONG
+    environment: desk
+    scope:
+      protocol: RHMI
+      protocol_am: AM
+    supported_by: [EVID-ADDON-CARAPP]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-003
+    statement: >
+      Live mirror frames are produced by MediaProjection VirtualDisplay into
+      ImageReader, JPEG-compressed, then assigned to RaImageModel (Smartthings
+      component wired as image model 531 in desk DESCRIPTION copy).
+    status: STRONG
+    environment: desk
+    scope:
+      protocol: RHMI
+      android: MediaProjection
+    supported_by: [EVID-ADDON-PROVIDER, EVID-ADDON-IMAGESTATE, EVID-AA-SMARTTHINGS-XML]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-004
+    statement: >
+      The system screen/app capture chooser is started only from RequestActivity
+      via MediaProjectionManager.createScreenCaptureIntent; it does not appear on
+      the Etch/RHMI wire.
+    status: STRONG
+    environment: desk
+    scope:
+      android: MediaProjection
+    supported_by: [EVID-ADDON-REQUEST]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-005
+    statement: >
+      ImageState toggles permission list visibility versus fullscreen image on HU
+      focus; permission rows use PERMISSION_PROMPT and status strings match F20
+      wire models 512 and 513 in Dec 2026 captures.
+    status: STRONG
+    environment: mixed
+    scope:
+      vehicle: BMW F20
+      protocol: RHMI
+    supported_by: [EVID-ADDON-IMAGESTATE, EVID-F20-161427, EVID-ADDON-STRINGS]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-006
+    statement: >
+      NotificationService foreground service must be running before MediaProjection
+      is obtained; stopping it invalidates projection per add-on comments.
+    status: STRONG
+    environment: desk
+    scope:
+      android: FGS
+    supported_by: [EVID-ADDON-NOTIFICATION]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-007
+    statement: >
+      Capture dimensions prefer rhmi_getCapabilities on the add-on Etch connection,
+      with optional preload via AAIdrive content provider io.bimmergestalt.cardata
+      capabilities when CDS_normal is granted.
+    status: STRONG
+    environment: desk
+    supported_by: [EVID-ADDON-CARAPP, EVID-ADDON-CAPABILITIES]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-008
+    statement: >
+      When iDriveConnectionStatus.port is 4007 the add-on lowers JPEG quality to 30
+      for Bluetooth-side bandwidth.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-ADDON-CARAPP-SERVICE]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-009
+    statement: >
+      RHMI DESCRIPTION/IMAGEDB ship inside the add-on APK only after Gradle
+      extractRHMIResources from a Smartthings Classic APK in external/;
+      the git tree alone may not contain assets until build.
+    status: STRONG
+    environment: desk
+    supported_by: [EVID-ADDON-GRADLE]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-010
+    statement: >
+      F20 labdbg captures CAP-20261230-161427 and 143542 show handle 26 status
+      setData on 512/513 without repeated large IMAGEDATA on model 531 in the
+      same window — wire does not prove live mirror in those sessions.
+    status: FACT
+    environment: field
+    scope:
+      vehicle: BMW F20
+    supported_by: [EVID-F20-161427, EVID-F20-143542]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-011
+    statement: >
+      Human-observed live HUD mirror can occur while Etch captures show only
+      permission/status if MediaProjection was granted outside the capture window
+      or frame logger missed add-on handle traffic.
+    status: STRONG
+    environment: mixed
+    supported_by: [EVID-ADDON-004, EVID-F20-161427, EVID-A198-LAYERS]
+    unknown_reason: null
+
+  - id: C-ADDON-SM-012
+    statement: >
+      AAIdrive nomap labdbg map VirtualDisplay pipeline (FrameUpdater/MapAppService)
+      is a separate code path from the BimmerGestalt screen_mirror add-on.
+    status: STRONG
+    environment: desk
+    supported_by: [EVID-AA-MAP-FLAVOR, EVID-ADDON-001]
+    unknown_reason: null

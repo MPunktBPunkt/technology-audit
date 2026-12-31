@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-sas-auth
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: bmw-sas-auth
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: bmw-sas-auth
   status: partial
@@ -15,11 +15,11 @@ current:
     - EVID-AA-MAP-FLAVOR
     - EVID-F20-14-AA-SAS-150421
     - EVID-IL-FIELD-REPORT
+    - EVID-IL-F20-30-IMG456
+    - EVID-IL-F20-30-BINARY-161554
     - EVID-B3-CHECKRESOURCE-11
     - EVID-F20-14-AA-JOURNAL
     - EVID-F20-14-AA-RESIDX
-    - EVID-DESK-AA-CARAPPS
-    - EVID-F20-22-BASIC-024
   confirmed:
     -
       id: C-BCA-COV-001
@@ -63,7 +63,7 @@ current:
     - "[C-ID5-POST-024] Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed (mission RHMI-PIDRIVE-STATE24-001 pending)."
     - "[C-ID5-POST-026] Basic F20 field evidence for IMAGEDATA in list row column 2 (icons beside text on models 515/554/530/570) is not present in the 2026-12-28 session; Basic sent text only in column 3."
     - "[C-RHMI-IMG-006] F20 gmap labdbg produces frame_sent lines in screen-mirror-journal.jsonl."
-    - "[C-RPKG-015] Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is not determined from available exports."
+    - "[C-RHMI-IMG-008] HUD Screen Mirroring was operator-visible on F20 while capture 143542 recorded handle 26 and CDS 50062 without large frame IMAGEDATA in capture.jsonl; wire transport for live mirror frames remains UNKNOWN (logger gap or timing), not disproof of visibility."
   next_evidence: "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
   rejected_highlights:
     -
@@ -160,9 +160,9 @@ current:
       audit_id: A-2026-188
       directory: bmw-rhmi-imagedata-wire-2026-12
       status: closed
-      environment: mixed
+      environment: desk
   methods: []
-  last_relevant_change: 2026-12-29
+  last_relevant_change: 2026-12-31
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-sas-auth/SHEET.md
@@ -177,7 +177,7 @@ source_of_truth:
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
   - audits/f20-idfrivelab-post-sas-cds-2026-12/README.md
   - audits/f20-sas-wire-dec-2026-idrivelab-gap/README.md
-  - audits/idriveconnectkit-securityaccess-2026-11-19/README.md
+  - audits/idriveconnectaddons-screenmirror-desk-2026-12/README.md
 primary:
   - bmw-sas-auth
 maturity:
@@ -272,7 +272,7 @@ audits:
     audit_id: A-2026-188
     directory: bmw-rhmi-imagedata-wire-2026-12
     status: closed
-    environment: mixed
+    environment: desk
     path: audits/bmw-rhmi-imagedata-wire-2026-12
     started: 2026-12-14
   -
@@ -303,10 +303,32 @@ audits:
     environment: desk
     path: audits/bmw-connected-analysis-coverage-2026-12
     started: 2026-12-29
+  -
+    audit_id: A-2026-199
+    directory: idriveconnectaddons-screenmirror-desk-2026-12
+    status: closed
+    environment: desk
+    path: audits/idriveconnectaddons-screenmirror-desk-2026-12
+    started: 2026-12-31
 methods: []
 evidence_ids:
+  - EVID-A198-LAYERS
+  - EVID-AA-ADDONS-SERVICE
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
+  - EVID-AA-SMARTTHINGS-XML
+  - EVID-ADDON-001
+  - EVID-ADDON-004
+  - EVID-ADDON-CAPABILITIES
+  - EVID-ADDON-CARAPP
+  - EVID-ADDON-CARAPP-SERVICE
+  - EVID-ADDON-GRADLE
+  - EVID-ADDON-IMAGESTATE
+  - EVID-ADDON-MANIFEST
+  - EVID-ADDON-NOTIFICATION
+  - EVID-ADDON-PROVIDER
+  - EVID-ADDON-REQUEST
+  - EVID-ADDON-STRINGS
   - EVID-B3-CHECKRESOURCE-11
   - EVID-B3-SAS-CRYPTO-18-18
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
@@ -322,6 +344,7 @@ evidence_ids:
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
   - EVID-F20-14-IL-151452
+  - EVID-F20-143542
   - EVID-F20-15-AA-134300
   - EVID-F20-15-IL-134131
   - EVID-F20-15-IL-153319
@@ -329,6 +352,7 @@ evidence_ids:
   - EVID-F20-15-STATUS-153338
   - EVID-F20-16-IL-075256
   - EVID-F20-16-IL-080626
+  - EVID-F20-161427
   - EVID-F20-17-IL-074424
   - EVID-F20-17-IL-075232
   - EVID-F20-17-IL-080345
@@ -340,6 +364,9 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
   - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-F20-30-BINARY-161554
+  - EVID-IL-F20-30-IMG456
+  - EVID-IL-F20-30-MIRROR-GAP
   - EVID-IL-FIELD-REPORT
   - EVID-IL-RHMI-EVIDENCE-2412
   - EVID-IL-RHMI-GESAMTBERICHT-2412
@@ -449,6 +476,33 @@ facts:
   -
     id: C-BCA-COV-012
     statement: Machine-readable command-inventory.yaml is reproducible from pinned BCA clone plus Kit Etch via bmw_connected_analysis_inventory.py without embedding vehicle identifiers.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-013
+    statement: "F20 captures 2026-12-30 measure shared music shell on RHMI handle 24 (models 445–447, 451–452, 456, 458, 462) across Spotify, YouTube and Audible; BCA docs do not replace this field map."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-014
+    statement: CDS visibleContext and menuTitle on F20 correlate with multimedia vs screen-mirror menus; CDS remains observation-only until control semantics are measured.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-015
+    statement: Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
     status: FACT
     source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
     supported_by: []
@@ -757,63 +811,18 @@ facts:
     audit_id: A-2026-188
     environment: field
   -
-    id: C-RPKG-001
-    statement: "B3 Music RHMI uses the Spotify-layout DESCRIPTION (92085 B, MD5 e9e31c31110680e13b7a112a7d77eb55), not the multimedia layout (86307 B), on wire and in AAIdrive assets."
+    id: C-RHMI-IMG-007
+    statement: F20 labdbg captures on 2026-12-30 show music cover model 456 as RHMIResourceData IMAGEDATA near 320x320 JPEG on RHMI handle 24 (Spotify/YouTube/Audible sessions).
     status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - aaidrive_layout_selection_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-002
-    statement: "AAIdrive Music reference package on disk (spotify/bmw) includes DESCRIPTION, TEXTDB (393 B), and IMAGEDB (162483 B) with fingerprints matching B3 Music checkResource metadata and Dec 2026 lab resources-index."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - desk_assets_not_proof_vehicle_freigabe
-    unknown_reason: null
-    scope:
-      project: AAIdrive
-      protocol: RHMI
-    audit_id: A-2026-190
-    environment: mixed
-  -
-    id: C-RPKG-003
-    statement: "B3 session aggregate shows 11 rhmi_checkResource calls across RHMI handles 21–25; Music handle 23 accounts for exactly three (DESCRIPTION, TEXTDB, IMAGEDB)."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
     supported_by:
-      - EVID-B3-CHECKRESOURCE-11
-    transfer_limits:
-      - do_not_attribute_session_totals_to_music_only
+      - EVID-IL-F20-30-IMG456
+    transfer_limits: []
     unknown_reason: null
     scope:
       vehicle: BMW F20
       protocol: RHMI
-    audit_id: A-2026-190
-    environment: field
-  -
-    id: C-RPKG-004
-    statement: "On F20 Dec 2026, AAIdrive labdbg music bootstrap after SAS uses rhmi_setResourceCached for DESCRIPTION/TEXTDB/IMAGEDB with byte sizes matching the spotify/bmw asset triplet; rhmi_initialize succeeds in journal captures without setResource failure."
-    status: FACT
-    source: audits/bmw-rhmi-resource-package-differential-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-JOURNAL
-      - EVID-F20-14-AA-RESIDX
-      - EVID-DESK-AA-CARAPPS
-    transfer_limits:
-      - journal_logs_client_helper_not_raw_checkResource
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-190
+    audit_id: A-2026-188
     environment: field
 inferences:
   -
@@ -959,6 +968,31 @@ unknowns:
     supported_by: []
     transfer_limits: []
     unknown_reason: maps_api_key_and_field_run_pending
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-008
+    statement: "HUD Screen Mirroring was operator-visible on F20 while capture 143542 recorded handle 26 and CDS 50062 without large frame IMAGEDATA in capture.jsonl; wire transport for live mirror frames remains UNKNOWN (logger gap or timing), not disproof of visibility."
+    status: UNKNOWN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-MIRROR-GAP
+    transfer_limits: []
+    unknown_reason: mirror_frame_capture_pending
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-009
+    statement: Model 531 as the F20 HUD mirror image model is not confirmed by 2026-12-30 captures; treat 531 mirror association as SOURCE-DOCUMENTATION until field BINARY_PAYLOAD evidence.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: model_531_not_observed_in_dec30_wire
     scope:
       vehicle: BMW F20
     audit_id: A-2026-188

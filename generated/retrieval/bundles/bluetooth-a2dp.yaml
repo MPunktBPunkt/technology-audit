@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bluetooth-a2dp
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: bluetooth-a2dp
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: bluetooth-a2dp
   status: partial
@@ -417,6 +417,8 @@ evidence_ids:
   - EVID-I2SBLE-2026-10-13-002
   - EVID-I2SBLE-2026-10-13-003
   - EVID-I2SBLE-2026-10-13-004
+  - EVID-IL-F20-30-AV-SPOTIFY
+  - EVID-IL-F20-30-SPOTIFY-NO-AV-WINDOW
 facts:
   -
     statement: Linux BlueZ behält alte Codec-Liste
@@ -575,6 +577,34 @@ facts:
       transport: etch_localhost_proxy
     audit_id: A-2026-193
     environment: desk
+  -
+    id: C-AVCTX-F20-001
+    statement: "F20 capture 005 (2026-12-30) records av_requestConnection, connection grant and AV_PLAYERSTATE_PLAY on AV handle 1 during the Spotify phase only; this does not prove YouTube or Audible omit AV, nor A2DP sustained media after grant."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-AV-SPOTIFY
+    transfer_limits:
+      - single_capture_window
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-193
+    environment: field
+  -
+    id: C-AVCTX-F20-002
+    statement: "F20 capture CAP-20261230-161554 (Spotify evening, labdbg 252342d) shows MediaSession for com.spotify.music and full RHMI now-playing on handle 24 with zero av_* Etch events in that window; this does not overturn capture 005 AV evidence and is not proof that Spotify never uses AV on F20."
+    status: FACT
+    source: audits/aaidrive-audio-source-av-context-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-SPOTIFY-NO-AV-WINDOW
+    transfer_limits:
+      - single_capture_window
+    unknown_reason: null
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-193
+    environment: field
   -
     id: C-AUDIO-001
     statement: "AAIdrive uses Android MediaBrowserService discovery and MediaControllerCompat TransportControls for play, pause, skip, seek, and metadata reads."

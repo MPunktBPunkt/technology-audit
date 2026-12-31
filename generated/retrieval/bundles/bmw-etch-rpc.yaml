@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: bmw-etch-rpc
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: bmw-etch-rpc
   status: partial
@@ -176,7 +176,7 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-29
+  last_relevant_change: 2026-12-31
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
@@ -313,7 +313,7 @@ audits:
     audit_id: A-2026-188
     directory: bmw-rhmi-imagedata-wire-2026-12
     status: closed
-    environment: mixed
+    environment: desk
     path: audits/bmw-rhmi-imagedata-wire-2026-12
     started: 2026-12-14
   -
@@ -365,6 +365,27 @@ audits:
     environment: desk
     path: audits/bmw-connected-analysis-coverage-2026-12
     started: 2026-12-29
+  -
+    audit_id: A-2026-197
+    directory: f20-aaidrive-cross-capture-sync-2026-12
+    status: closed
+    environment: desk
+    path: audits/f20-aaidrive-cross-capture-sync-2026-12
+    started: 2026-12-30
+  -
+    audit_id: A-2026-198
+    directory: f20-rhmi-deep-audit-2026-12
+    status: closed
+    environment: mixed
+    path: audits/f20-rhmi-deep-audit-2026-12
+    started: 2026-12-30
+  -
+    audit_id: A-2026-199
+    directory: idriveconnectaddons-screenmirror-desk-2026-12
+    status: closed
+    environment: desk
+    path: audits/idriveconnectaddons-screenmirror-desk-2026-12
+    started: 2026-12-31
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -379,8 +400,23 @@ evidence_ids:
   - AUD-AUDIO-014
   - AUD-AUDIO-REF-004
   - AUD-AUDIO-REF-005
+  - EVID-A198-LAYERS
+  - EVID-AA-ADDONS-SERVICE
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
+  - EVID-AA-SMARTTHINGS-XML
+  - EVID-ADDON-001
+  - EVID-ADDON-004
+  - EVID-ADDON-CAPABILITIES
+  - EVID-ADDON-CARAPP
+  - EVID-ADDON-CARAPP-SERVICE
+  - EVID-ADDON-GRADLE
+  - EVID-ADDON-IMAGESTATE
+  - EVID-ADDON-MANIFEST
+  - EVID-ADDON-NOTIFICATION
+  - EVID-ADDON-PROVIDER
+  - EVID-ADDON-REQUEST
+  - EVID-ADDON-STRINGS
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
   - EVID-B3-AM-FIVE-APPS
@@ -410,6 +446,7 @@ evidence_ids:
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
   - EVID-F20-14-IL-151452
+  - EVID-F20-143542
   - EVID-F20-15-AA-134300
   - EVID-F20-15-IL-134131
   - EVID-F20-15-IL-153319
@@ -417,6 +454,7 @@ evidence_ids:
   - EVID-F20-15-STATUS-153338
   - EVID-F20-16-IL-075256
   - EVID-F20-16-IL-080626
+  - EVID-F20-161427
   - EVID-F20-17-IL-074424
   - EVID-F20-17-IL-075232
   - EVID-F20-17-IL-080345
@@ -428,6 +466,9 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
   - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-IL-F20-30-BINARY-161554
+  - EVID-IL-F20-30-IMG456
+  - EVID-IL-F20-30-MIRROR-GAP
   - EVID-IL-FIELD-REPORT
   - EVID-IL-RHMI-EVIDENCE-2412
   - EVID-IL-RHMI-GESAMTBERICHT-2412
@@ -651,6 +692,33 @@ facts:
     unknown_reason: null
     audit_id: A-2026-196
   -
+    id: C-BCA-COV-013
+    statement: "F20 captures 2026-12-30 measure shared music shell on RHMI handle 24 (models 445–447, 451–452, 456, 458, 462) across Spotify, YouTube and Audible; BCA docs do not replace this field map."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-014
+    statement: CDS visibleContext and menuTitle on F20 correlate with multimedia vs screen-mirror menus; CDS remains observation-only until control semantics are measured.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-015
+    statement: Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
     id: C-BCA-001
     statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
     status: FACT
@@ -812,38 +880,6 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-195
-  -
-    id: C-ID5-IC-006
-    statement: "B3 Gate B AAIdrive music wire (handle 23, Nov 2025) includes rhmi_setData on model 536 with string value EntICPlaylist and populated EntICPlaylist list model 535"
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-APP-001
-    statement: Second pluginApp basecoreLink0 (OnlineServices) has zero hmiStates and zero linkActions; only entryButton 656 and three events 659–661 on models 652–655
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-POST-001
-    statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-191
-    environment: field
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
@@ -888,6 +924,24 @@ inferences:
       project: idrivelab
     audit_id: A-2026-190
     environment: mixed
+  -
+    id: C-F20-AA-011
+    statement: Model 515 text content correlates with visible app names in the music shell list; semantic identity as the AM app list projection remains inference.
+    status: INFERENCE
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-DEEP-014
+    statement: Model 515 text correlates with Audible/Spotify labels while am_sync.registered lists only Audible in 161554; identity of 515 as AM app list remains INFERENCE.
+    status: INFERENCE
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
 hypotheses: []
 unknowns:
   -
@@ -1045,6 +1099,31 @@ unknowns:
     audit_id: A-2026-188
     environment: field
   -
+    id: C-RHMI-IMG-008
+    statement: "HUD Screen Mirroring was operator-visible on F20 while capture 143542 recorded handle 26 and CDS 50062 without large frame IMAGEDATA in capture.jsonl; wire transport for live mirror frames remains UNKNOWN (logger gap or timing), not disproof of visibility."
+    status: UNKNOWN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by:
+      - EVID-IL-F20-30-MIRROR-GAP
+    transfer_limits: []
+    unknown_reason: mirror_frame_capture_pending
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
+    id: C-RHMI-IMG-009
+    statement: Model 531 as the F20 HUD mirror image model is not confirmed by 2026-12-30 captures; treat 531 mirror association as SOURCE-DOCUMENTATION until field BINARY_PAYLOAD evidence.
+    status: UNKNOWN
+    source: audits/bmw-rhmi-imagedata-wire-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: model_531_not_observed_in_dec30_wire
+    scope:
+      vehicle: BMW F20
+    audit_id: A-2026-188
+    environment: field
+  -
     id: C-RPKG-015
     statement: Root cause of rhmi_addActionEventHandler HU_EXCEPTION after initialize on Basic ID5 path (AM/RHMI identity vs handler parameters vs HU semantics) is not determined from available exports.
     status: UNKNOWN
@@ -1074,6 +1153,24 @@ unknowns:
     audit_id: A-2026-115
     environment: field
   -
+    id: C-F20-AA-009
+    statement: "Mirror frame transport mechanism (model id, payload size series) on F20 remains unknown in 30 Dec captures; absence of wire payloads is a logger-gap or window hypothesis, not proof that the HU did not display mirrored content."
+    status: UNKNOWN
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
+    id: C-F20-AA-010
+    statement: Model 531 as the F20 HUD screen-mirror image channel is not confirmed by 30 Dec captures; historical source documentation may still associate 531 with mirror-related UI elsewhere.
+    status: UNKNOWN
+    source: audits/f20-aaidrive-cross-capture-sync-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-197
+  -
     id: C-POST-RHMI-002
     statement: iDriveLab 0.4.2 staged RHMI bootstrap (DESCRIPTION then initialize) opens the HU lab submenu on F20 after AUTHENTICATED.
     status: OPEN
@@ -1086,6 +1183,15 @@ unknowns:
       protocol: RHMI
     audit_id: A-2026-189
     environment: field
+  -
+    id: C-F20-DEEP-005
+    statement: Mirror frame transport on F20 nomap labdbg remains UNKNOWN; absence of frames in capture windows does not disprove HUMAN-OBSERVED HUD mirror visibility.
+    status: UNKNOWN
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: mirror_frame_capture_pending
+    audit_id: A-2026-198
 rejected:
   -
     statement: IDL = vollständige OEM-Spec
@@ -1336,6 +1442,15 @@ rejected:
       protocol: SAS
     audit_id: A-2026-115
     environment: field
+  -
+    id: C-F20-DEEP-017
+    statement: Claim binary logger cannot capture images on F20 is REJECTED after 161554; claim missing mirror payloads prove mirror broken is REJECTED.
+    status: REJECTED
+    source: audits/f20-rhmi-deep-audit-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-198
 transfer_limits:
   - sheet_abgrenzung_ist_nicht
 note: GENERATED — do not hand-edit; regenerate via ta-assist index

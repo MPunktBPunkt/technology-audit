@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-bcl
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: bmw-bcl
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: bmw-bcl
   status: partial
@@ -614,6 +614,33 @@ facts:
   -
     id: C-BCA-COV-012
     statement: Machine-readable command-inventory.yaml is reproducible from pinned BCA clone plus Kit Etch via bmw_connected_analysis_inventory.py without embedding vehicle identifiers.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-013
+    statement: "F20 captures 2026-12-30 measure shared music shell on RHMI handle 24 (models 445–447, 451–452, 456, 458, 462) across Spotify, YouTube and Audible; BCA docs do not replace this field map."
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-014
+    statement: CDS visibleContext and menuTitle on F20 correlate with multimedia vs screen-mirror menus; CDS remains observation-only until control semantics are measured.
+    status: FACT
+    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-196
+  -
+    id: C-BCA-COV-015
+    statement: Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
     status: FACT
     source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
     supported_by: []

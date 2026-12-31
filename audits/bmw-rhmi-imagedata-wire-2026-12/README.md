@@ -54,3 +54,7 @@ End-to-end **gmap** `frame_sent` journal on F20 after Maps API key + field uploa
 | Nov addon ~216 KiB bursts vs Dec CDS **50062** | **Do not conflate** — parallel paths |
 
 Sync: [technology-audit-sync-20261230.md](../../docs/lab-results/technology-audit-sync-20261230.md).
+
+## Addendum 31.12.2026 (A-2026-199)
+
+Desk source audit for **BimmerGestalt `screen_mirror`** add-on (`IDriveConnectAddons` **`270032d`**): confirms MediaProjection → VirtualDisplay → **RaImageModel 531** chain and AAIdrive **AddonsService** host role only. See [A-2026-199](../idriveconnectaddons-screenmirror-desk-2026-12/README.md). Does not change C-RHMI-IMG-002 (Nov bursts) or C-RHMI-IMG-010 status.

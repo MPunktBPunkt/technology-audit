@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for iobroker-fritzwireguard-adapter
-# generated: 2026-12-29
+# generated: 2026-12-31
 
 topic: iobroker-fritzwireguard-adapter
-generated: 2026-12-29
+generated: 2026-12-31
 current:
   family: iobroker-fritzwireguard-adapter
   status: UNKNOWN
