@@ -64,7 +64,31 @@ note: >
 4. **HU permission strings** `Grant mirroring permission` / `Screen mirroring not ready` map to add-on `strings.xml` + RHMI models **512** / **513** in embedded Smartthings `ui_description.xml`.
 5. **AAIdrive role:** `AddonsService` discovery + bind of `io.bimmergestalt.carconnection.service` with tunnel `EXTRA_*` only.
 
-## What stays OPEN
+## Value vs A-2026-188
 
-- **F20 wire proof** of repeated **531** IMAGEDATA after granted Projection (see C-ADDON-SM-010; gate in [OPPORTUNITIES.md](OPPORTUNITIES.md)).
-- End-to-end test with **gmap** AAIdrive map mirror vs add-on on same vehicle session.
+A-2026-188 closed **Wire = Kit `rhmi_setData` / IMAGEDATA** and F20 **handle-26 control shell**. A-2026-199 closes the gap between that shell and the **add-on image pipeline** (VirtualDisplay → JPEG → **RaImageModel / 531** in SOURCE) without re-opening SAS/tunnel campaigns.
+
+## Closure evidence levels (31 Dec 2026)
+
+Desk audit **closed** — three planes, no “531 is proven on F20” myth:
+
+| Claim | Status |
+|-------|--------|
+| Add-on owns MediaProjection | **FACT** / SOURCE-CODE |
+| Add-on creates VirtualDisplay | **FACT** / SOURCE-CODE |
+| Add-on produces JPEG frames | **FACT** / SOURCE-CODE |
+| Add-on uses RHMI ImageModel / **531** (DESCRIPTION) | **FACT** / SOURCE-CODE |
+| AAIdrive provides host / tunnel | **FACT** / SOURCE-CODE |
+| Android popup via MediaProjection | **FACT** / SOURCE-CODE |
+| F20 Screen Mirroring context **50062** | **MEASURED** |
+| F20 uses handle **26** | **MEASURED** |
+| F20 receives model **531** | **UNKNOWN** |
+| F20 receives JPEG-IMAGEDATA (mirror) | **UNKNOWN** |
+| **531** shows phone image on HU | **UNKNOWN** |
+| Popup appears as RHMI/Etch event | **REJECTED** |
+
+## What stays OPEN (field gate)
+
+Single named experiment — full causal chain: **[OPPORTUNITIES.md § MIRROR-PIPELINE-VERIFY](OPPORTUNITIES.md)** (not merely “measure 531 bursts”).
+
+- End-to-end **gmap** AAIdrive map mirror vs add-on on same vehicle session (separate chain; C-ADDON-SM-012).

@@ -2,22 +2,99 @@
 
 Desk conclusions only — no new field claims.
 
-## P0 — Close the frame-transport gap (field)
+## P0 — MIRROR-PIPELINE-VERIFY (field)
 
-| Opportunity | Rationale |
-|-------------|-----------|
-| **MIRROR_CAPTURE A→B** after granted MediaProjection | Source says JPEG on **531**; F20 captures stopped at **512/513**. One capture with `CAPTURE_START` before HU open, Projection OK, moving UI on phone. Success = repeated `BINARY_PAYLOAD` / `valueKind: bytes` on handle **26**, model **531**, distinct `sha256`. |
-| Correlate **logcat** `ScreenMirroring` + labdbg `capture.jsonl` | Add-on Etch may share tunnel; Research Capture already logged handle **26** status lines. |
+Goal: **wire + visible** causal chain, not an isolated “531 burst” metric.
 
-## P1 — iDrive Basic reuse (engineering)
+```
+F20:
+  hmi.graphicalContext
+       │
+       └── 50062 / "Screen Mirroring"
+                    │
+                    ▼
+             Handle 26 RHMI
+                    │
+                    ├── Permission UI (512/513)
+                    │
+                    └── focus / start
+                           │
+                           ▼
+Phone:
+  MediaProjection permission
+          │
+          ▼
+  projection != null
+          │
+          ▼
+  VirtualDisplay
+          │
+          ▼
+  ImageReader
+          │
+          ▼
+  Bitmap
+          │
+          ▼
+  JPEG
+          │
+          ▼
+  RaImageModel / model 531
+          │
+          ▼
+  rhmi_setData(IMAGEDATA)
+          │
+          ▼
+  Etch / Connected transport
+          │
+          ▼
+  AAIdrive Research Capture
+          │
+          ├── BINARY_PAYLOAD
+          ├── modelId=531
+          ├── length / hash / frame stats
+          │
+          ▼
+  F20 HU
+          │
+          ▼
+  visible A → B → C change (HUMAN-OBSERVED + correlated)
+```
 
-| Opportunity | Add-on pattern | Basic angle |
-|-------------|----------------|-------------|
-| **Static JPEG on RaImageModel** | `imageModel.value = bytes` | Already in mirror-lab / cover **456** — same Kit API without VirtualDisplay. |
-| **Capability-sized canvas** | `RHMIDimensions` from `rhmi_getCapabilities` | Basic can read capabilities post-auth; set image WIDTH/HEIGHT like `ImageState.initWidgets()`. |
-| **Permission-gated live path** | `ImageState` list vs image visibility | Mirror-lab profile can mimic state machine before enabling publisher loop. |
-| **Separate meta/app id** | Add-on uses own `rhmi_create` identity | Basic could ship a **dedicated** RHMI meta (like addon) vs piggyback on `lab.idrive.basic` music shell — AM/CDS menu placement differs. |
-| **No MediaProjection in-car** | Phone grants once, FGS holds token | Basic debug could document “grant on phone first” operator flow identical to add-on `MainActivity` + `RequestActivity`. |
+| Step | Operator / capture | Pass criteria |
+|------|----------------------|---------------|
+| 0 | labdbg **≥252342d**, `CAPTURE_START` / `MIRROR_CAPTURE` **before** HU open | CDS **50062** in journal |
+| 1 | HU → *Screen Mirroring* | Handle **26**, **512/513** as today |
+| 2 | Phone → grant MediaProjection | `projection != null` (logcat / add-on); **no** Etch popup event (**REJECTED** path) |
+| 3 | Phone UI **A → B → C** (fullscreen) | Distinct patterns timed |
+| 4 | Wire | Repeated `BINARY_PAYLOAD` / `valueKind: bytes` on handle **26**, **modelId 531**, **≥2** distinct `sha256` |
+| 5 | HU | Operator note: visible change aligned with A/B/C windows |
+
+**Fail interpretation:** HU visible but no **531** bytes → transport **outside observed logger path** or wrong capture window — not “mirror broken” (see C-ADDON-SM-010, C-ADDON-SM-011).
+
+Cross-ref: A-2026-198 [next-experiments.md § P0-1](../f20-rhmi-deep-audit-2026-12/next-experiments.md) — same gate, this diagram is the **named pipeline**.
+
+Auxiliary: correlate logcat `ScreenMirroring` + `capture.jsonl` on handle **26**.
+
+## P1 — iDrive Basic architecture opportunity (document only)
+
+**Do not implement** by copying the add-on wholesale. The desk audit shows a **working reference architecture** for later Basic goals (fullscreen / camera / navi / remote image):
+
+| Pattern (add-on) | Relevance to Basic |
+|------------------|-------------------|
+| `rhmi_getCapabilities()` → display size | Dynamic WIDTH/HEIGHT before IMAGEDATA |
+| `RaImageModel` + `rhmi_setData(IMAGEDATA)` | Same Kit API as cover **456** / mirror-lab plan |
+| JPEG compression + frame loop | Bandwidth / idle policy (cf. MapApp BT/USB qualities) |
+| `ImageState` permission vs image visibility | State machine before live publisher |
+| MediaProjection + VirtualDisplay lifecycle | Live path only; FGS holds token |
+
+**Gate claim (normative):**
+
+> **Basic fullscreen image transport = UNKNOWN**
+
+until a **dedicated Basic F20 test** (`lab.idrive.basic`, authorized RHMI profile) proves the same IMAGEDATA chain — add-on SOURCE proves the pattern exists, not Basic entitlement or menu placement.
+
+See iDriveLab [ID5-MIRROR-LAB-PROFILE-CONCEPT.md](https://github.com/MPunktBPunkt/iDriveLab/blob/main/docs/basic/ID5-MIRROR-LAB-PROFILE-CONCEPT.md).
 
 ## P2 — iDriveSim / desk
 

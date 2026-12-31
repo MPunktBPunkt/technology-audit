@@ -125,7 +125,7 @@ claims:
       or frame logger missed add-on handle traffic.
     status: STRONG
     environment: mixed
-    supported_by: [EVID-ADDON-004, EVID-F20-161427, EVID-A198-LAYERS]
+    supported_by: [EVID-ADDON-REQUEST, EVID-F20-161427, EVID-A198-LAYERS]
     unknown_reason: null
 
   - id: C-ADDON-SM-012

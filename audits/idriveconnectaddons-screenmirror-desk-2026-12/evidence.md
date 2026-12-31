@@ -33,3 +33,13 @@ Source pin: **IDriveConnectAddons** `270032d` at `/home/martin/projects/IDriveCo
 ## Release artifact (lab host)
 
 - `~/idrive-lab/dist/apks/screen_mirror-release.apk` — installable add-on; source parity with upstream releases, not re-signed in this audit.
+
+## Audit closure matrix (A-2026-199)
+
+Normative summary — see [README.md](README.md). Field follow-up: [OPPORTUNITIES.md § MIRROR-PIPELINE-VERIFY](OPPORTUNITIES.md).
+
+| Layer | FACT (source) | MEASURED (F20) | UNKNOWN / REJECTED |
+|-------|---------------|----------------|---------------------|
+| App chain split | AAIdrive host+tunnel; add-on SAS/AM/RHMI | CDS **50062**, handle **26** | — |
+| Capture pipeline | VirtualDisplay → JPEG → model **531** in code | — | **531** / JPEG on wire; HU shows phone |
+| Phone permission | `RequestActivity` / MediaProjection | — | Popup on Etch (**REJECTED**) |

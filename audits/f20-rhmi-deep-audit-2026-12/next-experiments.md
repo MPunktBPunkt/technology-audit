@@ -4,6 +4,8 @@
 
 ### P0-1 MIRROR-FRAME-CAPTURE
 
+Named causal chain (desk): A-2026-199 **[MIRROR-PIPELINE-VERIFY](../idriveconnectaddons-screenmirror-desk-2026-12/OPPORTUNITIES.md)** (F20 **50062** → handle **26** → MediaProjection → **531** IMAGEDATA → Capture → HU A→B→C).
+
 1. Install labdbg **≥252342d** (`nomapNonalyticsFull`).
 2. Start **`MIRROR_CAPTURE`** (or research capture with `mirrorPolicy=ALL`) **before** HU navigation.
 3. On phone: grant MediaProjection; show **distinct full-screen colors/patterns A → B → C** (timer or slideshow).
