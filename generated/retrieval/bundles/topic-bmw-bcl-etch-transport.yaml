@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-bcl-etch-transport
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: bmw-bcl-etch-transport
 title: BCL + Etch Wire Transport
 question: "Wie framen BCL und Etch auf dem F20 (Fragmentierung, dest 4004, Offsets)?"
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: bmw-bcl-etch-transport
   status: partial
@@ -154,8 +154,8 @@ evidence_ids:
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
+  - EVID-AAI-CDS-GREP
   - EVID-ADDON-001
-  - EVID-ADDON-004
   - EVID-ADDON-CAPABILITIES
   - EVID-ADDON-CARAPP
   - EVID-ADDON-CARAPP-SERVICE
@@ -189,6 +189,9 @@ evidence_ids:
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
   - EVID-BTAN-FORENSIC-1117
+  - EVID-CDS-API-ETCH
+  - EVID-CDS-CATALOG-264
+  - EVID-CDS-F20-181
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
@@ -218,6 +221,7 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-27
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
+  - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-BINARY-161554
   - EVID-IL-F20-30-IMG456
@@ -229,6 +233,7 @@ evidence_ids:
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-SIM-CDS-IDENTS
   - EVID-USBA-2026-10-31-001
   - EVID-USBA-2026-10-31-004
   - EVID-USBA-2026-10-31-006

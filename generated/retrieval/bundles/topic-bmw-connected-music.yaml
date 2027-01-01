@@ -1,10 +1,10 @@
 # GENERATED topic bundle bmw-connected-music
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: bmw-connected-music
 title: BMW Connected Music (SAS → RHMI → AV)
 question: "Was wissen wir über Connected Music auf NBT Evo (Auth, UI, AV, Audio-Grenze)?"
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: bmw-connected-music
   status: partial
@@ -270,8 +270,8 @@ evidence_ids:
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
+  - EVID-AAI-CDS-GREP
   - EVID-ADDON-001
-  - EVID-ADDON-004
   - EVID-ADDON-CAPABILITIES
   - EVID-ADDON-CARAPP
   - EVID-ADDON-CARAPP-SERVICE
@@ -326,6 +326,9 @@ evidence_ids:
   - EVID-BMWMEDIA-2026-10-13-011
   - EVID-BMWMEDIA-2026-10-13-015
   - EVID-BTAN-FORENSIC-1117
+  - EVID-CDS-API-ETCH
+  - EVID-CDS-CATALOG-264
+  - EVID-CDS-F20-181
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
@@ -356,6 +359,7 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
   - EVID-HUPROBE-2026-10-15
+  - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-AV-SPOTIFY
   - EVID-IL-F20-30-BINARY-161554
@@ -372,6 +376,7 @@ evidence_ids:
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
   - EVID-PREFGAP-2026-10-18
+  - EVID-SIM-CDS-IDENTS
   - EVID-STORMTOOL-2026-10-18
   - EVID-TINYUSB-MSC-2026-10-12
   - EVID-TINYUSB-MSC-2026-10-12-001

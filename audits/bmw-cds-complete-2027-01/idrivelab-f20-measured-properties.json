@@ -1,0 +1,1269 @@
+[
+  {
+    "property": "api.carcloud",
+    "ident": "118",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "api.startJSApp",
+    "ident": "119",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "climate.ACCompressor",
+    "ident": "1",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "climate.ACMode",
+    "ident": "3",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "climate.ACSystemTemperatures",
+    "ident": "4",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "climate.airConditionerCompressor",
+    "ident": "97",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "climate.driverSettings",
+    "ident": "5",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "climate.passengerSettings",
+    "ident": "6",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "climate.residualHeat",
+    "ident": "7",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "climate.seatHeatDriver",
+    "ident": "8",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "climate.seatHeatPassenger",
+    "ident": "9",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "comfort.bodyTraining",
+    "ident": "531",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "comfort.bodyTrainingStatus",
+    "ident": "532",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "comfort.seatControlRR",
+    "ident": "525",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.atmId",
+    "ident": "558",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.callStatus1",
+    "ident": "548",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.contactDetail",
+    "ident": "541",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.contactList",
+    "ident": "540",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.currentCallInfo",
+    "ident": "10",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.gsmSIAStatus",
+    "ident": "556",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.lastCallInfo",
+    "ident": "11",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "communication.phoneStatus",
+    "ident": "546",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.convertibleTop",
+    "ident": "12",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.cruiseControl",
+    "ident": "13",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.defrostRear",
+    "ident": "15",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.headlights",
+    "ident": "16",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.lights",
+    "ident": "18",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.startStopLEDs",
+    "ident": "98",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.startStopStatus",
+    "ident": "20",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.sunroof",
+    "ident": "21",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.tcProxy",
+    "ident": "581",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.turnSignal",
+    "ident": "22",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "controls.windowDriverFront",
+    "ident": "23",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.windowDriverRear",
+    "ident": "24",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.windowPassengerFront",
+    "ident": "25",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.windowPassengerRear",
+    "ident": "26",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "controls.windshieldWiper",
+    "ident": "27",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.FDRControl",
+    "ident": "100",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.SOCHoldState",
+    "ident": "90",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.acceleration",
+    "ident": "28",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.acceleratorPedal",
+    "ident": "29",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.averageConsumption",
+    "ident": "30",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.averageSpeed",
+    "ident": "31",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.brakeContact",
+    "ident": "32",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.clutchPedal",
+    "ident": "34",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.drivingStyle",
+    "ident": "110",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.ecoRange",
+    "ident": "99",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.ecoRangeWon",
+    "ident": "96",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.envLearning",
+    "ident": "606",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.gear",
+    "ident": "37",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.keyNumber",
+    "ident": "101",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.keyPosition",
+    "ident": "38",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.laneBoundaries",
+    "ident": "603",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.laneBoundariesLoFrq",
+    "ident": "602",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.laneChange",
+    "ident": "604",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.mode",
+    "ident": "45",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.mode35up",
+    "ident": "590",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.odometer",
+    "ident": "39",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.orInfo",
+    "ident": "598",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.orNPITextMessage",
+    "ident": "597",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.parkingBrake",
+    "ident": "40",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.rsConfigStatus",
+    "ident": "596",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.shiftIndicator",
+    "ident": "41",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.signRecognitionFrontCamera",
+    "ident": "605",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "EMPTY",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.sliActualSpeedLimitInfo",
+    "ident": "601",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.sliNextSpeedLimitRecognition",
+    "ident": "600",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.sliTextMessage",
+    "ident": "599",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.speedActual",
+    "ident": "42",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "driving.steeringWheel",
+    "ident": "44",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.trafficSignInfo1",
+    "ident": "591",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.trafficSignInfo2",
+    "ident": "592",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.trafficSignInfo3",
+    "ident": "593",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.trafficSignInfo4",
+    "ident": "594",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "driving.trafficSignInfoVisibility",
+    "ident": "595",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "engine.RPMSpeed",
+    "ident": "50",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "engine.consumption",
+    "ident": "46",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "engine.info",
+    "ident": "47",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "engine.status",
+    "ident": "51",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "engine.temperature",
+    "ident": "52",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "engine.torque",
+    "ident": "53",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "entertainment.descriptionCurrentSource",
+    "ident": "620",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.blurayMemory",
+    "ident": "660",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.chapterList",
+    "ident": "652",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.colorButtonColorList",
+    "ident": "658",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.coverArt",
+    "ident": "646",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.language",
+    "ident": "654",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.mediabrowsing",
+    "ident": "661",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.pipSuppress",
+    "ident": "659",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.random",
+    "ident": "657",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.statusCurrentSource",
+    "ident": "647",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.statusMetaInfo",
+    "ident": "651",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.statusPlayback",
+    "ident": "649",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.subtitle",
+    "ident": "653",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.drive.videoAngle",
+    "ident": "655",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.browsingCapabilities",
+    "ident": "644",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.coverArt",
+    "ident": "636",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.mediabrowsing",
+    "ident": "638",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.playingCapabilities",
+    "ident": "645",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.random",
+    "ident": "643",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.statusCurrentSource",
+    "ident": "637",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.statusMetaInfo",
+    "ident": "641",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.md.statusPlayback",
+    "ident": "639",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.multimedia",
+    "ident": "54",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.radioFrequency",
+    "ident": "55",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.radioStation",
+    "ident": "56",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.statusAllowedSources",
+    "ident": "622",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.statusAvailableSources",
+    "ident": "621",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.coverArt",
+    "ident": "629",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.epgEvent",
+    "ident": "630",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.info",
+    "ident": "627",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.signalQuality",
+    "ident": "631",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.statusCurrentSource",
+    "ident": "624",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.statusMetaInfo",
+    "ident": "626",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.tuner.statusPlayback",
+    "ident": "625",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.epgEvent",
+    "ident": "669",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.language",
+    "ident": "667",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.signalQuality",
+    "ident": "670",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.stationScan",
+    "ident": "672",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.statusCurrentSource",
+    "ident": "662",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.statusMetaInfo",
+    "ident": "665",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.statusPlayback",
+    "ident": "663",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.subtitle",
+    "ident": "666",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "entertainment.video.teletext",
+    "ident": "671",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.displayControl",
+    "ident": "682",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.graphicalContext",
+    "ident": "114",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.httpTransfer",
+    "ident": "683",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.seeAllInfo",
+    "ident": "685",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "EMPTY",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.tts",
+    "ident": "113",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "hmi.videolock",
+    "ident": "680",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "mmi.rseAccess",
+    "ident": "686",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.GPSExtendedInfo",
+    "ident": "61",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "navigation.GPSPosition",
+    "ident": "62",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "navigation.currentPositionCountry",
+    "ident": "704",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.currentPositionDetailedInfo",
+    "ident": "57",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "navigation.finalDestinationDetailedInfo",
+    "ident": "60",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.getCABUrl",
+    "ident": "705",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.guidanceStatus",
+    "ident": "63",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.infoToFinalDestination",
+    "ident": "102",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.infoToNextDestination",
+    "ident": "65",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.mapFeature",
+    "ident": "701",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.naviguidanceinfo",
+    "ident": "718",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.nextDestinationDetailedInfo",
+    "ident": "67",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.CountryInformation",
+    "ident": "712",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.IntermodalInformation",
+    "ident": "709",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.IntermodalRouteChange",
+    "ident": "710",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.IntermodalRouteInfo",
+    "ident": "711",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.OnlineSearch",
+    "ident": "708",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.POIEnrichment",
+    "ident": "706",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.PictureOnDestination",
+    "ident": "707",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.RouteInfoUploadBrowser",
+    "ident": "713",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.onlineStartUseCase.TripChoiceHMI",
+    "ident": "714",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.poiCategorySearch",
+    "ident": "717",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.requestJourneys",
+    "ident": "715",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.routeElapsedInfo",
+    "ident": "112",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.showDestination",
+    "ident": "703",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.triplist",
+    "ident": "702",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation.units",
+    "ident": "103",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "navigation_GPSRawData",
+    "ident": "700",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "rhmi.lumValues",
+    "ident": "687",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.PDCRangeFront",
+    "ident": "72",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.PDCRangeRear",
+    "ident": "73",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.PDCStatus",
+    "ident": "74",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.SOCBatteryHybrid",
+    "ident": "93",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "SENTINEL",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "sensors.battery",
+    "ident": "68",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "sensors.doors",
+    "ident": "70",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.fuel",
+    "ident": "71",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "sensors.lid",
+    "ident": "104",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.seatOccupiedDriver",
+    "ident": "105",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.seatOccupiedPassenger",
+    "ident": "76",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.seatOccupiedRearLeft",
+    "ident": "106",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.seatOccupiedRearRight",
+    "ident": "107",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.seatbelt",
+    "ident": "77",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.temperatureExterior",
+    "ident": "78",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "sensors.temperatureInterior",
+    "ident": "79",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "sensors.tirePressureWarning",
+    "ident": "730",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "sensors.trunk",
+    "ident": "81",
+    "measuredSource": "session-20261216-080626",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "specialvehicle.menucontrol",
+    "ident": "725",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "ERROR",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "vehicle.country",
+    "ident": "82",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  },
+  {
+    "property": "vehicle.dayNightChangeOver",
+    "ident": "740",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "vehicle.fasStatus",
+    "ident": "746",
+    "measuredSource": "session-20261217-074424",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": false
+  },
+  {
+    "property": "vehicle.language",
+    "ident": "83",
+    "measuredSource": "session-20261216-075256",
+    "measuredClass": "VALUE",
+    "aaidriveCarInfoUi": true
+  }
+]

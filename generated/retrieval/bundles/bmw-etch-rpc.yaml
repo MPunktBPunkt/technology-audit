@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-etch-rpc
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: bmw-etch-rpc
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: bmw-etch-rpc
   status: partial
@@ -63,12 +63,14 @@ current:
         - EVID-B3-AV-CONTROL-PATH
         - EVID-B3-AV-PLAY-315A6
     -
-      id: C-BCA-COV-001
-      statement: "BMWConnectedAnalysis main@9e96ac6 contains 16 documentation markdown files under docs/ and one reconstructed AIDL security interface; upstream last changed 2024-09-01."
-      supported_by: []
+      id: C-CDS-COMPLETE-001
+      statement: IDriveConnectKit BMWRemoting.etch defines nine CDS Etch methods including cds_setPropertyAsync and cds_setPropertyBinaryAsync; BMWConnectedAnalysis docs/cds.md documents read/subscribe flow only.
+      supported_by:
+        - EVID-CDS-API-ETCH
   open_points:
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
+    - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
     - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
     - "[C-ID5-IC-007] EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata"
     - "[C-ID5-POST-008] BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic 0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured."
@@ -76,7 +78,6 @@ current:
     - "[C-ID5-POST-017] Selecting a phone-menu list row on the APK installed during the afternoon field run (versionCode 88) does not change shell metadata without host rhmi_shell_apply; auto list-select handler bytecode was built only into a later Dist with the same versionCode."
     - "[C-ID5-POST-021] toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have no F20 visibility or wire outcome in the 2026-12-28 campaign session."
     - "[C-ID5-POST-023] Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs transition vs handler) is not measured in this audit."
-    - "[C-ID5-POST-024] Profile id5-pidrive-basic-rhmi (RhmiPidriveLab) is documented and implemented in iDriveLab desk assets; F20 READY and custom State-24 UI for PiDrive are not field-closed (mission RHMI-PIDRIVE-STATE24-001 pending)."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -176,7 +177,7 @@ current:
       environment: field
   methods:
     - methods/raw-bcl-etch-forensic.md
-  last_relevant_change: 2026-12-31
+  last_relevant_change: 2027-01-01
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-etch-rpc/SHEET.md
@@ -185,13 +186,13 @@ source_of_truth:
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
   - audits/bmw-am-bootstrap-field-2026-11-21/README.md
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
+  - audits/bmw-cds-complete-2027-01/README.md
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
   - audits/bmw-rhmi-connected-analysis-desk-2026-12/README.md
   - audits/bmw-rhmi-id5-events-entic-desk-2026-12/README.md
-  - audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -386,6 +387,13 @@ audits:
     environment: desk
     path: audits/idriveconnectaddons-screenmirror-desk-2026-12
     started: 2026-12-31
+  -
+    audit_id: A-2026-200
+    directory: bmw-cds-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-cds-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -405,8 +413,8 @@ evidence_ids:
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
+  - EVID-AAI-CDS-GREP
   - EVID-ADDON-001
-  - EVID-ADDON-004
   - EVID-ADDON-CAPABILITIES
   - EVID-ADDON-CARAPP
   - EVID-ADDON-CARAPP-SERVICE
@@ -436,6 +444,9 @@ evidence_ids:
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
   - EVID-BTAN-FORENSIC-1117
+  - EVID-CDS-API-ETCH
+  - EVID-CDS-CATALOG-264
+  - EVID-CDS-F20-181
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
@@ -465,6 +476,7 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-27
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
+  - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-BINARY-161554
   - EVID-IL-F20-30-IMG456
@@ -476,6 +488,7 @@ evidence_ids:
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-SIM-CDS-IDENTS
   - EVID-USBA-2026-11-06-008
 facts:
   -
@@ -592,6 +605,62 @@ facts:
       project: esp32-bt-analyzer
     audit_id: A-2026-110
     environment: field
+  -
+    id: C-CDS-COMPLETE-001
+    statement: IDriveConnectKit BMWRemoting.etch defines nine CDS Etch methods including cds_setPropertyAsync and cds_setPropertyBinaryAsync; BMWConnectedAnalysis docs/cds.md documents read/subscribe flow only.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-CDS-API-ETCH
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-002
+    statement: iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181 have F20 session measuredOutcome RESPONSE in the merged lab matrix.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-CDS-CATALOG-264
+      - EVID-CDS-F20-181
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: mixed
+  -
+    id: C-CDS-COMPLETE-003
+    statement: "AAIdrive uses cds_create, cds_addPropertyChangedEventHandler, and cds_getPropertyAsync; no cds_setProperty usage found in AAIdrive source."
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-CDS-GREP
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-004
+    statement: CarTelemetry maps eleven CDS property names; VehicleDataSnapshot adds five more for Fahrerprofil; driving.speedDisplayed is mapped in code but not F20-measured in the catalog matrix.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-IL-CARTELEMETRY
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-005
+    statement: iDriveSim f20-hs cds_property_idents.json contains all 264 catalog property names for deterministic ident resolution; live VALUE simulation requires replay or explicit profile entries.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-SIM-CDS-IDENTS
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
   -
     id: C-BCA-COV-001
     statement: "BMWConnectedAnalysis main@9e96ac6 contains 16 documentation markdown files under docs/ and one reconstructed AIDL security interface; upstream last changed 2024-09-01."
@@ -835,51 +904,6 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-195
-  -
-    id: C-ID5-IC-001
-    statement: "instrumentCluster id 146 is a sibling of hmiStates (not nested under a single hmiState); binds playlistModel 535 EntICPlaylist, detailsModel 534 EntICDetails, useCaseModel 536, textModel 540, additionalTextModel 539, skipForward 541, skipBackward 542, action 283, setTrackAction 284"
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-IC-002
-    statement: No XML attribute in ui_description.xml references both multimediaInfoEvent models 636/637 and instrumentCluster text models 540/539; they are independent binding sites
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-IC-003
-    statement: BMWConnectedAnalysis rhmi-events.md describes multimediaInfoEvent as setting song title and artist seen in the instrument cluster (and perhaps other places)
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-IC-004
-    statement: BMWConnectedAnalysis rhmi-resources.md lists raListModel modelType values including EntICPlaylist and EntICDetails for instrument-cluster list models
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-IC-005
-    statement: "AAIdrive GlobalMetadata.showSong sets multimediaInfoEvent text models then triggers multimediaInfoEvent and separately sets instrumentCluster textModel; showQueue sets useCaseModel to EntICPlaylist string and fills playlist EntICListModel with seven fields per row (index, title, artist, album, -1, checked, enabled)"
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
@@ -978,6 +1002,16 @@ unknowns:
       vehicle: BMW F20
       hu: NBT Evo
     audit_id: A-2026-110
+    environment: field
+  -
+    id: C-CDS-COMPLETE-006
+    statement: F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit.
+    status: OPEN
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_committed_write_experiment
+    audit_id: A-2026-200
     environment: field
   -
     id: C-BCA-COV-007

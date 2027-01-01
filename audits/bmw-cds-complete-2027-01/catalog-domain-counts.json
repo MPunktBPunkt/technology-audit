@@ -1,0 +1,20 @@
+{
+  "api": 2,
+  "atm": 1,
+  "cds": 1,
+  "climate": 22,
+  "comfort": 13,
+  "communication": 21,
+  "controls": 18,
+  "driving": 42,
+  "engine": 8,
+  "entertainment": 56,
+  "hmi": 9,
+  "mmi": 1,
+  "navigation": 30,
+  "navigation_GPSRawData": 1,
+  "rhmi": 1,
+  "sensors": 21,
+  "specialvehicle": 1,
+  "vehicle": 16
+}

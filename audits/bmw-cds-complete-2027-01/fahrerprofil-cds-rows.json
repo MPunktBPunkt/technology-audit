@@ -1,0 +1,92 @@
+[
+  {
+    "property": "driving.speedActual",
+    "ident": "42",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "engine.RPMSpeed",
+    "ident": "50",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.gear",
+    "ident": "37",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "sensors.fuel",
+    "ident": "71",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.averageConsumption",
+    "ident": "30",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.acceleration",
+    "ident": "28",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "engine.torque",
+    "ident": "53",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "navigation.GPSPosition",
+    "ident": "62",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.odometer",
+    "ident": "39",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "engine.temperature",
+    "ident": "52",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.acceleratorPedal",
+    "ident": "29",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.averageSpeed",
+    "ident": "31",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.mode",
+    "ident": "45",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  },
+  {
+    "property": "driving.speedDisplayed",
+    "ident": "43",
+    "f20_measured": "NO",
+    "car_telemetry": true
+  },
+  {
+    "property": "engine.consumption",
+    "ident": "46",
+    "f20_measured": "YES",
+    "car_telemetry": true
+  }
+]

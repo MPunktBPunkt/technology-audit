@@ -1,0 +1,29 @@
+{
+  "catalog_properties_kit_derived": 264,
+  "idrivelab_f20_measured_subset": 181,
+  "idrivelab_matrix_open_only": 83,
+  "etch_cds_symbols_idrivelab_decode": [
+    "_result_cds_addPropertyChangedEventHandler",
+    "_result_cds_create",
+    "_result_cds_getPropertyAsync",
+    "_result_cds_getVersion",
+    "cds_addPropertyChangedEventHandler",
+    "cds_create",
+    "cds_getPropertyAsync",
+    "cds_getVersion",
+    "cds_onPropertyChangedEvent"
+  ],
+  "kit_cds_method_names": [
+    "cds_create",
+    "cds_getVersion",
+    "cds_addPropertyChangedEventHandler",
+    "cds_removePropertyChangedEventHandler",
+    "cds_getPropertyAsync",
+    "cds_setPropertyAsync",
+    "cds_setPropertyBinaryAsync",
+    "cds_dispose",
+    "cds_onPropertyChangedEvent"
+  ],
+  "aaidrive_distinct_dotted_literals": 28,
+  "aaidrive_cds_kt_dotted_literals": 65
+}

@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-bcl
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: bmw-bcl
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: bmw-bcl
   status: partial
@@ -67,6 +67,7 @@ current:
       supported_by:
         - EVID-B3-BCL-COVERAGE
   open_points:
+    - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
     - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
     - "[UNKNOWN] BCL-Akronym offiziell ausgeschrieben"
@@ -76,8 +77,7 @@ current:
     - Exakte Semantik aller Knock-Felder / AppTypes jenseits Dissector-Namen?
     - "USB Accessory / ENET: gleiches Handshake?"
     - BCL v4 „unknown watchdog“ — HU-seitig bestätigt?
-    - USB/ENET gleiches Framing?
-  next_evidence: "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
+  next_evidence: "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
   rejected_highlights:
     -
       id: null
@@ -179,7 +179,7 @@ current:
     - methods/usb-bot-command-observation.md
     - methods/usb-otg-loop-baseline.md
     - methods/usb-wifi-coex-discrimination.md
-  last_relevant_change: 2026-12-29
+  last_relevant_change: 2027-01-01
   note: GENERATED snapshot from SoT — not a second truth
 source_of_truth:
   - technologies/bmw-bcl/SHEET.md
@@ -188,13 +188,13 @@ source_of_truth:
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
   - audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/README.md
   - audits/bmw-bcl-rfcomm-role-2026-desk/README.md
+  - audits/bmw-cds-complete-2027-01/README.md
   - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
-  - audits/esp32-usb-analyzer-2026-pilot/README.md
 primary:
   - bmw-bcl
 maturity:
@@ -349,6 +349,13 @@ audits:
     environment: desk
     path: audits/bmw-connected-analysis-coverage-2026-12
     started: 2026-12-29
+  -
+    audit_id: A-2026-200
+    directory: bmw-cds-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-cds-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
@@ -366,6 +373,7 @@ evidence_ids:
   - AUD-AUDIO-014
   - AUD-AUDIO-REF-004
   - AUD-AUDIO-REF-005
+  - EVID-AAI-CDS-GREP
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
   - EVID-B3-BCL-COVERAGE
@@ -378,14 +386,19 @@ evidence_ids:
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
   - EVID-BG-020
+  - EVID-CDS-API-ETCH
+  - EVID-CDS-CATALOG-264
+  - EVID-CDS-F20-181
   - EVID-F20-14-AA-SAS-150421
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
   - EVID-F20-14-IL-151452
+  - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-SIM-CDS-IDENTS
   - EVID-USBA-2026-10-31-001
   - EVID-USBA-2026-10-31-004
   - EVID-USBA-2026-10-31-006
@@ -521,6 +534,62 @@ facts:
       project: esp32-bt-analyzer
     audit_id: A-2026-111
     environment: field
+  -
+    id: C-CDS-COMPLETE-001
+    statement: IDriveConnectKit BMWRemoting.etch defines nine CDS Etch methods including cds_setPropertyAsync and cds_setPropertyBinaryAsync; BMWConnectedAnalysis docs/cds.md documents read/subscribe flow only.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-CDS-API-ETCH
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-002
+    statement: iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181 have F20 session measuredOutcome RESPONSE in the merged lab matrix.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-CDS-CATALOG-264
+      - EVID-CDS-F20-181
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: mixed
+  -
+    id: C-CDS-COMPLETE-003
+    statement: "AAIdrive uses cds_create, cds_addPropertyChangedEventHandler, and cds_getPropertyAsync; no cds_setProperty usage found in AAIdrive source."
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-CDS-GREP
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-004
+    statement: CarTelemetry maps eleven CDS property names; VehicleDataSnapshot adds five more for Fahrerprofil; driving.speedDisplayed is mapped in code but not F20-measured in the catalog matrix.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-IL-CARTELEMETRY
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
+  -
+    id: C-CDS-COMPLETE-005
+    statement: iDriveSim f20-hs cds_property_idents.json contains all 264 catalog property names for deterministic ident resolution; live VALUE simulation requires replay or explicit profile entries.
+    status: FACT
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-SIM-CDS-IDENTS
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-200
+    environment: desk
   -
     id: C-BCA-COV-001
     statement: "BMWConnectedAnalysis main@9e96ac6 contains 16 documentation markdown files under docs/ and one reconstructed AIDL security interface; upstream last changed 2024-09-01."
@@ -836,49 +905,6 @@ facts:
       transport: rfcomm_bcl
     audit_id: A-2026-187
     environment: field
-  -
-    id: C-TUN-SAS-003
-    statement: rhmi_getCapabilities immediately after TCP tunnel open without sas_login may return param handle is invalid; that does not disprove tunnel reachability.
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-IL-151452
-    transfer_limits:
-      - single_session_partial
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: RHMI
-    audit_id: A-2026-187
-    environment: field
-  -
-    id: C-TUN-SAS-004
-    statement: "For F20 vehicle-bmw profile, iDriveLab intentionally rejects SAS over non-TCP_ETCH when external kit APP p7b is required (operator-facing guard)."
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-IL-CODE-TUNNEL-GUARD
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      project: idrivelab
-    audit_id: A-2026-187
-    environment: desk
-  -
-    id: C-TUN-SAS-005
-    statement: myBMW exposes at least one open port in 4004-4008 when proxying a connected vehicle.
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-      - EVID-F20-14-IL-151452
-    transfer_limits:
-      - port_4007_observed_not_full_scan_logged
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-187
-    environment: field
 inferences:
   -
     statement: Dest-Port-Namen aus Lua = BMW-Spec
@@ -922,6 +948,16 @@ unknowns:
     statement: HU = RFCOMM/SPP-Server immer / Phone immer Client
     status: UNKNOWN
     source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-CDS-COMPLETE-006
+    statement: F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit.
+    status: OPEN
+    source: audits/bmw-cds-complete-2027-01/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: no_committed_write_experiment
+    audit_id: A-2026-200
+    environment: field
   -
     id: C-BCA-COV-007
     statement: rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified.

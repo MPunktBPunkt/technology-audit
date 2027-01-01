@@ -1,8 +1,8 @@
 # GENERATED retrieval bundle for bmw-sas-auth
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: bmw-sas-auth
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: bmw-sas-auth
   status: partial
@@ -318,7 +318,6 @@ evidence_ids:
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
   - EVID-ADDON-001
-  - EVID-ADDON-004
   - EVID-ADDON-CAPABILITIES
   - EVID-ADDON-CARAPP
   - EVID-ADDON-CARAPP-SERVICE

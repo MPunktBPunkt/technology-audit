@@ -1,0 +1,63 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-cds-complete-2027-01
+
+claims:
+  - id: C-CDS-COMPLETE-001
+    statement: >
+      IDriveConnectKit BMWRemoting.etch defines nine CDS Etch methods including
+      cds_setPropertyAsync and cds_setPropertyBinaryAsync; BMWConnectedAnalysis
+      docs/cds.md documents read/subscribe flow only.
+    status: FACT
+    environment: desk
+    scope: { protocol: CDS, source: IDriveConnectKit }
+    supported_by: [EVID-CDS-API-ETCH]
+    contradicted_by: []
+
+  - id: C-CDS-COMPLETE-002
+    statement: >
+      iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181
+      have F20 session measuredOutcome RESPONSE in the merged lab matrix.
+    status: FACT
+    environment: mixed
+    scope: { vehicle: BMW F20, phone_app: iDriveLab }
+    supported_by: [EVID-CDS-CATALOG-264, EVID-CDS-F20-181]
+    related_claims: [C-POST-CDS-004]
+
+  - id: C-CDS-COMPLETE-003
+    statement: >
+      AAIdrive uses cds_create, cds_addPropertyChangedEventHandler, and
+      cds_getPropertyAsync; no cds_setProperty usage found in AAIdrive source.
+    status: FACT
+    environment: desk
+    scope: { source: AAIdrive }
+    supported_by: [EVID-AAI-CDS-GREP]
+
+  - id: C-CDS-COMPLETE-004
+    statement: >
+      CarTelemetry maps eleven CDS property names; VehicleDataSnapshot adds five
+      more for Fahrerprofil; driving.speedDisplayed is mapped in code but not
+      F20-measured in the catalog matrix.
+    status: FACT
+    environment: desk
+    scope: { phone_app: iDriveLab }
+    supported_by: [EVID-IL-CARTELEMETRY]
+
+  - id: C-CDS-COMPLETE-005
+    statement: >
+      iDriveSim f20-hs cds_property_idents.json contains all 264 catalog property
+      names for deterministic ident resolution; live VALUE simulation requires
+      replay or explicit profile entries.
+    status: FACT
+    environment: desk
+    scope: { simulator: iDriveSim }
+    supported_by: [EVID-SIM-CDS-IDENTS]
+
+  - id: C-CDS-COMPLETE-006
+    statement: >
+      F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab
+      sessions referenced by this audit.
+    status: OPEN
+    environment: field
+    scope: { vehicle: BMW F20, protocol: CDS }
+    supported_by: []
+    unknown_reason: no_committed_write_experiment

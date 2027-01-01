@@ -1,10 +1,10 @@
 # GENERATED topic bundle audio-boundary-dual-plane
-# generated: 2026-12-31
+# generated: 2027-01-01
 
 topic: audio-boundary-dual-plane
 title: Audio Boundary (Control vs Transport)
 question: Ist AV PLAY hörbares Audio — und was ist der nächste Dual-Plane-Beweis?
-generated: 2026-12-31
+generated: 2027-01-01
 current:
   family: audio-boundary-dual-plane
   status: partial
@@ -166,8 +166,8 @@ evidence_ids:
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
+  - EVID-AAI-CDS-GREP
   - EVID-ADDON-001
-  - EVID-ADDON-004
   - EVID-ADDON-CAPABILITIES
   - EVID-ADDON-CARAPP
   - EVID-ADDON-CARAPP-SERVICE
@@ -215,6 +215,9 @@ evidence_ids:
   - EVID-BTHPF-2026-11-04-030
   - EVID-BTHPF-2026-11-04-031
   - EVID-BTHPF-2026-11-04-040
+  - EVID-CDS-API-ETCH
+  - EVID-CDS-CATALOG-264
+  - EVID-CDS-F20-181
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
@@ -248,6 +251,7 @@ evidence_ids:
   - EVID-I2SBLE-2026-10-13-002
   - EVID-I2SBLE-2026-10-13-003
   - EVID-I2SBLE-2026-10-13-004
+  - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-AV-SPOTIFY
   - EVID-IL-F20-30-BINARY-161554
@@ -261,6 +265,7 @@ evidence_ids:
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-SIM-CDS-IDENTS
   - EVID-USBA-2026-10-31-001
   - EVID-USBA-2026-10-31-004
   - EVID-USBA-2026-10-31-006
