@@ -12,6 +12,7 @@
 | EVID-RHMI-CONTRA | [RHMI-CONTRADICTIONS.md](RHMI-CONTRADICTIONS.md) | Cross-audit disputes |
 | EVID-RHMI-INVENTORY | [A-2026-202 etch-service-inventory.json](../bmw-etch-service-inventory-2027-01/etch-service-inventory.json) RHMI block | Authoritative F20 method list |
 | EVID-RHMI-ETCH | Kit `BMWRemoting.etch` @ `95492b06` | 17 methods + 2 events |
+| EVID-RHMI-ETCH-PIN | [pinned/BMWRemoting.rhmi.etch](pinned/BMWRemoting.rhmi.etch) | Portable validator signature pin |
 | EVID-RHMI-SETMODEL | Kit `RHMIApplicationEtch.kt` `setModel` | `rhmi_setData` for imageId models |
 | EVID-RHMI-NO-SETDATAIMAGEID | Repo grep Kit + idrivelab + technology-audit | Zero matches `rhmi_setDataImageId` |
 | EVID-IL-456-F20 | [imagedata-wire](../bmw-rhmi-imagedata-wire-2026-12/evidence.md) | Cover 456 IMAGEDATA |

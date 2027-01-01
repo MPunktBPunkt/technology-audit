@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
-AUDIT = Path(__file__).resolve().parents[1]
-ETCH = Path("/home/martin/projects/IDriveConnectKit/idriveconnectkit-etch/BMWRemoting.etch")
-INVENTORY = Path(__file__).resolve().parents[2] / "bmw-etch-service-inventory-2027-01/etch-service-inventory.json"
+from _rhmi_etch_paths import AUDIT, INV, etch_source_for_build
+
+ETCH = etch_source_for_build()
+INVENTORY = INV
 API_INV = Path(__file__).resolve().parents[2] / "bmw-etch-service-inventory-2027-01/etch-api-matrix.json"
 
 HU = {"rhmi_onActionEvent", "rhmi_onHmiEvent"}
@@ -70,6 +72,9 @@ def f20_map() -> dict[str, dict]:
 
 
 def main() -> None:
+    if not ETCH.is_file():
+        print(f"Etch source not found: {ETCH}", file=sys.stderr)
+        raise SystemExit(1)
     sigs = parse_sigs()
     symbols = inv_symbols()
     f20_rows = f20_map()

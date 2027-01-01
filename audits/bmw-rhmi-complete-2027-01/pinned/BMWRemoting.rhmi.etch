@@ -1,0 +1,43 @@
+// Pinned excerpt: IDriveConnectKit idriveconnectkit-etch/BMWRemoting.etch
+// Commit: 95492b06d43c06c7b7f322001c4dc636c2cecf28
+// Purpose: portable rhmi_* signature count (19) without a local Kit checkout.
+// Refresh: copy the RHMI section from Kit after Etch IDL changes, then re-run validate_rhmi_matrix.py
+
+	// remote human-machine interface
+	Map rhmi_getCapabilities (string component, int handle) throws IllegalArgumentException, ServiceException, SecurityException;
+	// create the app, returns a handle
+	// classic version:
+	//int rhmi_create (string vendor, VersionInfo version, string id, string name) throws IllegalArgumentException, ServiceException, SecurityException;
+	// new version:
+	int rhmi_create (string token, RHMIMetaData metaData) throws IllegalArgumentException, ServiceException, SecurityException;
+	int rhmi_create_version (string token, RHMIVersion rhmiVersion, RHMIMetaData metaData) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_initialize (int handle) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_dispose (int handle) throws IllegalArgumentException, ServiceException, SecurityException;
+
+	// the RHMI State (app page)
+	int rhmi_getState (int handle) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_setState (int handle, int state) throws IllegalArgumentException, ServiceException, SecurityException;
+
+	// the hash is MD5 of the zip file
+	boolean rhmi_checkResource (byte[] hash, int handle, int size, string name, RHMIResourceType type) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_setResource (int handle, byte[] data, RHMIResourceType type) throws IllegalArgumentException, ServiceException, SecurityException;
+
+	// hook up user interactions
+	void rhmi_addActionEventHandler (int handle, string ident, int actionId) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_addHmiEventHandler (int handle, string ident, int componentId, int eventId) throws IllegalArgumentException, ServiceException, SecurityException;
+	@Direction(CLIENT)
+	@AsyncReceiver( QUEUED )
+	@Oneway
+	void rhmi_onActionEvent (int handle, string ident, int actionId, Map args);
+	@Direction(CLIENT)
+	@AsyncReceiver( QUEUED )
+	@Oneway
+	void rhmi_onHmiEvent (int handle, string ident, int componentId, int eventId, Map args);
+	void rhmi_ackActionEvent (int handle, int actionId, int confirmId, boolean success) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_removeActionEventHandler (int handle, string ident, int actionId) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_removeHmiEventHandler (int handle, string ident, int componentId, int eventId) throws IllegalArgumentException, ServiceException, SecurityException;
+	
+	// dynamic updates
+	void rhmi_setData (int handle, int modelId, object value) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_setProperty (int handle, int componentId, int propertyId, Map values) throws IllegalArgumentException, ServiceException, SecurityException;
+	void rhmi_triggerEvent(int handle, int eventId, Map args) throws IllegalArgumentException, ServiceException, SecurityException;

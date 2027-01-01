@@ -86,3 +86,5 @@ Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).
 python3 audits/bmw-rhmi-complete-2027-01/tools/build_rhmi_api_matrix.py
 python3 audits/bmw-rhmi-complete-2027-01/tools/validate_rhmi_matrix.py
 ```
+
+Validator is **repo-portable**: signatures come from [pinned/BMWRemoting.rhmi.etch](pinned/BMWRemoting.rhmi.etch); inventory from [A-2026-202](../bmw-etch-service-inventory-2027-01/etch-service-inventory.json). See [tools/README.md](tools/README.md).
