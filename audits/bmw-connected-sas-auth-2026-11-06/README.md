@@ -1,5 +1,7 @@
 # Audit Campaign: bmw-connected-sas-auth-2026-11-06
 
+> **Konsolidiert in [A-2026-208](../bmw-sas-complete-2027-01/README.md).** Desk-Rohfundus (`AUDIT-REPORT.md`); normativer SAS-Domänen-Einstieg ist das Complete-Audit.
+
 ```yaml
 id: bmw-connected-sas-auth-2026-11-06
 project_id: bimmergestalt-idrive-refs

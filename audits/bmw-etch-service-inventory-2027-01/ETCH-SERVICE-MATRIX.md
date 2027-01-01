@@ -8,7 +8,7 @@
 | INFO | SYSTEM | ✓ | ✗ | ✗ | ✗ | decode† | ✗ | F20-NOT-CAPTURED | A-2026-204 |
 | MAP | NAVIGATION | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | F20-NOT-CAPTURED | A-2026-205 |
 | RHMI | HMI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | F20-MEASURED | A-2026-207 |
-| SAS | SECURITY | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | F20-MEASURED | A-2026-186 |
+| SAS | SECURITY | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | F20-MEASURED | A-2026-208 |
 | VER | SYSTEM | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | F20-MEASURED | A-2026-206 |
 
 **Totals:** 8 logical services on single `BMWRemoting` Etch interface.

@@ -72,7 +72,7 @@ Never equate Kit definition or AAIdrive usage with F20 support.
 | CDS | [A-2026-200](../bmw-cds-complete-2027-01/README.md) |
 | AM | [A-2026-201](../bmw-am-complete-2027-01/README.md) — **9** Kit symbols (8 methods + `am_onAppEvent`; see `am-api-matrix.json`) |
 | RHMI | [A-2026-207](../bmw-rhmi-complete-2027-01/README.md) (raw sessions: [A-2026-198](../f20-rhmi-deep-audit-2026-12/README.md)) |
-| SAS | [A-2026-186](../f20-sas-wire-dec-2026-idrivelab-gap/README.md) |
+| SAS | [A-2026-208](../bmw-sas-complete-2027-01/README.md) (F20 wire gap: [A-2026-186](../f20-sas-wire-dec-2026-idrivelab-gap/README.md)) |
 | AV | [A-2026-203](../bmw-av-multimedia-2027-01/README.md) |
 | INFO | [A-2026-204](../bmw-info-complete-2027-01/README.md) |
 | MAP | [A-2026-205](../bmw-map-complete-2027-01/README.md) |

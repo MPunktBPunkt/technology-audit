@@ -1,0 +1,9 @@
+// Pinned excerpt: IDriveConnectKit idriveconnectkit-etch/BMWRemoting.etch
+// Commit: 95492b06d43c06c7b7f322001c4dc636c2cecf28
+// SAS service: 5 methods, 0 events.
+
+	byte[] sas_certificate (byte[] data) throws IllegalArgumentException, SecurityException;
+	void sas_crl (byte[] data) throws IllegalArgumentException, SecurityException;
+	string sas_permission (byte[] data) throws IllegalArgumentException, SecurityException;
+	void sas_login (byte[] data) throws IllegalArgumentException, IllegalStateException, SecurityException;
+	void sas_logout (byte[] data) throws IllegalArgumentException, SecurityException;

@@ -1,0 +1,84 @@
+{
+  "schema": "technology-audit.sas-api-matrix.v1",
+  "service": "SAS",
+  "method_count": 5,
+  "event_count": 0,
+  "f20_measured_count": 2,
+  "f20_not_captured_count": 3,
+  "rows": [
+    {
+      "method": "sas_certificate",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] data",
+      "return_": "byte[]",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis authentication.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/iDriveLab use certificate+login on happy path",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-sas-auth-2026-11-06",
+        "sas-auth-field-crypto-2026-11-21",
+        "f20-sas-wire-186"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY, session-20261216-075256, session-20261216-080626; F20: PKCS#7 wire \u2192 16-byte challenge (measured sizes in A-2026-186)"
+    },
+    {
+      "method": "sas_crl",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] data",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA silent",
+      "source_code": "Kit Etch; AAIdrive/iDriveLab use certificate+login on happy path",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [
+        "connected-sas-auth-2026-11-06"
+      ],
+      "notes": "Kit Etch only \u2014 no AAIdrive/iDriveLab caller; not in either partial SAS audit wire narrative"
+    },
+    {
+      "method": "sas_permission",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] data",
+      "return_": "string",
+      "event": "\u2014",
+      "source_doc": "BCA silent",
+      "source_code": "Kit Etch; AAIdrive/iDriveLab use certificate+login on happy path",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [
+        "connected-sas-auth-2026-11-06"
+      ],
+      "notes": "Kit Etch only \u2014 iDriveLab Etch.kt decode symbols; no runtime caller"
+    },
+    {
+      "method": "sas_login",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] data",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis authentication.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/iDriveLab use certificate+login on happy path",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-sas-auth-2026-11-06",
+        "sas-auth-field-crypto-2026-11-21",
+        "f20-sas-wire-186"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY, session-20261216-075256, session-20261216-080626; F20: 512-byte signature payload typical (RSA-4096)"
+    },
+    {
+      "method": "sas_logout",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] data",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA silent",
+      "source_code": "Kit Etch; AAIdrive/iDriveLab use certificate+login on happy path",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [
+        "connected-sas-auth-2026-11-06"
+      ],
+      "notes": "Kit + iDriveLab docs (optional on disconnect) \u2014 Etch.kt decode only; no .kt caller in idrivelab/AAIdrive"
+    }
+  ]
+}

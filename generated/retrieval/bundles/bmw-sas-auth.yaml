@@ -182,8 +182,8 @@ source_of_truth:
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
+  - audits/bmw-sas-complete-2027-01/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
-  - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
 primary:
   - bmw-sas-auth
 maturity:
@@ -337,6 +337,13 @@ audits:
     environment: desk
     path: audits/bmw-rhmi-complete-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-208
+    directory: bmw-sas-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-sas-complete-2027-01
+    started: 2027-01-01
 methods: []
 evidence_ids:
   - EVID-A198-LAYERS
@@ -418,6 +425,14 @@ evidence_ids:
   - EVID-RHMI-INVENTORY
   - EVID-RHMI-NO-SETDATAIMAGEID
   - EVID-RHMI-SETMODEL
+  - EVID-SAS-API-MATRIX
+  - EVID-SAS-DESK-SEQ
+  - EVID-SAS-ETCH-PIN
+  - EVID-SAS-F20
+  - EVID-SAS-F20-186
+  - EVID-SAS-INVENTORY
+  - EVID-SAS-OSS-GAP
+  - EVID-SAS-TUNNEL-SCOPE
   - EVID-UNKNOWN-ETCH-CALLS
 facts:
   -

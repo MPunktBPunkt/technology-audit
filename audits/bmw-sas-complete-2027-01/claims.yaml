@@ -1,0 +1,53 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-sas-complete-2027-01
+
+claims:
+  - id: C-SAS-COMPLETE-001
+    statement: >
+      BMWRemoting.etch at commit 95492b06 defines exactly five SAS methods
+      (sas_certificate, sas_crl, sas_permission, sas_login, sas_logout) and
+      zero SAS events.
+    status: FACT
+    environment: desk
+    scope: { protocol: SAS }
+    supported_by: [EVID-SAS-ETCH-PIN, EVID-SAS-API-MATRIX]
+
+  - id: C-SAS-COMPLETE-002
+    statement: >
+      F20 jsonl harvest shows wire-level sas_certificate and sas_login only;
+      sas_crl, sas_permission, and sas_logout have no corpus method strings and
+      no AAIdrive or iDriveLab product Kotlin callers.
+    status: FACT
+    environment: mixed
+    scope: { vehicle: BMW F20, corpus: A-2026-202 }
+    supported_by: [EVID-SAS-INVENTORY, EVID-SAS-OSS-GAP, EVID-SAS-F20]
+
+  - id: C-SAS-COMPLETE-003
+    statement: >
+      Registered Connected-app authentication on Etch follows sas_certificate
+      (public PKCS#7) then OEM challenge signing then sas_login (signature bytes)
+      before rhmi/am/cds RPCs on the same session.
+    status: FACT
+    environment: mixed
+    scope: { use_case: registered_connected_app }
+    supported_by: [EVID-SAS-DESK-SEQ, EVID-SAS-F20-186]
+
+  - id: C-SAS-COMPLETE-004
+    statement: >
+      Audit mybmw-tunnel-sas-transport-2026-12 describes localhost TCP transport
+      policy on F20, not an alternate SAS Etch API; it remains related but outside
+      the SAS API matrix scope of A-2026-208.
+    status: FACT
+    environment: field
+    scope: { transport: mybmw_tunnel }
+    supported_by: [EVID-SAS-TUNNEL-SCOPE]
+
+  - id: C-SAS-COMPLETE-005
+    statement: >
+      Partial audits bmw-connected-sas-auth-2026-11-06 and
+      bmw-sas-auth-field-crypto-2026-11-21 remain raw evidence; A-2026-208 is the
+      domain entry point for SAS Etch symbols and F20 coverage.
+    status: FACT
+    environment: desk
+    scope: { consolidation: A-2026-208 }
+    supported_by: [EVID-SAS-API-MATRIX]

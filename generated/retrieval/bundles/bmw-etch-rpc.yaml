@@ -443,6 +443,13 @@ audits:
     environment: desk
     path: audits/bmw-rhmi-complete-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-208
+    directory: bmw-sas-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-sas-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -577,6 +584,14 @@ evidence_ids:
   - EVID-RHMI-INVENTORY
   - EVID-RHMI-NO-SETDATAIMAGEID
   - EVID-RHMI-SETMODEL
+  - EVID-SAS-API-MATRIX
+  - EVID-SAS-DESK-SEQ
+  - EVID-SAS-ETCH-PIN
+  - EVID-SAS-F20
+  - EVID-SAS-F20-186
+  - EVID-SAS-INVENTORY
+  - EVID-SAS-OSS-GAP
+  - EVID-SAS-TUNNEL-SCOPE
   - EVID-SIM-CDS-IDENTS
   - EVID-UNKNOWN-ETCH-CALLS
   - EVID-USBA-2026-11-06-008

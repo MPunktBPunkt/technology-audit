@@ -1,5 +1,7 @@
 # A-2026-187 — myBMW localhost tunnel vs RFCOMM for SAS (Dec 2026)
 
+> **Verwandt, außerhalb SAS-Etch-API-Scope:** Transport-/Produktpfad, nicht die fünf `sas_*`-Methoden. Domänen-Einstieg: [A-2026-208](../bmw-sas-complete-2027-01/SAS-TRANSPORT-SCOPE.md).
+
 ```yaml
 id: mybmw-tunnel-sas-transport-2026-12
 audit_id: A-2026-187

@@ -1,5 +1,7 @@
 # Audit: BMW SAS Field Crypto Closure (B3 Gate B)
 
+> **Konsolidiert in [A-2026-208](../bmw-sas-complete-2027-01/README.md).** B3-Feldcrypto bleibt hier; Etch-Symbol-Matrix und F20-Abdeckung siehe Complete-Audit.
+
 ```yaml
 id: bmw-sas-auth-field-crypto-2026-11-21
 project_id: esp32-bt-analyzer
