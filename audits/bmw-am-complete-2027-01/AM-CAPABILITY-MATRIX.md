@@ -29,4 +29,4 @@ Machine-readable: [am-capability-matrix.json](am-capability-matrix.json).
 | Events | ✓ | ✓ | ✓ |
 | Read | n/a | ✓ | ✓ |
 | Write | register/update tiles | Kit write APIs | setData/setProperty |
-| F20 measured | partial | 181 props | yes (A-198) |
+| F20 measured | partial | CDS: 110 VALUE / 181 wire ([A-2026-200](../bmw-cds-complete-2027-01/README.md)) | yes (A-198) |

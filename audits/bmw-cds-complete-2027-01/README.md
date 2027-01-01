@@ -126,7 +126,7 @@ RHMI does **not** originate vehicle speed; it only renders models fed by the app
 | [CDS-CAPABILITY-MATRIX.md](CDS-CAPABILITY-MATRIX.md) | Cross-layer matrix |
 | [CDS-SOURCES.md](CDS-SOURCES.md) | Repos + commits |
 
-Regenerate matrix: `python3 audits/bmw-cds-complete-2027-01/tools/generate_cds_capability_matrix.py`.
+Regenerate matrix: `python3 audits/bmw-cds-complete-2027-01/tools/generate_cds_capability_matrix.py` then `validate_cds_capability_matrix.py`. Generator notes: [tools/README.md](tools/README.md).
 
 ## Exit-Kriterien
 
