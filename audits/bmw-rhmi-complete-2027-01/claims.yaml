@@ -1,0 +1,60 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-rhmi-complete-2027-01
+
+claims:
+  - id: C-RHMI-COMPLETE-001
+    statement: >
+      IDriveConnectKit BMWRemoting.etch at commit 95492b06 defines exactly nineteen
+      RHMI symbols (seventeen phone-initiated methods plus rhmi_onActionEvent and
+      rhmi_onHmiEvent).
+    status: FACT
+    environment: desk
+    scope: { protocol: RHMI }
+    supported_by: [EVID-RHMI-ETCH, EVID-RHMI-API-MATRIX]
+
+  - id: C-RHMI-COMPLETE-002
+    statement: >
+      F20 jsonl harvest in A-2026-202 shows wire-level evidence for thirteen RHMI
+      symbols and does not show rhmi_create_version, rhmi_dispose, rhmi_getState,
+      rhmi_setState, rhmi_removeActionEventHandler, or rhmi_removeHmiEventHandler.
+    status: FACT
+    environment: field
+    scope: { vehicle: BMW F20, corpus: idrivelab-f20-harvest-2026-12 }
+    supported_by: [EVID-RHMI-INVENTORY, EVID-RHMI-F20]
+
+  - id: C-RHMI-COMPLETE-003
+    statement: >
+      The name rhmi_setDataImageId does not appear in Kit Etch or product repos;
+      imageIdModel components are updated through rhmi_setData via RHMIApplicationEtch.setModel.
+    status: FACT
+    environment: desk
+    scope: { source: IDriveConnectKit }
+    supported_by: [EVID-RHMI-NO-SETDATAIMAGEID, EVID-RHMI-SETMODEL]
+
+  - id: C-RHMI-COMPLETE-004
+    statement: >
+      Music cover model 456 is a raImageModel carried as IMAGEDATA on F20 lab captures;
+      model 443 is imageIdModel and must not be treated as a JPEG setData target.
+    status: FACT
+    environment: mixed
+    scope: { layout: ID5, models: [443, 456] }
+    supported_by: [EVID-IL-456-F20, EVID-IL-443-CLASS, EVID-RHMI-CONTRA]
+
+  - id: C-RHMI-COMPLETE-005
+    statement: >
+      Six December 2026 partial RHMI audits remain authoritative raw evidence;
+      this audit supersedes them only as the navigation entry point for RHMI domain facts.
+    status: FACT
+    environment: desk
+    scope: { consolidation: A-2026-207 }
+    supported_by: [EVID-RHMI-ALT-COVERAGE]
+
+  - id: C-RHMI-COMPLETE-006
+    statement: >
+      AAIdrive and iDriveLab contain no callers for rhmi_removeActionEventHandler or
+      rhmi_removeHmiEventHandler; rhmi_dispose and rhmi_setState are used in OSS but
+      were not harvested on F20 wire in the current corpus.
+    status: FACT
+    environment: mixed
+    scope: { source: [AAIdrive, idrivelab] }
+    supported_by: [EVID-RHMI-F20, EVID-RHMI-API-MD]

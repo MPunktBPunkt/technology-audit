@@ -1,5 +1,7 @@
 # A-2026-188 — BMW RHMI IMAGEDATA / screen-mirror wire (Dec 2026)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Dieser Ordner bleibt Rohfundus; normativer RHMI-Domänen-Einstieg ist das Complete-Audit.
+
 ```yaml
 id: bmw-rhmi-imagedata-wire-2026-12
 audit_id: A-2026-188

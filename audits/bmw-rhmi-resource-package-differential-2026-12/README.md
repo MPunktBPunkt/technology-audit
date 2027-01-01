@@ -1,5 +1,7 @@
 # A-2026-190 — BMW RHMI Resource Package Differential (Dec 2026)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Rohbefunde, [CONTRADICTIONS.md](CONTRADICTIONS.md) und [DIFFERENTIAL-MATRIX.md](DIFFERENTIAL-MATRIX.md) bleiben hier.
+
 ```yaml
 id: bmw-rhmi-resource-package-differential-2026-12
 audit_id: A-2026-190

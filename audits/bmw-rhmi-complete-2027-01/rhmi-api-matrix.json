@@ -1,0 +1,280 @@
+{
+  "schema": "technology-audit.rhmi-api-matrix.v1",
+  "service": "RHMI",
+  "method_count": 19,
+  "f20_measured_count": 13,
+  "f20_not_captured_count": 6,
+  "rows": [
+    {
+      "method": "rhmi_getCapabilities",
+      "direction": "App\u2192HU",
+      "parameters": "string component, int handle",
+      "return_": "Map",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_create",
+      "direction": "App\u2192HU",
+      "parameters": "string token, RHMIMetaData metaData",
+      "return_": "int",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential",
+        "imagedata-wire",
+        "post-ready-f20"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY, rhmi, session-20261216-075256, session-20261216-080626"
+    },
+    {
+      "method": "rhmi_create_version",
+      "direction": "App\u2192HU",
+      "parameters": "string token, RHMIVersion rhmiVersion, RHMIMetaData metaData",
+      "return_": "int",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [],
+      "notes": "iDriveLab Etch.kt decode only; AAIdrive NOT_FOUND"
+    },
+    {
+      "method": "rhmi_initialize",
+      "direction": "App\u2192HU",
+      "parameters": "int handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential",
+        "post-ready-f20"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_dispose",
+      "direction": "App\u2192HU",
+      "parameters": "int handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [],
+      "notes": "AAIdrive MusicApp/NotificationApp/CarInfoApp \u2014 SOURCE-CODE-FACT; F20 jsonl not harvested"
+    },
+    {
+      "method": "rhmi_getState",
+      "direction": "App\u2192HU",
+      "parameters": "int handle",
+      "return_": "int",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [],
+      "notes": "iDriveLab Etch.kt decode only"
+    },
+    {
+      "method": "rhmi_setState",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int state",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [
+        "connected-analysis-desk",
+        "post-ready-f20"
+      ],
+      "notes": "iDriveLab AmMenuClient/PidriveCapabilityLabExecutor \u2014 SOURCE-CODE-FACT; no F20 wire"
+    },
+    {
+      "method": "rhmi_checkResource",
+      "direction": "App\u2192HU",
+      "parameters": "byte[] hash, int handle, int size, string name, RHMIResourceType type",
+      "return_": "boolean",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_setResource",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, byte[] data, RHMIResourceType type",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY, rhmi, session-20261216-075256, session-20261216-080626"
+    },
+    {
+      "method": "rhmi_addActionEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string ident, int actionId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "resource-package-differential",
+        "post-ready-f20"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_addHmiEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string ident, int componentId, int eventId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "id5-events-entic",
+        "post-ready-f20"
+      ],
+      "notes": "captures: CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_ackActionEvent",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int actionId, int confirmId, boolean success",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-analysis-desk",
+        "post-ready-f20"
+      ],
+      "notes": "captures: 005, CAP-20261230-143741, CAP-20261230-161554"
+    },
+    {
+      "method": "rhmi_removeActionEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string ident, int actionId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [],
+      "notes": "Kit only; AAIdrive/iDriveLab NOT_FOUND"
+    },
+    {
+      "method": "rhmi_removeHmiEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string ident, int componentId, int eventId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA partial or NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-NOT-CAPTURED",
+      "alt_audits": [],
+      "notes": "Kit only; AAIdrive/iDriveLab NOT_FOUND"
+    },
+    {
+      "method": "rhmi_setData",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int modelId, object value",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-analysis-desk",
+        "imagedata-wire",
+        "id5-events-entic",
+        "post-ready-f20"
+      ],
+      "notes": "captures: 005, CAP-20261230-143542, CAP-20261230-143741, CAP-20261230-161427, CAP-20261230-161554, CAP-20261230-7T-MIRROR-V3"
+    },
+    {
+      "method": "rhmi_setProperty",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int componentId, int propertyId, Map values",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-analysis-desk",
+        "imagedata-wire"
+      ],
+      "notes": "captures: 005, CAP-20261230-143542, CAP-20261230-143741, CAP-20261230-161554, CAP-20261230-7T-MIRROR-V3, CAP-20261230-7T-SPOTIFY"
+    },
+    {
+      "method": "rhmi_triggerEvent",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int eventId, Map args",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "id5-events-entic",
+        "connected-analysis-desk"
+      ],
+      "notes": "captures: 005, CAP-20261230-143542, CAP-20261230-143741, CAP-20261230-161427, CAP-20261230-161554, CAP-20261230-7T-MIRROR-V3"
+    },
+    {
+      "method": "rhmi_onActionEvent",
+      "direction": "HU\u2192App",
+      "parameters": "int handle, string ident, int actionId, Map args",
+      "return_": "callback",
+      "event": "actionId + Map args",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "connected-analysis-desk",
+        "post-ready-f20",
+        "music-handle23"
+      ],
+      "notes": "captures: 005, CAP-20261230-143741, CAP-20261230-161554"
+    },
+    {
+      "method": "rhmi_onHmiEvent",
+      "direction": "HU\u2192App",
+      "parameters": "int handle, string ident, int componentId, int eventId, Map args",
+      "return_": "callback",
+      "event": "componentId, eventId, Map args",
+      "source_doc": "BMWConnectedAnalysis rhmi-*.md (partial)",
+      "source_code": "Kit Etch; AAIdrive/Addons/iDriveLab usage varies",
+      "f20": "F20-MEASURED",
+      "alt_audits": [
+        "id5-events-entic",
+        "imagedata-wire"
+      ],
+      "notes": "captures: 005, CAP-20261230-143741, CAP-20261230-161554"
+    }
+  ]
+}

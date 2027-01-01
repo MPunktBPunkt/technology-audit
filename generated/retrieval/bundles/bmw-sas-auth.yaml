@@ -17,9 +17,9 @@ current:
     - EVID-ETCH-KIT-PARSE
     - EVID-ETCH-API-MATRIX
     - EVID-UNKNOWN-ETCH-CALLS
-    - EVID-AA-FRAMEUPDATER
-    - EVID-KIT-RHMI-IMAGE
-    - EVID-BTAN-FORENSIC-1117
+    - EVID-RHMI-ETCH
+    - EVID-RHMI-API-MATRIX
+    - EVID-RHMI-INVENTORY
   confirmed:
     -
       id: C-AM-COMPLETE-001
@@ -177,13 +177,13 @@ source_of_truth:
   - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-service-inventory-2027-01/README.md
+  - audits/bmw-rhmi-complete-2027-01/README.md
   - audits/bmw-rhmi-id5-post-ready-f20-2026-12/README.md
   - audits/bmw-rhmi-imagedata-wire-2026-12/README.md
   - audits/bmw-rhmi-resource-package-differential-2026-12/README.md
   - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
   - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
   - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
-  - audits/f20-idfrivelab-post-sas-cds-2026-12/README.md
 primary:
   - bmw-sas-auth
 maturity:
@@ -330,6 +330,13 @@ audits:
     environment: desk
     path: audits/bmw-etch-service-inventory-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-207
+    directory: bmw-rhmi-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-rhmi-complete-2027-01
+    started: 2027-01-01
 methods: []
 evidence_ids:
   - EVID-A198-LAYERS
@@ -389,6 +396,8 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-29
   - EVID-F20-AM-JSONL
   - EVID-F20-HANDLE-TABLE
+  - EVID-IL-443-CLASS
+  - EVID-IL-456-F20
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-BINARY-161554
   - EVID-IL-F20-30-IMG456
@@ -400,6 +409,15 @@ evidence_ids:
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-RHMI-ALT-COVERAGE
+  - EVID-RHMI-API-MATRIX
+  - EVID-RHMI-API-MD
+  - EVID-RHMI-CONTRA
+  - EVID-RHMI-ETCH
+  - EVID-RHMI-F20
+  - EVID-RHMI-INVENTORY
+  - EVID-RHMI-NO-SETDATAIMAGEID
+  - EVID-RHMI-SETMODEL
   - EVID-UNKNOWN-ETCH-CALLS
 facts:
   -
@@ -648,6 +666,78 @@ facts:
     audit_id: A-2026-202
     environment: field
   -
+    id: C-RHMI-COMPLETE-001
+    statement: IDriveConnectKit BMWRemoting.etch at commit 95492b06 defines exactly nineteen RHMI symbols (seventeen phone-initiated methods plus rhmi_onActionEvent and rhmi_onHmiEvent).
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-RHMI-ETCH
+      - EVID-RHMI-API-MATRIX
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: desk
+  -
+    id: C-RHMI-COMPLETE-002
+    statement: "F20 jsonl harvest in A-2026-202 shows wire-level evidence for thirteen RHMI symbols and does not show rhmi_create_version, rhmi_dispose, rhmi_getState, rhmi_setState, rhmi_removeActionEventHandler, or rhmi_removeHmiEventHandler."
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-RHMI-INVENTORY
+      - EVID-RHMI-F20
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: field
+  -
+    id: C-RHMI-COMPLETE-003
+    statement: The name rhmi_setDataImageId does not appear in Kit Etch or product repos; imageIdModel components are updated through rhmi_setData via RHMIApplicationEtch.setModel.
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-RHMI-NO-SETDATAIMAGEID
+      - EVID-RHMI-SETMODEL
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: desk
+  -
+    id: C-RHMI-COMPLETE-004
+    statement: Music cover model 456 is a raImageModel carried as IMAGEDATA on F20 lab captures; model 443 is imageIdModel and must not be treated as a JPEG setData target.
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-IL-456-F20
+      - EVID-IL-443-CLASS
+      - EVID-RHMI-CONTRA
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: mixed
+  -
+    id: C-RHMI-COMPLETE-005
+    statement: Six December 2026 partial RHMI audits remain authoritative raw evidence; this audit supersedes them only as the navigation entry point for RHMI domain facts.
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-RHMI-ALT-COVERAGE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: desk
+  -
+    id: C-RHMI-COMPLETE-006
+    statement: AAIdrive and iDriveLab contain no callers for rhmi_removeActionEventHandler or rhmi_removeHmiEventHandler; rhmi_dispose and rhmi_setState are used in OSS but were not harvested on F20 wire in the current corpus.
+    status: FACT
+    source: audits/bmw-rhmi-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-RHMI-F20
+      - EVID-RHMI-API-MD
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-207
+    environment: mixed
+  -
     id: C-ID5-POST-001
     statement: "On F20 Dec 2026, rhmi_addActionEventHandler requires explicit actionId=-1 on the wire for successful registration after rhmi_initialize on the ID5 path; omitting actionId yields HU_EXCEPTION (#31 vs #33 under music-am profile)."
     status: FACT
@@ -751,83 +841,6 @@ facts:
       vehicle: BMW F20
     audit_id: A-2026-191
     environment: field
-  -
-    id: C-ID5-POST-011
-    statement: "On F20 2026-12-28 under id5-spotify-basic-rhmi with Basic 0.3.12 (versionCode 88) and audioHmiState 24, runtime IMAGEID on toolbar imageIdModels 465/467/469/471/473/475 to 1000/153/160/161/152/1007 is wire-accepted and operator-visible (all six icons replaced, including 1000 on model 465)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-012
-    statement: Toolbar tooltip strings on text models 464/466/468/470/472/474 via rhmi_set_data are operator-visible on F20 State 24 in the same 0.3.12 afternoon session.
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-013
-    statement: "Host rhmi_shell_apply updating track/artist models 447 and 445 changes the visible shell title on F20 State 24 in the 2026-12-28 session (DEBUG-RPC path, not product-only)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-      - debug_path_not_product_ack
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-014
-    statement: "Host raw_etch_phone_menu filling list models 515/554/530/570 with single-cell rows \"Titel – Beschreibung\" yields operator-visible list text on F20 State 24; apps list 515 not individually confirmed in one operator message (see evidence note)."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-015
-    statement: Column header models 513 and 514 accept rhmi_set_data on the wire in the State-24 list experiment; operator did not individually confirm header visibility.
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - bmw_host_specific
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-    audit_id: A-2026-191
-    environment: field
-  -
-    id: C-ID5-POST-018
-    statement: "iDriveLab @ be75373 wires LIST_SELECT actions (e.g. 272/278/315/334) to applyId5ListSelection → setMetadata on models 447/445 in RhmiMultimediaShell; not proven on F20 until a field run with post-session Dist bytecode."
-    status: FACT
-    source: audits/bmw-rhmi-id5-post-ready-f20-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - code_not_field_until_dist_run
-    unknown_reason: null
-    audit_id: A-2026-191
-    environment: desk
 inferences:
   -
     statement: USB und BT teilen SAS

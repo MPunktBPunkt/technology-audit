@@ -1,5 +1,7 @@
 # A-2026-195 — ID5 DESCRIPTION events, instrument cluster, EntIC (desk audit)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Dieser Ordner bleibt Rohfundus; normativer RHMI-Domänen-Einstieg ist das Complete-Audit.
+
 ```yaml
 id: bmw-rhmi-id5-events-entic-desk-2026-12
 audit_id: A-2026-195

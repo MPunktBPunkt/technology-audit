@@ -399,6 +399,13 @@ audits:
     environment: desk
     path: audits/bmw-ver-complete-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-207
+    directory: bmw-rhmi-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-rhmi-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
@@ -456,6 +463,8 @@ evidence_ids:
   - EVID-F20-CORPUS-HARVEST
   - EVID-F20-COVER-RHMI
   - EVID-F20-HANDLE-TABLE
+  - EVID-IL-443-CLASS
+  - EVID-IL-456-F20
   - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-INFO-ETCH-KIT
@@ -471,6 +480,15 @@ evidence_ids:
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
+  - EVID-RHMI-ALT-COVERAGE
+  - EVID-RHMI-API-MATRIX
+  - EVID-RHMI-API-MD
+  - EVID-RHMI-CONTRA
+  - EVID-RHMI-ETCH
+  - EVID-RHMI-F20
+  - EVID-RHMI-INVENTORY
+  - EVID-RHMI-NO-SETDATAIMAGEID
+  - EVID-RHMI-SETMODEL
   - EVID-SIM-CDS-IDENTS
   - EVID-UNKNOWN-ETCH-CALLS
   - EVID-USBA-2026-10-31-001

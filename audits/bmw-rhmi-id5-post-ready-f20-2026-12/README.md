@@ -1,5 +1,7 @@
 # A-2026-191 — BMW RHMI iDrive Basic ID5 post-READY (F20, Dec 2026)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Rohbefunde und [CONTRADICTIONS.md](CONTRADICTIONS.md) bleiben hier; domänenweite Kreuzprüfung siehe [RHMI-CONTRADICTIONS.md](../bmw-rhmi-complete-2027-01/RHMI-CONTRADICTIONS.md).
+
 ```yaml
 id: bmw-rhmi-id5-post-ready-f20-2026-12
 audit_id: A-2026-191

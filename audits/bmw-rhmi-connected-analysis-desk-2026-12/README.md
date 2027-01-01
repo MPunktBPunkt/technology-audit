@@ -1,5 +1,7 @@
 # A-2026-194 — BMW RHMI protocol semantics (BMWConnectedAnalysis desk audit)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Dieser Ordner bleibt Rohfundus; normativer RHMI-Domänen-Einstieg ist das Complete-Audit.
+
 ```yaml
 id: bmw-rhmi-connected-analysis-desk-2026-12
 audit_id: A-2026-194

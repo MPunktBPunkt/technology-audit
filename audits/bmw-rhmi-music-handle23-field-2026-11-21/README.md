@@ -1,5 +1,7 @@
 # Audit: RHMI Music Handle 23 Field Catalog (B3)
 
+> **Konsolidiert in [A-2026-207](../bmw-rhmi-complete-2027-01/README.md).** Dieser Ordner bleibt Rohfundus (B3-Feld); normativer RHMI-Domänen-Einstieg ist das Complete-Audit.
+
 ```yaml
 id: bmw-rhmi-music-handle23-field-2026-11-21
 project_id: esp32-bt-analyzer
