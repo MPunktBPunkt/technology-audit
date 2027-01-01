@@ -1,0 +1,47 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-etch-service-inventory-2027-01
+
+claims:
+  - id: C-ETCH-INV-001
+    statement: >
+      Local BMWRemoting.etch defines exactly one Etch service module with
+      eight prefix-grouped RPC domains (SAS, INFO, VER, CDS, AM, RHMI, AV, MAP)
+      totaling sixty-six methods and HU callbacks in the inventory parser.
+    status: FACT
+    environment: desk
+    scope: { source: IDriveConnectKit }
+    supported_by: [EVID-ETCH-KIT-PARSE]
+
+  - id: C-ETCH-INV-002
+    statement: >
+      Thirty Etch symbols in the API matrix have F20 capture references in the
+      iDriveLab docs/examples corpus (f20-field and lab reference sessions).
+    status: FACT
+    environment: mixed
+    scope: { vehicle: BMW F20, corpus: idrivelab-docs-examples }
+    supported_by: [EVID-ETCH-API-MATRIX]
+
+  - id: C-ETCH-INV-003
+    statement: >
+      MAP service methods are defined in Kit and documented in BCA rhmi-map.md
+      but no map_* symbol was found in the F20 JSONL harvest (F20-NOT-CAPTURED).
+    status: FACT
+    environment: desk
+    scope: { service: MAP }
+    supported_by: [EVID-ETCH-API-MATRIX]
+
+  - id: C-ETCH-INV-004
+    statement: >
+      INFO info_getSystemInfo is implemented in iDriveLab decode paths but has
+      no F20 capture hit in the harvested corpus.
+    status: FACT
+    environment: mixed
+    supported_by: [EVID-ETCH-API-MATRIX]
+
+  - id: C-ETCH-INV-005
+    statement: >
+      F20 JSONL logs rhmi_setResourceCached which is not an Etch method in
+      BMWRemoting.etch; it is a Kit helper wrapping rhmi_setResource.
+    status: FACT
+    environment: field
+    supported_by: [EVID-UNKNOWN-ETCH-CALLS]

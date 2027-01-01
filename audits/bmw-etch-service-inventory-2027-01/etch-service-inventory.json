@@ -1,0 +1,345 @@
+{
+  "schema": "technology-audit.etch-service-inventory.v1",
+  "serviceCount": 8,
+  "services": [
+    {
+      "service": "AM",
+      "interface": "BMWRemoting",
+      "category": "APPLICATION_MANAGEMENT",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": true,
+        "idriveConnectAddons": true,
+        "idrivelab": true
+      },
+      "methods": [
+        "am_create",
+        "am_addAppEventHandler",
+        "am_showLoadingHint",
+        "am_showLoadedSuccessHint",
+        "am_showLoadedFailHint",
+        "am_registerApp",
+        "am_removeAppEventHandler",
+        "am_dispose"
+      ],
+      "events": [
+        "am_onAppEvent"
+      ],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "005",
+          "CAP-20261230-143741",
+          "CAP-20261230-7T-MIRROR-V3",
+          "CAP-20261230-7T-SPOTIFY",
+          "session-20261216-075256",
+          "session-20261216-080626"
+        ],
+        "methodEvidence": [
+          "am_create",
+          "am_addAppEventHandler",
+          "am_registerApp",
+          "am_removeAppEventHandler",
+          "am_dispose",
+          "am_onAppEvent"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": "A-2026-201"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "category": "MEDIA_AUDIO",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": true,
+        "idriveConnectAddons": false,
+        "idrivelab": true
+      },
+      "methods": [
+        "av_create",
+        "av_requestConnection",
+        "av_closeConnection",
+        "av_dispose",
+        "av_playerStateChanged"
+      ],
+      "events": [
+        "av_connectionGranted",
+        "av_connectionDenied",
+        "av_connectionDeactivated",
+        "av_requestPlayerState",
+        "av_multimediaButtonEvent"
+      ],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "005",
+          "audio"
+        ],
+        "methodEvidence": [
+          "av_requestConnection",
+          "av_connectionGranted",
+          "av_requestPlayerState",
+          "av_playerStateChanged"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": null
+    },
+    {
+      "service": "CDS",
+      "interface": "BMWRemoting",
+      "category": "VEHICLE_DATA",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": true,
+        "idriveConnectAddons": true,
+        "idrivelab": true
+      },
+      "methods": [
+        "cds_create",
+        "cds_getVersion",
+        "cds_addPropertyChangedEventHandler",
+        "cds_removePropertyChangedEventHandler",
+        "cds_getPropertyAsync",
+        "cds_setPropertyAsync",
+        "cds_setPropertyBinaryAsync",
+        "cds_dispose"
+      ],
+      "events": [
+        "cds_onPropertyChangedEvent"
+      ],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "005",
+          "CAP-20261230-143542",
+          "CAP-20261230-143741",
+          "CAP-20261230-161427",
+          "CAP-20261230-161554",
+          "CAP-20261230-7T-MIRROR-V3",
+          "CAP-20261230-7T-SPOTIFY",
+          "cds",
+          "session-20261216-075256",
+          "session-20261216-080626",
+          "session-20261217-074424"
+        ],
+        "methodEvidence": [
+          "cds_create",
+          "cds_addPropertyChangedEventHandler",
+          "cds_getPropertyAsync",
+          "cds_onPropertyChangedEvent"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": "A-2026-200"
+    },
+    {
+      "service": "INFO",
+      "interface": "BMWRemoting",
+      "category": "SYSTEM",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": false,
+        "aaidrive": false,
+        "idriveConnectAddons": false,
+        "idrivelab": true
+      },
+      "methods": [
+        "info_getSystemInfo"
+      ],
+      "events": [],
+      "f20Evidence": {
+        "observed": false,
+        "captureIds": [],
+        "methodEvidence": []
+      },
+      "classification": "F20-NOT-CAPTURED",
+      "notes": "",
+      "relatedAudit": null
+    },
+    {
+      "service": "MAP",
+      "interface": "BMWRemoting",
+      "category": "NAVIGATION",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": false,
+        "idriveConnectAddons": false,
+        "idrivelab": false
+      },
+      "methods": [
+        "map_create",
+        "map_dispose",
+        "map_initializeImport",
+        "map_importData",
+        "map_abortImport",
+        "map_finalizeImport",
+        "map_highlight",
+        "map_showOverlay",
+        "map_hideOverlay",
+        "map_setMode",
+        "map_remove"
+      ],
+      "events": [
+        "map_onEvent"
+      ],
+      "f20Evidence": {
+        "observed": false,
+        "captureIds": [],
+        "methodEvidence": []
+      },
+      "classification": "F20-NOT-CAPTURED",
+      "notes": "",
+      "relatedAudit": null
+    },
+    {
+      "service": "RHMI",
+      "interface": "BMWRemoting",
+      "category": "HMI",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": true,
+        "idriveConnectAddons": true,
+        "idrivelab": true
+      },
+      "methods": [
+        "rhmi_getCapabilities",
+        "rhmi_create",
+        "rhmi_create_version",
+        "rhmi_initialize",
+        "rhmi_dispose",
+        "rhmi_getState",
+        "rhmi_setState",
+        "rhmi_checkResource",
+        "rhmi_setResource",
+        "rhmi_addActionEventHandler",
+        "rhmi_addHmiEventHandler",
+        "rhmi_ackActionEvent",
+        "rhmi_removeActionEventHandler",
+        "rhmi_removeHmiEventHandler",
+        "rhmi_setData",
+        "rhmi_setProperty",
+        "rhmi_triggerEvent"
+      ],
+      "events": [
+        "rhmi_onActionEvent",
+        "rhmi_onHmiEvent"
+      ],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "005",
+          "CAP-20261230-143542",
+          "CAP-20261230-143741",
+          "CAP-20261230-161427",
+          "CAP-20261230-161554",
+          "CAP-20261230-7T-MIRROR-V3",
+          "CAP-20261230-7T-SPOTIFY",
+          "rhmi",
+          "session-20261216-075256",
+          "session-20261216-080626"
+        ],
+        "methodEvidence": [
+          "rhmi_getCapabilities",
+          "rhmi_create",
+          "rhmi_initialize",
+          "rhmi_checkResource",
+          "rhmi_setResource",
+          "rhmi_addActionEventHandler",
+          "rhmi_addHmiEventHandler",
+          "rhmi_onActionEvent",
+          "rhmi_onHmiEvent",
+          "rhmi_ackActionEvent",
+          "rhmi_setData",
+          "rhmi_setProperty",
+          "rhmi_triggerEvent"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": "A-2026-198"
+    },
+    {
+      "service": "SAS",
+      "interface": "BMWRemoting",
+      "category": "SECURITY",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": true,
+        "aaidrive": true,
+        "idriveConnectAddons": true,
+        "idrivelab": true
+      },
+      "methods": [
+        "sas_certificate",
+        "sas_crl",
+        "sas_permission",
+        "sas_login",
+        "sas_logout"
+      ],
+      "events": [],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "CAP-20261230-7T-MIRROR-V3",
+          "CAP-20261230-7T-SPOTIFY",
+          "session-20261216-075256",
+          "session-20261216-080626"
+        ],
+        "methodEvidence": [
+          "sas_certificate",
+          "sas_login"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": "A-2026-186"
+    },
+    {
+      "service": "VER",
+      "interface": "BMWRemoting",
+      "category": "SYSTEM",
+      "source": {
+        "idriveConnectKit": true,
+        "bmwConnectedAnalysis": false,
+        "aaidrive": true,
+        "idriveConnectAddons": false,
+        "idrivelab": true
+      },
+      "methods": [
+        "ver_getVersion"
+      ],
+      "events": [],
+      "f20Evidence": {
+        "observed": true,
+        "captureIds": [
+          "005",
+          "CAP-20261230-143542",
+          "CAP-20261230-143741",
+          "CAP-20261230-161427",
+          "CAP-20261230-161554",
+          "CAP-20261230-7T-MIRROR-V3",
+          "CAP-20261230-7T-SCREEN-MIRROR-TEST",
+          "CAP-20261230-7T-SCREEN-MIRROR-TEST2",
+          "CAP-20261230-7T-SPOTIFY"
+        ],
+        "methodEvidence": [
+          "ver_getVersion"
+        ]
+      },
+      "classification": "F20-MEASURED",
+      "notes": "",
+      "relatedAudit": null
+    }
+  ]
+}
