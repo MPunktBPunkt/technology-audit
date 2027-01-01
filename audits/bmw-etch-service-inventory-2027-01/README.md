@@ -70,7 +70,7 @@ Never equate Kit definition or AAIdrive usage with F20 support.
 | Service | Detail audit |
 |---------|----------------|
 | CDS | [A-2026-200](../bmw-cds-complete-2027-01/README.md) |
-| AM | [A-2026-201](../bmw-am-complete-2027-01/README.md) |
+| AM | [A-2026-201](../bmw-am-complete-2027-01/README.md) — **9** Kit symbols (8 methods + `am_onAppEvent`; see `am-api-matrix.json`) |
 | RHMI | [A-2026-198](../f20-rhmi-deep-audit-2026-12/README.md) |
 | SAS | [A-2026-186](../f20-sas-wire-dec-2026-idrivelab-gap/README.md) |
 
