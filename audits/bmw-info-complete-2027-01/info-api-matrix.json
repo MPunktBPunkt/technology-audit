@@ -1,0 +1,18 @@
+{
+  "schema": "technology-audit.info-api-matrix.v1",
+  "service": "INFO",
+  "method_count": 1,
+  "rows": [
+    {
+      "method": "info_getSystemInfo",
+      "direction": "App\u2192HU",
+      "parameters": "string component",
+      "return_": "Map",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND (BCA carapi.md is Intent CarAPI, not info_getSystemInfo)",
+      "source_code": "Kit Etch; iDriveLab Etch.kt decode list only",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    }
+  ]
+}

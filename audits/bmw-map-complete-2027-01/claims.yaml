@@ -1,0 +1,36 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-map-complete-2027-01
+
+claims:
+  - id: C-MAP-001
+    statement: >
+      BMWRemoting.etch defines twelve MAP symbols (eleven App-initiated methods
+      plus map_onEvent); inventory and Kit primary source agree; total Etch
+      symbols remain sixty-six.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-MAP-ETCH-KIT, EVID-MAP-INVENTORY]
+
+  - id: C-MAP-002
+    statement: >
+      BCA rhmi-map.md documents KMZ import, overlay, highlight, and map_onEvent
+      flow for Connected navigation-style apps.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-MAP-BCA-RHMI-MAP]
+
+  - id: C-MAP-003
+    statement: >
+      No MAP symbol is F20-MEASURED in the iDriveLab field capture corpus; zero
+      of twelve.
+    status: FACT
+    environment: field
+    supported_by: [EVID-MAP-F20-ABSENT]
+
+  - id: C-MAP-004
+    statement: >
+      AAIdrive and iDriveLab contain no production map_* Etch call sites at
+      pinned revisions.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-MAP-AAI-ABSENT, EVID-MAP-IL-ABSENT]

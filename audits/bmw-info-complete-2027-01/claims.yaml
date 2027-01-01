@@ -1,0 +1,28 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-info-complete-2027-01
+
+claims:
+  - id: C-INFO-001
+    statement: >
+      BMWRemoting.etch defines exactly one INFO symbol, info_getSystemInfo(string
+      component) returning Map; verified against Kit primary source and A-2026-202
+      inventory without changing the 66-symbol Etch total.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-INFO-ETCH-KIT, EVID-INFO-INVENTORY]
+
+  - id: C-INFO-002
+    statement: >
+      No F20 field capture in the iDriveLab corpus contains info_getSystemInfo;
+      INFO is 0 of 1 F20-MEASURED.
+    status: FACT
+    environment: field
+    supported_by: [EVID-INFO-F20-ABSENT]
+
+  - id: C-INFO-003
+    statement: >
+      Map payload keys and valid component strings for info_getSystemInfo are
+      unknown beyond the Kit signature.
+    status: OPEN
+    environment: desk
+    supported_by: [EVID-INFO-ETCH-KIT]

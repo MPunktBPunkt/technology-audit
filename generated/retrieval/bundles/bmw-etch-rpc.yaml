@@ -75,9 +75,9 @@ current:
     - "[C-AV-004] Audible playback during B3 Music session."
     - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
     - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
+    - "[C-INFO-003] Map payload keys and valid component strings for info_getSystemInfo are unknown beyond the Kit signature."
     - "[C-ID5-IC-007] EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata"
     - "[C-ID5-POST-008] BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic 0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured."
-    - "[C-ID5-POST-009] Normative E22 run 39 (single toolbar press then one rhmi_ackActionEvent with confirmId=1 via product path, operator HU comparison) is not closed as its own field run; distinct from cumulative app run number 39 clarification doc."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -415,6 +415,27 @@ audits:
     environment: desk
     path: audits/bmw-av-multimedia-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-204
+    directory: bmw-info-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-info-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-205
+    directory: bmw-map-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-map-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-206
+    directory: bmw-ver-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-ver-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -524,7 +545,16 @@ evidence_ids:
   - EVID-IL-FIELD-REPORT
   - EVID-IL-RHMI-EVIDENCE-2412
   - EVID-IL-RHMI-GESAMTBERICHT-2412
+  - EVID-INFO-ETCH-KIT
+  - EVID-INFO-F20-ABSENT
+  - EVID-INFO-INVENTORY
   - EVID-KIT-RHMI-IMAGE
+  - EVID-MAP-AAI-ABSENT
+  - EVID-MAP-BCA-RHMI-MAP
+  - EVID-MAP-ETCH-KIT
+  - EVID-MAP-F20-ABSENT
+  - EVID-MAP-IL-ABSENT
+  - EVID-MAP-INVENTORY
   - EVID-MODEL-338-UNKNOWN
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
@@ -532,6 +562,10 @@ evidence_ids:
   - EVID-SIM-CDS-IDENTS
   - EVID-UNKNOWN-ETCH-CALLS
   - EVID-USBA-2026-11-06-008
+  - EVID-VER-ETCH-KIT
+  - EVID-VER-F20-005
+  - EVID-VER-F20-CORPUS
+  - EVID-VER-INVENTORY
 facts:
   -
     statement: Challenge immer 16 Bytes
@@ -1128,6 +1162,17 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-196
   -
+    id: C-INFO-003
+    statement: Map payload keys and valid component strings for info_getSystemInfo are unknown beyond the Kit signature.
+    status: OPEN
+    source: audits/bmw-info-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-INFO-ETCH-KIT
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-204
+    environment: desk
+  -
     id: C-ID5-IC-007
     statement: EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata
     status: OPEN
@@ -1290,6 +1335,17 @@ unknowns:
       hu: NBT Evo
       protocol: SAS
     audit_id: A-2026-115
+    environment: field
+  -
+    id: C-VER-003
+    statement: Global ordering of ver_getVersion relative to sas_login and am_registerApp across all connection modes is not fully captured in session 005.
+    status: OPEN
+    source: audits/bmw-ver-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-VER-F20-005
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-206
     environment: field
   -
     id: C-F20-AA-009

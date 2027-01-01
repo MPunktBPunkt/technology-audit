@@ -1,0 +1,27 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-ver-complete-2027-01
+
+claims:
+  - id: C-VER-001
+    statement: >
+      BMWRemoting.etch defines exactly one VER symbol, ver_getVersion returning
+      VersionInfo; confirmed against Kit and A-2026-202 inventory.
+    status: FACT
+    environment: desk
+    supported_by: [EVID-VER-ETCH-KIT, EVID-VER-INVENTORY]
+
+  - id: C-VER-002
+    statement: >
+      F20 AAIdrive field captures return VersionInfo major 5 minor 3 revision 0
+      for ver_getVersion on the documented 2026-12-30 corpus.
+    status: FACT
+    environment: field
+    supported_by: [EVID-VER-F20-005, EVID-VER-F20-CORPUS]
+
+  - id: C-VER-003
+    statement: >
+      Global ordering of ver_getVersion relative to sas_login and am_registerApp
+      across all connection modes is not fully captured in session 005.
+    status: OPEN
+    environment: field
+    supported_by: [EVID-VER-F20-005]

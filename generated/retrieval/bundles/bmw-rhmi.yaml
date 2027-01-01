@@ -391,6 +391,13 @@ audits:
     environment: desk
     path: audits/bmw-av-multimedia-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-205
+    directory: bmw-map-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-map-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -506,6 +513,12 @@ evidence_ids:
   - EVID-IL-RHMI-EVIDENCE-2412
   - EVID-IL-RHMI-GESAMTBERICHT-2412
   - EVID-KIT-RHMI-IMAGE
+  - EVID-MAP-AAI-ABSENT
+  - EVID-MAP-BCA-RHMI-MAP
+  - EVID-MAP-ETCH-KIT
+  - EVID-MAP-F20-ABSENT
+  - EVID-MAP-IL-ABSENT
+  - EVID-MAP-INVENTORY
   - EVID-MODEL-338-UNKNOWN
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010

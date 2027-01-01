@@ -1,0 +1,18 @@
+{
+  "schema": "technology-audit.ver-api-matrix.v1",
+  "service": "VER",
+  "method_count": 1,
+  "rows": [
+    {
+      "method": "ver_getVersion",
+      "direction": "App\u2192HU",
+      "parameters": "",
+      "return_": "VersionInfo",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND",
+      "source_code": "Kit Etch; AAIdrive CarProber.kt; iDriveLab decoder",
+      "f20": "F20-MEASURED",
+      "notes": "F20 field: VersionInfo major=5 minor=3 revision=0 (005, 143542, 143741, 161427, 161554). Desk/sim 7T captures major=4 \u2014 separate profile."
+    }
+  ]
+}

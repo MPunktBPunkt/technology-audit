@@ -22,6 +22,7 @@ related_audits:
   - bmw-etch-service-inventory-2027-01
   - bmw-cds-complete-2027-01
   - bmw-am-complete-2027-01
+  - bmw-ver-complete-2027-01
   - f20-rhmi-deep-audit-2026-12
   - aaidrive-audio-transport-forensics-2026-12
   - aaidrive-audio-source-av-context-2026-12

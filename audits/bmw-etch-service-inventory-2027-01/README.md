@@ -73,20 +73,14 @@ Never equate Kit definition or AAIdrive usage with F20 support.
 | AM | [A-2026-201](../bmw-am-complete-2027-01/README.md) — **9** Kit symbols (8 methods + `am_onAppEvent`; see `am-api-matrix.json`) |
 | RHMI | [A-2026-198](../f20-rhmi-deep-audit-2026-12/README.md) |
 | SAS | [A-2026-186](../f20-sas-wire-dec-2026-idrivelab-gap/README.md) |
+| AV | [A-2026-203](../bmw-av-multimedia-2027-01/README.md) |
+| INFO | [A-2026-204](../bmw-info-complete-2027-01/README.md) |
+| MAP | [A-2026-205](../bmw-map-complete-2027-01/README.md) |
+| VER | [A-2026-206](../bmw-ver-complete-2027-01/README.md) |
 
-## Partially researched
+## Symbol completeness (2027-01-01)
 
-| Service | Gap |
-|---------|-----|
-| **AV** | F20: `av_requestConnection`, `av_playerStateChanged`, callbacks — semantics vs Spotify/RHMI shell incomplete |
-| **VER** | Measured often; not product-critical |
-
-## F20-not-captured (interesting)
-
-| Service | OSS | Next step |
-|---------|-----|-----------|
-| **MAP** | BCA + Kit; MapApp uses RHMI-heavy path | Field map overlay session |
-| **INFO** | iDriveLab decoder | Probe `info_getSystemInfo` on F20 |
+Kit `BMWRemoting.etch` @ `95492b06` re-read for `info_*`, `ver_*`, `map_*`: **no extra symbols** vs this inventory (**66** total). Detail: A-2026-204/205/206 README § Teil 0.
 
 ## Artifacts
 

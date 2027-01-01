@@ -1,0 +1,139 @@
+{
+  "schema": "technology-audit.map-api-matrix.v1",
+  "service": "MAP",
+  "method_count": 12,
+  "rows": [
+    {
+      "method": "map_create",
+      "direction": "App\u2192HU",
+      "parameters": "",
+      "return_": "int",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_dispose",
+      "direction": "App\u2192HU",
+      "parameters": "int handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_initializeImport",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string filename, int transferId, int size",
+      "return_": "int",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_importData",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int transferId, int seq, byte[] data",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_abortImport",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int transferId, int reason",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_finalizeImport",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, int transferId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_highlight",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string filename, short overlayId, string location",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_showOverlay",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string filename, short overlayId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_hideOverlay",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string filename, short overlayId",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_setMode",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, MapMode mode",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_remove",
+      "direction": "App\u2192HU",
+      "parameters": "int handle, string filename",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "map_onEvent",
+      "direction": "HU\u2192App",
+      "parameters": "int handle, int transferId, MapEvent event",
+      "return_": "callback",
+      "event": "MapEvent",
+      "source_doc": "BMWConnectedAnalysis/docs/rhmi-map.md",
+      "source_code": "Kit Etch only (no AAIdrive/iDriveLab callers)",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    }
+  ]
+}

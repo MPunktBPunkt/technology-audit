@@ -73,11 +73,11 @@ current:
     - "[C-AV-011] Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT only in production paths reviewed."
     - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
     - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
+    - "[C-INFO-003] Map payload keys and valid component strings for info_getSystemInfo are unknown beyond the Kit signature."
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
+    - "[C-VER-003] Global ordering of ver_getVersion relative to sas_login and am_registerApp across all connection modes is not fully captured in session 005."
     - "[UNKNOWN] BCL-Akronym offiziell ausgeschrieben"
     - "[UNKNOWN] Gleiches Framing auf allen HU-Generationen"
-    - "[UNKNOWN] HU Watchdog-Pong = exakt `13371337`"
-    - "[UNKNOWN] HU = RFCOMM/SPP-Server immer / Phone immer Client"
   next_evidence: "[C-AM-COMPLETE-006] Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence."
   rejected_highlights:
     -
@@ -378,6 +378,27 @@ audits:
     environment: desk
     path: audits/bmw-av-multimedia-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-204
+    directory: bmw-info-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-info-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-205
+    directory: bmw-map-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-map-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-206
+    directory: bmw-ver-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-ver-complete-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
@@ -437,6 +458,15 @@ evidence_ids:
   - EVID-F20-HANDLE-TABLE
   - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-INFO-ETCH-KIT
+  - EVID-INFO-F20-ABSENT
+  - EVID-INFO-INVENTORY
+  - EVID-MAP-AAI-ABSENT
+  - EVID-MAP-BCA-RHMI-MAP
+  - EVID-MAP-ETCH-KIT
+  - EVID-MAP-F20-ABSENT
+  - EVID-MAP-IL-ABSENT
+  - EVID-MAP-INVENTORY
   - EVID-MODEL-338-UNKNOWN
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
@@ -450,6 +480,10 @@ evidence_ids:
   - EVID-USBA-2026-10-31-012
   - EVID-USBA-2026-10-31-013
   - EVID-USBA-2026-11-06-008
+  - EVID-VER-ETCH-KIT
+  - EVID-VER-F20-005
+  - EVID-VER-F20-CORPUS
+  - EVID-VER-INVENTORY
 facts:
   -
     statement: MyBMW belegt HU-SPP; parallel AAIdrive/nbt-aad stört
@@ -994,6 +1028,17 @@ unknowns:
     unknown_reason: null
     audit_id: A-2026-196
   -
+    id: C-INFO-003
+    statement: Map payload keys and valid component strings for info_getSystemInfo are unknown beyond the Kit signature.
+    status: OPEN
+    source: audits/bmw-info-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-INFO-ETCH-KIT
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-204
+    environment: desk
+  -
     id: C-SAS-004
     statement: Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN.
     status: OPEN
@@ -1007,6 +1052,17 @@ unknowns:
       hu: NBT Evo
       protocol: SAS
     audit_id: A-2026-115
+    environment: field
+  -
+    id: C-VER-003
+    statement: Global ordering of ver_getVersion relative to sas_login and am_registerApp across all connection modes is not fully captured in session 005.
+    status: OPEN
+    source: audits/bmw-ver-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-VER-F20-005
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-206
     environment: field
 rejected:
   -

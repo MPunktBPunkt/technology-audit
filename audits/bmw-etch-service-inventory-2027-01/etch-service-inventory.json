@@ -162,8 +162,8 @@
         "methodEvidence": []
       },
       "classification": "F20-NOT-CAPTURED",
-      "notes": "",
-      "relatedAudit": null
+      "notes": "iDriveLab: Etch decoder symbol list only — not a runtime caller",
+      "relatedAudit": "A-2026-204"
     },
     {
       "service": "MAP",
@@ -198,8 +198,8 @@
         "methodEvidence": []
       },
       "classification": "F20-NOT-CAPTURED",
-      "notes": "",
-      "relatedAudit": null
+      "notes": "No AAIdrive/iDriveLab callers; BCA rhmi-map.md",
+      "relatedAudit": "A-2026-205"
     },
     {
       "service": "RHMI",
@@ -338,8 +338,8 @@
         ]
       },
       "classification": "F20-MEASURED",
-      "notes": "",
-      "relatedAudit": null
+      "notes": "F20 field 5.3.0; desk sim 7T major 4",
+      "relatedAudit": "A-2026-206"
     }
   ]
 }
