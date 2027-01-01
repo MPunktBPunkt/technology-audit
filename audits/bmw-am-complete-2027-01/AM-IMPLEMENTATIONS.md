@@ -7,7 +7,7 @@
 
 ## IDriveConnectKit
 
-- **Etch:** 10 AM symbols ([AM-API.md](AM-API.md))
+- **Etch:** 9 AM symbols ([am-api-matrix.json](am-api-matrix.json))
 - **AMEvent:** `AM_APP_START` only in etch source
 
 ## AAIdrive

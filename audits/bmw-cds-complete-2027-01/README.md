@@ -44,7 +44,10 @@ This audit connects **public CDS documentation**, **open-source implementations*
 |--------|------:|----------------|
 | Kit-derived property catalog | **264** | SOURCE-CODE + desk sync ([iDriveLab catalog](https://github.com/MPunktBPunkt/iDriveLab/blob/0ab74b0/docs/examples/cds-property-catalog.json)) |
 | BCA `docs/cds.md` table rows (subset) | **~120+** named idents | SOURCE-DOCUMENTATION |
-| F20 **RESPONSE** in merged lab matrix | **181** | F20-MEASURED (sessions **074424**, **080626**, **075256**, **080345**, …) |
+| F20 **wire RESPONSE** (merged lab matrix) | **181** | Hu returned JSON for ident (`measuredOutcome=RESPONSE`); includes ERROR/SENTINEL |
+| F20 **VALUE** payload (`measuredClass`) | **110** | **F20-MEASURED** — trusted for data / Fahrerprofil use |
+| F20 **ERROR** JSON on wire | **36** | `F20-ERROR-RESPONSE` (entitlement/restricted; not VALUE) |
+| F20 **SENTINEL** / **EMPTY** | **33** + **2** | Wire placeholders; not business VALUE |
 | Catalog slots still **OPEN** on F20 | **83** | UNKNOWN / not observed in probe session |
 | AAIdrive `aaidriveCarInfoUi` properties | **44** | SOURCE-CODE |
 | AAIdrive CarInfo UI string literals (grep) | **28** | SOURCE-CODE |
@@ -135,7 +138,7 @@ Regenerate matrix: `python3 audits/bmw-cds-complete-2027-01/tools/generate_cds_c
 | 4 | AAIdrive CDS-Verwendung analysiert | met |
 | 5 | Weitere öffentliche Implementierung (Gauge App) | met |
 | 6 | iDriveLab + CarTelemetry gemappt | met |
-| 7 | F20-Captures → konkrete Properties (181 RESPONSE) | met |
+| 7 | F20-Captures → Properties (181 wire RESPONSE; 110 VALUE) | met |
 | 8 | F20-MEASURED vs Desk strikt getrennt | met |
 | 9 | Read vs Subscribe dokumentiert | met |
 | 10 | CDS Write explizit untersucht | met |
@@ -149,5 +152,6 @@ Regenerate matrix: `python3 audits/bmw-cds-complete-2027-01/tools/generate_cds_c
 ## Lessons
 
 - Kit Etch enthält **Schreib-**CDS-Methoden, die in BCA `cds.md` fehlen; Write-Evidenz nicht aus Dokumentationslücken schließen.
-- **181/264 RESPONSE** ersetzt nicht „alle Properties am F20 subscribbar“ — OPEN bleibt **UNKNOWN**, nicht „existiert nicht“.
+- **181/264 wire RESPONSE** ≠ **110 VALUE**: ERROR-Zeilen (z. B. `api.carcloud`, Cabrio-/Sitz-Properties am 118d) sind Draht-Nachweis der Ablehnung, keine Fahrzeugdaten — Matrix-Feld `f20` ab Generator-Fix.
+- **110/264 VALUE** ersetzt nicht „alle Properties am F20 subscribbar“ — OPEN bleibt **UNKNOWN**, nicht „existiert nicht“.
 - `driving.speedDisplayed` ist das einzige Fahrerprofil-CDS-Feld mit Snapshot-Mapping aber ohne F20-Matrix-Nachweis — priorisierter Feldtest.

@@ -58,7 +58,7 @@ current:
         - EVID-B3-AM-FIVE-APPS
     -
       id: C-AM-COMPLETE-001
-      statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+      statement: "IDriveConnectKit BMWRemoting.etch defines nine Application Manager symbols (eight phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
       supported_by:
         - EVID-AM-API-ETCH
         - EVID-BCA-AM-DOC
@@ -476,7 +476,8 @@ evidence_ids:
   - EVID-BTAN-FORENSIC-1117
   - EVID-CDS-API-ETCH
   - EVID-CDS-CATALOG-264
-  - EVID-CDS-F20-181
+  - EVID-CDS-F20-VALUE-110
+  - EVID-CDS-F20-WIRE-181
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
@@ -629,7 +630,7 @@ facts:
     environment: field
   -
     id: C-AM-COMPLETE-001
-    statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+    statement: "IDriveConnectKit BMWRemoting.etch defines nine Application Manager symbols (eight phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
     status: FACT
     source: audits/bmw-am-complete-2027-01/claims.yaml
     supported_by:
@@ -815,12 +816,13 @@ facts:
     environment: desk
   -
     id: C-CDS-COMPLETE-002
-    statement: iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181 have F20 session measuredOutcome RESPONSE in the merged lab matrix.
+    statement: iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181 have F20 session measuredOutcome RESPONSE on the wire; 110 of those carry measuredClass VALUE and are graded F20-MEASURED in cds-capability-matrix.json.
     status: FACT
     source: audits/bmw-cds-complete-2027-01/claims.yaml
     supported_by:
       - EVID-CDS-CATALOG-264
-      - EVID-CDS-F20-181
+      - EVID-CDS-F20-WIRE-181
+      - EVID-CDS-F20-VALUE-110
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-200

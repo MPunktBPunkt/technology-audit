@@ -54,18 +54,31 @@ def main() -> None:
     }
     fahrer = {r["property"]: r for r in json.loads((AUDIT / "fahrerprofil-cds-rows.json").read_text())}
 
+    breakdown: dict[str, int] = {}
     rows = []
     for p in catalog["properties"]:
         name = p["propertyName"]
         domain = name.split(".", 1)[0]
         ms = p.get("measuredSource")
         outcome = p.get("measuredOutcome") or "OPEN"
+        mc = p.get("measuredClass") or "OPEN"
         if ms and outcome == "RESPONSE":
-            f20 = "F20-MEASURED"
+            if mc == "VALUE":
+                f20 = "F20-MEASURED"
+            elif mc == "ERROR":
+                f20 = "F20-ERROR-RESPONSE"
+            elif mc == "SENTINEL":
+                f20 = "F20-SENTINEL"
+            elif mc == "EMPTY":
+                f20 = "F20-EMPTY-RESPONSE"
+            else:
+                f20 = "UNKNOWN"
         elif outcome == "OPEN":
             f20 = "OPEN"
+            mc = "OPEN"
         else:
             f20 = "UNKNOWN"
+        breakdown[mc] = breakdown.get(mc, 0) + 1
         ct = car_telemetry_map.get(name) or snapshot_map.get(name) or "NOT_FOUND"
         fp = "YES" if name in fahrer else "NO"
         aa = "IMPLEMENTED" if p.get("aaidriveCarInfoUi") else "NOT_FOUND"
@@ -73,7 +86,12 @@ def main() -> None:
         idl = "WIRE_DECODE+PROBE" if ms else "CATALOG"
         if name in sim:
             sim_col = "F20_FIELD_CATALOG"
-        elif f20 == "F20-MEASURED":
+        elif f20 in (
+            "F20-MEASURED",
+            "F20-SENTINEL",
+            "F20-ERROR-RESPONSE",
+            "F20-EMPTY-RESPONSE",
+        ):
             sim_col = "REPLAY_CAPABLE"
         else:
             sim_col = "NOT_IN_F20_FIXTURE"
@@ -98,14 +116,46 @@ def main() -> None:
             }
         )
 
+    wire_response = sum(
+        1
+        for r in rows
+        if r["f20"]
+        in (
+            "F20-MEASURED",
+            "F20-ERROR-RESPONSE",
+            "F20-SENTINEL",
+            "F20-EMPTY-RESPONSE",
+        )
+    )
+    value_measured = sum(1 for r in rows if r["f20"] == "F20-MEASURED")
     payload = {
         "schema": "technology-audit.cds-capability-matrix.v1",
         "catalog_ref": "iDriveLab docs/examples/cds-property-catalog.json",
         "row_count": len(rows),
+        "summary": {
+            "catalog_properties": len(rows),
+            "f20_wire_response": wire_response,
+            "f20_value_measured": value_measured,
+            "measured_class_breakdown": breakdown,
+        },
         "rows": rows,
     }
-    (AUDIT / "cds-capability-matrix.json").write_text(json.dumps(payload, indent=2))
-    print(f"Wrote {len(rows)} rows to cds-capability-matrix.json")
+    (AUDIT / "cds-capability-matrix.json").write_text(json.dumps(payload, indent=2) + "\n")
+    stats = {
+        "catalog_properties_kit_derived": len(rows),
+        "idrivelab_f20_wire_response_subset": wire_response,
+        "idrivelab_f20_value_measured": value_measured,
+        "idrivelab_matrix_open_only": breakdown.get("OPEN", 0),
+        "measured_class_breakdown": breakdown,
+    }
+    prev = json.loads((AUDIT / "inventory-stats.json").read_text())
+    prev.pop("idrivelab_f20_measured_subset", None)
+    (AUDIT / "inventory-stats.json").write_text(
+        json.dumps({**prev, **stats}, indent=2) + "\n"
+    )
+    print(
+        f"Wrote {len(rows)} rows; wire_response={wire_response} value_measured={value_measured}"
+    )
 
 
 if __name__ == "__main__":

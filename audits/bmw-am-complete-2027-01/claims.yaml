@@ -4,8 +4,8 @@ audit_directory: bmw-am-complete-2027-01
 claims:
   - id: C-AM-COMPLETE-001
     statement: >
-      IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols
-      (nine phone-initiated methods plus am_onAppEvent callback); BCA documents
+      IDriveConnectKit BMWRemoting.etch defines nine Application Manager symbols
+      (eight phone-initiated methods plus am_onAppEvent callback); BCA documents
       create, addAppEventHandler, registerApp, and onAppEvent flow.
     status: FACT
     environment: desk

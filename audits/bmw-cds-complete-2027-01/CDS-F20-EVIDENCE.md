@@ -1,6 +1,6 @@
 # F20 CDS wire evidence
 
-Evidence tags follow audit discipline: **F20-MEASURED** requires iDriveLab session + catalog `measuredOutcome=RESPONSE`. **WIRE-MEASURED** applies to decode / subscribe mechanics without per-property VALUE proof.
+Evidence tags: **F20-MEASURED** requires iDriveLab session + `measuredOutcome=RESPONSE` + catalog `measuredClass=VALUE` (business payload). **F20-ERROR-RESPONSE** / **F20-SENTINEL** are wire-proven but not VALUE. **WIRE-MEASURED** applies to decode / subscribe mechanics without per-property proof.
 
 ## Sessions referenced
 
@@ -12,16 +12,17 @@ Evidence tags follow audit discipline: **F20-MEASURED** requires iDriveLab sessi
 | **080626** | iDriveLab | CDS subscribe traffic; handle **9** in parity notes | same |
 | **080345** | iDriveLab RHMI minimal | RHMI blocked paths; CDS still in combined captures | A-2026-189 update |
 
-Merged property list: [idrivelab-f20-measured-properties.json](idrivelab-f20-measured-properties.json) (**181** rows with F20 session attribution).
+Merged wire list: [idrivelab-f20-measured-properties.json](idrivelab-f20-measured-properties.json) (**181** RESPONSE rows). Trusted data count: **110** VALUE → `f20: F20-MEASURED` in [cds-capability-matrix.json](cds-capability-matrix.json).
 
 ## Outcome classes (iDriveLab)
 
-| Class | Meaning | F20 grade |
-|-------|---------|-----------|
-| `VALUE` | JSON payload with business fields | F20-MEASURED |
-| `ERROR` | JSON `error` key (e.g. 400/401) | F20-MEASURED (restricted / not entitled) |
-| `SENTINEL` | Known placeholder pattern | F20-MEASURED |
-| `OPEN` | No RESPONSE in matrix | UNKNOWN on F20 |
+| Class | Meaning | Matrix `f20` grade |
+|-------|---------|-------------------|
+| `VALUE` | JSON payload with business fields | **F20-MEASURED** |
+| `ERROR` | JSON `error` key (e.g. 400/401) | **F20-ERROR-RESPONSE** |
+| `SENTINEL` | Known placeholder pattern | **F20-SENTINEL** |
+| `EMPTY` | Empty / no fields | **F20-EMPTY-RESPONSE** |
+| `OPEN` | No RESPONSE in matrix | **OPEN** |
 
 ## Fahrerprofil-critical F20 status
 

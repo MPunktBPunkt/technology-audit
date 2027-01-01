@@ -1,6 +1,5 @@
 {
   "catalog_properties_kit_derived": 264,
-  "idrivelab_f20_measured_subset": 181,
   "idrivelab_matrix_open_only": 83,
   "etch_cds_symbols_idrivelab_decode": [
     "_result_cds_addPropertyChangedEventHandler",
@@ -25,5 +24,14 @@
     "cds_onPropertyChangedEvent"
   ],
   "aaidrive_distinct_dotted_literals": 28,
-  "aaidrive_cds_kt_dotted_literals": 65
+  "aaidrive_cds_kt_dotted_literals": 65,
+  "idrivelab_f20_wire_response_subset": 181,
+  "idrivelab_f20_value_measured": 110,
+  "measured_class_breakdown": {
+    "ERROR": 36,
+    "VALUE": 110,
+    "OPEN": 83,
+    "SENTINEL": 33,
+    "EMPTY": 2
+  }
 }

@@ -5,7 +5,8 @@
 | ID | File | Description |
 |----|------|-------------|
 | EVID-CDS-CATALOG-264 | [inventory-stats.json](inventory-stats.json) | Counts + Etch symbol lists |
-| EVID-CDS-F20-181 | [idrivelab-f20-measured-properties.json](idrivelab-f20-measured-properties.json) | Per-property F20 session + class |
+| EVID-CDS-F20-WIRE-181 | [idrivelab-f20-measured-properties.json](idrivelab-f20-measured-properties.json) | All RESPONSE rows (incl. ERROR/SENTINEL); wire list |
+| EVID-CDS-F20-VALUE-110 | [cds-capability-matrix.json](cds-capability-matrix.json) `summary.f20_value_measured` | Rows with `f20: F20-MEASURED` |
 | EVID-CDS-CAP-MATRIX | [cds-capability-matrix.json](cds-capability-matrix.json) | 264-row cross-layer matrix |
 | EVID-CDS-FAHRERPROFIL | [fahrerprofil-cds-rows.json](fahrerprofil-cds-rows.json) | Fahrerprofil-critical subset |
 | EVID-AAI-CDS-GREP | [aaidrive-property-hits.json](aaidrive-property-hits.json) | AAIdrive UI literal set (28) |

@@ -2,7 +2,7 @@
 
 Full **264** rows: [cds-capability-matrix.json](cds-capability-matrix.json).
 
-Column grades: `DOCUMENTED`, `IMPLEMENTED`, `F20-MEASURED`, `OPEN`, `NOT_FOUND`, `UNKNOWN`.
+Column grades: `DOCUMENTED`, `IMPLEMENTED`, `F20-MEASURED` (VALUE only), `F20-ERROR-RESPONSE`, `F20-SENTINEL`, `OPEN`, `NOT_FOUND`, `UNKNOWN`.
 
 ## CarTelemetry ↔ CDS
 
@@ -52,7 +52,10 @@ Column grades: `DOCUMENTED`, `IMPLEMENTED`, `F20-MEASURED`, `OPEN`, `NOT_FOUND`,
 | Layer | Count |
 |-------|------:|
 | Catalog properties | 264 |
-| F20-MEASURED (RESPONSE) | 181 |
+| F20 wire RESPONSE | 181 |
+| F20-MEASURED (VALUE) | 110 |
+| F20-ERROR-RESPONSE | 36 |
+| F20-SENTINEL / EMPTY | 35 |
 | OPEN on F20 matrix | 83 |
 | AAIdrive CarInfo UI | 44 |
 | CarTelemetry mapped | 15 |

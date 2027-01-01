@@ -74,7 +74,8 @@ Full catalog includes all domains; high-signal groups:
 
 | Class | Count | Meaning |
 |-------|------:|---------|
-| F20 **RESPONSE** | **181** | `measuredSource` set, one-shot or session merged |
+| F20 wire **RESPONSE** | **181** | `measuredSource` set (incl. ERROR/SENTINEL) |
+| F20 **VALUE** | **110** | `measuredClass=VALUE` → matrix `F20-MEASURED` |
 | **OPEN** | **83** | No RESPONSE in merged matrix (not same as “property does not exist”) |
 
 Early **31-name** F20 probe ([A-2026-189](../f20-idfrivelab-post-sas-cds-2026-12/README.md)) showed only **four** stable VALUE idents; expanded **264-name** sweep (**074424**) superseded cardinality for catalog coverage.

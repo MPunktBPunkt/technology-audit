@@ -1,6 +1,7 @@
 {
   "schema": "technology-audit.am-api-matrix.v1",
-  "method_count": 9,
+  "symbol_count": 9,
+  "outbound_method_count": 8,
   "rows": [
     {
       "method": "am_create",

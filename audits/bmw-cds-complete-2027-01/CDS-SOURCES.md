@@ -23,7 +23,7 @@
 
 | Repository | URL | Local path | Commit | Relevant files | Claims |
 |------------|-----|------------|--------|----------------|--------|
-| iDriveLab | https://github.com/MPunktBPunkt/iDriveLab | `/home/martin/projects/idrivelab` | `0ab74b0a09921de710c0ce467524206ce7500632` | `docs/examples/cds-property-catalog.json`, `feature-cds/*`, protocol CDS decode | F20 matrix 181/264; CarTelemetry |
+| iDriveLab | https://github.com/MPunktBPunkt/iDriveLab | `/home/martin/projects/idrivelab` | `0ab74b0a09921de710c0ce467524206ce7500632` | `docs/examples/cds-property-catalog.json`, `feature-cds/*`, protocol CDS decode | F20 wire 181/264; VALUE 110/264; CarTelemetry |
 | iDriveSim | https://github.com/MPunktBPunkt/iDriveSim | `/home/martin/projects/idrivesim` | desk checkout | `fixtures/bmw/f20-hs/cds_property_idents.json`, `EtchSasStub.cs` | 264-ident F20 field catalog; replay |
 | technology-audit | https://github.com/MPunktBPunkt/technology-audit | `/home/martin/projects/technology-audit` | (this commit) | `audits/bmw-cds-complete-2027-01/*` | Cross-layer matrix |
 

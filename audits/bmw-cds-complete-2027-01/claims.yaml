@@ -16,11 +16,12 @@ claims:
   - id: C-CDS-COMPLETE-002
     statement: >
       iDriveLab cds-property-catalog.json lists 264 Kit-derived properties; 181
-      have F20 session measuredOutcome RESPONSE in the merged lab matrix.
+      have F20 session measuredOutcome RESPONSE on the wire; 110 of those carry
+      measuredClass VALUE and are graded F20-MEASURED in cds-capability-matrix.json.
     status: FACT
     environment: mixed
     scope: { vehicle: BMW F20, phone_app: iDriveLab }
-    supported_by: [EVID-CDS-CATALOG-264, EVID-CDS-F20-181]
+    supported_by: [EVID-CDS-CATALOG-264, EVID-CDS-F20-WIRE-181, EVID-CDS-F20-VALUE-110]
     related_claims: [C-POST-CDS-004]
 
   - id: C-CDS-COMPLETE-003

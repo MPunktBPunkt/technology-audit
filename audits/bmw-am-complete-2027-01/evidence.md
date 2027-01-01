@@ -2,7 +2,7 @@
 
 | ID | Artifact | Description |
 |----|----------|-------------|
-| EVID-AM-API-ETCH | [AM-API.md](AM-API.md) / Kit Etch | 10 AM symbols |
+| EVID-AM-API-ETCH | [am-api-matrix.json](am-api-matrix.json) / Kit Etch | 9 AM symbols |
 | EVID-BCA-AM-DOC | BCA `application-manager.md` @ 9e96ac6 | Map keys + sequence |
 | EVID-AAI-AM-SYNC-REJECTED | AAIdrive `LabMusicDiagnostics.kt` @ 252342d8 | am_sync journal |
 | EVID-F20-AM-JSONL | [idrivelab-f20-am-measured.json](idrivelab-f20-am-measured.json) | JSONL harvest |

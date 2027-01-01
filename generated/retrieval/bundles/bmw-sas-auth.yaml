@@ -23,7 +23,7 @@ current:
   confirmed:
     -
       id: C-AM-COMPLETE-001
-      statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+      statement: "IDriveConnectKit BMWRemoting.etch defines nine Application Manager symbols (eight phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
       supported_by:
         - EVID-AM-API-ETCH
         - EVID-BCA-AM-DOC
@@ -412,7 +412,7 @@ facts:
     source: technologies/bmw-sas-auth/SHEET.md
   -
     id: C-AM-COMPLETE-001
-    statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+    statement: "IDriveConnectKit BMWRemoting.etch defines nine Application Manager symbols (eight phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
     status: FACT
     source: audits/bmw-am-complete-2027-01/claims.yaml
     supported_by:

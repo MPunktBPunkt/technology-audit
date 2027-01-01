@@ -45,7 +45,7 @@ Claims: [claims.yaml](claims.yaml). Evidence: [evidence.md](evidence.md).
 
 | Topic | Verdict | Evidence |
 |-------|---------|----------|
-| **Kit AM methods** | **10** symbols (9 outbound + `am_onAppEvent`) | SOURCE-CODE ([AM-API.md](AM-API.md)) |
+| **Kit AM symbols** | **9** (8 App→HU + `am_onAppEvent`) | SOURCE-CODE ([am-api-matrix.json](am-api-matrix.json)) |
 | **BCA documentation** | create → handler → register → event flow | SOURCE-DOCUMENTATION |
 | **F20 wire (corpus)** | **6** method names observed | F20-MEASURED ([idrivelab-f20-am-measured.json](idrivelab-f20-am-measured.json)) |
 | **iDriveLab F20 menu** | `am_registerApp` for `lab.idrive.basic` / console | F20-MEASURED + HUMAN-OBSERVED ([A-2026-189](../f20-idfrivelab-post-sas-cds-2026-12/README.md)) |
