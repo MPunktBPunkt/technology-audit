@@ -1,0 +1,719 @@
+{
+  "schema": "technology-audit.av-capability-matrix.v1",
+  "audit": "bmw-av-multimedia-2027-01",
+  "capabilityCount": 19,
+  "rows": [
+    {
+      "domain": "AV",
+      "capabilityId": "connection.entertainment",
+      "label": "AV entertainment connection",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_requestConnection",
+        "av_connectionGranted"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 772,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 1,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-MEASURED",
+      "evidence": [
+        "F20-MEASURED"
+      ],
+      "detail": [
+        "av_requestConnection",
+        "av_connectionGranted"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "playback.play",
+      "label": "Play",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_requestPlayerState",
+        "av_playerStateChanged"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-MEASURED",
+      "evidence": [
+        "F20-MEASURED"
+      ],
+      "detail": [
+        "av_requestPlayerState",
+        "av_playerStateChanged"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "playback.pause",
+      "label": "Pause",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_requestPlayerState",
+        "av_playerStateChanged"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-MEASURED",
+      "evidence": [
+        "F20-MEASURED"
+      ],
+      "detail": [
+        "av_requestPlayerState",
+        "av_playerStateChanged"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "playback.next",
+      "label": "Next",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_multimediaButtonEvent"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt:av_multimediaButtonEvent"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-NOT-CAPTURED",
+      "evidence": [
+        "F20-NOT-CAPTURED"
+      ],
+      "detail": [
+        "av_multimediaButtonEvent"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "playback.previous",
+      "label": "Previous",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_multimediaButtonEvent"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt:av_multimediaButtonEvent"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-NOT-CAPTURED",
+      "evidence": [
+        "F20-NOT-CAPTURED"
+      ],
+      "detail": [
+        "av_multimediaButtonEvent"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "playback.seek",
+      "label": "Seek (long skip)",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_multimediaButtonEvent"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt:av_multimediaButtonEvent"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-NOT-CAPTURED",
+      "evidence": [
+        "F20-NOT-CAPTURED"
+      ],
+      "detail": [
+        "av_multimediaButtonEvent"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "metadata.track",
+      "label": "Track title",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [
+        "bimmerscrobbler: CDS ENTERTAINMENT_MULTIMEDIA only"
+      ],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "metadata.artist",
+      "label": "Artist",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [
+        "bimmerscrobbler: CDS ENTERTAINMENT_MULTIMEDIA only"
+      ],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "metadata.album",
+      "label": "Album",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [
+        "bimmerscrobbler: CDS ENTERTAINMENT_MULTIMEDIA only"
+      ],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "metadata.cover",
+      "label": "Cover art",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [
+        "bimmerscrobbler: CDS ENTERTAINMENT_MULTIMEDIA only"
+      ],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "model 456 / IMAGEDATA F20-MEASURED in music shell \u2014 not Etch AV field"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "metadata.source",
+      "label": "Media source",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_requestConnection"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt:av_requestContext"
+      ],
+      "addons": [
+        "bimmerscrobbler: CDS ENTERTAINMENT_MULTIMEDIA only"
+      ],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 772,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 1,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "F20-MEASURED",
+      "evidence": [
+        "F20-MEASURED"
+      ],
+      "detail": [
+        "av_requestConnection"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "ui.playlist",
+      "label": "Playlist",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "ui.queue",
+      "label": "Queue",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "ui.browse",
+      "label": "Browse",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "ui.search",
+      "label": "Search",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [
+        "BCA rhmi-audio.md multimediaInfoEvent / RHMI models (SOURCE-DOCUMENTATION)"
+      ],
+      "cdsRelation": [
+        "ENTERTAINMENT_MULTIMEDIA via ContentProvider (Addons bimmerscrobbler SOURCE-CODE)"
+      ],
+      "androidRelation": [
+        "AAIdrive MediaSession \u2192 rhmi_setData (SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "radio",
+      "label": "Radio",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "UNKNOWN",
+      "evidence": [
+        "UNKNOWN"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "volume",
+      "label": "Volume",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [
+        "AudioManager STREAM_MUSIC (AAIdrive MusicAppService BtStatus SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "mute",
+      "label": "Mute",
+      "service": "mixed",
+      "interface": null,
+      "method": [],
+      "direction": null,
+      "sourceDocumentation": [],
+      "bca": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [
+        "AudioManager STREAM_MUSIC (AAIdrive MusicAppService BtStatus SOURCE-CODE)"
+      ],
+      "status": "SOURCE-CODE",
+      "evidence": [
+        "SOURCE-CODE"
+      ],
+      "detail": [
+        "RHMI and/or Android MediaSession and/or CDS \u2014 not AV Etch RPC"
+      ]
+    },
+    {
+      "domain": "AV",
+      "capabilityId": "audio_focus",
+      "label": "Audio focus (Android / BMW intent)",
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": [
+        "av_create",
+        "av_requestConnection"
+      ],
+      "direction": null,
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "bca": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 772,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 1,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "rhmiRelation": [],
+      "cdsRelation": [],
+      "androidRelation": [],
+      "status": "F20-MEASURED",
+      "evidence": [
+        "F20-MEASURED"
+      ],
+      "detail": [
+        "av_requestConnection"
+      ]
+    }
+  ]
+}

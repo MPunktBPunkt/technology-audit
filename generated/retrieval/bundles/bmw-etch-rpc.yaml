@@ -19,7 +19,7 @@ current:
     - AUD-AUDIO-011
     - AUD-AUDIO-REF-005
     - EVID-B3-AM-FIVE-APPS
-    - EVID-B3-AV-CONTROL-PATH
+    - EVID-AM-API-ETCH
   confirmed:
     -
       id: C-AUDIO-001
@@ -57,17 +57,20 @@ current:
       supported_by:
         - EVID-B3-AM-FIVE-APPS
     -
-      id: C-AV-001
-      statement: AV control path av_create(…music) → requestConnection(ENTERTAINMENT) → connectionGranted → av_playerStateChanged(PLAY) is FIELD FACT in B3.
+      id: C-AM-COMPLETE-001
+      statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
       supported_by:
-        - EVID-B3-AV-CONTROL-PATH
-        - EVID-B3-AV-PLAY-315A6
+        - EVID-AM-API-ETCH
+        - EVID-BCA-AM-DOC
     -
-      id: C-CDS-COMPLETE-001
-      statement: IDriveConnectKit BMWRemoting.etch defines nine CDS Etch methods including cds_setPropertyAsync and cds_setPropertyBinaryAsync; BMWConnectedAnalysis docs/cds.md documents read/subscribe flow only.
+      id: C-AM-COMPLETE-002
+      statement: "The name am_sync in AAIdrive lab music diagnostics is a journal event label for local AM registry state, not an Etch method on the BMW Connected wire."
       supported_by:
-        - EVID-CDS-API-ETCH
+        - EVID-AAI-AM-SYNC-REJECTED
   open_points:
+    - "[C-AM-COMPLETE-006] Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence."
+    - "[C-AV-007] RHMI model 338 changing 11→24 coincident with av_requestConnection in capture analysis is timed correlation only; semantic meaning of 11 and 24 remains UNKNOWN and must not be classified as AV playback state."
+    - "[C-AV-011] Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT only in production paths reviewed."
     - "[C-AV-003] Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP)."
     - "[C-AV-004] Audible playback during B3 Music session."
     - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
@@ -75,9 +78,6 @@ current:
     - "[C-ID5-IC-007] EntICDetails model 534 row column schema for ID5 Spotify DESCRIPTION is not documented in this audit corpus and has no AAIdrive consumer in GlobalMetadata"
     - "[C-ID5-POST-008] BASIC_LAB profile id5-basic-lab reaching rhmiPhase READY on F20 with Basic 0.2.21.0 under launch F20 and RhmiReferencePolicy BASIC_LAB is not yet measured."
     - "[C-ID5-POST-009] Normative E22 run 39 (single toolbar press then one rhmi_ackActionEvent with confirmId=1 via product path, operator HU comparison) is not closed as its own field run; distinct from cumulative app run number 39 clarification doc."
-    - "[C-ID5-POST-017] Selecting a phone-menu list row on the APK installed during the afternoon field run (versionCode 88) does not change shell metadata without host rhmi_shell_apply; auto list-select handler bytecode was built only into a later Dist with the same versionCode."
-    - "[C-ID5-POST-021] toolbarHmiState 23 content components (image 615, label 622, lists 624–626) have no F20 visibility or wire outcome in the 2026-12-28 campaign session."
-    - "[C-ID5-POST-023] Root cause of State-23 FM-radio detour after set_state 23 (DESCRIPTION content vs transition vs handler) is not measured in this audit."
   next_evidence: Audio-Transport-Identifikation (P0 Dual-Plane)
   rejected_highlights:
     -
@@ -185,14 +185,14 @@ source_of_truth:
   - audits/bimmergestalt-idrive-2026-foreign/README.md
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
   - audits/bmw-am-bootstrap-field-2026-11-21/README.md
+  - audits/bmw-am-complete-2027-01/README.md
+  - audits/bmw-av-multimedia-2027-01/README.md
   - audits/bmw-av-session-control-vs-audio-2026-11-21/README.md
   - audits/bmw-cds-complete-2027-01/README.md
   - audits/bmw-cds-menu-path-field-2026-11-21/README.md
   - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
-  - audits/bmw-rhmi-connected-analysis-desk-2026-12/README.md
-  - audits/bmw-rhmi-id5-events-entic-desk-2026-12/README.md
 primary:
   - bmw-etch-rpc
 maturity:
@@ -394,6 +394,27 @@ audits:
     environment: desk
     path: audits/bmw-cds-complete-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-201
+    directory: bmw-am-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-am-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-202
+    directory: bmw-etch-service-inventory-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-etch-service-inventory-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-203
+    directory: bmw-av-multimedia-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-av-multimedia-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
 evidence_ids:
@@ -408,11 +429,14 @@ evidence_ids:
   - AUD-AUDIO-014
   - AUD-AUDIO-REF-004
   - AUD-AUDIO-REF-005
+  - EVID-A-2026-202
   - EVID-A198-LAYERS
   - EVID-AA-ADDONS-SERVICE
   - EVID-AA-FRAMEUPDATER
   - EVID-AA-MAP-FLAVOR
   - EVID-AA-SMARTTHINGS-XML
+  - EVID-AAI-AM-SYNC-REJECTED
+  - EVID-AAI-AV-CONTEXT
   - EVID-AAI-CDS-GREP
   - EVID-ADDON-001
   - EVID-ADDON-CAPABILITIES
@@ -425,8 +449,12 @@ evidence_ids:
   - EVID-ADDON-PROVIDER
   - EVID-ADDON-REQUEST
   - EVID-ADDON-STRINGS
+  - EVID-ADDONS-SCROBBLER
+  - EVID-AM-API-ETCH
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
+  - EVID-AV-ENUMS-DESK
+  - EVID-AV-ETCH
   - EVID-B3-AM-FIVE-APPS
   - EVID-B3-AM-SPOTIFY-REJECTED
   - EVID-B3-AUDIO-BOUNDARY-OPEN
@@ -442,6 +470,8 @@ evidence_ids:
   - EVID-B3-SAS-CRYPTO-18-18
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
+  - EVID-BCA-AM-DOC
+  - EVID-BCA-RHMI-AUDIO
   - EVID-BG-020
   - EVID-BTAN-FORENSIC-1117
   - EVID-CDS-API-ETCH
@@ -450,6 +480,10 @@ evidence_ids:
   - EVID-DESK-AA-CARAPPS
   - EVID-DESK-BASIC-DESC
   - EVID-DESK-RHMI-DIGEST-MATRIX
+  - EVID-DUAL-PLANE
+  - EVID-ETCH-API-MATRIX
+  - EVID-ETCH-KIT-PARSE
+  - EVID-F20-005-AV
   - EVID-F20-14-AA-JOURNAL
   - EVID-F20-14-AA-NO-MIRROR
   - EVID-F20-14-AA-RESIDX
@@ -466,6 +500,7 @@ evidence_ids:
   - EVID-F20-16-IL-075256
   - EVID-F20-16-IL-080626
   - EVID-F20-161427
+  - EVID-F20-161554-NO-AV
   - EVID-F20-17-IL-074424
   - EVID-F20-17-IL-075232
   - EVID-F20-17-IL-080345
@@ -476,6 +511,10 @@ evidence_ids:
   - EVID-F20-24-BASIC-ID5-27
   - EVID-F20-24-BASIC-ID5-28
   - EVID-F20-24-BASIC-ID5-29
+  - EVID-F20-AM-JSONL
+  - EVID-F20-CORPUS-HARVEST
+  - EVID-F20-COVER-RHMI
+  - EVID-F20-HANDLE-TABLE
   - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
   - EVID-IL-F20-30-BINARY-161554
@@ -485,10 +524,12 @@ evidence_ids:
   - EVID-IL-RHMI-EVIDENCE-2412
   - EVID-IL-RHMI-GESAMTBERICHT-2412
   - EVID-KIT-RHMI-IMAGE
+  - EVID-MODEL-338-UNKNOWN
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
   - EVID-SIM-CDS-IDENTS
+  - EVID-UNKNOWN-ETCH-CALLS
   - EVID-USBA-2026-11-06-008
 facts:
   -
@@ -585,6 +626,162 @@ facts:
       hu: NBT Evo
       protocol: AM
     audit_id: A-2026-109
+    environment: field
+  -
+    id: C-AM-COMPLETE-001
+    statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AM-API-ETCH
+      - EVID-BCA-AM-DOC
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: desk
+  -
+    id: C-AM-COMPLETE-002
+    statement: "The name am_sync in AAIdrive lab music diagnostics is a journal event label for local AM registry state, not an Etch method on the BMW Connected wire."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-AM-SYNC-REJECTED
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: desk
+  -
+    id: C-AM-COMPLETE-003
+    statement: "F20 AAIdrive capture corpus in iDriveLab docs/examples shows wire-level am_create, am_addAppEventHandler, am_registerApp, am_removeAppEventHandler, am_dispose, and am_onAppEvent; am_show hint methods were not observed."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-AM-JSONL
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AM-COMPLETE-004
+    statement: AM session handles and RHMI session handles are distinct namespaces on F20; equality of integers does not imply coupling.
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-HANDLE-TABLE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AM-COMPLETE-005
+    statement: "After SAS authentication, iDriveLab am_registerApp for the lab/basic appId succeeds and the app appears in the HU Connected menu (A-2026-189)."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-174135
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AV-001
+    statement: "BMWRemoting defines ten AV Etch symbols (six APP→HU methods and four HU→APP callbacks) plus enums AVConnectionType, AVPlayerState, and AVButtonEvent; there is no separate AV Etch service interface beyond the av_ prefix block."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AV-ETCH
+      - EVID-A-2026-202
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-002
+    statement: "BCA documents AV as audio-focus / connection lifecycle; track title, artist, album, and status bar presentation are described via RHMI setData and triggerEvent, not via additional AV RPC methods."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-BCA-RHMI-AUDIO
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-003
+    statement: "AAIdrive uses av_create, av_requestConnection, av_playerStateChanged for entertainment context; HU callbacks drive MusicController play/pause/skip; metadata and browse UI use RHMI and Android MediaSession, not AV Etch."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-AV-CONTEXT
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-004
+    statement: "IDriveConnectAddons bimmerscrobbler reads CDS ENTERTAINMENT_MULTIMEDIA via ContentProvider; no av_* Etch usage was found in the Addons tree at the pinned revision."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-ADDONS-SCROBBLER
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-005
+    statement: "F20 AAIdrive capture 005 (CAP-20261230 session corpus) measures av_requestConnection (ENTERTAINMENT), av_requestPlayerState (PLAY), av_connectionGranted, and av_playerStateChanged on AV handle 1."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-005-AV
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-006
+    statement: "av_create, av_dispose, av_closeConnection, av_connectionDenied, av_connectionDeactivated, and av_multimediaButtonEvent are not observed on F20 in the harvested jsonl corpus (F20-NOT-CAPTURED, not unsupported)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-CORPUS-HARVEST
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-008
+    statement: Cover art on F20 music shell via RHMI model 456 (e.g. 320×320 IMAGEDATA) is F20-measured in RHMI plane; it is not evidence of a BMW AV cover API.
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-COVER-RHMI
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-009
+    statement: "Etch av_* methods constitute a control plane for entertainment connection and coarse player state; PCM/SBC transport correlates with Android Bluetooth A2DP, not with AV RPC payloads (A-2026-192 scope)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-DUAL-PLANE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-010
+    statement: "CAP-20261230-161554 Spotify afternoon window shows zero av_* events in harvested analysis; absence in one window does not disprove AV for Spotify globally (morning 005 had AV)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-161554-NO-AV
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
     environment: field
   -
     id: C-AV-001
@@ -778,132 +975,6 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-196
-  -
-    id: C-BCA-COV-015
-    statement: Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
-    status: FACT
-    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-196
-  -
-    id: C-BCA-001
-    statement: "RHMI component property id 1 is ENABLED, 2 is SELECTABLE, 3 is VISIBLE, 6 is LIST_COLUMNWIDTH per RhmiPropertyType table in BMWConnectedAnalysis rhmi-resources.md"
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-002
-    statement: "Combined-action paradigm: on raAction callback app sets hmiAction targetModel to desired hmiState id via rhmi_setData then rhmi_ackActionEvent; iDrive then shows that hmiState"
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-003
-    statement: ACTION_PARAM_LISTINDEX is event/action parameter id 1
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-004
-    statement: focusEvent trigger uses HMIEVENT_PARAM_LISTINDEX id 41 with list component id in param 0 to set highlighted list row programmatically
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-005
-    statement: Received HMI event id 11 is VISIBLE with HMIEVENT_PARAM_VISIBLE id 23 in args
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-006
-    statement: "audioHmiState playListModel rows use ten fields in documented order (animation, images, texts, visibility flags, isItemEnabled)"
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-007
-    statement: "statusbar and notification icon updates follow setData on textModel/imageIdModel then triggerEvent on app-specific statusbarEvent/notificationIconEvent with {0:null} or {0:true}"
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-008
-    statement: F20 ID5 model 570 is bound to hmiState 18 only; not a component of audioHmiState 24
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-BCA-009
-    statement: 28.12 list setData on model 570 occurred after trigger to state 24 with FOCUS events on componentId 24; journal does not prove visible rendering of 570 while state 24 active
-    status: FACT
-    source: audits/bmw-rhmi-connected-analysis-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-194
-  -
-    id: C-ID5-EVT-001
-    statement: "Main Multimedia pluginApp in iDriveLab ID5 ui_description.xml defines exactly eight events (ids 1–8): two popupEvent, two actionEvent, notificationIconEvent, focusEvent, multimediaInfoEvent, statusbarEvent"
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-EVT-002
-    statement: statusbarEvent id 8 binds textModel 638; notificationIconEvent id 4 binds imageIdModel 643 (default imageId 162); focusEvent id 6 binds targetModel 635
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-EVT-003
-    statement: multimediaInfoEvent id 7 binds textModel1 636 and textModel2 637; popupEvent id 1 targets hmiState 13 and id 5 targets hmiState 19
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
-  -
-    id: C-ID5-EVT-004
-    statement: actionEvent id 2 references linkAction 641 actionType navigate with linkModel 571 (Address); actionEvent id 3 references linkAction 642 actionType call with linkModel 572 (Phonenumber)
-    status: FACT
-    source: audits/bmw-rhmi-id5-events-entic-desk-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-195
 inferences:
   -
     statement: Ohne BMW Security-Modul kein Login
@@ -972,6 +1043,38 @@ unknowns:
     statement: CDS = Track-Metadaten-Bus
     status: NOT_PROVEN
     source: technologies/bmw-etch-rpc/SHEET.md
+  -
+    id: C-AM-COMPLETE-006
+    statement: Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence.
+    status: OPEN
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: requires EXP-AM-SECOND-ENTRY
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AV-007
+    statement: RHMI model 338 changing 11→24 coincident with av_requestConnection in capture analysis is timed correlation only; semantic meaning of 11 and 24 remains UNKNOWN and must not be classified as AV playback state.
+    status: OPEN
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-MODEL-338-UNKNOWN
+    transfer_limits: []
+    unknown_reason: no rhmi_setState in same captures; no Kit field map
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-011
+    statement: Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT only in production paths reviewed.
+    status: OPEN
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AV-ENUMS-DESK
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: mixed
   -
     id: C-AV-003
     statement: Post-PLAY bulk traffic on BCL dest 4004 is an audio stream (PCM/A2DP/iAP).

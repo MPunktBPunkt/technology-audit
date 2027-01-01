@@ -1,0 +1,418 @@
+{
+  "schema": "technology-audit.av-api-matrix.v1",
+  "audit": "bmw-av-multimedia-2027-01",
+  "symbolCount": 10,
+  "enums": [
+    {
+      "enum": "AVButtonEvent",
+      "members": [
+        "AV_EVENT_SKIP_DOWN",
+        "AV_EVENT_SKIP_UP",
+        "AV_EVENT_SKIP_LONG_UP",
+        "AV_EVENT_SKIP_LONG_DOWN",
+        "AV_EVENT_SKIP_LONG_STOP"
+      ],
+      "source": "IDriveConnectKit"
+    },
+    {
+      "enum": "AVConnectionType",
+      "members": [
+        "AV_CONNECTION_TYPE_ENTERTAINMENT",
+        "AV_CONNECTION_TYPE_INTERRUPT",
+        "AV_CONNECTION_TYPE_FINGERPRINT"
+      ],
+      "source": "IDriveConnectKit"
+    },
+    {
+      "enum": "AVPlayerState",
+      "members": [
+        "AV_PLAYERSTATE_PLAY",
+        "AV_PLAYERSTATE_PAUSE",
+        "AV_PLAYERSTATE_STOP"
+      ],
+      "source": "IDriveConnectKit"
+    }
+  ],
+  "rows": [
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_create",
+      "direction": "APP_TO_HU",
+      "kind": "REQUEST",
+      "parameters": "int instanceID, string id",
+      "returnType": "int",
+      "signature": "int av_create(int instanceID, string id)",
+      "throws": true,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_requestConnection",
+      "direction": "APP_TO_HU",
+      "kind": "REQUEST",
+      "parameters": "int handle, AVConnectionType connectionType",
+      "returnType": "void",
+      "signature": "void av_requestConnection(int handle, AVConnectionType connectionType)",
+      "throws": true,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-MEASURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 772,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 773,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 1,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 1,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "wireStatus": "F20-MEASURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_connectionGranted",
+      "direction": "HU_TO_APP",
+      "kind": "CALLBACK",
+      "parameters": "int handle, AVConnectionType connectionType",
+      "returnType": "void",
+      "signature": "void av_connectionGranted(int handle, AVConnectionType connectionType)",
+      "throws": false,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-MEASURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "MusicAppTest.kt",
+        "AVContextTest.kt",
+        "MusicApp.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 832,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 832,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 833,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 833,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 834,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 834,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "wireStatus": "F20-MEASURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_connectionDenied",
+      "direction": "HU_TO_APP",
+      "kind": "CALLBACK",
+      "parameters": "int handle, AVConnectionType connectionType",
+      "returnType": "void",
+      "signature": "void av_connectionDenied(int handle, AVConnectionType connectionType)",
+      "throws": false,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_connectionDeactivated",
+      "direction": "HU_TO_APP",
+      "kind": "CALLBACK",
+      "parameters": "int handle, AVConnectionType connectionType",
+      "returnType": "void",
+      "signature": "void av_connectionDeactivated(int handle, AVConnectionType connectionType)",
+      "throws": false,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [],
+      "aaidrive": [
+        "AVContextTest.kt",
+        "MusicApp.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_closeConnection",
+      "direction": "APP_TO_HU",
+      "kind": "REQUEST",
+      "parameters": "int handle, AVConnectionType connectionType",
+      "returnType": "void",
+      "signature": "void av_closeConnection(int handle, AVConnectionType connectionType)",
+      "throws": true,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_dispose",
+      "direction": "APP_TO_HU",
+      "kind": "REQUEST",
+      "parameters": "int handle",
+      "returnType": "void",
+      "signature": "void av_dispose(int handle)",
+      "throws": true,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [],
+      "aaidrive": [],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_requestPlayerState",
+      "direction": "HU_TO_APP",
+      "kind": "CALLBACK",
+      "parameters": "int handle, AVConnectionType connectionType, AVPlayerState playerState",
+      "returnType": "void",
+      "signature": "void av_requestPlayerState(int handle, AVConnectionType connectionType, AVPlayerState playerState)",
+      "throws": false,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-MEASURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "MusicAppTest.kt",
+        "AVContextTest.kt",
+        "MusicApp.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 829,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 830,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 831,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 831,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "wireStatus": "F20-MEASURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_playerStateChanged",
+      "direction": "APP_TO_HU",
+      "kind": "REQUEST",
+      "parameters": "int handle, AVConnectionType connectionType, AVPlayerState playerState",
+      "returnType": "void",
+      "signature": "void av_playerStateChanged(int handle, AVConnectionType connectionType, AVPlayerState playerState)",
+      "throws": true,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-MEASURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextHandler.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 861,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 864,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "005",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+          "line": 864,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 6,
+          "tier": "F20-MEASURED"
+        },
+        {
+          "captureId": "audio",
+          "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/audio/relevant-events.jsonl",
+          "line": 6,
+          "tier": "F20-MEASURED"
+        }
+      ],
+      "wireStatus": "F20-MEASURED"
+    },
+    {
+      "service": "AV",
+      "interface": "BMWRemoting",
+      "method": "av_multimediaButtonEvent",
+      "direction": "HU_TO_APP",
+      "kind": "CALLBACK",
+      "parameters": "int handle, AVButtonEvent event",
+      "returnType": "void",
+      "signature": "void av_multimediaButtonEvent(int handle, AVButtonEvent event)",
+      "throws": false,
+      "source": "IDriveConnectKit",
+      "evidence": [
+        "FACT",
+        "F20-NOT-CAPTURED"
+      ],
+      "sourceDocumentation": [
+        "BMWConnectedAnalysis/docs/rhmi-audio.md"
+      ],
+      "aaidrive": [
+        "AVContextTest.kt",
+        "MusicApp.kt"
+      ],
+      "addons": [],
+      "f20Evidence": [],
+      "wireStatus": "F20-NOT-CAPTURED"
+    }
+  ]
+}

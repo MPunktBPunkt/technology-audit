@@ -18,8 +18,8 @@ current:
     - AUD-AUDIO-010
     - AUD-AUDIO-011
     - AUD-AUDIO-REF-005
-    - EVID-B3-BCL-GRAMMAR
-    - EVID-B3-BCL-FRAG-4000-5306
+    - EVID-AM-API-ETCH
+    - EVID-BCA-AM-DOC
   confirmed:
     -
       id: C-AUDIO-001
@@ -52,21 +52,25 @@ current:
       supported_by:
         - AUD-AUDIO-REF-005
     -
-      id: C-BCL-001
-      statement: "BCL frame is u16BE cmd|src|dest|len + payload; dest 4004=Etch, 5001=Watchdog."
+      id: C-AM-COMPLETE-001
+      statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
       supported_by:
-        - EVID-B3-BCL-GRAMMAR
+        - EVID-AM-API-ETCH
+        - EVID-BCA-AM-DOC
     -
-      id: C-BCL-002
-      statement: Phone fragments Etch at 4000 B BCL-DATA; HU may send up to 5306 B in one frame.
+      id: C-AM-COMPLETE-002
+      statement: "The name am_sync in AAIdrive lab music diagnostics is a journal event label for local AM registry state, not an Etch method on the BMW Connected wire."
       supported_by:
-        - EVID-B3-BCL-FRAG-4000-5306
+        - EVID-AAI-AM-SYNC-REJECTED
     -
-      id: C-BCL-003
-      statement: "hu_to_phone BCL coverage 100%; phone_to_hu ~99.76% with classified desync gaps."
+      id: C-AM-COMPLETE-003
+      statement: "F20 AAIdrive capture corpus in iDriveLab docs/examples shows wire-level am_create, am_addAppEventHandler, am_registerApp, am_removeAppEventHandler, am_dispose, and am_onAppEvent; am_show hint methods were not observed."
       supported_by:
-        - EVID-B3-BCL-COVERAGE
+        - EVID-F20-AM-JSONL
   open_points:
+    - "[C-AM-COMPLETE-006] Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence."
+    - "[C-AV-007] RHMI model 338 changing 11→24 coincident with av_requestConnection in capture analysis is timed correlation only; semantic meaning of 11 and 24 remains UNKNOWN and must not be classified as AV playback state."
+    - "[C-AV-011] Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT only in production paths reviewed."
     - "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
     - "[C-BCA-COV-007] rhmi_triggerHMIEvent and rhmi_setModel appear in BCA speech/list sections but not in Kit BMWRemoting.etch; wire equivalence to rhmi_triggerEvent/rhmi_setData is unverified."
     - "[C-SAS-004] Standalone credential acceptance without MyBMW/AAIdrive (Gate B2) is OPEN."
@@ -74,10 +78,7 @@ current:
     - "[UNKNOWN] Gleiches Framing auf allen HU-Generationen"
     - "[UNKNOWN] HU Watchdog-Pong = exakt `13371337`"
     - "[UNKNOWN] HU = RFCOMM/SPP-Server immer / Phone immer Client"
-    - Exakte Semantik aller Knock-Felder / AppTypes jenseits Dissector-Namen?
-    - "USB Accessory / ENET: gleiches Handshake?"
-    - BCL v4 „unknown watchdog“ — HU-seitig bestätigt?
-  next_evidence: "[C-CDS-COMPLETE-006] F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit."
+  next_evidence: "[C-AM-COMPLETE-006] Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence."
   rejected_highlights:
     -
       id: null
@@ -186,15 +187,15 @@ source_of_truth:
   - audits/aaidrive-audio-transport-forensics-2026-12/README.md
   - audits/bimmergestalt-idrive-2026-foreign/README.md
   - audits/bimmergestalt-rhmi-checkresource-2026-11-17/README.md
+  - audits/bmw-am-complete-2027-01/README.md
+  - audits/bmw-av-multimedia-2027-01/README.md
   - audits/bmw-bcl-bt-rfcomm-framing-2026-11-21/README.md
   - audits/bmw-bcl-rfcomm-role-2026-desk/README.md
   - audits/bmw-cds-complete-2027-01/README.md
   - audits/bmw-connected-analysis-coverage-2026-12/README.md
   - audits/bmw-connected-sas-auth-2026-11-06/README.md
   - audits/bmw-etch-rpc-binary-reassembly-2026-11-21/README.md
-  - audits/bmw-sas-auth-field-crypto-2026-11-21/README.md
-  - audits/esp32-bt-analyzer-f20-connected-2026-11-17/README.md
-  - audits/esp32-bt-analyzer-lab-field-transfer-2026-11-17/README.md
+  - audits/bmw-etch-service-inventory-2027-01/README.md
 primary:
   - bmw-bcl
 maturity:
@@ -356,6 +357,27 @@ audits:
     environment: desk
     path: audits/bmw-cds-complete-2027-01
     started: 2027-01-01
+  -
+    audit_id: A-2026-201
+    directory: bmw-am-complete-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-am-complete-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-202
+    directory: bmw-etch-service-inventory-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-etch-service-inventory-2027-01
+    started: 2027-01-01
+  -
+    audit_id: A-2026-203
+    directory: bmw-av-multimedia-2027-01
+    status: closed
+    environment: desk
+    path: audits/bmw-av-multimedia-2027-01
+    started: 2027-01-01
 methods:
   - methods/raw-bcl-etch-forensic.md
   - methods/usb-bot-command-observation.md
@@ -373,9 +395,16 @@ evidence_ids:
   - AUD-AUDIO-014
   - AUD-AUDIO-REF-004
   - AUD-AUDIO-REF-005
+  - EVID-A-2026-202
+  - EVID-AAI-AM-SYNC-REJECTED
+  - EVID-AAI-AV-CONTEXT
   - EVID-AAI-CDS-GREP
+  - EVID-ADDONS-SCROBBLER
+  - EVID-AM-API-ETCH
   - EVID-AOA-030
   - EVID-AOA-2026-10-28-020
+  - EVID-AV-ENUMS-DESK
+  - EVID-AV-ETCH
   - EVID-B3-BCL-COVERAGE
   - EVID-B3-BCL-FRAG-4000-5306
   - EVID-B3-BCL-GRAMMAR
@@ -385,20 +414,34 @@ evidence_ids:
   - EVID-B3-SAS-CRYPTO-18-18
   - EVID-B3-SAS-LEAF-TOUCHCOMMAND
   - EVID-B3-SAS-MULTICHANNEL
+  - EVID-BCA-AM-DOC
+  - EVID-BCA-RHMI-AUDIO
   - EVID-BG-020
   - EVID-CDS-API-ETCH
   - EVID-CDS-CATALOG-264
   - EVID-CDS-F20-181
+  - EVID-DUAL-PLANE
+  - EVID-ETCH-API-MATRIX
+  - EVID-ETCH-KIT-PARSE
+  - EVID-F20-005-AV
   - EVID-F20-14-AA-SAS-150421
   - EVID-F20-14-DESK-SMARTTHINGS
   - EVID-F20-14-IL-150721
   - EVID-F20-14-IL-151452
+  - EVID-F20-15-IL-174135
+  - EVID-F20-161554-NO-AV
+  - EVID-F20-AM-JSONL
+  - EVID-F20-CORPUS-HARVEST
+  - EVID-F20-COVER-RHMI
+  - EVID-F20-HANDLE-TABLE
   - EVID-IL-CARTELEMETRY
   - EVID-IL-CODE-TUNNEL-GUARD
+  - EVID-MODEL-338-UNKNOWN
   - EVID-NBTOSS-001
   - EVID-NBTOSS-010
   - EVID-NBTOSS-030
   - EVID-SIM-CDS-IDENTS
+  - EVID-UNKNOWN-ETCH-CALLS
   - EVID-USBA-2026-10-31-001
   - EVID-USBA-2026-10-31-004
   - EVID-USBA-2026-10-31-006
@@ -485,6 +528,162 @@ facts:
       vehicle: BMW F20
       protocol: AV
     audit_id: A-2026-192
+    environment: field
+  -
+    id: C-AM-COMPLETE-001
+    statement: "IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols (nine phone-initiated methods plus am_onAppEvent callback); BCA documents create, addAppEventHandler, registerApp, and onAppEvent flow."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AM-API-ETCH
+      - EVID-BCA-AM-DOC
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: desk
+  -
+    id: C-AM-COMPLETE-002
+    statement: "The name am_sync in AAIdrive lab music diagnostics is a journal event label for local AM registry state, not an Etch method on the BMW Connected wire."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-AM-SYNC-REJECTED
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: desk
+  -
+    id: C-AM-COMPLETE-003
+    statement: "F20 AAIdrive capture corpus in iDriveLab docs/examples shows wire-level am_create, am_addAppEventHandler, am_registerApp, am_removeAppEventHandler, am_dispose, and am_onAppEvent; am_show hint methods were not observed."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-AM-JSONL
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AM-COMPLETE-004
+    statement: AM session handles and RHMI session handles are distinct namespaces on F20; equality of integers does not imply coupling.
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-HANDLE-TABLE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AM-COMPLETE-005
+    statement: "After SAS authentication, iDriveLab am_registerApp for the lab/basic appId succeeds and the app appears in the HU Connected menu (A-2026-189)."
+    status: FACT
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-15-IL-174135
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AV-001
+    statement: "BMWRemoting defines ten AV Etch symbols (six APP→HU methods and four HU→APP callbacks) plus enums AVConnectionType, AVPlayerState, and AVButtonEvent; there is no separate AV Etch service interface beyond the av_ prefix block."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AV-ETCH
+      - EVID-A-2026-202
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-002
+    statement: "BCA documents AV as audio-focus / connection lifecycle; track title, artist, album, and status bar presentation are described via RHMI setData and triggerEvent, not via additional AV RPC methods."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-BCA-RHMI-AUDIO
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-003
+    statement: "AAIdrive uses av_create, av_requestConnection, av_playerStateChanged for entertainment context; HU callbacks drive MusicController play/pause/skip; metadata and browse UI use RHMI and Android MediaSession, not AV Etch."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AAI-AV-CONTEXT
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-004
+    statement: "IDriveConnectAddons bimmerscrobbler reads CDS ENTERTAINMENT_MULTIMEDIA via ContentProvider; no av_* Etch usage was found in the Addons tree at the pinned revision."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-ADDONS-SCROBBLER
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-005
+    statement: "F20 AAIdrive capture 005 (CAP-20261230 session corpus) measures av_requestConnection (ENTERTAINMENT), av_requestPlayerState (PLAY), av_connectionGranted, and av_playerStateChanged on AV handle 1."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-005-AV
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-006
+    statement: "av_create, av_dispose, av_closeConnection, av_connectionDenied, av_connectionDeactivated, and av_multimediaButtonEvent are not observed on F20 in the harvested jsonl corpus (F20-NOT-CAPTURED, not unsupported)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-CORPUS-HARVEST
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-008
+    statement: Cover art on F20 music shell via RHMI model 456 (e.g. 320×320 IMAGEDATA) is F20-measured in RHMI plane; it is not evidence of a BMW AV cover API.
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-COVER-RHMI
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-009
+    statement: "Etch av_* methods constitute a control plane for entertainment connection and coarse player state; PCM/SBC transport correlates with Android Bluetooth A2DP, not with AV RPC payloads (A-2026-192 scope)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-DUAL-PLANE
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: desk
+  -
+    id: C-AV-010
+    statement: "CAP-20261230-161554 Spotify afternoon window shows zero av_* events in harvested analysis; absence in one window does not disprove AV for Spotify globally (morning 005 had AV)."
+    status: FACT
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-F20-161554-NO-AV
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
     environment: field
   -
     id: C-BCL-001
@@ -698,213 +897,6 @@ facts:
     transfer_limits: []
     unknown_reason: null
     audit_id: A-2026-196
-  -
-    id: C-BCA-COV-014
-    statement: CDS visibleContext and menuTitle on F20 correlate with multimedia vs screen-mirror menus; CDS remains observation-only until control semantics are measured.
-    status: FACT
-    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-196
-  -
-    id: C-BCA-COV-015
-    statement: Mirror frame transport and model 531 on F20 remain UNKNOWN in Dec 2026 wire captures despite operator-visible HUD mirror; do not downgrade visibility to “mirror broken.”
-    status: FACT
-    source: audits/bmw-connected-analysis-coverage-2026-12/claims.yaml
-    supported_by: []
-    transfer_limits: []
-    unknown_reason: null
-    audit_id: A-2026-196
-  -
-    id: C-SAS-001
-    statement: All 18 HU-accepted B3 sas_login signatures verify against Wire-Leaf a4a_app_BMWTouchCommand_Connection_00.00.10 (RSA-4096).
-    status: FACT
-    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-SAS-CRYPTO-18-18
-      - EVID-B3-SAS-LEAF-TOUCHCOMMAND
-    transfer_limits:
-      - f20_capture_specific_counts
-      - leaf_pubkey_only
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      transport: BCL/RFCOMM
-      protocol: SAS/APP_AUTH
-      project: esp32-bt-analyzer
-    audit_id: A-2026-115
-    environment: field
-  -
-    id: C-SAS-002
-    statement: "APP_AUTH pad-u32 is 0x02000000; Digest = MD5(challenge XOR MD5(pad)); PKCS#1 v1.5 DigestInfo-MD5. Pad is not X509 serial 0x0AA9."
-    status: FACT
-    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-SAS-CRYPTO-18-18
-    transfer_limits:
-      - formula_wire_closed_signer_path_separate
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      protocol: SAS/APP_AUTH
-    audit_id: A-2026-115
-    environment: field
-  -
-    id: C-SAS-003
-    statement: Parallel SAS cert/login sequences run on multiple BCL src→dest 4004 channels.
-    status: FACT
-    source: audits/bmw-sas-auth-field-crypto-2026-11-21/claims.yaml
-    supported_by:
-      - EVID-B3-SAS-MULTICHANNEL
-    transfer_limits:
-      - single_channel_sufficiency_unknown
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo
-      transport: BCL
-      protocol: SAS
-    audit_id: A-2026-115
-    environment: field
-  -
-    id: C-SAS-008-A
-    statement: "On F20 2026-12-14, AAIdrive CarProber sent merged SAS wire 6774 bytes and received a valid 16-byte challenge followed by sas_login with 512-byte response."
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-    transfer_limits:
-      - single_drive_single_phone_oneplus12
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      hu: NBT Evo BMW 38304
-      transport: mybmw_tcp_localhost
-      protocol: SAS
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-009
-    statement: The CarProber APP-side raw bundle on that drive was 6177 bytes (smartthings APP asset class); merged wire was 6774 bytes before sas_certificate.
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-    transfer_limits:
-      - byte_counts_journal_only_no_p7b_in_repo
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      protocol: SAS
-      project: AAIdrive
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-010
-    statement: iDriveLab session 20261214-150721 on the same vehicle day did not send sas_certificate; SAS_AUTH failed with missing_sas_app_p7b over direct RFCOMM.
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by:
-      - EVID-F20-14-IL-150721
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: rfcomm_bcl
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-011
-    statement: iDriveLab session 20261214-151452 opened myBMW tunnel 4007 and issued rhmi_getCapabilities without prior sas_login; HU returned param handle is invalid.
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by:
-      - EVID-F20-14-IL-151452
-    transfer_limits:
-      - does_not_prove_wire_rejection
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: mybmw_tcp_localhost
-      protocol: RHMI
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-008-B
-    statement: "lab.idrive.console kit_merge_external_app_p7b on myBMW TCP tunnel yields F20 16-byte SAS challenge after sas_certificate (6774-byte wire class, SHA256 prefix b512116d5a65f0fc, appNameUsed a4a_app_BMWTouchCommand_Connection_00.00.10)."
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - multiple_drives_dec_2026_oneplus12
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: mybmw_tcp_localhost
-      protocol: SAS
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-008-C
-    statement: "After kit-merge challenge on F20, iDriveLab sas_login is accepted (authOutcome accepted / AUTHENTICATED) on 2026-12-15 field sessions."
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by: []
-    transfer_limits:
-      - login_bytes_not_stored_in_git
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: mybmw_tcp_localhost
-      protocol: SAS
-    audit_id: A-2026-186
-    environment: field
-  -
-    id: C-SAS-007-ST
-    statement: Smartthings APP SPKI matches the APP leaf SPKI in AAIdrive field wire inventory for Dec 2026 (desk tools + inbox metadata).
-    status: FACT
-    source: audits/f20-sas-wire-dec-2026-idrivelab-gap/claims.yaml
-    supported_by:
-      - EVID-F20-14-DESK-SMARTTHINGS
-    transfer_limits:
-      - spki_prefix_not_full_chain_audit
-    unknown_reason: null
-    scope:
-      protocol: SAS
-      project: idrivelab
-    audit_id: A-2026-186
-    environment: desk
-  -
-    id: C-TUN-SAS-001
-    statement: "On 2026-12-14 F20 drive, AAIdrive labdbg performed sas_certificate and sas_login exclusively over TCP localhost port 4007 (myBMW proxy), not over a separate phone-initiated RFCOMM SAS socket."
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-AA-SAS-150421
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: mybmw_tcp_localhost
-    audit_id: A-2026-187
-    environment: field
-  -
-    id: C-TUN-SAS-002
-    statement: iDriveLab direct RFCOMM to the HU can complete BCL through Etch port OPEN 4004 while emitting zero sas_certificate frames if SAS material/preconditions fail.
-    status: FACT
-    source: audits/mybmw-tunnel-sas-transport-2026-12/claims.yaml
-    supported_by:
-      - EVID-F20-14-IL-150721
-    transfer_limits: []
-    unknown_reason: null
-    scope:
-      vehicle: BMW F20
-      transport: rfcomm_bcl
-    audit_id: A-2026-187
-    environment: field
 inferences:
   -
     statement: Dest-Port-Namen aus Lua = BMW-Spec
@@ -948,6 +940,38 @@ unknowns:
     statement: HU = RFCOMM/SPP-Server immer / Phone immer Client
     status: UNKNOWN
     source: technologies/bmw-bcl/SHEET.md
+  -
+    id: C-AM-COMPLETE-006
+    statement: Whether lab.idrive.basic can register two simultaneous Connected menu entries (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same appId is not established by existing F20 wire evidence.
+    status: OPEN
+    source: audits/bmw-am-complete-2027-01/claims.yaml
+    supported_by: []
+    transfer_limits: []
+    unknown_reason: requires EXP-AM-SECOND-ENTRY
+    audit_id: A-2026-201
+    environment: field
+  -
+    id: C-AV-007
+    statement: RHMI model 338 changing 11→24 coincident with av_requestConnection in capture analysis is timed correlation only; semantic meaning of 11 and 24 remains UNKNOWN and must not be classified as AV playback state.
+    status: OPEN
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-MODEL-338-UNKNOWN
+    transfer_limits: []
+    unknown_reason: no rhmi_setState in same captures; no Kit field map
+    audit_id: A-2026-203
+    environment: field
+  -
+    id: C-AV-011
+    statement: Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT only in production paths reviewed.
+    status: OPEN
+    source: audits/bmw-av-multimedia-2027-01/claims.yaml
+    supported_by:
+      - EVID-AV-ENUMS-DESK
+    transfer_limits: []
+    unknown_reason: null
+    audit_id: A-2026-203
+    environment: mixed
   -
     id: C-CDS-COMPLETE-006
     statement: F20 iDriveLab CDS write (cds_setPropertyAsync) has not been proven in lab sessions referenced by this audit.

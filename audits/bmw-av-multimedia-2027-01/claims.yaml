@@ -1,0 +1,113 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-av-multimedia-2027-01
+
+claims:
+  - id: C-AV-001
+    statement: >
+      BMWRemoting defines ten AV Etch symbols (six APP→HU methods and four HU→APP
+      callbacks) plus enums AVConnectionType, AVPlayerState, and AVButtonEvent;
+      there is no separate AV Etch service interface beyond the av_ prefix block.
+    status: FACT
+    environment: desk
+    scope: { protocol: AV, source: IDriveConnectKit }
+    supported_by: [EVID-AV-ETCH, EVID-A-2026-202]
+
+  - id: C-AV-002
+    statement: >
+      BCA documents AV as audio-focus / connection lifecycle; track title, artist,
+      album, and status bar presentation are described via RHMI setData and
+      triggerEvent, not via additional AV RPC methods.
+    status: FACT
+    environment: desk
+    scope: { documentation: BMWConnectedAnalysis }
+    supported_by: [EVID-BCA-RHMI-AUDIO]
+
+  - id: C-AV-003
+    statement: >
+      AAIdrive uses av_create, av_requestConnection, av_playerStateChanged for
+      entertainment context; HU callbacks drive MusicController play/pause/skip;
+      metadata and browse UI use RHMI and Android MediaSession, not AV Etch.
+    status: FACT
+    environment: desk
+    scope: { source: AAIdrive }
+    supported_by: [EVID-AAI-AV-CONTEXT]
+
+  - id: C-AV-004
+    statement: >
+      IDriveConnectAddons bimmerscrobbler reads CDS ENTERTAINMENT_MULTIMEDIA via
+      ContentProvider; no av_* Etch usage was found in the Addons tree at the
+      pinned revision.
+    status: FACT
+    environment: desk
+    scope: { source: IDriveConnectAddons }
+    supported_by: [EVID-ADDONS-SCROBBLER]
+
+  - id: C-AV-005
+    statement: >
+      F20 AAIdrive capture 005 (CAP-20261230 session corpus) measures
+      av_requestConnection (ENTERTAINMENT), av_requestPlayerState (PLAY),
+      av_connectionGranted, and av_playerStateChanged on AV handle 1.
+    status: FACT
+    environment: field
+    scope: { vehicle: BMW F20, capture: "005" }
+    supported_by: [EVID-F20-005-AV]
+
+  - id: C-AV-006
+    statement: >
+      av_create, av_dispose, av_closeConnection, av_connectionDenied,
+      av_connectionDeactivated, and av_multimediaButtonEvent are not observed on
+      F20 in the harvested jsonl corpus (F20-NOT-CAPTURED, not unsupported).
+    status: FACT
+    environment: field
+    scope: { vehicle: BMW F20, corpus: aaidrive-hu-captures-20261230 }
+    supported_by: [EVID-F20-CORPUS-HARVEST]
+
+  - id: C-AV-007
+    statement: >
+      RHMI model 338 changing 11→24 coincident with av_requestConnection in capture
+      analysis is timed correlation only; semantic meaning of 11 and 24 remains
+      UNKNOWN and must not be classified as AV playback state.
+    status: OPEN
+    environment: field
+    scope: { rhmi: model-338, capture: forensic-round2 }
+    unknown_reason: no rhmi_setState in same captures; no Kit field map
+    supported_by: [EVID-MODEL-338-UNKNOWN]
+
+  - id: C-AV-008
+    statement: >
+      Cover art on F20 music shell via RHMI model 456 (e.g. 320×320 IMAGEDATA) is
+      F20-measured in RHMI plane; it is not evidence of a BMW AV cover API.
+    status: FACT
+    environment: field
+    scope: { rhmi: model-456, related: A-2026-198 }
+    supported_by: [EVID-F20-COVER-RHMI]
+
+  - id: C-AV-009
+    statement: >
+      Etch av_* methods constitute a control plane for entertainment connection and
+      coarse player state; PCM/SBC transport correlates with Android Bluetooth A2DP,
+      not with AV RPC payloads (A-2026-192 scope).
+    status: FACT
+    environment: desk
+    scope: { related: A-2026-192 }
+    supported_by: [EVID-DUAL-PLANE]
+
+  - id: C-AV-010
+    statement: >
+      CAP-20261230-161554 Spotify afternoon window shows zero av_* events in
+      harvested analysis; absence in one window does not disprove AV for Spotify
+      globally (morning 005 had AV).
+    status: FACT
+    environment: field
+    scope: { capture: CAP-20261230-161554 }
+    supported_by: [EVID-F20-161554-NO-AV]
+
+  - id: C-AV-011
+    statement: >
+      Whether AV_CONNECTION_TYPE_INTERRUPT or FINGERPRINT are used by AAIdrive on
+      F20 is UNKNOWN; Kit and BCA document the enums but AAIdrive uses ENTERTAINMENT
+      only in production paths reviewed.
+    status: OPEN
+    environment: mixed
+    scope: { protocol: AV }
+    supported_by: [EVID-AV-ENUMS-DESK]
