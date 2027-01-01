@@ -1,0 +1,105 @@
+{
+  "schema": "technology-audit.am-api-matrix.v1",
+  "method_count": 9,
+  "rows": [
+    {
+      "method": "am_create",
+      "direction": "App\u2192HU",
+      "parameters": "deviceId:string, bluetoothAddress:byte[8]",
+      "return_": "int handle (async _result_am_create)",
+      "event": "\u2014",
+      "source_doc": "BCA application-manager.md",
+      "source_code": "Kit Etch",
+      "f20": "F20-MEASURED",
+      "notes": "deviceId usually \"0\"; 8-byte BT address"
+    },
+    {
+      "method": "am_addAppEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "handle, ident",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "BCA",
+      "source_code": "Kit",
+      "f20": "F20-MEASURED",
+      "notes": "ident echoed in am_onAppEvent"
+    },
+    {
+      "method": "am_registerApp",
+      "direction": "App\u2192HU",
+      "parameters": "handle, appId, values:Map",
+      "return_": "void (_result_am_registerApp)",
+      "event": "\u2014",
+      "source_doc": "BCA + map keys 0-123",
+      "source_code": "Kit; AAIdrive; iDriveLab; Addons",
+      "f20": "F20-MEASURED",
+      "notes": "Creates/updates Connected menu tile"
+    },
+    {
+      "method": "am_removeAppEventHandler",
+      "direction": "App\u2192HU",
+      "parameters": "handle, ident",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND",
+      "source_code": "Kit; AAIdrive dispose path",
+      "f20": "F20-MEASURED",
+      "notes": "capture 005"
+    },
+    {
+      "method": "am_dispose",
+      "direction": "App\u2192HU",
+      "parameters": "handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND",
+      "source_code": "Kit",
+      "f20": "F20-MEASURED",
+      "notes": "capture 005"
+    },
+    {
+      "method": "am_showLoadingHint",
+      "direction": "App\u2192HU",
+      "parameters": "handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "INFERENCE from BCA narrative",
+      "source_code": "Kit",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": "No wire in iDriveLab F20 corpus"
+    },
+    {
+      "method": "am_showLoadedSuccessHint",
+      "direction": "App\u2192HU",
+      "parameters": "handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND",
+      "source_code": "Kit",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "am_showLoadedFailHint",
+      "direction": "App\u2192HU",
+      "parameters": "handle",
+      "return_": "void",
+      "event": "\u2014",
+      "source_doc": "NOT_FOUND",
+      "source_code": "Kit",
+      "f20": "F20-NOT-CAPTURED",
+      "notes": ""
+    },
+    {
+      "method": "am_onAppEvent",
+      "direction": "HU\u2192App",
+      "parameters": "handle, ident, appId, AMEvent",
+      "return_": "callback",
+      "event": "AMEvent",
+      "source_doc": "BCA",
+      "source_code": "Kit enum AM_APP_START only",
+      "f20": "F20-MEASURED",
+      "notes": "3 samples in AAIdrive captures"
+    }
+  ]
+}

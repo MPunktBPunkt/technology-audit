@@ -1,0 +1,494 @@
+{
+  "schema": "technology-audit.f20-am-wire.v1",
+  "note": "Harvest from iDriveLab docs/examples JSONL; F20 AAIdrive captures Dec 2026. iDriveLab Basic field sessions may be in lab-results not committed as JSONL.",
+  "method_counts": {
+    "am_create": 14,
+    "am_addAppEventHandler": 14,
+    "am_registerApp": 16,
+    "am_onAppEvent": 3,
+    "am_removeAppEventHandler": 1,
+    "am_dispose": 1
+  },
+  "samples": [
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "10",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "rpc_out",
+      "method": "am_create",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "rpc_out",
+      "method": "am_addAppEventHandler",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "12",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:37Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "12",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "rpc_out",
+      "method": "am_create",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "rpc_out",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:24:38Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-SPOTIFY",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/sim-reference/CAP-20261230-7T-SPOTIFY/capture.jsonl",
+      "timestamp": "2026-12-30T13:33:44Z",
+      "direction": "AM_CALL",
+      "method": "am_onAppEvent",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "10",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "rpc_out",
+      "method": "am_create",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "rpc_out",
+      "method": "am_addAppEventHandler",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:13Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 10,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "12",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "12",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "rpc_out",
+      "method": "am_create",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "rpc_out",
+      "method": "am_addAppEventHandler",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-7T-MIRROR-V3",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/screen-mirror-captures/CAP-20261230-7T-MIRROR-V3/capture.jsonl",
+      "timestamp": "2026-12-30T13:53:14Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 12,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:30:40Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:30:40Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:12Z",
+      "direction": "AM_CALL",
+      "method": "am_removeAppEventHandler",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:12Z",
+      "direction": "AM_CALL",
+      "method": "am_dispose",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:13Z",
+      "direction": "AM_CALL",
+      "method": "am_create",
+      "handle": "0",
+      "return": "2",
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:13Z",
+      "direction": "rpc_out",
+      "method": "am_create",
+      "handle": 2,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:13Z",
+      "direction": "AM_CALL",
+      "method": "am_addAppEventHandler",
+      "handle": 2,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "005",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/005/capture.jsonl",
+      "timestamp": "2026-12-30T14:31:13Z",
+      "direction": "rpc_out",
+      "method": "am_addAppEventHandler",
+      "handle": 2,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-143741",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/CAP-20261230-143741/capture.jsonl",
+      "timestamp": "2026-12-30T14:37:53Z",
+      "direction": "rpc_out",
+      "method": "am_registerApp",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "CAP-20261230-143741",
+      "file": "docs/examples/f20-field-20261230-aaidrive-hu-captures/captures/CAP-20261230-143741/capture.jsonl",
+      "timestamp": "2026-12-30T14:37:54Z",
+      "direction": "AM_CALL",
+      "method": "am_registerApp",
+      "handle": 1,
+      "return": {},
+      "evidence": "F20-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-080626",
+      "file": "docs/examples/reference-sessions/session-20261216-080626/events.jsonl",
+      "timestamp": "2026-12-16T08:06:34.637884Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_create",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-080626",
+      "file": "docs/examples/reference-sessions/session-20261216-080626/events.jsonl",
+      "timestamp": "2026-12-16T08:06:34.769755Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_addAppEventHandler",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-080626",
+      "file": "docs/examples/reference-sessions/session-20261216-080626/events.jsonl",
+      "timestamp": "2026-12-16T08:06:34.799847Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_registerApp",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-075256",
+      "file": "docs/examples/reference-sessions/session-20261216-075256/events.jsonl",
+      "timestamp": "2026-12-16T07:53:02.900867Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_create",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-075256",
+      "file": "docs/examples/reference-sessions/session-20261216-075256/events.jsonl",
+      "timestamp": "2026-12-16T07:53:02.962254Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_addAppEventHandler",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-075256",
+      "file": "docs/examples/reference-sessions/session-20261216-075256/events.jsonl",
+      "timestamp": "2026-12-16T07:53:02.965224Z",
+      "direction": "PHONE_TO_HU",
+      "method": "am_registerApp",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    },
+    {
+      "captureId": "session-20261216-075256",
+      "file": "docs/examples/reference-sessions/session-20261216-075256/events.jsonl",
+      "timestamp": "2026-12-16T07:53:13.382624Z",
+      "direction": "HU_TO_PHONE",
+      "method": "am_onAppEvent",
+      "handle": null,
+      "return": {},
+      "evidence": "LAB-MEASURED"
+    }
+  ]
+}

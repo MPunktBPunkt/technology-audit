@@ -1,0 +1,60 @@
+schema: technology-audit.claims.v1
+audit_directory: bmw-am-complete-2027-01
+
+claims:
+  - id: C-AM-COMPLETE-001
+    statement: >
+      IDriveConnectKit BMWRemoting.etch defines ten Application Manager symbols
+      (nine phone-initiated methods plus am_onAppEvent callback); BCA documents
+      create, addAppEventHandler, registerApp, and onAppEvent flow.
+    status: FACT
+    environment: desk
+    scope: { protocol: AM }
+    supported_by: [EVID-AM-API-ETCH, EVID-BCA-AM-DOC]
+
+  - id: C-AM-COMPLETE-002
+    statement: >
+      The name am_sync in AAIdrive lab music diagnostics is a journal event label
+      for local AM registry state, not an Etch method on the BMW Connected wire.
+    status: FACT
+    environment: desk
+    scope: { source: AAIdrive }
+    supported_by: [EVID-AAI-AM-SYNC-REJECTED]
+
+  - id: C-AM-COMPLETE-003
+    statement: >
+      F20 AAIdrive capture corpus in iDriveLab docs/examples shows wire-level
+      am_create, am_addAppEventHandler, am_registerApp, am_removeAppEventHandler,
+      am_dispose, and am_onAppEvent; am_show hint methods were not observed.
+    status: FACT
+    environment: field
+    scope: { vehicle: BMW F20, corpus: aaidrive-hu-captures-20261230 }
+    supported_by: [EVID-F20-AM-JSONL]
+
+  - id: C-AM-COMPLETE-004
+    statement: >
+      AM session handles and RHMI session handles are distinct namespaces on F20;
+      equality of integers does not imply coupling.
+    status: FACT
+    environment: field
+    scope: { protocol: AM, related: RHMI }
+    supported_by: [EVID-F20-HANDLE-TABLE]
+
+  - id: C-AM-COMPLETE-005
+    statement: >
+      After SAS authentication, iDriveLab am_registerApp for the lab/basic appId
+      succeeds and the app appears in the HU Connected menu (A-2026-189).
+    status: FACT
+    environment: field
+    scope: { vehicle: BMW F20, phone_app: iDriveLab }
+    supported_by: [EVID-F20-15-IL-174135]
+
+  - id: C-AM-COMPLETE-006
+    statement: >
+      Whether lab.idrive.basic can register two simultaneous Connected menu entries
+      (e.g. standard menu plus Vollbild) via two am_registerApp calls with the same
+      appId is not established by existing F20 wire evidence.
+    status: OPEN
+    environment: field
+    scope: { phone_app: iDrive Basic }
+    unknown_reason: requires EXP-AM-SECOND-ENTRY
